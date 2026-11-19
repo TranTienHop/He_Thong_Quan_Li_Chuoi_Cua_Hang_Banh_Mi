@@ -145,7 +145,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             StyleNavButton(this.btnNavPromos, "🎁  Chương Trình KM");
             StyleNavButton(this.btnNavIngredients, "🥬  Kho Nguyên Liệu");
             StyleNavButton(this.btnNavReports, "📊  Báo Cáo Doanh Thu");
-            StyleNavButton(this.btnNavEmployees, "👥  Nhân Viên");
+            StyleNavButton(this.btnNavEmployees, "⚙  Quản Trị");
 
             // panelContent
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;

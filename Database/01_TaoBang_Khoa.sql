@@ -18,8 +18,7 @@ GO
 
 IF DB_ID(N'QuanLyBanhMi') IS NOT NULL
 BEGIN
-    ALTER DATABASE QuanLyBanhMi SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE QuanLyBanhMi;
+    THROW 50001, N'Database QuanLyBanhMi đã tồn tại. Dừng để tránh xóa dữ liệu hiện có.', 1;
 END
 GO
 
@@ -725,4 +724,3 @@ GO
 
 PRINT N'Đã tạo CSDL QuanLyBanhMi: bảng + PK + FK + UNIQUE + CHECK.';
 GO
-

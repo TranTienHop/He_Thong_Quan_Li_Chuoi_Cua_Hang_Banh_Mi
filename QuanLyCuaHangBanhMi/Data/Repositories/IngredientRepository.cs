@@ -8,21 +8,38 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
     {
         public static DataTable GetAll(bool lowStockOnly)
         {
-            string query = lowStockOnly
-                ? @"
-                    SELECT IngredientID, IngredientCode AS [Mã NL], IngredientName AS [Tên Nguyên Liệu],
-                           Unit AS [ĐVT], CurrentStock AS [Tồn Kho], MinimumStock AS [Tồn Tối Thiểu], CostPrice AS [Giá Vốn]
-                    FROM dbo.Ingredients
-                    WHERE CurrentStock <= MinimumStock AND IsActive = 1
-                    ORDER BY CurrentStock ASC"
-                : @"
-                    SELECT IngredientID, IngredientCode AS [Mã NL], IngredientName AS [Tên Nguyên Liệu],
-                           Unit AS [ĐVT], CurrentStock AS [Tồn Kho], MinimumStock AS [Tồn Tối Thiểu], CostPrice AS [Giá Vốn]
-                    FROM dbo.Ingredients
-                    WHERE IsActive = 1
-                    ORDER BY IngredientID";
+            string query = @"
+                SELECT nl.MaNguyenLieu AS IngredientID,
+                       CONVERT(NVARCHAR(20), nl.MaNguyenLieu) AS [Mã NL],
+                       nl.TenNguyenLieu AS [Tên Nguyên Liệu],
+                       dv.TenDonVi AS [ĐVT],
+                       ISNULL(tk.SoLuongTon, 0) AS [Tồn Kho],
+                       nl.TonToiThieuCanhBao AS [Tồn Tối Thiểu],
+                       gia.DonGiaNhap AS [Giá Vốn]
+                FROM dbo.NguyenLieu nl
+                JOIN dbo.DonVi dv ON dv.MaDonVi = nl.MaDonViGoc
+                LEFT JOIN dbo.TonKho_ChiNhanh tk
+                    ON tk.MaNguyenLieu = nl.MaNguyenLieu
+                   AND tk.MaChiNhanh = @MaChiNhanh
+                OUTER APPLY
+                (
+                    SELECT TOP (1) ctn.DonGiaNhap
+                    FROM dbo.ChiTiet_NhapHang ctn
+                    JOIN dbo.Phieu_NhapHang pn ON pn.MaPhieuNhap = ctn.MaPhieuNhap
+                    WHERE ctn.MaNguyenLieu = nl.MaNguyenLieu
+                      AND pn.MaChiNhanh = @MaChiNhanh
+                    ORDER BY COALESCE(pn.NgayNhan, pn.NgayDat) DESC, pn.MaPhieuNhap DESC
+                ) gia
+                WHERE nl.DangHoatDong = 1
+                  AND (@LowStockOnly = 0 OR ISNULL(tk.SoLuongTon, 0) <= nl.TonToiThieuCanhBao)
+                ORDER BY CASE WHEN ISNULL(tk.SoLuongTon, 0) <= nl.TonToiThieuCanhBao THEN 0 ELSE 1 END,
+                         nl.TenNguyenLieu";
 
-            return DatabaseHelper.ExecuteQuery(query);
+            return DatabaseHelper.ExecuteQuery(query, new[]
+            {
+                DatabaseHelper.Param("@MaChiNhanh", SqlDbType.Int, UserSession.MaChiNhanh),
+                DatabaseHelper.Param("@LowStockOnly", SqlDbType.Bit, lowStockOnly)
+            });
         }
 
         public static void Insert(IngredientSaveModel m)

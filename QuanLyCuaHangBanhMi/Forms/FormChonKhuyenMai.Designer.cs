@@ -203,20 +203,20 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             lblSearch.Anchor = AnchorStyles.Left;
             lblSearch.AutoSize = true;
-            lblSearch.Location = new Point(3, 8);
+            lblSearch.Location = new Point(3, 10);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(107, 23);
+            lblSearch.Size = new Size(87, 19);
             lblSearch.TabIndex = 0;
             lblSearch.Text = "🔍 Tìm kiếm";
             // 
             // txtSearch
             // 
             txtSearch.Dock = DockStyle.Fill;
-            txtSearch.Location = new Point(119, 6);
+            txtSearch.Location = new Point(99, 6);
             txtSearch.Margin = new Padding(6, 6, 0, 0);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Tên hoặc mã chương trình";
-            txtSearch.Size = new Size(613, 30);
+            txtSearch.Size = new Size(633, 25);
             txtSearch.TabIndex = 0;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
@@ -286,7 +286,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // FormChonKhuyenMai
             // 
-            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             CancelButton = btnClose;
