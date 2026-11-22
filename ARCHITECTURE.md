@@ -1,179 +1,145 @@
-# ARCHITECTURE.md — Kiến Trúc Kỹ Thuật
+# Bản đồ kiến trúc hệ thống
 
-## Tổng Quan
+Cập nhật sau đợt liên kết chức năng, cleanup và tích hợp chọn lọc Login ngày 23/10/2026.
 
-Dự án dùng kiến trúc **3 lớp** (phù hợp WinForms đồ án):
+## Phạm vi solution
 
-```
-┌──────────────────────────────────────────────────────────┐
-│                 PRESENTATION LAYER                       │
-│   Forms/  — FormLogin, FormMain, FormOrder, ...          │
-│   Chỉ xử lý UI, sự kiện; gọi Services (không viết SQL)   │
-└─────────────────────────┬────────────────────────────────┘
-                          │  gọi
-┌─────────────────────────▼────────────────────────────────┐
-│                  BUSINESS LAYER                          │
-│   Services/ — AuthService, OrderService, ProductService… │
-│   Nghiệp vụ: hash MK, session, checkout, validate…       │
-└─────────────────────────┬────────────────────────────────┘
-                          │  gọi
-┌─────────────────────────▼────────────────────────────────┐
-│                   DATA ACCESS LAYER                      │
-│   Data/DatabaseHelper.cs     — connection, Execute*      │
-│   Data/Repositories/         — SQL theo module           │
-│   Models/                    — DTO / UserSession         │
-└─────────────────────────┬────────────────────────────────┘
-                          │  SQL qua SqlConnection
-┌─────────────────────────▼────────────────────────────────┐
-│              SQL SERVER DATABASE                         │
-│   QuanLyBanhMi / BanhMiShopDB                            │
-└──────────────────────────────────────────────────────────┘
+- Ứng dụng chính: `QuanLyCuaHangBanhMi.slnx`
+- Project WinForms: `QuanLyCuaHangBanhMi/QuanLyCuaHangBanhMi.csproj`
+- Target framework: `net10.0-windows`
+- CSDL chính: SQL Server LocalDB, database `QuanLyBanhMi`
+- Data access runtime: `Microsoft.Data.SqlClient` và SQL parameterized
+- Solution `../Login/Login.slnx` là project tham khảo độc lập, không phải dependency của ứng dụng chính.
+- Custom controls và assets dùng bởi `FormLogin` nằm cục bộ trong project chính (`Controls/`, `Assets/`); không còn linked compile/content đến thư mục Login.
+
+## Luồng phụ thuộc
+
+```text
+Program
+  -> Forms / UserControls
+      -> Services
+          -> Repositories
+              -> DatabaseHelper
+                  -> SQL Server: QuanLyBanhMi
+
+AuthServiceImpl
+  -> AuthRepository
+  -> UserSession (thông tin người dùng + permission codes)
 ```
 
-### Cấu trúc thư mục
+Đây là hướng phụ thuộc mục tiêu. Hai ngoại lệ legacy đang được theo dõi:
 
-```
-QuanLyCuaHangBanhMi/
-├── Forms/                      ← Presentation
-│   ├── FormLogin.cs
-│   ├── FormMain.cs
-│   ├── FormOrder.cs
-│   ├── FormDonHomNay.cs
-│   ├── ReceiptPrinter.cs
-│   └── ...
-├── Services/                   ← Business
-│   ├── AuthService.cs
-│   ├── OrderService.cs
-│   ├── ProductService.cs
-│   ├── CustomerService.cs
-│   ├── PromotionService.cs
-│   ├── IngredientService.cs
-│   ├── ReportService.cs
-│   ├── EmployeeService.cs
-│   └── ReceiptService.cs
-├── Data/                       ← Data Access
-│   ├── DatabaseHelper.cs
-│   └── Repositories/
-│       ├── AuthRepository.cs
-│       ├── OrderRepository.cs
-│       ├── ProductRepository.cs
-│       ├── CustomerRepository.cs
-│       ├── PromotionRepository.cs
-│       ├── IngredientRepository.cs
-│       ├── ReportRepository.cs
-│       ├── EmployeeRepository.cs
-│       ├── OrderHistoryRepository.cs
-│       └── ReceiptRepository.cs
-├── Models/                     ← DTO / session
-│   ├── UserSession.cs
-│   ├── LoginResult.cs
-│   ├── BranchInfo.cs
-│   ├── CheckoutRequest.cs
-│   └── ProductSaveModel.cs
-└── Program.cs
+- `MenuManagementControl` còn gọi `DatabaseHelper` trực tiếp.
+- `Data/ReportService.cs` và `Data/ReportExportHelper.cs` đang trộn trách nhiệm business/UI trong tầng Data.
+
+## Các module đang hoạt động
+
+| Nhóm | Presentation | Service | Repository / Data |
+|---|---|---|---|
+| Đăng nhập, phân quyền | `FormLogin`, `FormMain`, `FormOrder` | `AuthServiceImpl` | `AuthRepository` |
+| Tài khoản | `AccountManagementControl` | `AccountService` | `AccountRepository` |
+| Vai trò | `RoleManagementControl` | `RoleService` | `RoleRepository` |
+| Chi nhánh | `BranchManagementControl` | `BranchService` | `BranchRepository` |
+| Ca làm | `ShiftManagementControl` | `ShiftService` | `ShiftRepository` |
+| Bán hàng | `FormOrder`, `FormDonHomNay` | `OrderServiceImpl`, facade `OrderService` | `OrderRepository`, `OrderHistoryRepository` |
+| Khách hàng | tab trong `FormMain` | `CustomerService` | `CustomerRepository` |
+| Khuyến mãi | `FormChonKhuyenMai`, tab trong `FormMain` | `PromotionService` | `PromotionRepository` |
+| Kho nguyên liệu | tab trong `FormMain` | `IngredientService` | `IngredientRepository` |
+| Hóa đơn | `ReceiptPrinter` | `ReceiptService` | `ReceiptRepository` |
+| Báo cáo | `ReportChartView`, tab trong `FormMain` | `Data/ReportService.cs` | SQL hiện nằm trong `ReportService` |
+| Thực đơn | `MenuManagementControl` | Chưa tách | SQL hiện nằm trong control |
+
+`AdministrationControl` là màn hình quản trị tổng hợp, chứa bốn tab Tài khoản, Vai trò, Chi nhánh và Ca làm.
+
+## Đăng nhập và phân quyền
+
+```text
+Program
+  -> FormLogin
+      -> IAuthService / AuthServiceImpl.TryLogin
+          -> AuthRepository.FindByCredentials
+          -> AuthRepository.GetPermissionCodes
+          -> UserSession
+  -> FormMain
+      -> bật/tắt chức năng theo UserSession.HasPermission(...)
 ```
 
----
+`UserSession` lưu mã tài khoản, nhân viên, chi nhánh, vai trò, thông tin hiển thị và tập permission codes. Vai trò `ADMIN` được phép toàn bộ; các vai trò khác được kiểm tra bằng `HasPermission(code)`.
 
-## Quy tắc phụ thuộc
+## Models
 
-| Lớp | Được gọi từ | Được phép gọi |
-|-----|-------------|----------------|
-| **Forms** | Program / Form khác | Services, Models |
-| **Services** | Forms | Repositories, DatabaseHelper (hash), Models |
-| **Repositories** | Services | DatabaseHelper, Models |
-| **DatabaseHelper** | Repositories / AuthService (hash) | SQL Server |
+Thư mục `Models/` chỉ chứa DTO/session được ứng dụng sử dụng:
 
-Forms **không** `using QuanLyCuaHangBanhMi.Data` (trừ khi cần — hiện tại không).
+- `AccountCreateModel.cs`
+- `BranchInfo.cs`
+- `BranchSaveModels.cs`
+- `CheckoutRequest.cs`
+- `LoginResult.cs`
+- `ManagementSaveModels.cs`
+- `RoleSaveModels.cs`
+- `ShiftModels.cs`
+- `UserSession.cs`
 
----
+EF Core scaffold cũ đã được loại bỏ vì không có consumer runtime. Project không còn package Entity Framework.
 
-## Luồng Đăng Nhập
+## Luồng ca làm
 
-```
-Program.cs
-  └─> FormLogin
-         └─> AuthService.TryLogin(user, pass)
-                ├─ DatabaseHelper.HashPasswordSHA256
-                ├─ AuthRepository.FindByCredentials
-                ├─ AuthService.ApplySession → UserSession
-                └─ AuthRepository.UpdateLastLogin
-         └─ DialogResult.OK → FormMain / FormOrder
-```
+```text
+Mở ca
+  -> ShiftService.OpenShift
+      -> ShiftRepository kiểm tra nhân viên/chi nhánh
+      -> tạo NhatKyCaLam
 
----
+Đóng ca
+  -> ShiftService.CloseShift
+      -> cập nhật tiền cuối ca và trạng thái
 
-## Luồng Thanh Toán POS
-
-```
-FormOrder.Checkout()
-  └─> OrderService.Checkout(CheckoutRequest)
-         └─> OrderRepository.SaveCheckout(...)
-                transaction:
-                  HoaDon → ChiTiet_HoaDon → trừ kho
-                  → ThanhToan_HoaDon → GiaoHang → điểm TV
+Duyệt ca
+  -> ShiftService.ApproveShift
+      -> yêu cầu quyền quản lý phù hợp
+      -> cập nhật người duyệt và trạng thái
 ```
 
----
+Một chi nhánh không thể bị vô hiệu hóa khi còn ca đang mở.
 
-## FormMain — Pattern Sidebar + Hidden TabControl
+## Luồng thanh toán
 
-FormMain dùng pattern: **TabControl với tab headers ẩn**, kết hợp Button sidebar.
-
-Mỗi tab gọi Service tương ứng:
-
-| Tab | Nguồn / lớp |
-|-----|-------------|
-| Thực đơn | `MenuManagementControl` (từ QuanLiThucDon) — loại món, SP, ĐVT, giá bán |
-| Khách hàng | `CustomerService` |
-| Khuyến mãi | `PromotionService` |
-| Kho NL | `IngredientService` |
-| Báo cáo | `Data/ReportService` + `ReportChartView` + `ReportExportHelper` (từ QuanLyCuaHangBanhMi_27_9) |
-| Nhân viên | `EmployeeService` |
-
----
-
-## DatabaseHelper — API thấp (Data)
-
-```csharp
-public static class DatabaseHelper
-{
-    public static string ConnectionString { get; set; }
-    public static SqlConnection GetConnection()
-    public static DataTable ExecuteQuery(...)
-    public static int ExecuteNonQuery(...)
-    public static object? ExecuteScalar(...)
-    // Overload có SqlConnection + SqlTransaction
-    public static SqlParameter Param(...)
-    public static string HashPasswordSHA256(string password)
-}
+```text
+FormOrder.Checkout
+  -> IOrderService / OrderServiceImpl
+      -> OrderRepository.SaveCheckout
+          -> transaction:
+             HoaDon
+             -> ChiTiet_HoaDon
+             -> cập nhật tồn kho
+             -> ThanhToan_HoaDon
+             -> giao hàng / điểm thành viên khi có
 ```
 
-SQL nghiệp vụ nằm trong **Repositories**, không nằm trong Forms.
+`FormDonHomNay` vẫn dùng facade tĩnh `OrderService`; chỉ hợp nhất facade sau khi chuyển consumer này sang `IOrderService`.
 
----
+## Cleanup đã thực hiện
 
-## UserSession — Global State (Models)
+- Loại bỏ EF Core scaffold và các package EF không được sử dụng.
+- Loại bỏ cụm legacy không có consumer: Product, Employee, ReportRepository và static `AuthService`.
+- Hợp nhất ba DTO quản lý nhỏ vào `ManagementSaveModels.cs`.
+- Giữ nguyên các cặp WinForms code-behind/Designer và các `.resx` mặc định; đây không phải file trùng lặp.
+- Không xóa toàn bộ `.vs`, `bin`, `obj` hoặc `*.user` vì chúng là artifact/cấu hình máy và không ảnh hưởng mã nguồn; chỉ loại bỏ hai manifest build cũ còn ghi dependency EF đã bỏ.
 
-```csharp
-public static class UserSession
-{
-    public static int UserID { get; set; }
-    public static int EmployeeID { get; set; }
-    public static string FullName { get; set; }
-    public static string RoleName { get; set; }  // ADMIN | STAFF | ...
-    public static bool IsAdmin => ...
-}
-```
+## Nợ kỹ thuật đã xác định
 
-Gán qua `AuthService.ApplySession` sau khi đăng nhập thành công.
+Ưu tiên tiếp theo, không thuộc cleanup an toàn của bốn module:
 
----
+1. Sửa `IngredientRepository.Insert/Update`: phần đọc dùng schema tiếng Việt nhưng phần ghi còn tham chiếu bảng legacy `Ingredients`.
+2. Tách SQL khỏi `MenuManagementControl` thành `MenuRepository` và `MenuService`.
+3. Tách `Data/ReportService.cs` đúng tầng và bỏ fallback schema `BanhMiShopDB` sau khi kiểm thử báo cáo.
+4. Tách parameter tiền và số lượng trong `DatabaseHelper` để tránh dùng chung decimal scale.
+5. Xử lý các nullable warning còn lại trong `FormMain.cs`.
 
-## DPI & Layout Rules
+## Quy tắc khi mở rộng
 
-| Rule | Lý do |
-|------|-------|
-| `AutoScaleMode.None` trên FormLogin | Tránh UI scale sai @ 125% DPI |
-| `Dock` cho controls trong FormMain | Tự co giãn khi maximize |
-| FormMain / FormOrder Maximized | Tận dụng màn hình |
+- Form/UserControl gọi service, không thêm SQL mới vào UI.
+- Service chịu trách nhiệm validate, authorization và orchestration.
+- Repository chứa SQL parameterized và transaction.
+- Thay đổi schema phải kiểm thử với database `QuanLyBanhMi`.
+- Sau mỗi nhóm chức năng: rebuild solution, chạy smoke test CRUD và dọn dữ liệu test.

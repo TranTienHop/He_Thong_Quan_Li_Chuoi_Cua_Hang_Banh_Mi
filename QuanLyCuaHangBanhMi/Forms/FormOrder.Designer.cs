@@ -189,11 +189,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnOrders.FlatStyle = FlatStyle.Flat;
             btnOrders.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnOrders.ForeColor = Color.White;
-            btnOrders.Location = new Point(56, 6);
+            btnOrders.Location = new Point(56, 8);
             btnOrders.Margin = new Padding(0, 0, 4, 0);
             btnOrders.Name = "btnOrders";
             btnOrders.Padding = new Padding(12, 4, 12, 4);
-            btnOrders.Size = new Size(119, 39);
+            btnOrders.Size = new Size(103, 35);
             btnOrders.TabIndex = 1;
             btnOrders.TabStop = false;
             btnOrders.Text = "Đơn hàng";
@@ -207,10 +207,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblClock.AutoSize = true;
             lblClock.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             lblClock.ForeColor = Color.White;
-            lblClock.Location = new Point(545, 13);
+            lblClock.Location = new Point(579, 16);
             lblClock.Margin = new Padding(8, 0, 12, 0);
             lblClock.Name = "lblClock";
-            lblClock.Size = new Size(163, 25);
+            lblClock.Size = new Size(129, 19);
             lblClock.TabIndex = 2;
             lblClock.Text = "00:00  01/01/2026";
             lblClock.TextAlign = ContentAlignment.MiddleCenter;
@@ -399,7 +399,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpCustomer.Name = "tlpCustomer";
             tlpCustomer.RowCount = 1;
             tlpCustomer.RowStyles.Add(new RowStyle());
-            tlpCustomer.Size = new Size(492, 37);
+            tlpCustomer.Size = new Size(492, 36);
             tlpCustomer.TabIndex = 0;
             // 
             // lblCustomerCaption
@@ -407,10 +407,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblCustomerCaption.Anchor = AnchorStyles.Left;
             lblCustomerCaption.AutoSize = true;
             lblCustomerCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblCustomerCaption.Location = new Point(0, 8);
+            lblCustomerCaption.Location = new Point(0, 9);
             lblCustomerCaption.Margin = new Padding(0, 4, 8, 4);
             lblCustomerCaption.Name = "lblCustomerCaption";
-            lblCustomerCaption.Size = new Size(117, 21);
+            lblCustomerCaption.Size = new Size(98, 17);
             lblCustomerCaption.TabIndex = 0;
             lblCustomerCaption.Text = "👤 Khách hàng";
             // 
@@ -418,12 +418,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             txtCustomerPhone.Dock = DockStyle.Fill;
             txtCustomerPhone.Font = new Font("Segoe UI", 10.5F);
-            txtCustomerPhone.Location = new Point(125, 3);
+            txtCustomerPhone.Location = new Point(106, 3);
             txtCustomerPhone.Margin = new Padding(0, 3, 4, 3);
             txtCustomerPhone.MaxLength = 20;
             txtCustomerPhone.Name = "txtCustomerPhone";
             txtCustomerPhone.PlaceholderText = "Số điện thoại (F3)";
-            txtCustomerPhone.Size = new Size(146, 31);
+            txtCustomerPhone.Size = new Size(146, 26);
             txtCustomerPhone.TabIndex = 1;
             txtCustomerPhone.KeyDown += txtCustomerPhone_KeyDown;
             // 
@@ -437,7 +437,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnFindCustomer.FlatStyle = FlatStyle.Flat;
             btnFindCustomer.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnFindCustomer.ForeColor = Color.White;
-            btnFindCustomer.Location = new Point(278, 3);
+            btnFindCustomer.Location = new Point(259, 3);
             btnFindCustomer.Name = "btnFindCustomer";
             btnFindCustomer.Size = new Size(52, 30);
             btnFindCustomer.TabIndex = 2;
@@ -456,7 +456,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnClearCustomer.FlatStyle = FlatStyle.Flat;
             btnClearCustomer.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnClearCustomer.ForeColor = Color.FromArgb(44, 62, 80);
-            btnClearCustomer.Location = new Point(336, 3);
+            btnClearCustomer.Location = new Point(317, 3);
             btnClearCustomer.Name = "btnClearCustomer";
             btnClearCustomer.Size = new Size(32, 30);
             btnClearCustomer.TabIndex = 3;
@@ -470,10 +470,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblCustomerInfo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             lblCustomerInfo.AutoEllipsis = true;
             lblCustomerInfo.Font = new Font("Segoe UI", 9.5F, FontStyle.Italic);
-            lblCustomerInfo.Location = new Point(377, 8);
+            lblCustomerInfo.Location = new Point(358, 7);
             lblCustomerInfo.Margin = new Padding(6, 0, 0, 0);
             lblCustomerInfo.Name = "lblCustomerInfo";
-            lblCustomerInfo.Size = new Size(115, 21);
+            lblCustomerInfo.Size = new Size(134, 21);
             lblCustomerInfo.TabIndex = 4;
             lblCustomerInfo.TextAlign = ContentAlignment.MiddleLeft;
             lblCustomerInfo.UseMnemonic = false;
@@ -488,7 +488,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             flpOrderType.Controls.Add(lblSource);
             flpOrderType.Controls.Add(cboSource);
             flpOrderType.Dock = DockStyle.Fill;
-            flpOrderType.Location = new Point(0, 41);
+            flpOrderType.Location = new Point(0, 40);
             flpOrderType.Margin = new Padding(0, 4, 0, 0);
             flpOrderType.Name = "flpOrderType";
             flpOrderType.Size = new Size(492, 38);
@@ -557,10 +557,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblSource.Anchor = AnchorStyles.None;
             lblSource.AutoSize = true;
             lblSource.ForeColor = Color.FromArgb(44, 62, 80);
-            lblSource.Location = new Point(318, 12);
+            lblSource.Location = new Point(318, 14);
             lblSource.Margin = new Padding(12, 8, 4, 0);
             lblSource.Name = "lblSource";
-            lblSource.Size = new Size(61, 21);
+            lblSource.Size = new Size(51, 17);
             lblSource.TabIndex = 3;
             lblSource.Text = "Nguồn:";
             // 
@@ -568,10 +568,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             cboSource.DropDownStyle = ComboBoxStyle.DropDownList;
             cboSource.Font = new Font("Segoe UI", 9.5F);
-            cboSource.Location = new Point(383, 4);
+            cboSource.Location = new Point(373, 4);
             cboSource.Margin = new Padding(0, 4, 0, 0);
             cboSource.Name = "cboSource";
-            cboSource.Size = new Size(110, 29);
+            cboSource.Size = new Size(110, 25);
             cboSource.TabIndex = 4;
             cboSource.SelectedIndexChanged += cboSource_SelectedIndexChanged;
             // 
@@ -589,12 +589,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpDelivery.Controls.Add(lblShipFeeCaption, 2, 0);
             tlpDelivery.Controls.Add(numShipFee, 3, 0);
             tlpDelivery.Dock = DockStyle.Fill;
-            tlpDelivery.Location = new Point(0, 83);
+            tlpDelivery.Location = new Point(0, 82);
             tlpDelivery.Margin = new Padding(0, 4, 0, 0);
             tlpDelivery.Name = "tlpDelivery";
             tlpDelivery.RowCount = 1;
             tlpDelivery.RowStyles.Add(new RowStyle());
-            tlpDelivery.Size = new Size(492, 35);
+            tlpDelivery.Size = new Size(492, 30);
             tlpDelivery.TabIndex = 2;
             tlpDelivery.Visible = false;
             // 
@@ -603,22 +603,22 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblAddressCaption.Anchor = AnchorStyles.Left;
             lblAddressCaption.AutoSize = true;
             lblAddressCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblAddressCaption.Location = new Point(0, 7);
+            lblAddressCaption.Location = new Point(0, 6);
             lblAddressCaption.Margin = new Padding(0, 4, 8, 4);
             lblAddressCaption.Name = "lblAddressCaption";
-            lblAddressCaption.Size = new Size(117, 21);
+            lblAddressCaption.Size = new Size(99, 17);
             lblAddressCaption.TabIndex = 0;
             lblAddressCaption.Text = "📍 Địa chỉ giao";
             // 
             // txtAddress
             // 
             txtAddress.Dock = DockStyle.Fill;
-            txtAddress.Location = new Point(125, 3);
+            txtAddress.Location = new Point(107, 3);
             txtAddress.Margin = new Padding(0, 3, 8, 3);
             txtAddress.MaxLength = 255;
             txtAddress.Name = "txtAddress";
             txtAddress.PlaceholderText = "Số nhà, đường, phường / quận";
-            txtAddress.Size = new Size(186, 29);
+            txtAddress.Size = new Size(216, 24);
             txtAddress.TabIndex = 1;
             // 
             // lblShipFeeCaption
@@ -626,10 +626,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblShipFeeCaption.Anchor = AnchorStyles.Left;
             lblShipFeeCaption.AutoSize = true;
             lblShipFeeCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblShipFeeCaption.Location = new Point(319, 7);
+            lblShipFeeCaption.Location = new Point(331, 6);
             lblShipFeeCaption.Margin = new Padding(0, 4, 8, 4);
             lblShipFeeCaption.Name = "lblShipFeeCaption";
-            lblShipFeeCaption.Size = new Size(65, 21);
+            lblShipFeeCaption.Size = new Size(53, 17);
             lblShipFeeCaption.TabIndex = 2;
             lblShipFeeCaption.Text = "Phí ship";
             // 
@@ -641,7 +641,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             numShipFee.Margin = new Padding(0, 3, 0, 3);
             numShipFee.Maximum = new decimal(new int[] { 500000, 0, 0, 0 });
             numShipFee.Name = "numShipFee";
-            numShipFee.Size = new Size(100, 29);
+            numShipFee.Size = new Size(100, 24);
             numShipFee.TabIndex = 3;
             numShipFee.TextAlign = HorizontalAlignment.Right;
             numShipFee.ThousandsSeparator = true;
@@ -678,7 +678,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvCart.EnableHeadersVisualStyles = false;
             dgvCart.Font = new Font("Segoe UI", 10F);
             dgvCart.GridColor = Color.FromArgb(236, 238, 240);
-            dgvCart.Location = new Point(0, 124);
+            dgvCart.Location = new Point(0, 118);
             dgvCart.Margin = new Padding(0, 6, 0, 4);
             dgvCart.MultiSelect = false;
             dgvCart.Name = "dgvCart";
@@ -687,7 +687,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvCart.RowTemplate.Height = 34;
             dgvCart.ScrollBars = ScrollBars.Vertical;
             dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCart.Size = new Size(492, 315);
+            dgvCart.Size = new Size(492, 318);
             dgvCart.TabIndex = 3;
             dgvCart.CellClick += dgvCart_CellClick;
             dgvCart.CellEndEdit += dgvCart_CellEndEdit;
@@ -822,12 +822,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpCheckout.Controls.Add(tlpPaymentOptions, 0, 0);
             tlpCheckout.Controls.Add(tlpTotals, 1, 0);
             tlpCheckout.Dock = DockStyle.Fill;
-            tlpCheckout.Location = new Point(0, 487);
+            tlpCheckout.Location = new Point(0, 484);
             tlpCheckout.Margin = new Padding(0);
             tlpCheckout.Name = "tlpCheckout";
             tlpCheckout.RowCount = 1;
             tlpCheckout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpCheckout.Size = new Size(492, 217);
+            tlpCheckout.Size = new Size(492, 220);
             tlpCheckout.TabIndex = 4;
             // 
             // tlpPaymentOptions
@@ -848,7 +848,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpPaymentOptions.RowStyles.Add(new RowStyle());
             tlpPaymentOptions.RowStyles.Add(new RowStyle());
             tlpPaymentOptions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpPaymentOptions.Size = new Size(267, 217);
+            tlpPaymentOptions.Size = new Size(267, 220);
             tlpPaymentOptions.TabIndex = 0;
             // 
             // tlpPromo
@@ -887,7 +887,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnPromo.Location = new Point(0, 2);
             btnPromo.Margin = new Padding(0, 2, 8, 2);
             btnPromo.Name = "btnPromo";
-            btnPromo.Size = new Size(126, 30);
+            btnPromo.Size = new Size(138, 30);
             btnPromo.TabIndex = 0;
             btnPromo.TabStop = false;
             btnPromo.Text = "🎁 Khuyến mãi (F4)";
@@ -901,10 +901,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblPoints.Anchor = AnchorStyles.Left;
             lblPoints.AutoSize = true;
             lblPoints.ForeColor = Color.FromArgb(44, 62, 80);
-            lblPoints.Location = new Point(134, 6);
+            lblPoints.Location = new Point(146, 8);
             lblPoints.Margin = new Padding(0, 0, 4, 0);
             lblPoints.Name = "lblPoints";
-            lblPoints.Size = new Size(65, 21);
+            lblPoints.Size = new Size(53, 17);
             lblPoints.TabIndex = 1;
             lblPoints.Text = "⭐ Điểm";
             // 
@@ -912,11 +912,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             numRedeemPoints.Anchor = AnchorStyles.Left;
             numRedeemPoints.Enabled = false;
-            numRedeemPoints.Location = new Point(203, 2);
+            numRedeemPoints.Location = new Point(203, 5);
             numRedeemPoints.Margin = new Padding(0, 2, 2, 2);
             numRedeemPoints.Maximum = new decimal(new int[] { 0, 0, 0, 0 });
             numRedeemPoints.Name = "numRedeemPoints";
-            numRedeemPoints.Size = new Size(62, 29);
+            numRedeemPoints.Size = new Size(62, 24);
             numRedeemPoints.TabIndex = 2;
             numRedeemPoints.TextAlign = HorizontalAlignment.Right;
             numRedeemPoints.ThousandsSeparator = true;
@@ -928,10 +928,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblRedeemHint.AutoSize = true;
             lblRedeemHint.Font = new Font("Segoe UI", 8.5F);
             lblRedeemHint.ForeColor = Color.FromArgb(127, 140, 141);
-            lblRedeemHint.Location = new Point(267, 7);
+            lblRedeemHint.Location = new Point(267, 9);
             lblRedeemHint.Margin = new Padding(0);
             lblRedeemHint.Name = "lblRedeemHint";
-            lblRedeemHint.Size = new Size(0, 20);
+            lblRedeemHint.Size = new Size(0, 15);
             lblRedeemHint.TabIndex = 3;
             // 
             // tlpPay
@@ -1066,10 +1066,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblMoneyCaption.AutoSize = true;
             lblMoneyCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblMoneyCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblMoneyCaption.Location = new Point(0, 6);
+            lblMoneyCaption.Location = new Point(0, 8);
             lblMoneyCaption.Margin = new Padding(0, 4, 8, 4);
             lblMoneyCaption.Name = "lblMoneyCaption";
-            lblMoneyCaption.Size = new Size(91, 21);
+            lblMoneyCaption.Size = new Size(73, 17);
             lblMoneyCaption.TabIndex = 0;
             lblMoneyCaption.Text = "Khách đưa";
             // 
@@ -1078,10 +1078,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             pnlMoney.Controls.Add(txtCustomerMoney);
             pnlMoney.Controls.Add(txtPaymentRef);
             pnlMoney.Dock = DockStyle.Fill;
-            pnlMoney.Location = new Point(99, 3);
+            pnlMoney.Location = new Point(81, 3);
             pnlMoney.Margin = new Padding(0, 3, 0, 3);
             pnlMoney.Name = "pnlMoney";
-            pnlMoney.Size = new Size(70, 27);
+            pnlMoney.Size = new Size(107, 27);
             pnlMoney.TabIndex = 1;
             // 
             // txtCustomerMoney
@@ -1093,7 +1093,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtCustomerMoney.MaxLength = 15;
             txtCustomerMoney.Name = "txtCustomerMoney";
             txtCustomerMoney.PlaceholderText = "Trống = đưa đủ";
-            txtCustomerMoney.Size = new Size(70, 32);
+            txtCustomerMoney.Size = new Size(107, 27);
             txtCustomerMoney.TabIndex = 0;
             txtCustomerMoney.TextAlign = HorizontalAlignment.Right;
             txtCustomerMoney.TextChanged += txtCustomerMoney_TextChanged;
@@ -1109,7 +1109,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtPaymentRef.MaxLength = 100;
             txtPaymentRef.Name = "txtPaymentRef";
             txtPaymentRef.PlaceholderText = "Mã giao dịch / 4 số cuối thẻ";
-            txtPaymentRef.Size = new Size(70, 32);
+            txtPaymentRef.Size = new Size(107, 27);
             txtPaymentRef.TabIndex = 1;
             txtPaymentRef.Visible = false;
             // 
@@ -1119,10 +1119,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblChange.AutoSize = true;
             lblChange.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblChange.ForeColor = Color.FromArgb(39, 174, 96);
-            lblChange.Location = new Point(177, 4);
+            lblChange.Location = new Point(196, 6);
             lblChange.Margin = new Padding(8, 0, 0, 0);
             lblChange.Name = "lblChange";
-            lblChange.Size = new Size(90, 25);
+            lblChange.Size = new Size(71, 20);
             lblChange.TabIndex = 2;
             lblChange.Text = "Thừa 0 đ";
             // 
@@ -1141,7 +1141,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpQuick.Name = "tlpQuick";
             tlpQuick.RowCount = 1;
             tlpQuick.RowStyles.Add(new RowStyle());
-            tlpQuick.Size = new Size(267, 25);
+            tlpQuick.Size = new Size(267, 21);
             tlpQuick.TabIndex = 3;
             // 
             // flpQuickCash
@@ -1152,7 +1152,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             flpQuickCash.Location = new Point(0, 0);
             flpQuickCash.Margin = new Padding(0);
             flpQuickCash.Name = "flpQuickCash";
-            flpQuickCash.Size = new Size(165, 25);
+            flpQuickCash.Size = new Size(181, 21);
             flpQuickCash.TabIndex = 0;
             flpQuickCash.WrapContents = false;
             // 
@@ -1163,10 +1163,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             chkPrintReceipt.Checked = true;
             chkPrintReceipt.CheckState = CheckState.Checked;
             chkPrintReceipt.ForeColor = Color.FromArgb(44, 62, 80);
-            chkPrintReceipt.Location = new Point(171, 0);
+            chkPrintReceipt.Location = new Point(187, 0);
             chkPrintReceipt.Margin = new Padding(6, 0, 0, 0);
             chkPrintReceipt.Name = "chkPrintReceipt";
-            chkPrintReceipt.Size = new Size(96, 25);
+            chkPrintReceipt.Size = new Size(80, 21);
             chkPrintReceipt.TabIndex = 1;
             chkPrintReceipt.Text = "🖨 In bill";
             chkPrintReceipt.UseVisualStyleBackColor = true;
@@ -1189,7 +1189,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpTotals.RowStyles.Add(new RowStyle());
             tlpTotals.RowStyles.Add(new RowStyle());
             tlpTotals.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpTotals.Size = new Size(217, 217);
+            tlpTotals.Size = new Size(217, 220);
             tlpTotals.TabIndex = 1;
             // 
             // tlpTotalLines
@@ -1213,7 +1213,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpTotalLines.RowStyles.Add(new RowStyle());
             tlpTotalLines.RowStyles.Add(new RowStyle());
             tlpTotalLines.RowStyles.Add(new RowStyle());
-            tlpTotalLines.Size = new Size(197, 87);
+            tlpTotalLines.Size = new Size(197, 75);
             tlpTotalLines.TabIndex = 0;
             // 
             // lblSubtotalCaption
@@ -1224,7 +1224,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblSubtotalCaption.Location = new Point(0, 4);
             lblSubtotalCaption.Margin = new Padding(0, 4, 8, 4);
             lblSubtotalCaption.Name = "lblSubtotalCaption";
-            lblSubtotalCaption.Size = new Size(114, 21);
+            lblSubtotalCaption.Size = new Size(96, 17);
             lblSubtotalCaption.TabIndex = 0;
             lblSubtotalCaption.Text = "Tổng tiền hàng";
             // 
@@ -1234,10 +1234,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblSubtotal.AutoSize = true;
             lblSubtotal.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblSubtotal.ForeColor = Color.FromArgb(44, 62, 80);
-            lblSubtotal.Location = new Point(161, 3);
+            lblSubtotal.Location = new Point(167, 3);
             lblSubtotal.Margin = new Padding(4, 3, 0, 3);
             lblSubtotal.Name = "lblSubtotal";
-            lblSubtotal.Size = new Size(36, 23);
+            lblSubtotal.Size = new Size(30, 19);
             lblSubtotal.TabIndex = 1;
             lblSubtotal.Text = "0 đ";
             // 
@@ -1246,10 +1246,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblDiscountCaption.Anchor = AnchorStyles.Left;
             lblDiscountCaption.AutoSize = true;
             lblDiscountCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblDiscountCaption.Location = new Point(0, 33);
+            lblDiscountCaption.Location = new Point(0, 29);
             lblDiscountCaption.Margin = new Padding(0, 4, 8, 4);
             lblDiscountCaption.Name = "lblDiscountCaption";
-            lblDiscountCaption.Size = new Size(72, 21);
+            lblDiscountCaption.Size = new Size(60, 17);
             lblDiscountCaption.TabIndex = 2;
             lblDiscountCaption.Text = "Giảm giá";
             // 
@@ -1259,10 +1259,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblDiscount.AutoSize = true;
             lblDiscount.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDiscount.ForeColor = Color.FromArgb(231, 76, 60);
-            lblDiscount.Location = new Point(161, 32);
+            lblDiscount.Location = new Point(167, 28);
             lblDiscount.Margin = new Padding(4, 3, 0, 3);
             lblDiscount.Name = "lblDiscount";
-            lblDiscount.Size = new Size(36, 23);
+            lblDiscount.Size = new Size(30, 19);
             lblDiscount.TabIndex = 3;
             lblDiscount.Text = "0 đ";
             // 
@@ -1271,10 +1271,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblShipCaption.Anchor = AnchorStyles.Left;
             lblShipCaption.AutoSize = true;
             lblShipCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblShipCaption.Location = new Point(0, 62);
+            lblShipCaption.Location = new Point(0, 54);
             lblShipCaption.Margin = new Padding(0, 4, 8, 4);
             lblShipCaption.Name = "lblShipCaption";
-            lblShipCaption.Size = new Size(65, 21);
+            lblShipCaption.Size = new Size(53, 17);
             lblShipCaption.TabIndex = 4;
             lblShipCaption.Text = "Phí ship";
             // 
@@ -1284,10 +1284,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblShip.AutoSize = true;
             lblShip.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblShip.ForeColor = Color.FromArgb(44, 62, 80);
-            lblShip.Location = new Point(161, 61);
+            lblShip.Location = new Point(167, 53);
             lblShip.Margin = new Padding(4, 3, 0, 3);
             lblShip.Name = "lblShip";
-            lblShip.Size = new Size(36, 23);
+            lblShip.Size = new Size(30, 19);
             lblShip.TabIndex = 5;
             lblShip.Text = "0 đ";
             // 
@@ -1297,7 +1297,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblFinalCaption.AutoEllipsis = true;
             lblFinalCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblFinalCaption.ForeColor = Color.FromArgb(44, 62, 80);
-            lblFinalCaption.Location = new Point(10, 95);
+            lblFinalCaption.Location = new Point(10, 83);
             lblFinalCaption.Margin = new Padding(0, 4, 0, 0);
             lblFinalCaption.Name = "lblFinalCaption";
             lblFinalCaption.Size = new Size(197, 21);
@@ -1311,7 +1311,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblFinal.AutoEllipsis = true;
             lblFinal.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
             lblFinal.ForeColor = Color.FromArgb(231, 76, 60);
-            lblFinal.Location = new Point(10, 116);
+            lblFinal.Location = new Point(10, 104);
             lblFinal.Margin = new Padding(0);
             lblFinal.Name = "lblFinal";
             lblFinal.Size = new Size(197, 35);
@@ -1424,7 +1424,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // FormOrder
             // 
-            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(244, 245, 247);
             ClientSize = new Size(1280, 720);

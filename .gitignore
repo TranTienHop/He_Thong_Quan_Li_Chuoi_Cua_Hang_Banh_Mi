@@ -1,11 +1,11 @@
-# Visual Studio
-.vs/
+# Build and IDE artifacts
+**/[Bb]in/
+**/[Oo]bj/
+**/.vs/
 *.user
 *.suo
+*.cache
 
-# Build output
-bin/
-obj/
-
-# Logs
+# Local configuration and diagnostics
+appsettings.Local.json
 *.log
