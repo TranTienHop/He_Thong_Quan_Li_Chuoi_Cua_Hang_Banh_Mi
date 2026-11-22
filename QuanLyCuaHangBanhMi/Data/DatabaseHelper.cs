@@ -8,9 +8,9 @@ namespace QuanLyCuaHangBanhMi.Data
 {
     public static class DatabaseHelper
     {
-        // Chuỗi kết nối đến SQL Server localhost\SQLEXPRESS01
+        // Chuỗi kết nối đến SQL Server DESKTOP-3394GQH\SQL2025
         public static string ConnectionString { get; set; } =
-            "Server=LAPTOP-APPVC4J1\\SQLEXPRESS;Database=QuanLyBanhMi;Trusted_Connection=True;TrustServerCertificate=True;";
+            "Server=DESKTOP-3394GQH\\SQL2025;Database=QuanLyBanhMi;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public static SqlConnection GetConnection()
         {
