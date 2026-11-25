@@ -18,13 +18,13 @@ namespace QuanLyCuaHangBanhMi.Controls
     public class ModernDataGrid : DataGridView
     {
         // Theme Colors
-        private static readonly Color HeaderBg        = Color.FromArgb(244, 246, 248);
-        private static readonly Color HeaderFg        = Color.FromArgb(70, 80, 95);
-        private static readonly Color RowAlt          = Color.FromArgb(252, 250, 247);
+        private static readonly Color HeaderBg        = QuanLyCuaHangBanhMi.UI.AppTheme.GridHeader;   // cùng kiểu lưới AppTheme.StyleGrid
+        private static readonly Color HeaderFg        = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
+        private static readonly Color RowAlt          = QuanLyCuaHangBanhMi.UI.AppTheme.GridAltRow;
         private static readonly Color RowNormal       = Color.White;
-        private static readonly Color SelectionBg     = Color.FromArgb(254, 243, 235);
-        private static readonly Color SelectionFg     = Color.FromArgb(50, 30, 15);
-        private static readonly Color GridLine        = Color.FromArgb(240, 237, 232);
+        private static readonly Color SelectionBg     = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
+        private static readonly Color SelectionFg     = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
+        private static readonly Color GridLine        = QuanLyCuaHangBanhMi.UI.AppTheme.Border;
 
         // Status pill colors
         private static readonly Color PillActiveBg    = Color.FromArgb(220, 245, 226);

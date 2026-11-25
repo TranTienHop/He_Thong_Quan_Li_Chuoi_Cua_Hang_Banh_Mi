@@ -3,11 +3,11 @@
     public static class Msg
     {
         public static void Loi(Exception ex) =>
-            MessageBox.Show(ex.Message, "Không thực hiện được", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thực hiện được", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         public static void Bao(string m) =>
             MessageBox.Show(m, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        public static bool Hoi(string m) =>
-            MessageBox.Show(m, "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        public static bool Hoi(string m, string hanhDong = "Đồng ý", bool phaHuy = false) =>
+            QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(Form.ActiveForm, m, hanhDong, destructive: phaHuy);
     }
 
     public static class Prompt

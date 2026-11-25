@@ -104,7 +104,7 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.FromArgb(50, 35, 15);
+            lblTitle.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
             lblTitle.Location = new Point(0, 2);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(209, 31);
@@ -193,14 +193,14 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             btnAdd.BorderWidth = 0;
             btnAdd.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnAdd.ForeColor = Color.White;
-            btnAdd.HoverColor = Color.FromArgb(193, 111, 47);
+            btnAdd.HoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
             btnAdd.Location = new Point(0, 6);
             btnAdd.Margin = new Padding(0, 0, 6, 0);
             btnAdd.MinimumSize = new Size(146, 36);
             btnAdd.Name = "btnAdd";
-            btnAdd.NormalColor = Color.FromArgb(177, 91, 25);
+            btnAdd.NormalColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             btnAdd.Padding = new Padding(12, 0, 12, 0);
-            btnAdd.PressedColor = Color.FromArgb(159, 82, 23);
+            btnAdd.PressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
             btnAdd.Size = new Size(146, 36);
             btnAdd.TabIndex = 0;
             btnAdd.Text = "+ Thêm tài khoản";
@@ -208,19 +208,19 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             // btnEdit
             // 
             btnEdit.AutoSize = true;
-            btnEdit.BorderColor = Color.FromArgb(225, 210, 190);
+            btnEdit.BorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Border;
             btnEdit.BorderRadius = 7;
             btnEdit.BorderWidth = 1;
             btnEdit.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnEdit.ForeColor = Color.FromArgb(50, 35, 15);
-            btnEdit.HoverColor = Color.FromArgb(255, 247, 238);
+            btnEdit.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
+            btnEdit.HoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             btnEdit.Location = new Point(152, 6);
             btnEdit.Margin = new Padding(0, 0, 6, 0);
             btnEdit.MinimumSize = new Size(68, 36);
             btnEdit.Name = "btnEdit";
             btnEdit.NormalColor = Color.White;
             btnEdit.Padding = new Padding(16, 0, 16, 0);
-            btnEdit.PressedColor = Color.FromArgb(247, 230, 214);
+            btnEdit.PressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
             btnEdit.Size = new Size(68, 36);
             btnEdit.TabIndex = 1;
             btnEdit.Text = "Sửa";
@@ -425,18 +425,18 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             // 
             // btnPrevious
             // 
-            btnPrevious.BorderColor = Color.FromArgb(225, 210, 190);
+            btnPrevious.BorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Border;
             btnPrevious.BorderRadius = 6;
             btnPrevious.BorderWidth = 1;
             btnPrevious.Cursor = Cursors.Default;
             btnPrevious.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnPrevious.ForeColor = Color.FromArgb(50, 35, 15);
-            btnPrevious.HoverColor = Color.FromArgb(255, 247, 238);
+            btnPrevious.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
+            btnPrevious.HoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             btnPrevious.Location = new Point(0, 6);
             btnPrevious.Margin = new Padding(0, 0, 5, 0);
             btnPrevious.Name = "btnPrevious";
             btnPrevious.NormalColor = Color.White;
-            btnPrevious.PressedColor = Color.FromArgb(247, 230, 214);
+            btnPrevious.PressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
             btnPrevious.Size = new Size(30, 30);
             btnPrevious.TabIndex = 0;
             btnPrevious.TabStop = false;
@@ -444,18 +444,18 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             // 
             // btnCurrentPage
             // 
-            btnCurrentPage.BorderColor = Color.FromArgb(177, 91, 25);
+            btnCurrentPage.BorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             btnCurrentPage.BorderRadius = 6;
             btnCurrentPage.BorderWidth = 1;
             btnCurrentPage.Cursor = Cursors.Default;
             btnCurrentPage.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnCurrentPage.ForeColor = Color.White;
-            btnCurrentPage.HoverColor = Color.FromArgb(177, 91, 25);
+            btnCurrentPage.HoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             btnCurrentPage.Location = new Point(35, 6);
             btnCurrentPage.Margin = new Padding(0, 0, 5, 0);
             btnCurrentPage.Name = "btnCurrentPage";
-            btnCurrentPage.NormalColor = Color.FromArgb(177, 91, 25);
-            btnCurrentPage.PressedColor = Color.FromArgb(177, 91, 25);
+            btnCurrentPage.NormalColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+            btnCurrentPage.PressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             btnCurrentPage.Size = new Size(30, 30);
             btnCurrentPage.TabIndex = 1;
             btnCurrentPage.TabStop = false;
@@ -463,18 +463,18 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             // 
             // btnNext
             // 
-            btnNext.BorderColor = Color.FromArgb(225, 210, 190);
+            btnNext.BorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Border;
             btnNext.BorderRadius = 6;
             btnNext.BorderWidth = 1;
             btnNext.Cursor = Cursors.Default;
             btnNext.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnNext.ForeColor = Color.FromArgb(50, 35, 15);
-            btnNext.HoverColor = Color.FromArgb(255, 247, 238);
+            btnNext.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
+            btnNext.HoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             btnNext.Location = new Point(70, 6);
             btnNext.Margin = new Padding(0);
             btnNext.Name = "btnNext";
             btnNext.NormalColor = Color.White;
-            btnNext.PressedColor = Color.FromArgb(247, 230, 214);
+            btnNext.PressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
             btnNext.Size = new Size(30, 30);
             btnNext.TabIndex = 2;
             btnNext.TabStop = false;
@@ -484,7 +484,7 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(248, 245, 240);
+            BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Background;
             Controls.Add(rootLayout);
             Dock = DockStyle.Fill;
             MinimumSize = new Size(620, 420);

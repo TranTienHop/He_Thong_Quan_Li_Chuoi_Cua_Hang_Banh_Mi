@@ -32,14 +32,14 @@ namespace QuanLyCuaHangBanhMi.Forms
                     AutoSize = true,
                     AutoSizeMode = AutoSizeMode.GrowAndShrink,
                     FlatStyle = FlatStyle.Flat,
-                    BackColor = Color.FromArgb(255, 244, 222),
-                    ForeColor = Color.FromArgb(160, 95, 0),
+                    BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight,
+                    ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker,
                     Font = new Font("Segoe UI", 9F),
                     Margin = new Padding(S(3)),
                     Padding = new Padding(S(4), S(2), S(4), S(2)),
                     Cursor = Cursors.Hand
                 };
-                btn.FlatAppearance.BorderColor = Color.FromArgb(242, 153, 0);
+                btn.FlatAppearance.BorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
                 btn.Click += (s, e) => ToggleQuickNote(note);
                 flpQuick.Controls.Add(btn);
             }

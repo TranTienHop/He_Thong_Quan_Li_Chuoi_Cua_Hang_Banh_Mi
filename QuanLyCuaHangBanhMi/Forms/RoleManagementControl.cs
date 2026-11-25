@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using QuanLyCuaHangBanhMi.Data.Repositories;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Services;
 
@@ -18,7 +20,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         public RoleManagementControl()
         {
             InitializeComponent();
-            _searchTimer.Tick += (_, _) => { _searchTimer.Stop(); LoadRoles(); };
+            _searchTimer.Tick += async (_, _) => { _searchTimer.Stop(); await LoadRolesSafeAsync(); };
             txtSearch.TextChanged += (_, _) => { _searchTimer.Stop(); _searchTimer.Start(); };
             btnReload.Click += (_, _) => LoadData();
             btnAdd.Click += (_, _) => AddRole();
@@ -28,40 +30,44 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvRoles.CellDoubleClick += (_, e) => { if (e.RowIndex >= 0) EditSelectedRole(); };
         }
 
-        public void LoadData()
+        public async void LoadData()
         {
             if (DesignMode) return;
             try
             {
-                LoadMenus();
-                LoadRoles();
+                await LoadMenusAsync();
+                await LoadRolesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được dữ liệu vai trò: " + ex.Message,
+                MessageBox.Show("Không tải được dữ liệu vai trò: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadMenus()
+        private async Task LoadMenusAsync()
         {
+            List<MenuQuyenDong> menus = await VaiTroService.MenuAsync();
             _menuOptions.Clear();
-            DataTable menus = RoleService.GetMenus();
-            foreach (DataRow row in menus.Rows)
+            foreach (MenuQuyenDong m in menus)
+                _menuOptions.Add(new RoleMenuOption(m.MaMenu, m.MaCode, m.TenHienThi, m.TenNhom));
+        }
+
+        private async Task LoadRolesSafeAsync()
+        {
+            try { await LoadRolesAsync(); }
+            catch (Exception ex)
             {
-                _menuOptions.Add(new RoleMenuOption(
-                    Convert.ToInt32(row["MaMenu"]),
-                    Convert.ToString(row["MaCode"]) ?? string.Empty,
-                    Convert.ToString(row["TenHienThi"]) ?? string.Empty,
-                    Convert.ToString(row["TenNhom"]) ?? string.Empty));
+                MessageBox.Show("Không tải được danh sách vai trò: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadRoles()
+        private async Task LoadRolesAsync()
         {
             int? selectedId = GetSelectedRoleId();
+            List<VaiTroDong> roles = await VaiTroService.TimKiemAsync(txtSearch.Text.Trim());
             _loadingSelection = true;
-            DataTable roles = RoleService.GetAll(txtSearch.Text.Trim());
             dgvRoles.DataSource = roles;
             HideColumn("MaVaiTro");
             SetHeader("MaCode", "Mã vai trò");
@@ -70,15 +76,18 @@ namespace QuanLyCuaHangBanhMi.Forms
             SetHeader("SoQuyen", "Số quyền");
             SetHeader("SoTaiKhoan", "Tài khoản");
             FormatGrid();
-            lblRecordCount.Text = $"{roles.Rows.Count:N0} vai trò";
+            lblRecordCount.Text = $"{roles.Count:N0} vai trò";
             RestoreSelection(selectedId);
             _loadingSelection = false;
             LoadSelectedPermissions();
         }
 
-        private void LoadSelectedPermissions()
+        private int _permissionRequest;
+
+        private async void LoadSelectedPermissions()
         {
             if (_loadingSelection) return;
+            int request = ++_permissionRequest;
             clbPermissions.Items.Clear();
             if (!TryGetSelectedRole(out int roleId, out string code, out string name, out _))
             {
@@ -89,7 +98,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                var assigned = RoleService.GetPermissionIds(roleId).ToHashSet();
+                var assigned = (await VaiTroService.QuyenAsync(roleId)).ToHashSet();
+                if (request != _permissionRequest) return; // người dùng đã chọn vai trò khác trong lúc chờ
                 foreach (RoleMenuOption option in _menuOptions)
                     clbPermissions.Items.Add(option, assigned.Contains(option.Id));
                 lblSelectedRole.Text = $"{name} ({code})";
@@ -97,37 +107,38 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được phân quyền: " + ex.Message,
+                MessageBox.Show("Không tải được phân quyền: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void AddRole()
+        private async void AddRole()
         {
             using Form dialog = CreateRoleDialog("Thêm vai trò", true, null, null, null,
                 Array.Empty<int>(), out TextBox txtCode, out TextBox txtName,
                 out TextBox txtDescription, out CheckedListBox permissions);
+            KiemTraVaiTro(dialog, txtCode, txtName, txtDescription);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                RoleService.Create(new RoleCreateModel
+                await VaiTroService.TaoAsync(new RoleCreateModel
                 {
                     Code = txtCode.Text.Trim(),
                     Name = txtName.Text.Trim(),
                     Description = txtDescription.Text.Trim(),
                     PermissionIds = GetCheckedPermissionIds(permissions)
                 });
-                LoadRoles();
+                await LoadRolesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể thêm vai trò",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thêm vai trò",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void EditSelectedRole()
+        private async void EditSelectedRole()
         {
             if (!TryGetSelectedRole(out int roleId, out string code, out string name, out string description))
             {
@@ -137,38 +148,39 @@ namespace QuanLyCuaHangBanhMi.Forms
             IReadOnlyList<int> assigned;
             try
             {
-                assigned = RoleService.GetPermissionIds(roleId);
+                assigned = await VaiTroService.QuyenAsync(roleId);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không tải được phân quyền",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không tải được phân quyền",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             using Form dialog = CreateRoleDialog("Cập nhật vai trò", false, code, name, description,
                 assigned, out _, out TextBox txtName, out TextBox txtDescription, out CheckedListBox permissions);
+            KiemTraVaiTro(dialog, null, txtName, txtDescription);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                RoleService.Update(new RoleUpdateModel
+                await VaiTroService.CapNhatAsync(new RoleUpdateModel
                 {
                     RoleId = roleId,
                     Name = txtName.Text.Trim(),
                     Description = txtDescription.Text.Trim(),
                     PermissionIds = GetCheckedPermissionIds(permissions)
                 });
-                LoadRoles();
+                await LoadRolesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể cập nhật vai trò",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể cập nhật vai trò",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void SaveSelectedPermissions()
+        private async void SaveSelectedPermissions()
         {
             if (!TryGetSelectedRole(out int roleId, out _, out string name, out string description))
             {
@@ -177,7 +189,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             try
             {
-                RoleService.Update(new RoleUpdateModel
+                await VaiTroService.CapNhatAsync(new RoleUpdateModel
                 {
                     RoleId = roleId,
                     Name = name,
@@ -186,11 +198,11 @@ namespace QuanLyCuaHangBanhMi.Forms
                 });
                 MessageBox.Show("Đã lưu phân quyền.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadRoles();
+                await LoadRolesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể lưu phân quyền",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể lưu phân quyền",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -199,14 +211,25 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             roleId = 0;
             code = name = description = string.Empty;
-            if (dgvRoles.CurrentRow?.DataBoundItem is not DataRowView row)
+            if (dgvRoles.CurrentRow?.DataBoundItem is not VaiTroDong row)
                 return false;
 
-            roleId = Convert.ToInt32(row["MaVaiTro"]);
-            code = Convert.ToString(row["MaCode"]) ?? string.Empty;
-            name = Convert.ToString(row["TenVaiTro"]) ?? string.Empty;
-            description = Convert.ToString(row["MoTa"]) ?? string.Empty;
+            roleId = row.MaVaiTro;
+            code = row.MaCode;
+            name = row.TenVaiTro;
+            description = row.MoTa;
             return true;
+        }
+
+        private static void KiemTraVaiTro(Form dialog, TextBox? txtCode, TextBox txtName, TextBox txtDescription)
+        {
+            var kt = new UI.BoKiemTraNhap();
+            if (txtCode != null)
+                kt.Them(txtCode, () => KiemTraDuLieu.Ma(txtCode.Text, "mã vai trò", 2, 30)
+                    ?? (txtCode.Text.Contains('-') ? "Mã vai trò chỉ gồm chữ không dấu, số và dấu gạch dưới." : null));
+            kt.Them(txtName, () => KiemTraDuLieu.BatBuoc(txtName.Text, "tên vai trò", 100))
+              .Them(txtDescription, () => KiemTraDuLieu.KhongBatBuoc(txtDescription.Text, "mô tả", 255))
+              .ChanDongKhiSai(dialog);
         }
 
         private void ShowRoleSelectionRequired()
@@ -216,16 +239,14 @@ namespace QuanLyCuaHangBanhMi.Forms
         }
 
         private int? GetSelectedRoleId() =>
-            dgvRoles.CurrentRow?.DataBoundItem is DataRowView row
-                ? Convert.ToInt32(row["MaVaiTro"])
-                : null;
+            dgvRoles.CurrentRow?.DataBoundItem is VaiTroDong row ? row.MaVaiTro : null;
 
         private void RestoreSelection(int? roleId)
         {
             if (roleId == null || dgvRoles.Rows.Count == 0) return;
             foreach (DataGridViewRow row in dgvRoles.Rows)
             {
-                if (row.DataBoundItem is DataRowView data && Convert.ToInt32(data["MaVaiTro"]) == roleId)
+                if (row.DataBoundItem is VaiTroDong data && data.MaVaiTro == roleId)
                 {
                     row.Selected = true;
                     dgvRoles.CurrentCell = row.Cells.Cast<DataGridViewCell>().FirstOrDefault(c => c.Visible);
@@ -318,11 +339,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void FormatGrid()
         {
-            dgvRoles.EnableHeadersVisualStyles = false;
-            dgvRoles.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(44, 62, 80);
-            dgvRoles.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvRoles.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dgvRoles.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvRoles);
         }
 
         private sealed record RoleMenuOption(int Id, string Code, string Name, string Group)

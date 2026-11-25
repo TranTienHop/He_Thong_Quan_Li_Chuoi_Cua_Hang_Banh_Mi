@@ -1,10 +1,46 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Compile Update="Controls\CustomInputBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Controls\DividerLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\LotusLogo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\ModernButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\ModernCheckBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\ModernDataGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\RoleCardButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\SidebarNavButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\SubNavPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="Forms\CategoryTile.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="Forms\FormCanhBaoTon.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FormChonKhuyenMai.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormDieuChuyen.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FormDonHomNay.cs">
@@ -13,13 +49,31 @@
     <Compile Update="Forms\FormGhiChuMon.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FormHoSoCaNhan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormKiemKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FormMain.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FormNguyenLieu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormNhaCungCap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormNhapXuatKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FormOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormThietBi.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FormTuyChinhMon.cs">
@@ -33,6 +87,24 @@
     </Compile>
     <Compile Update="Forms\ReportChartView.cs">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Forms\ucHuyHaoHut.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Forms\ucLichSuKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Forms\ucNhapHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI_QLKho\ChungTuDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI_QLKho\FrmBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI_QLKho\KiemKhoMoiDialog.cs">
+      <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
 </Project>

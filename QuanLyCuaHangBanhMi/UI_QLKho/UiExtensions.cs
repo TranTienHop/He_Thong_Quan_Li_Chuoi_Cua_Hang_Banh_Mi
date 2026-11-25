@@ -7,66 +7,28 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
 {
     public static class UiExtensions
     {
-        // ---------- Nút ----------
+        // ---------- Nút: ủy quyền cho AppTheme để cả ứng dụng chỉ có một bộ kiểu nút ----------
         public static void StylePrimary(this Button b)
         {
-            b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderSize = 0;
-            b.BackColor = Theme.Primary; b.ForeColor = Color.White;
-            b.Font = Theme.Bold; b.Height = 36; b.Cursor = Cursors.Hand;
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(b, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
+            b.Height = 36;
         }
 
         public static void StyleSecondary(this Button b)    // nút viền: Làm mới, Đóng...
         {
-            b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderSize = 1;
-            b.FlatAppearance.BorderColor = Theme.Border;
-            b.BackColor = Color.White; b.ForeColor = Theme.Text;
-            b.Font = Theme.Base; b.Height = 36; b.Cursor = Cursors.Hand;
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(b, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
+            b.Height = 36;
         }
 
+        /// <summary>Hành động phá hủy không phải hành động chính: nút viền chữ đỏ (màu đỏ đặc chỉ dùng trong hộp xác nhận).</summary>
         public static void StyleDanger(this Button b)
         {
-            b.StylePrimary();
-            b.BackColor = Theme.Danger;
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(b, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Danger);
+            b.Height = 36;
         }
 
         // ---------- DataGridView ----------
-        public static void ApplyTheme(this DataGridView g)
-        {
-            g.EnableHeadersVisualStyles = false;
-            g.BorderStyle = BorderStyle.None;
-            g.BackgroundColor = Theme.Surface;
-            g.GridColor = Theme.Border;
-            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            g.RowHeadersVisible = false;
-            g.AllowUserToAddRows = false;
-            g.AllowUserToResizeRows = false;
-            g.ReadOnly = true;
-            g.MultiSelect = false;
-            g.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            g.RowTemplate.Height = 34;
-
-            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            g.ColumnHeadersHeight = 38;
-            var h = g.ColumnHeadersDefaultCellStyle;
-            h.BackColor = Color.FromArgb(241, 245, 249);
-            h.ForeColor = Theme.Text;
-            h.Font = Theme.Bold;
-            h.SelectionBackColor = h.BackColor;
-            h.SelectionForeColor = h.ForeColor;
-
-            g.DefaultCellStyle.Font = Theme.Base;
-            g.DefaultCellStyle.ForeColor = Theme.Text;
-            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 237, 213);
-            g.DefaultCellStyle.SelectionForeColor = Theme.Text;
-            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 250, 251);
-
-            // Chống nháy khi cuộn (DoubleBuffered là thuộc tính protected)
-            typeof(DataGridView).GetProperty("DoubleBuffered",
-                BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(g, true);
-        }
+        public static void ApplyTheme(this DataGridView g) => QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(g);
 
         public static void Heads(this DataGridView g, params (string Col, string Text)[] hs)
         {
@@ -120,6 +82,12 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
         public static void BindList(this ComboBox c, DataTable dt, string display, string value)
         {
             c.DisplayMember = display; c.ValueMember = value; c.DataSource = dt;   // đặt Member trước DataSource
+        }
+
+        /// <summary>Bind danh sách đối tượng (kết quả EF Core) vào ComboBox.</summary>
+        public static void BindList<T>(this ComboBox c, IList<T> list, string display, string value)
+        {
+            c.DisplayMember = display; c.ValueMember = value; c.DataSource = list;
         }
 
         public static DataTable ThemTatCa(this DataTable dt, string textCol, string valueCol,

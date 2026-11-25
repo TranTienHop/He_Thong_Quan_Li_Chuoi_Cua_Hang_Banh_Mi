@@ -18,11 +18,11 @@ namespace QuanLyCuaHangBanhMi.Controls
         private string _label = string.Empty;
 
         // Palette
-        private static readonly Color BgSidebar   = Color.FromArgb(115, 55, 24);
-        private static readonly Color BgHover     = Color.FromArgb(145, 75, 35);
-        private static readonly Color BgSelected  = Color.FromArgb(182, 88, 28);
-        private static readonly Color AccentBar   = Color.FromArgb(255, 195, 110);
-        private static readonly Color TextNormal  = Color.FromArgb(240, 222, 210);
+        private static readonly Color BgSidebar   = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
+        private static readonly Color BgHover     = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarHover;
+        private static readonly Color BgSelected  = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+        private static readonly Color AccentBar   = QuanLyCuaHangBanhMi.UI.AppTheme.AccentBar;
+        private static readonly Color TextNormal  = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
         private static readonly Color TextActive  = Color.White;
 
         public bool IsSelected

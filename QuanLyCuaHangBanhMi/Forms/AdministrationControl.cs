@@ -7,6 +7,7 @@ namespace QuanLyCuaHangBanhMi.Forms
     public partial class AdministrationControl : UserControl
     {
         private bool _applyingPermissions;
+        private bool _tabLoaded;   // LoadSelectedTab đã chạy cho lần chuyển tab hiện tại chưa
 
         public AdministrationControl()
         {
@@ -32,21 +33,32 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         }
 
-        public void NavigateToSection(bool accounts, bool roles, bool branches, bool shifts)
+        public void NavigateToSection(bool accounts, bool roles, bool branches, bool shifts, bool schedule = false)
         {
-            TabPage page = accounts ? tabAccounts :
+            TabPage page = schedule ? tabShiftSchedule : accounts ? tabAccounts :
                 roles ? tabRoles : branches ? tabBranches : tabShifts;
             if (!tabAdministration.TabPages.Contains(page))
                 throw new UnauthorizedAccessException("Bạn không có quyền truy cập chức năng này.");
-            bool alreadySelected = tabAdministration.SelectedTab == page;
+            _tabLoaded = false;
             tabAdministration.SelectedTab = page;
-            if (alreadySelected)
+            // TabControl chưa tạo handle (khu quản trị còn ẩn) thì không phát SelectedIndexChanged,
+            // và chọn lại đúng tab đang mở cũng không phát; khi đó tự nạp dữ liệu.
+            if (!_tabLoaded)
                 LoadSelectedTab(this, EventArgs.Empty);
+        }
+
+        /// <summary>Ẩn hàng tab ngang khi sidebar con đã đảm nhận việc chọn mục.</summary>
+        public void HideTabHeaders()
+        {
+            tabAdministration.Appearance = TabAppearance.FlatButtons;
+            tabAdministration.ItemSize = new System.Drawing.Size(0, 1);
+            tabAdministration.SizeMode = TabSizeMode.Fixed;
         }
 
         private void LoadSelectedTab(object? sender, EventArgs e)
         {
             if (_applyingPermissions) return;
+            _tabLoaded = true;
             if (tabAdministration.SelectedTab == tabAccounts)
                 accountManagement.LoadData();
             else if (tabAdministration.SelectedTab == tabRoles)

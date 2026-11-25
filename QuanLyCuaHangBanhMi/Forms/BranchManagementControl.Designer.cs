@@ -81,10 +81,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.txtSearch.Size = new System.Drawing.Size(220, 30);
             ConfigureCombo(this.cboType, 145);
             ConfigureCombo(this.cboStatus, 145);
-            ConfigureButton(this.btnAdd, "Thêm chi nhánh", System.Drawing.Color.FromArgb(39, 174, 96), 125);
-            ConfigureButton(this.btnEdit, "Sửa", System.Drawing.Color.FromArgb(52, 152, 219), 80);
-            ConfigureButton(this.btnToggleStatus, "Khóa / Mở", System.Drawing.Color.FromArgb(230, 126, 34), 105);
-            ConfigureButton(this.btnReload, "Tải lại", System.Drawing.Color.FromArgb(108, 117, 125), 85);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnAdd, "Thêm chi nhánh", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary, 125);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnEdit, "Sửa", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary, 80);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnToggleStatus, "Khóa / Mở", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary, 105);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnReload, "Tải lại", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Tertiary, 85);
 
             this.dgvBranches.AllowUserToAddRows = false;
             this.dgvBranches.AllowUserToDeleteRows = false;
@@ -125,18 +125,5 @@ namespace QuanLyCuaHangBanhMi.Forms
             combo.Size = new System.Drawing.Size(width, 31);
         }
 
-        private static void ConfigureButton(System.Windows.Forms.Button button, string text, System.Drawing.Color color, int width)
-        {
-            button.BackColor = color;
-            button.Cursor = System.Windows.Forms.Cursors.Hand;
-            button.FlatAppearance.BorderSize = 0;
-            button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            button.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            button.ForeColor = System.Drawing.Color.White;
-            button.Margin = new System.Windows.Forms.Padding(0, 2, 8, 2);
-            button.Size = new System.Drawing.Size(width, 34);
-            button.Text = text;
-            button.UseVisualStyleBackColor = false;
-        }
     }
 }

@@ -1,6 +1,8 @@
-﻿using QuanLyCuaHangBanhMi.Services;
+﻿using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Services;
 using QuanLyCuaHangBanhMi.UI_QLKho;
 using QuanLyCuaHangBanhMi.Models;
+using System.ComponentModel;
 using System.Data;
 using System.Globalization;
 using System.Runtime.Intrinsics.Arm;
@@ -19,7 +21,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         // ----- tab Công thức -----
         private int? _maSP;                        // món đang mở công thức
         private string _tenMon = "";
-        private DataTable _ct = new();
+        private BindingList<CongThucDong> _ct = new();   // lưới công thức đang sửa
+        private int _lanNL, _lanMon, _lanCT;             // chỉ hiển thị kết quả của lần nạp mới nhất
         private bool _daSua;                       // có thay đổi chưa lưu
         private string _timCu = "";                // nội dung ô tìm món trước đó (để hoàn lại khi người dùng từ chối)
 
@@ -63,8 +66,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnXoaCT.Enabled = choSua;
 
             // ----- sự kiện tab Danh mục -----
-            txtTim.TextChanged += (_, _) => NapDanhMuc(null);
-            cboLoc.SelectedIndexChanged += (_, _) => NapDanhMuc(null);
+            txtTim.TextChanged += (_, _) => _ = NapDanhMuc(null);
+            cboLoc.SelectedIndexChanged += (_, _) => _ = NapDanhMuc(null);
             dgvNL.SelectionChanged += (_, _) => HienNL();
             btnMoi.Click += (_, _) => ThemMoiNL();
             btnLuu.Click += (_, _) => LuuNL();
@@ -98,32 +101,47 @@ namespace QuanLyCuaHangBanhMi.Forms
         }
 
         /// <summary>FrmBase tự gọi khi form mở (sự kiện Load).</summary>
-        public override void RefreshData()
+        public override async void RefreshData()
         {
-            _dangNap = true;
-            cboDonVi.BindList(NguyenLieuService.GetDonVi(), "TenDonVi", "MaDonVi");
-            _dangNap = false;
+            try
+            {
+                var donVi = await NguyenLieuService.DonViAsync();
+                _dangNap = true;
+                cboDonVi.BindList(donVi, nameof(LuaChon.TenHienThi), nameof(LuaChon.Ma));
+            }
+            catch (Exception ex)
+            {
+                Msg.Loi(ex);
+                return;
+            }
+            finally
+            {
+                _dangNap = false;
+            }
 
-            NapDanhMuc(_ma);
             NapComboNL();
-            NapMon(_maSP);
+            await NapDanhMuc(_ma);
+            await NapMon(_maSP);
         }
 
         // ==================================================================
         //  TAB 1: DANH MỤC NGUYÊN LIỆU
         // ==================================================================
 
-        private void NapDanhMuc(int? chonMa)
+        private async Task NapDanhMuc(int? chonMa)
         {
             bool? hd = cboLoc.SelectedIndex switch { 0 => true, 1 => false, _ => null };
+            int lan = ++_lanNL;
 
             try
             {
+                var dt = await NguyenLieuService.TimKiemAsync(txtTim.Text.Trim(), hd, Session.MaChiNhanh);
+                if (lan != _lanNL) return;            // người dùng đã gõ tiếp, bỏ kết quả cũ
                 _dangNap = true;
-                var dt = NguyenLieuService.GetAll(txtTim.Text.Trim(), hd, Session.MaChiNhanh);
                 dgvNL.DataSource = dt;
 
-                dgvNL.HideCols("MaNguyenLieu", "MaDonViGoc", "TongTon", "DangHoatDong");
+                dgvNL.HideCols("MaNguyenLieu", "MaDonViGoc", "TongTon", "DangHoatDong", "CoPhatSinh");
+                dgvNL.Columns["MaHienThi"]!.DisplayIndex = 0;
                 dgvNL.Heads(
                     ("MaHienThi", "Mã"),
                     ("TenNguyenLieu", "Nguyên liệu"),
@@ -144,7 +162,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgvNL.Columns["SoMon"]!.AsNumber("N0");
 
                 lblTongKet.ForeColor = Theme.Muted;
-                lblTongKet.Text = $"{dt.Rows.Count} nguyên liệu";
+                lblTongKet.Text = $"{dt.Count} nguyên liệu";
             }
             catch (Exception ex)
             {
@@ -167,6 +185,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                     }
                 }
             }
+            else if (dgvNL.CurrentRow == null && dgvNL.Rows.Count > 0)
+                dgvNL.CurrentCell = dgvNL.Rows[0].Cells["TenNguyenLieu"];   // Nạp xong sau await thì lưới đã hiển thị nên không tự đặt dòng hiện tại: chọn dòng đầu cho khớp vệt chọn.
             HienNL();
         }
 
@@ -191,7 +211,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             decimal tong = Convert.ToDecimal(c["TongTon"].Value);
             int soMon = Convert.ToInt32(c["SoMon"].Value);
 
-            bool khoa = NguyenLieuService.CoPhatSinh(_ma.Value);
+            bool khoa = Convert.ToBoolean(c["CoPhatSinh"].Value);
             cboDonVi.Enabled = !khoa;
             btnDungTrong.Enabled = soMon > 0;
 
@@ -228,7 +248,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtTen.Focus();
         }
 
-        private void LuuNL()
+        private async void LuuNL()
         {
             Err.Clear();
 
@@ -246,13 +266,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return;
             }
 
-            if (_ma != null && _daLuuHoatDong && !chkHoatDong.Checked && !XacNhanNgung())
+            if (_ma != null && _daLuuHoatDong && !chkHoatDong.Checked && !await XacNhanNgungAsync())
                 return;
 
             try
             {
-                int ma = NguyenLieuService.Save(_ma, ten, maDonVi, numTonMin.Value, chkHoatDong.Checked);
-                NapDanhMuc(ma);
+                int ma = await NguyenLieuService.LuuAsync(_ma, ten, maDonVi, numTonMin.Value, chkHoatDong.Checked);
+                await NapDanhMuc(ma);
                 lblTongKet.ForeColor = Theme.Success;
                 lblTongKet.Text = $"Đã lưu \"{ten}\" lúc {DateTime.Now:HH:mm:ss}.";
             }
@@ -262,10 +282,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
         }
 
-        private bool XacNhanNgung()
+        private async Task<bool> XacNhanNgungAsync()
         {
             decimal ton = Convert.ToDecimal(dgvNL.CurrentRow!.Cells["TongTon"].Value);
-            int soMon = NguyenLieuService.DemMonDangBan(_ma!.Value);
+            int soMon = await NguyenLieuService.DemMonDangBanAsync(_ma!.Value);
 
             var sb = new StringBuilder("Ngừng sử dụng nguyên liệu này?\n");
             if (ton > 0)
@@ -276,24 +296,24 @@ namespace QuanLyCuaHangBanhMi.Forms
             return Msg.Hoi(sb.ToString());
         }
 
-        private void XemMonDung()
+        private async void XemMonDung()
         {
             if (_ma == null) return;
             try
             {
-                var dt = NguyenLieuService.GetMonDung(_ma.Value);
                 string dv = dgvNL.CurrentRow == null ? "" : Convert.ToString(dgvNL.CurrentRow.Cells["TenDonVi"].Value) ?? "";
+                var dt = await NguyenLieuService.MonDungAsync(_ma.Value);
 
-                if (dt.Rows.Count == 0)
+                if (dt.Count == 0)
                 {
                     Msg.Bao($"\"{txtTen.Text}\" chưa được dùng trong công thức món nào.");
                     return;
                 }
 
-                var dong = dt.AsEnumerable().Take(15).Select(r =>
-                    $"• {r["MaSKU"]}  {r["TenSanPham"]}: {Convert.ToDecimal(r["SoLuongTrenMotPhan"]):0.######} {dv}");
-                string them = dt.Rows.Count > 15 ? $"\n… và {dt.Rows.Count - 15} món khác" : "";
-                Msg.Bao($"\"{txtTen.Text}\" được dùng trong {dt.Rows.Count} món:\n\n{string.Join("\n", dong)}{them}");
+                var dong = dt.Take(15).Select(r =>
+                    $"• {r.MaSKU}  {r.TenSanPham}: {r.SoLuongTrenMotPhan:0.######} {dv}");
+                string them = dt.Count > 15 ? $"\n… và {dt.Count - 15} món khác" : "";
+                Msg.Bao($"\"{txtTen.Text}\" được dùng trong {dt.Count} món:\n\n{string.Join("\n", dong)}{them}");
             }
             catch (Exception ex)
             {
@@ -305,9 +325,12 @@ namespace QuanLyCuaHangBanhMi.Forms
         //  TAB 2: CÔNG THỨC MÓN
         // ==================================================================
 
-        private void NapComboNL()
+        private async void NapComboNL()
         {
-            cboNLCT.BindList(NguyenLieuService.GetCombo(), "TenNguyenLieu", "MaNguyenLieu");
+            List<NguyenLieuLuaChon> ds;
+            try { ds = await NguyenLieuService.NguyenLieuDangDungAsync(); }
+            catch (Exception ex) { Msg.Loi(ex); return; }
+            cboNLCT.BindList(ds, nameof(NguyenLieuLuaChon.TenNguyenLieu), nameof(NguyenLieuLuaChon.MaNguyenLieu));
             cboNLCT.SelectedIndex = -1;
             cboNLCT.Text = "";
             HienDonViCT();
@@ -315,16 +338,18 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void HienDonViCT()
         {
-            lblDV.Text = cboNLCT.SelectedItem is DataRowView r ? Convert.ToString(r["TenDonVi"]) : "—";
+            lblDV.Text = cboNLCT.SelectedItem is NguyenLieuLuaChon r ? r.TenDonVi : "—";
         }
 
         // ---------- Danh sách món bên trái ----------
-        private void NapMon(int? chonMaSP)
+        private async Task NapMon(int? chonMaSP)
         {
+            int lan = ++_lanMon;
             try
             {
+                var dt = await NguyenLieuService.MonThanhPhamAsync(txtTimMon.Text.Trim());
+                if (lan != _lanMon) return;
                 _dangNap = true;
-                var dt = NguyenLieuService.GetSanPham(txtTimMon.Text.Trim());
                 dgvMon.DataSource = dt;
 
                 dgvMon.HideCols("MaSanPham");
@@ -339,7 +364,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgvMon.Columns["SoNguyenLieu"]!.FillWeight = 55;
                 dgvMon.Columns["SoNguyenLieu"]!.AsNumber("N0");
 
-                lblMonTong.Text = $"{dt.Rows.Count} món";
+                lblMonTong.Text = $"{dt.Count} món";
                 ChonDongMon(chonMaSP);
             }
             catch (Exception ex)
@@ -352,7 +377,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _dangNap = false;
             }
 
-            MoDongHienTai();
+            await MoDongHienTai();
         }
 
         private bool ChonDongMon(int? ma)
@@ -369,11 +394,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             return false;
         }
 
-        private void MoDongHienTai()
+        private Task MoDongHienTai()
         {
-            if (dgvMon.CurrentRow == null) { DongCongThuc(); return; }
+            if (dgvMon.CurrentRow == null) { DongCongThuc(); return Task.CompletedTask; }
             var c = dgvMon.CurrentRow.Cells;
-            MoCongThuc(Convert.ToInt32(c["MaSanPham"].Value), Convert.ToString(c["TenSanPham"].Value) ?? "");
+            return MoCongThuc(Convert.ToInt32(c["MaSanPham"].Value), Convert.ToString(c["TenSanPham"].Value) ?? "");
         }
 
         /// <summary>Nếu đang có thay đổi chưa lưu thì hỏi; trả về true nếu được phép rời đi (và bỏ thay đổi).</summary>
@@ -400,7 +425,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return;
             }
             _timCu = txtTimMon.Text;
-            NapMon(_maSP);
+            _ = NapMon(_maSP);
         }
 
         private void DgvMon_SelectionChanged(object? sender, EventArgs e)
@@ -421,17 +446,20 @@ namespace QuanLyCuaHangBanhMi.Forms
                 });
                 return;
             }
-            MoDongHienTai();
+            _ = MoDongHienTai();
         }
 
         // ---------- Công thức bên phải ----------
-        private void MoCongThuc(int maSP, string tenMon)
+        private async Task MoCongThuc(int maSP, string tenMon)
         {
+            int lan = ++_lanCT;
+            _maSP = maSP;                             // đặt ngay để sự kiện chọn dòng không mở lại cùng món
             try
             {
-                _maSP = maSP;
+                var ct = await NguyenLieuService.CongThucAsync(maSP);
+                if (lan != _lanCT) return;            // đã chuyển sang món khác trong lúc chờ
                 _tenMon = tenMon;
-                _ct = NguyenLieuService.GetCongThuc(maSP);
+                _ct = new BindingList<CongThucDong>(ct);
                 _daSua = false;
 
                 dgvCT.DataSource = _ct;
@@ -462,7 +490,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _maSP = null;
             _tenMon = "";
-            _ct = new DataTable();
+            ++_lanCT;                                 // bỏ kết quả công thức đang nạp dở (nếu có)
+            _ct = new BindingList<CongThucDong>();
             _daSua = false;
             dgvCT.DataSource = null;
             lblTenMon.Text = "Chưa chọn món";
@@ -487,8 +516,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             lblCTTong.ForeColor = _daSua ? Theme.Warning : Theme.Muted;
             lblCTTong.Text = _daSua
-                ? $"● Có thay đổi chưa lưu ({_ct.Rows.Count} nguyên liệu)"
-                : $"{_ct.Rows.Count} nguyên liệu  •  nhấp đúp ô \"Định lượng\" để sửa";
+                ? $"● Có thay đổi chưa lưu ({_ct.Count} nguyên liệu)"
+                : $"{_ct.Count} nguyên liệu  •  nhấp đúp ô \"Định lượng\" để sửa";
             btnLuuCT.Enabled = btnHoanTac.Enabled = _daSua && Session.LaQuanLy;
         }
 
@@ -512,15 +541,20 @@ namespace QuanLyCuaHangBanhMi.Forms
                 numDL.Focus();
                 return;
             }
-            if (_ct.AsEnumerable().Any(r => Convert.ToInt32(r["MaNguyenLieu"]) == maNL))
+            if (_ct.Any(r => r.MaNguyenLieu == maNL))
             {
                 Err.SetError(cboNLCT, "Nguyên liệu đã có trong công thức, hãy sửa định lượng ở bảng bên dưới");
                 return;
             }
 
-            var nl = (DataRowView)cboNLCT.SelectedItem!;
-            // Thứ tự cột phải khớp NguyenLieuService.GetCongThuc: MaNguyenLieu, TenNguyenLieu, TenDonVi, SoLuongTrenMotPhan
-            _ct.Rows.Add(maNL, nl["TenNguyenLieu"], nl["TenDonVi"], numDL.Value);
+            var nl = (NguyenLieuLuaChon)cboNLCT.SelectedItem!;
+            _ct.Add(new CongThucDong
+            {
+                MaNguyenLieu = maNL,
+                TenNguyenLieu = nl.TenNguyenLieu,
+                TenDonVi = nl.TenDonVi,
+                SoLuongTrenMotPhan = numDL.Value
+            });
 
             numDL.Value = 0;
             cboNLCT.SelectedIndex = -1;
@@ -532,8 +566,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void XoaDongCT()
         {
-            if (dgvCT.CurrentRow?.DataBoundItem is not DataRowView v) return;
-            _ct.Rows.Remove(v.Row);
+            if (dgvCT.CurrentRow?.DataBoundItem is not CongThucDong v) return;
+            _ct.Remove(v);
             DanhDauSua();
         }
 
@@ -541,25 +575,23 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (_maSP == null) return;
             if (!Msg.Hoi("Bỏ mọi thay đổi chưa lưu và nạp lại công thức từ cơ sở dữ liệu?")) return;
-            MoCongThuc(_maSP.Value, _tenMon);
+            _ = MoCongThuc(_maSP.Value, _tenMon);
         }
 
-        private void LuuCT()
+        private async void LuuCT()
         {
             if (_maSP == null) return;
             if (!dgvCT.EndEdit()) return;             // ô đang sửa chưa hợp lệ thì dừng
 
             try
             {
-                var dong = _ct.AsEnumerable()
-                    .Select(r => (Convert.ToInt32(r["MaNguyenLieu"]), Convert.ToDecimal(r["SoLuongTrenMotPhan"])))
-                    .ToList();
+                var dong = _ct.Select(r => (r.MaNguyenLieu, r.SoLuongTrenMotPhan)).ToList();
 
-                NguyenLieuService.SaveCongThuc(_maSP.Value, dong);
+                await NguyenLieuService.LuuCongThucAsync(_maSP.Value, dong);
                 _daSua = false;
 
-                NapMon(_maSP);                        // nạp lại cột "Số NL" bên trái và công thức bên phải
-                NapDanhMuc(_ma);                      // cột "Số món dùng" ở tab 1 cũng đổi
+                await NapMon(_maSP);                  // nạp lại cột "Số NL" bên trái và công thức bên phải
+                await NapDanhMuc(_ma);                // cột "Số món dùng" ở tab 1 cũng đổi
                 lblCTTong.ForeColor = Theme.Success;
                 lblCTTong.Text = $"Đã lưu công thức \"{_tenMon}\" lúc {DateTime.Now:HH:mm:ss}.";
             }
@@ -609,8 +641,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             else if (e.KeyCode == Keys.F5)
             {
-                if (tab1) NapDanhMuc(_ma);
-                else if (ChoPhepBoThayDoi()) NapMon(_maSP);
+                if (tab1) _ = NapDanhMuc(_ma);
+                else if (ChoPhepBoThayDoi()) _ = NapMon(_maSP);
             }
         }
     }

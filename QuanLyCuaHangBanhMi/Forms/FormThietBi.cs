@@ -1,4 +1,5 @@
-﻿using QuanLyCuaHangBanhMi.Services;
+﻿using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Services;
 using QuanLyCuaHangBanhMi.UI_QLKho;
 using System.Data;
 using System.Runtime.Intrinsics.Arm;
@@ -83,18 +84,22 @@ namespace QuanLyCuaHangBanhMi.Forms
         // ==================================================================
         //  Danh sách (bên trái)
         // ==================================================================
-        private void NapDanhSach(int? chonMa)
+        private int _lanNap;                                // chỉ hiển thị kết quả của lần nạp mới nhất
+
+        private async void NapDanhSach(int? chonMa)
         {
             if (_dangNap) return;
 
             int? cn = GioiHanCN ?? (cboLocCN.SelectedValue is int v && v > 0 ? v : null);
             string loai = cboLocLoai.SelectedValue as string ?? "";
             string tt = cboLocTT.SelectedValue as string ?? "";
+            int lan = ++_lanNap;
 
             try
             {
+                var dt = await ThietBiService.TimKiemAsync(cn, loai, tt, txtTim.Text.Trim());
+                if (lan != _lanNap) return;
                 _dangNap = true;
-                var dt = ThietBiService.GetAll(cn, loai, tt, txtTim.Text.Trim());
                 dgv.DataSource = dt;
 
                 dgv.HideCols("MaThietBi", "MaChiNhanh", "GhiChu");
@@ -135,6 +140,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                         }
                     }
                 }
+                else if (dgv.CurrentRow == null && dgv.Rows.Count > 0)
+                    dgv.CurrentCell = dgv.Rows[0].Cells["TenThietBi"];   // Nạp xong sau await thì lưới đã hiển thị nên không tự đặt dòng hiện tại: chọn dòng đầu cho khớp vệt chọn.
             }
             catch (Exception ex)
             {
@@ -149,16 +156,16 @@ namespace QuanLyCuaHangBanhMi.Forms
             HienChiTiet();
         }
 
-        private void CapNhatTongKet(DataTable dt)
+        private void CapNhatTongKet(List<ThietBiDong> dt)
         {
             // Thiết bị đã thanh lý không còn là tài sản nên không tính vào số lượng và giá trị
-            var conQuanLy = dt.AsEnumerable().Where(r => Convert.ToString(r["TinhTrang"]) != "ThanhLy").ToList();
-            int tongSL = conQuanLy.Sum(r => Convert.ToInt32(r["SoLuong"]));
-            decimal giaTri = conQuanLy.Where(r => r["GiaTri"] != DBNull.Value).Sum(r => Convert.ToDecimal(r["GiaTri"]));
-            int chuY = conQuanLy.Count(r => Convert.ToString(r["TinhTrang"]) is "BaoTri" or "HuHong");
+            var conQuanLy = dt.Where(r => r.TinhTrang != "ThanhLy").ToList();
+            int tongSL = conQuanLy.Sum(r => r.SoLuong);
+            decimal giaTri = conQuanLy.Sum(r => r.GiaTri ?? 0m);
+            int chuY = conQuanLy.Count(r => r.TinhTrang is "BaoTri" or "HuHong");
 
             lblTongKet.ForeColor = chuY > 0 ? Theme.Warning : Theme.Muted;
-            lblTongKet.Text = $"{dt.Rows.Count} dòng   •   {tongSL:N0} thiết bị đang quản lý   •   Giá trị mua {giaTri:N0} đ" +
+            lblTongKet.Text = $"{dt.Count} dòng   •   {tongSL:N0} thiết bị đang quản lý   •   Giá trị mua {giaTri:N0} đ" +
                               (chuY > 0 ? $"   •   {chuY} cần chú ý (bảo trì / hư hỏng)" : "");
         }
 
@@ -243,12 +250,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtTen.Focus();
         }
 
-        private void GoiYMa()
+        private async void GoiYMa()
         {
             if (_ma != null || cboChiNhanh.SelectedValue is not int cn) return;
             try
             {
-                _maGoiYCu = ThietBiService.GoiYMa(cn);
+                _maGoiYCu = await ThietBiService.GoiYMaAsync(cn);
+                if (_ma != null) return;                     // người dùng đã chọn một dòng trong lúc chờ
                 txtMaCode.Text = _maGoiYCu;
             }
             catch (Exception ex)
@@ -274,7 +282,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         // ==================================================================
         //  Lưu
         // ==================================================================
-        private void Luu()
+        private async void Luu()
         {
             Err.Clear();
 
@@ -329,7 +337,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                     numDonGia.Value > 0 ? numDonGia.Value : null,
                     tt, txtGhiChu.Text);
 
-                int id = ThietBiService.Save(dto, GioiHanCN);
+                int id = await ThietBiService.LuuAsync(dto, GioiHanCN);
                 NapDanhSach(id);
                 lblTongKet.ForeColor = Theme.Success;
                 lblTongKet.Text = $"Đã lưu \"{ten}\" lúc {DateTime.Now:HH:mm:ss}.";

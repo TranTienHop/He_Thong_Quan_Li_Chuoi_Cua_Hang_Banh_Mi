@@ -332,7 +332,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     // Phiếu đã lưu nhưng chưa cộng kho: nói rõ để người dùng không lập trùng
                     Msg.Loi(new InvalidOperationException(
-                        $"Đã lưu phiếu {so} nhưng chưa nhận hàng được:\n{ex.Message}\n\n" +
+                        $"Đã lưu phiếu {so} nhưng chưa nhận hàng được:\n{QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex)}\n\n" +
                         "Bạn có thể nhận hàng lại trong tab Danh sách phiếu."));
                 }
             }

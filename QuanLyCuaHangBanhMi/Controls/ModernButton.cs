@@ -9,9 +9,9 @@ namespace QuanLyCuaHangBanhMi.Controls
     public class ModernButton : Button
     {
         private int _borderRadius = 8;
-        private Color _normalColor = Color.FromArgb(161, 82, 26); // Terracotta bread crust brown
-        private Color _hoverColor = Color.FromArgb(140, 70, 20);
-        private Color _pressedColor = Color.FromArgb(115, 53, 12);
+        private Color _normalColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+        private Color _hoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
+        private Color _pressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
         private Color _borderColor = Color.Transparent;
         private int _borderWidth = 0;
         private Image? _buttonIcon = null;

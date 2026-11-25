@@ -1,7 +1,9 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
+using QuanLyCuaHangBanhMi.Data.Repositories;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Services;
 
@@ -29,45 +31,48 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvBranches.CellDoubleClick += (_, e) => { if (e.RowIndex >= 0) EditSelectedBranch(); };
         }
 
-        public void LoadData()
+        public async void LoadData()
         {
             if (DesignMode) return;
             try
             {
                 byte? type = cboType.SelectedIndex switch { 1 => (byte)1, 2 => (byte)2, _ => null };
                 bool? active = cboStatus.SelectedIndex switch { 1 => true, 2 => false, _ => null };
-                DataTable branches = BranchService.GetAll(txtSearch.Text.Trim(), active, type);
+                List<ChiNhanhDong> branches = await ChiNhanhService.TimKiemAsync(txtSearch.Text.Trim(), active, type);
                 dgvBranches.DataSource = branches;
                 HideColumn("MaChiNhanh");
                 HideColumn("LoaiChiNhanh");
                 SetHeader("MaCode", "Mã CN");
                 SetHeader("TenChiNhanh", "Tên chi nhánh");
                 SetHeader("TenLoai", "Loại");
+                if (dgvBranches.Columns["TenLoai"] is DataGridViewColumn loai)
+                    loai.DisplayIndex = dgvBranches.Columns["TenChiNhanh"]!.DisplayIndex + 1;
                 SetHeader("DiaChi", "Địa chỉ");
                 SetHeader("SoDienThoai", "Điện thoại");
                 SetHeader("DangHoatDong", "Hoạt động");
                 SetHeader("SoNhanVien", "Nhân viên");
                 SetHeader("SoCaDangMo", "Ca đang mở");
                 FormatGrid();
-                lblRecordCount.Text = $"{branches.Rows.Count:N0} chi nhánh";
+                lblRecordCount.Text = $"{branches.Count:N0} chi nhánh";
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được danh sách chi nhánh: " + ex.Message,
+                MessageBox.Show("Không tải được danh sách chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void AddBranch()
+        private async void AddBranch()
         {
             using Form dialog = CreateBranchDialog("Thêm chi nhánh", true, null,
                 out TextBox txtCode, out TextBox txtName, out ComboBox cboBranchType,
                 out TextBox txtAddress, out TextBox txtPhone, out CheckBox chkActive);
+            KiemTraChiNhanh(dialog, txtCode, txtName, txtAddress, txtPhone);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                BranchService.Create(new BranchCreateModel
+                await ChiNhanhService.TaoAsync(new BranchCreateModel
                 {
                     Code = txtCode.Text.Trim(),
                     Name = txtName.Text.Trim(),
@@ -80,24 +85,25 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể thêm chi nhánh",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thêm chi nhánh",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void EditSelectedBranch()
+        private async void EditSelectedBranch()
         {
-            if (!TryGetSelected(out DataRowView row)) return;
+            if (!TryGetSelected(out ChiNhanhDong row)) return;
             using Form dialog = CreateBranchDialog("Cập nhật chi nhánh", false, row,
                 out _, out TextBox txtName, out ComboBox cboBranchType,
                 out TextBox txtAddress, out TextBox txtPhone, out _);
+            KiemTraChiNhanh(dialog, null, txtName, txtAddress, txtPhone);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                BranchService.Update(new BranchUpdateModel
+                await ChiNhanhService.CapNhatAsync(new BranchUpdateModel
                 {
-                    BranchId = Convert.ToInt32(row["MaChiNhanh"]),
+                    BranchId = row.MaChiNhanh,
                     Name = txtName.Text.Trim(),
                     Type = Convert.ToByte(cboBranchType.SelectedValue),
                     Address = txtAddress.Text.Trim(),
@@ -107,37 +113,47 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể cập nhật chi nhánh",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể cập nhật chi nhánh",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void ToggleSelectedStatus()
+        private async void ToggleSelectedStatus()
         {
-            if (!TryGetSelected(out DataRowView row)) return;
-            int branchId = Convert.ToInt32(row["MaChiNhanh"]);
-            string name = Convert.ToString(row["TenChiNhanh"]) ?? string.Empty;
-            bool active = Convert.ToBoolean(row["DangHoatDong"]);
+            if (!TryGetSelected(out ChiNhanhDong row)) return;
+            int branchId = row.MaChiNhanh;
+            string name = row.TenChiNhanh;
+            bool active = row.DangHoatDong;
             string action = active ? "khóa" : "mở khóa";
-            if (MessageBox.Show($"Bạn có chắc muốn {action} chi nhánh '{name}'?",
-                    "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), $"{char.ToUpper(action[0]) + action[1..]} chi nhánh '{name}'?",
+                    char.ToUpper(action[0]) + action[1..], destructive: active))
                 return;
 
             try
             {
-                BranchService.ToggleStatus(branchId);
+                await ChiNhanhService.DoiTrangThaiAsync(branchId);
                 LoadData();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể thay đổi trạng thái",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thay đổi trạng thái",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private bool TryGetSelected(out DataRowView row)
+        private static void KiemTraChiNhanh(Form dialog, TextBox? txtCode, TextBox txtName, TextBox txtAddress, TextBox txtPhone)
         {
-            if (dgvBranches.CurrentRow?.DataBoundItem is DataRowView selected)
+            var kt = new UI.BoKiemTraNhap();
+            if (txtCode != null) kt.Them(txtCode, () => KiemTraDuLieu.Ma(txtCode.Text, "mã chi nhánh", 2, 20));
+            kt.Them(txtName, () => KiemTraDuLieu.BatBuoc(txtName.Text, "tên chi nhánh", 200))
+              .Them(txtAddress, () => KiemTraDuLieu.KhongBatBuoc(txtAddress.Text, "địa chỉ", 255))
+              .Them(txtPhone, () => KiemTraDuLieu.SoDienThoai(txtPhone.Text, batBuoc: false))
+              .ChanDongKhiSai(dialog);
+        }
+
+        private bool TryGetSelected(out ChiNhanhDong row)
+        {
+            if (dgvBranches.CurrentRow?.DataBoundItem is ChiNhanhDong selected)
             {
                 row = selected;
                 return true;
@@ -148,7 +164,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             return false;
         }
 
-        private static Form CreateBranchDialog(string title, bool allowCode, DataRowView? row,
+        private static Form CreateBranchDialog(string title, bool allowCode, ChiNhanhDong? row,
             out TextBox txtCode, out TextBox txtName, out ComboBox cboBranchType,
             out TextBox txtAddress, out TextBox txtPhone, out CheckBox chkActive)
         {
@@ -163,16 +179,16 @@ namespace QuanLyCuaHangBanhMi.Forms
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             dialog.Controls.Add(layout);
 
-            txtCode = new TextBox { Dock = DockStyle.Fill, MaxLength = 20, ReadOnly = !allowCode, Text = row == null ? "" : Convert.ToString(row["MaCode"]) };
-            txtName = new TextBox { Dock = DockStyle.Fill, MaxLength = 200, Text = row == null ? "" : Convert.ToString(row["TenChiNhanh"]) };
+            txtCode = new TextBox { Dock = DockStyle.Fill, MaxLength = 20, ReadOnly = !allowCode, Text = row?.MaCode ?? "" };
+            txtName = new TextBox { Dock = DockStyle.Fill, MaxLength = 200, Text = row?.TenChiNhanh ?? "" };
             cboBranchType = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
             cboBranchType.DataSource = new[] { new { Id = (byte)1, Name = "Cửa hàng" }, new { Id = (byte)2, Name = "Lò / kho tổng" } };
             cboBranchType.ValueMember = "Id";
             cboBranchType.DisplayMember = "Name";
-            cboBranchType.SelectedValue = row == null ? (byte)1 : Convert.ToByte(row["LoaiChiNhanh"]);
-            txtAddress = new TextBox { Dock = DockStyle.Fill, MaxLength = 255, Multiline = true, Text = row == null ? "" : Convert.ToString(row["DiaChi"]) };
-            txtPhone = new TextBox { Dock = DockStyle.Fill, MaxLength = 20, Text = row == null ? "" : Convert.ToString(row["SoDienThoai"]) };
-            chkActive = new CheckBox { Text = "Đang hoạt động", AutoSize = true, Checked = row == null || Convert.ToBoolean(row["DangHoatDong"]), Enabled = allowCode };
+            cboBranchType.SelectedValue = row?.LoaiChiNhanh ?? (byte)1;
+            txtAddress = new TextBox { Dock = DockStyle.Fill, MaxLength = 255, Multiline = true, Text = row?.DiaChi ?? "" };
+            txtPhone = new TextBox { Dock = DockStyle.Fill, MaxLength = 20, Text = row?.SoDienThoai ?? "" };
+            chkActive = new CheckBox { Text = "Đang hoạt động", AutoSize = true, Checked = row == null || row.DangHoatDong, Enabled = allowCode };
             AddRow(layout, 0, "Mã chi nhánh *", txtCode, 45);
             AddRow(layout, 1, "Tên chi nhánh *", txtName, 45);
             AddRow(layout, 2, "Loại *", cboBranchType, 45);
@@ -215,11 +231,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void FormatGrid()
         {
-            dgvBranches.EnableHeadersVisualStyles = false;
-            dgvBranches.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(44, 62, 80);
-            dgvBranches.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvBranches.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dgvBranches.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvBranches);
         }
     }
 }

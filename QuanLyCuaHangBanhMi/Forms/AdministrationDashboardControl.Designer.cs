@@ -71,7 +71,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             //
             // sidebar
             //
-            sidebar.BackColor = System.Drawing.Color.FromArgb(117, 58, 18);
+            sidebar.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
             sidebar.Controls.Add(btnShifts);
             sidebar.Controls.Add(btnBranches);
             sidebar.Controls.Add(btnRoles);
@@ -88,7 +88,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             brandLabel.Dock = System.Windows.Forms.DockStyle.Fill;
             brandLabel.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             brandLabel.ForeColor = System.Drawing.Color.White;
-            brandLabel.Text = "BÁNH MÌ\\nQUẢN TRỊ";
+            brandLabel.Text = "QUẢN TRỊ";
             brandLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
             // navigation buttons
@@ -99,7 +99,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 button.Height = 48;
                 button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
                 button.FlatAppearance.BorderSize = 0;
-                button.BackColor = System.Drawing.Color.FromArgb(117, 58, 18);
+                button.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
                 button.ForeColor = System.Drawing.Color.White;
                 button.Font = new System.Drawing.Font("Segoe UI", 9.5F);
                 button.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -135,7 +135,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             //
             // contentHost
             //
-            contentHost.BackColor = System.Drawing.Color.FromArgb(248, 245, 240);
+            contentHost.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Background;
             contentHost.Controls.Add(administration);
             contentHost.Controls.Add(homePanel);
             contentHost.Dock = System.Windows.Forms.DockStyle.Fill;

@@ -18,17 +18,17 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static readonly Font BadgeFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
         private static readonly Font IconFont = new Font("Segoe UI Emoji", 28F);
 
-        private static readonly Color Amber = Color.FromArgb(242, 153, 0);
+        private static readonly Color Amber = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
         private static readonly Color TextDark = Color.FromArgb(44, 62, 80);
         private static readonly Color Muted = Color.FromArgb(160, 155, 145);
         private static readonly Color CardBorder = Color.FromArgb(230, 224, 214);
-        private static readonly Color HoverFill = Color.FromArgb(255, 249, 238);
+        private static readonly Color HoverFill = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
         private static readonly Color OutOfStockFill = Color.FromArgb(240, 236, 228);
-        private static readonly Color ImageFill = Color.FromArgb(250, 235, 205);
+        private static readonly Color ImageFill = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
         private static readonly Color OutOfStockImageFill = Color.FromArgb(225, 220, 210);
-        private static readonly Color IconColor = Color.FromArgb(196, 120, 40);
-        private static readonly Color InStockBadge = Color.FromArgb(39, 174, 96);
-        private static readonly Color OutOfStockBadge = Color.FromArgb(192, 57, 43);
+        private static readonly Color IconColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+        private static readonly Color InStockBadge = QuanLyCuaHangBanhMi.UI.AppTheme.Success;
+        private static readonly Color OutOfStockBadge = QuanLyCuaHangBanhMi.UI.AppTheme.Danger;
 
         private const TextFormatFlags NameFlags = TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.WordBreak
             | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;

@@ -67,10 +67,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvPromos.BackgroundColor = Color.White;
             dgvPromos.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 244, 222);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(253, 240, 248);
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(255, 244, 222);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(253, 240, 248);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.WindowText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvPromos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -81,7 +81,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             dataGridViewCellStyle5.BackColor = SystemColors.Window;
             dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F);
             dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(255, 226, 168);
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(250, 214, 236);
             dataGridViewCellStyle5.SelectionForeColor = Color.Black;
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
             dgvPromos.DefaultCellStyle = dataGridViewCellStyle5;
@@ -203,20 +203,20 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             lblSearch.Anchor = AnchorStyles.Left;
             lblSearch.AutoSize = true;
-            lblSearch.Location = new Point(3, 10);
+            lblSearch.Location = new Point(3, 8);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(87, 19);
+            lblSearch.Size = new Size(107, 23);
             lblSearch.TabIndex = 0;
             lblSearch.Text = "🔍 Tìm kiếm";
             // 
             // txtSearch
             // 
             txtSearch.Dock = DockStyle.Fill;
-            txtSearch.Location = new Point(99, 6);
+            txtSearch.Location = new Point(119, 6);
             txtSearch.Margin = new Padding(6, 6, 0, 0);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Tên hoặc mã chương trình";
-            txtSearch.Size = new Size(633, 25);
+            txtSearch.Size = new Size(613, 30);
             txtSearch.TabIndex = 0;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
@@ -252,7 +252,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // btnRemove
             // 
-            btnRemove.BackColor = Color.FromArgb(231, 76, 60);
+            btnRemove.BackColor = Color.FromArgb(220, 38, 38);
             btnRemove.Cursor = Cursors.Hand;
             btnRemove.FlatAppearance.BorderSize = 0;
             btnRemove.FlatStyle = FlatStyle.Flat;
@@ -269,7 +269,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // btnApply
             // 
-            btnApply.BackColor = Color.FromArgb(242, 153, 0);
+            btnApply.BackColor = Color.FromArgb(194, 24, 124);
             btnApply.Cursor = Cursors.Hand;
             btnApply.FlatAppearance.BorderSize = 0;
             btnApply.FlatStyle = FlatStyle.Flat;
@@ -286,7 +286,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // FormChonKhuyenMai
             // 
-            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             CancelButton = btnClose;

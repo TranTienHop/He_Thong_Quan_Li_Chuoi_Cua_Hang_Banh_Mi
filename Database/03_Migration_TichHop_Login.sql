@@ -1,9 +1,7 @@
 /*
-    Draft migration for selected Login features.
-    Applied on the configured LocalDB QuanLyBanhMi on 2026-10-23 after user approval.
-    Back up the target database before any future re-run or production deployment.
-    This script is additive and does not drop or overwrite existing data.
-    It is never executed automatically by the application or build.
+    Bổ sung schema cho database đã tạo bằng bản 01 cũ (chưa có khóa đăng nhập, phân ca, quy định bán hàng).
+    Chạy tay trên QuanLyBanhMi. Có thể chạy lại: chỉ thêm phần còn thiếu, không xóa dữ liệu.
+    Ứng dụng không tự chạy file này. Lúc khởi động, EF ghi nhận những phần đã có rồi migration phần còn lại.
 */
 
 SET XACT_ABORT ON;
@@ -119,7 +117,63 @@ BEGIN TRY
             INCLUDE (MaNhanVien, MaCaLam, TrangThai);
     END;
 
+    IF NOT EXISTS
+    (
+        SELECT 1 FROM sys.indexes
+        WHERE object_id = OBJECT_ID(N'dbo.LichPhanCa') AND name = N'IX_LichPhanCa_MaCaLam'
+    )
+        CREATE INDEX IX_LichPhanCa_MaCaLam ON dbo.LichPhanCa (MaCaLam);
+
+    IF NOT EXISTS
+    (
+        SELECT 1 FROM sys.indexes
+        WHERE object_id = OBJECT_ID(N'dbo.LichPhanCa') AND name = N'IX_LichPhanCa_MaChiNhanh'
+    )
+        CREATE INDEX IX_LichPhanCa_MaChiNhanh ON dbo.LichPhanCa (MaChiNhanh);
+
+    IF OBJECT_ID(N'dbo.CauHinh_BanHang', N'U') IS NULL
+    BEGIN
+        CREATE TABLE dbo.CauHinh_BanHang
+        (
+            MaCauHinh            INT            NOT NULL,
+            TienTichMotDiem      DECIMAL(18,2)  NOT NULL,
+            TienMotDiemDoi       DECIMAL(18,2)  NOT NULL,
+            PhiShipNoiBoMacDinh  DECIMAL(18,2)  NOT NULL,
+            CONSTRAINT PK_CauHinhBanHang PRIMARY KEY (MaCauHinh),
+            CONSTRAINT CK_CauHinhBanHang_MotDong CHECK (MaCauHinh = 1),
+            CONSTRAINT CK_CauHinhBanHang_TienTich CHECK (TienTichMotDiem > 0),
+            CONSTRAINT CK_CauHinhBanHang_TienDoi CHECK (TienMotDiemDoi > 0),
+            CONSTRAINT CK_CauHinhBanHang_PhiShip CHECK (PhiShipNoiBoMacDinh >= 0)
+        );
+    END;
+
+    IF NOT EXISTS (SELECT 1 FROM dbo.CauHinh_BanHang WHERE MaCauHinh = 1)
+        INSERT INTO dbo.CauHinh_BanHang (MaCauHinh, TienTichMotDiem, TienMotDiemDoi, PhiShipNoiBoMacDinh)
+        VALUES (1, 10000, 1000, 15000);
+
+    IF COL_LENGTH(N'dbo.Phieu_NhapHang', N'GhiChu') IS NULL
+        ALTER TABLE dbo.Phieu_NhapHang ADD GhiChu NVARCHAR(255) NULL;
+
+    IF COL_LENGTH(N'dbo.Phieu_NhapHang', N'NguoiLap') IS NULL
+    BEGIN
+        ALTER TABLE dbo.Phieu_NhapHang ADD NguoiLap INT NULL;
+        ALTER TABLE dbo.Phieu_NhapHang ADD CONSTRAINT FK_PN_NguoiLap
+            FOREIGN KEY (NguoiLap) REFERENCES dbo.NhanVien (MaNhanVien);
+    END;
+
+    IF COL_LENGTH(N'dbo.Phieu_DieuChuyen', N'GhiChu') IS NULL
+        ALTER TABLE dbo.Phieu_DieuChuyen ADD GhiChu NVARCHAR(255) NULL;
+
+    IF NOT EXISTS
+    (
+        SELECT 1 FROM sys.indexes
+        WHERE object_id = OBJECT_ID(N'dbo.Phieu_NhapHang') AND name = N'IX_Phieu_NhapHang_NguoiLap'
+    )
+        CREATE INDEX IX_Phieu_NhapHang_NguoiLap ON dbo.Phieu_NhapHang (NguoiLap);
+
     COMMIT TRANSACTION;
+
+    ALTER DATABASE CURRENT SET AUTO_CLOSE OFF;
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0

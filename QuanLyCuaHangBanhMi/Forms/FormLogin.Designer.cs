@@ -87,7 +87,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             //
             // posterPanel
             //
-            posterPanel.BackColor = Color.FromArgb(68, 34, 14);
+            posterPanel.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Background;
             posterPanel.Controls.Add(picPoster);
             posterPanel.Controls.Add(lblBrandSub);
             posterPanel.Controls.Add(lblBrand);
@@ -99,7 +99,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             //
             // picPoster
             //
-            picPoster.BackColor = Color.FromArgb(68, 34, 14);
+            picPoster.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Background;
             picPoster.Dock = DockStyle.Fill;
             picPoster.Name = "picPoster";
             picPoster.SizeMode = PictureBoxSizeMode.Zoom;
@@ -111,7 +111,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblBrandSub.AutoSize = true;
             lblBrandSub.BackColor = Color.Transparent;
             lblBrandSub.Font = new Font("Segoe UI", 10F);
-            lblBrandSub.ForeColor = Color.FromArgb(255, 231, 204);
+            lblBrandSub.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
             lblBrandSub.Location = new Point(31, 80);
             lblBrandSub.Name = "lblBrandSub";
             lblBrandSub.Text = "Hệ thống quản lý cửa hàng";
@@ -172,18 +172,18 @@ namespace QuanLyCuaHangBanhMi.Forms
             // title and subtitle
             //
             lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.FromArgb(128, 62, 19);
+            lblTitle.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
             lblTitle.Location = new Point(40, 62);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(440, 46);
-            lblTitle.Text = "ĐĂNG NHẬP HỆ THỐNG";
+            lblTitle.Text = "Đăng nhập";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             lblSubtitle.Font = new Font("Segoe UI", 9.5F);
-            lblSubtitle.ForeColor = Color.FromArgb(135, 120, 110);
+            lblSubtitle.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.TextMuted;
             lblSubtitle.Location = new Point(40, 118);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(440, 30);
-            lblSubtitle.Text = "Vui lòng nhập tài khoản và mật khẩu để tiếp tục";
+            lblSubtitle.Text = "Dùng tài khoản do quản trị viên cấp";
             lblSubtitle.TextAlign = ContentAlignment.MiddleCenter;
             //
             // txtUsername
@@ -215,7 +215,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // remember and forgot
             //
             chkRemember.BackColor = Color.Transparent;
-            chkRemember.BoxCheckedColor = Color.FromArgb(37, 99, 235);
+            chkRemember.BoxCheckedColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             chkRemember.Checked = true;
             chkRemember.Font = new Font("Segoe UI", 9.5F);
             chkRemember.Location = new Point(64, 312);
@@ -224,7 +224,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             chkRemember.TabIndex = 2;
             lnkForgotPassword.AutoSize = true;
             lnkForgotPassword.Font = new Font("Segoe UI", 9F);
-            lnkForgotPassword.LinkColor = Color.FromArgb(37, 99, 235);
+            lnkForgotPassword.LinkColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             lnkForgotPassword.Location = new Point(338, 316);
             lnkForgotPassword.Name = "lnkForgotPassword";
             lnkForgotPassword.Text = "Quên mật khẩu?";
@@ -239,11 +239,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnLogin.ButtonIcon = null;
             btnLogin.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnLogin.ForeColor = Color.White;
-            btnLogin.HoverColor = Color.FromArgb(140, 70, 20);
+            btnLogin.HoverColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
             btnLogin.Location = new Point(64, 352);
             btnLogin.Name = "btnLogin";
-            btnLogin.NormalColor = Color.FromArgb(174, 88, 24);
-            btnLogin.PressedColor = Color.FromArgb(115, 53, 12);
+            btnLogin.NormalColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+            btnLogin.PressedColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
             btnLogin.Size = new Size(390, 52);
             btnLogin.TabIndex = 4;
             btnLogin.Text = "Đăng nhập";
@@ -287,18 +287,18 @@ namespace QuanLyCuaHangBanhMi.Forms
             picInfoIcon.SizeMode = PictureBoxSizeMode.Zoom;
             picInfoIcon.TabStop = false;
             lblInfo.Font = new Font("Segoe UI", 8.75F);
-            lblInfo.ForeColor = Color.FromArgb(132, 87, 52);
+            lblInfo.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.TextMuted;
             lblInfo.Location = new Point(100, 573);
             lblInfo.Name = "lblInfo";
             lblInfo.Size = new Size(352, 38);
-            lblInfo.Text = "Liên hệ quản trị viên nếu bạn không có tài khoản đăng nhập.";
+            lblInfo.Text = "Quên mật khẩu? Liên hệ quản trị viên để được đặt lại.";
             lblInfo.TextAlign = ContentAlignment.MiddleLeft;
             //
             // FormLogin
             //
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(250, 247, 242);
+            BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Background;
             ClientSize = new Size(1050, 681);
             Controls.Add(rootLayout);
             Font = new Font("Segoe UI", 9.5F);
@@ -307,7 +307,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             MinimumSize = new Size(900, 650);
             Name = "FormLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Đăng nhập hệ thống – Bánh Mì Ngon";
+            Text = "Đăng nhập – Bánh Mì Ngon";
             rootLayout.ResumeLayout(false);
             posterPanel.ResumeLayout(false);
             posterPanel.PerformLayout();

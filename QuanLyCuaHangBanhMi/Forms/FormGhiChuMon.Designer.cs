@@ -103,7 +103,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // btnOk
             // 
-            btnOk.BackColor = Color.FromArgb(242, 153, 0);
+            btnOk.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             btnOk.DialogResult = DialogResult.OK;
             btnOk.FlatAppearance.BorderSize = 0;
             btnOk.FlatStyle = FlatStyle.Flat;

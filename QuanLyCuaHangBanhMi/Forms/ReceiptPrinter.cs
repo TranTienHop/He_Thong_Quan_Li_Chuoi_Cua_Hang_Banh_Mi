@@ -27,7 +27,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu hóa đơn để in: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải dữ liệu hóa đơn để in: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -66,7 +66,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không mở được bản in (máy chưa cài máy in?): " + ex.Message, "Lỗi in", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không mở được bản in (máy chưa cài máy in?): " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi in", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -164,7 +164,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             y += 2;
 
             foreach (DataRow p in payments.Rows)
-                Row(FormOrder.PaymentText(p.Field<string>("HinhThuc") ?? ""), Money(Convert.ToDecimal(p["SoTien"])), fNormal);
+                Row(QuanLyCuaHangBanhMi.Domain.ThanhToan.TenHinhThuc(p.Field<string>("HinhThuc") ?? ""), Money(Convert.ToDecimal(p["SoTien"])), fNormal);
             if (tienKhachDua.HasValue && tienKhachDua.Value > 0)
             {
                 Row("Khách đưa", Money(tienKhachDua.Value), fNormal);

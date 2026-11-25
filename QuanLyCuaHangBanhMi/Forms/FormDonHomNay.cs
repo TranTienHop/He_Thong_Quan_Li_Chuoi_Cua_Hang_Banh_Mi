@@ -21,6 +21,11 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _maChiNhanh = maChiNhanh;
             InitializeComponent();
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnReload, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvOrders);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvDetails);
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvOrders, "Không có đơn hàng nào trong ngày đã chọn.");
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvDetails, "Chọn một đơn ở bảng trên để xem chi tiết món.");
             Text = "Đơn hàng trong ngày — " + tenChiNhanh;
 
             // AutoScaleMode.Dpi không co giãn chiều cao tiêu đề / dòng của DataGridView và thanh chia
@@ -83,7 +88,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải danh sách đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -109,7 +114,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải chi tiết đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải chi tiết đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -139,7 +144,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                     e.FormattingApplied = true;
                     break;
                 case "colHinhThuc":
-                    e.Value = string.Join(", ", code.Split(',', StringSplitOptions.TrimEntries).Select(FormOrder.PaymentText));
+                    e.Value = string.Join(", ", code.Split(',', StringSplitOptions.TrimEntries).Select(QuanLyCuaHangBanhMi.Domain.ThanhToan.TenHinhThuc));
                     e.FormattingApplied = true;
                     break;
                 case "colTrangThaiDon":

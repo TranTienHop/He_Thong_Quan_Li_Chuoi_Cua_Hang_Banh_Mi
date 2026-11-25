@@ -8,6 +8,7 @@
         {
             Font = Theme.Base;
             BackColor = Theme.Background;
+            QuanLyCuaHangBanhMi.UI.AppTheme.ApplyAppIcon(this);
             Load += (_, _) => RefreshData();    // chỉ chạy lúc form mở thật, không chạy trong Designer
         }
 

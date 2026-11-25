@@ -12,8 +12,8 @@ namespace QuanLyCuaHangBanhMi.Forms
     public sealed class CategoryTile : Control
     {
         private static readonly Font NameFont = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        private static readonly Color Amber = Color.FromArgb(242, 153, 0);
-        private static readonly Color AmberLight = Color.FromArgb(255, 244, 222);
+        private static readonly Color Amber = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+        private static readonly Color AmberLight = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
         private static readonly Color BorderGray = Color.FromArgb(226, 222, 214);
         private static readonly Color TextDark = Color.FromArgb(44, 62, 80);
 

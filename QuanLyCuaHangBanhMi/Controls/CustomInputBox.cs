@@ -19,7 +19,7 @@ namespace QuanLyCuaHangBanhMi.Controls
 
         private int _borderRadius = 8;
         private Color _borderColor = Color.FromArgb(209, 213, 219);
-        private Color _focusedBorderColor = Color.FromArgb(161, 82, 26);
+        private Color _focusedBorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
         private bool _isFocused = false;
         private bool _isPassword = false;
         private bool _showPasswordToggle = false;

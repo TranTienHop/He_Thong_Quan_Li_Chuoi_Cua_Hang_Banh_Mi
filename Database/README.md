@@ -1,17 +1,50 @@
 # Database SQL Server — Quản lý bán bánh mì
 
+Từ 23/11/2026 schema do **EF Core Code First + Migrations** quản lý (`QuanLyCuaHangBanhMi/Data/Migrations`).
+Các script SQL trong thư mục này giữ lại làm tài liệu tham khảo và nguồn dữ liệu mẫu.
+
+## Cách tạo / cập nhật CSDL
+
+**Cách chính — để ứng dụng tự làm:** chạy ứng dụng. Lúc khởi động `DatabaseMigrator` sẽ:
+- DB chưa có: tạo mới từ các migration (gồm cả dữ liệu mẫu);
+- DB cũ tạo bằng script `01` + `02`: đánh dấu `InitialCreate` và `DuLieuMau` là đã áp, rồi áp các migration còn thiếu;
+- DB đã cập nhật: không làm gì.
+
+Hoặc chạy tay từ thư mục project:
+
+```powershell
+dotnet ef database update --project QuanLyCuaHangBanhMi.DAL --startup-project QuanLyCuaHangBanhMi
+```
+
+| Migration | Nội dung |
+|---|---|
+| `InitialCreate` | 35 bảng, PK / FK / UNIQUE / CHECK / giá trị mặc định (tương đương `01_TaoBang_Khoa.sql`) |
+| `DuLieuMau` | Chạy `02_DuLieuMau.sql` (nhúng trong assembly) |
+| `TichHopPhanCaVaKhoaDangNhap` | Cột khóa đăng nhập + bảng `DanhMuc_CaLam`, `LichPhanCa` (thay cho `03_Migration_TichHop_Login.sql`) |
+| `ThemCauHinhBanHang` | Bảng `CauHinh_BanHang`: 10.000đ tích 1 điểm, 1 điểm đổi 1.000đ, ship nội bộ 15.000đ |
+| `TatAutoClose` | Tắt `AUTO_CLOSE` (LocalDB bật sẵn, khiến database bị đóng/mở lại liên tục) |
+
 ## File
 
 | File | Nội dung |
 |------|----------|
-| `01_TaoBang_Khoa.sql` | Tạo DB `QuanLyBanhMi`, **35 bảng**, PK / FK / UNIQUE / CHECK |
-| `02_DuLieuMau.sql` | Toàn bộ dữ liệu mẫu tháng 9/2026, chạy trong **1 transaction** (lỗi ở đâu cũng rollback hết) |
-| `03_Migration_TichHop_Login.sql` | Draft cộng thêm cột lockout và bảng lịch phân ca; cần duyệt trước khi chạy |
-| `gen_banhang.py` | Công cụ (không phải file chạy DB): sinh lại mục 26–30 trong `02_DuLieuMau.sql` |
+| `01_TaoBang_Khoa.sql` | Script tạo 35 bảng ban đầu (tham khảo; schema hiện hành xem migrations) |
+| `02_DuLieuMau.sql` | Toàn bộ dữ liệu mẫu tháng 9/2026, chạy trong **1 transaction**; được migration `DuLieuMau` dùng lại |
+| `03_Migration_TichHop_Login.sql` | Bản SQL cũ của phần khóa đăng nhập + lịch phân ca; **không cần chạy nữa**, đã có migration `TichHopPhanCaVaKhoaDangNhap` |
+| `gen_banhang.py` | Công cụ sinh lại mục 26–30 trong `02_DuLieuMau.sql` |
 
-Thứ tự chạy: `01_TaoBang_Khoa.sql` → `02_DuLieuMau.sql`.
+Chạy script tay (chỉ khi cần dựng DB bằng SQL thuần, ví dụ để đối chiếu):
 
-Nội dung `02_DuLieuMau.sql`:
+```bat
+sqlcmd -S "(localdb)\MSSQLLocalDB" -f 65001 -i "01_TaoBang_Khoa.sql"
+sqlcmd -S "(localdb)\MSSQLLocalDB" -f 65001 -i "02_DuLieuMau.sql"
+```
+
+Sau đó mở ứng dụng để migration bổ sung phần còn lại.
+
+**An toàn dữ liệu:** `01_TaoBang_Khoa.sql` chỉ tạo database khi chưa tồn tại. Không chạy `02_DuLieuMau.sql` nhiều lần trên cùng database. Trước khi áp migration lên môi trường khác, hãy sao lưu.
+
+## Nội dung `02_DuLieuMau.sql`
 
 | Nhóm | Mục | Nội dung |
 |------|-----|----------|
@@ -20,43 +53,21 @@ Nội dung `02_DuLieuMau.sql`:
 | 3 | 17–20 | Combo, khuyến mãi, hạng thành viên, khách hàng |
 | 4 | 21–22 | Phiếu nhập và chi tiết nhập tháng 9 |
 | 5 | 23–25 | Điều chuyển, hủy hao hụt, kiểm kho |
-| 6 | 26–30 | Hóa đơn, chi tiết, thanh toán, giao hàng, tích điểm (do `gen_banhang.py` sinh giữa 2 dòng `-- <<< BẮT ĐẦU NHÓM 6` / `-- <<< KẾT THÚC NHÓM 6 >>>`, không sửa tay) |
-| 7 | 31 | Nhật ký kho: dẫn xuất từ nhóm 4, 5, 6 bằng `INSERT ... SELECT`, kèm `TonSau` |
-
-Chỉ chạy lại `gen_banhang.py` khi đổi giá, công thức, kế hoạch bán hay tồn kho ở mục 1–25. Script ghi đè mục 26–30, đồng thời cập nhật tiền ca (mục 7) và số lượng từng đợt nhập (mục 22). Số "hệ thống" của kiểm kho giữa tháng (mục 25) tính theo dữ liệu bán hiện tại; nếu lệch, guard ở mục 31 sẽ báo lỗi.
+| 6 | 26–30 | Hóa đơn, chi tiết, thanh toán, giao hàng, tích điểm (do `gen_banhang.py` sinh, không sửa tay) |
+| 7 | 31 | Nhật ký kho dẫn xuất từ nhóm 4, 5, 6 |
 
 Khóa ngoại trong file dữ liệu mẫu được tra theo cột `MaCode` (`CN01`, `NV001`, `ADMIN`, `POS_ORDER`), không chèn tay khóa chính IDENTITY.
 
-## Chạy script
+**Lưu ý `gen_banhang.py`:** tỷ lệ tích/đổi điểm và phí ship trong script phải khớp bảng `CauHinh_BanHang` (luật BR-07, BR-08, BR-10 trong `docs/YEU_CAU_PHAN_MEM.md`). Nếu quản lý đổi quy định trong bảng, dữ liệu mẫu cũ vẫn theo quy định cũ.
 
-**SSMS / Azure Data Studio:** mở file → Execute (F5).
+## Số bảng (38)
 
-**sqlcmd:**
-
-```bat
-sqlcmd -S "(localdb)\MSSQLLocalDB" -f 65001 -i "01_TaoBang_Khoa.sql"
-sqlcmd -S "(localdb)\MSSQLLocalDB" -f 65001 -i "02_DuLieuMau.sql"
-```
-
-Sinh lại phần bán hàng (cần Python 3): `python gen_banhang.py`
-
-Hoặc đổi `-S` thành tên instance Express của bạn.
-
-`03_Migration_TichHop_Login.sql` đã được áp dụng lên `(localdb)\MSSQLLocalDB` / `QuanLyBanhMi`
-ngày 23/10/2026 sau khi người dùng xác nhận đã sao lưu. Script không được gọi tự động bởi ứng
-dụng; nó bổ sung các cột đếm đăng nhập sai/thời điểm khóa và lịch phân ca riêng, bên cạnh
-`NhatKy_CaLam` hiện có. Trước khi áp dụng lên môi trường khác hoặc chạy lại thủ công, hãy kiểm
-tra đúng database và tạo backup có thể khôi phục. Script dùng transaction và không xóa dữ liệu.
-
-**An toàn dữ liệu:** `01_TaoBang_Khoa.sql` chỉ tạo database khi database chưa tồn tại. Nếu `QuanLyBanhMi` đã có, script sẽ dừng và giữ nguyên dữ liệu; không xóa hay tạo lại database. Không chạy `02_DuLieuMau.sql` nhiều lần trên cùng database vì đây là script seed ban đầu, không phải cập nhật dữ liệu.
-
-## Số bảng
-
-- Phân quyền RBAC0: 3  
-- Chính + chi tiết nghiệp vụ: 29  
-- Thiết bị chi nhánh: 1 (`ThietBi`)  
-- Combo + khuyến mãi: 2 (`Combo_ChiTiet`, `KhuyenMai`)  
-- **Tổng: 35**
+- Phân quyền RBAC: 3 (`VaiTro`, `MenuChucNang`, `VaiTro_Menu`)
+- Chính + chi tiết nghiệp vụ: 29
+- Thiết bị chi nhánh: 1 (`ThietBi`)
+- Combo + khuyến mãi: 2 (`Combo_ChiTiet`, `KhuyenMai`)
+- Lịch phân ca: 2 (`DanhMuc_CaLam`, `LichPhanCa`)
+- Quy định bán hàng: 1 (`CauHinh_BanHang`)
 
 ## Lưu ý thiết kế trong script
 

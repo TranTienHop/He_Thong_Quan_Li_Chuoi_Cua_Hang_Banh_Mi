@@ -1,0 +1,70 @@
+﻿using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Models;
+
+namespace QuanLyCuaHangBanhMi.Services
+{
+    /// <summary>Nghiệp vụ Nguyên liệu và Công thức món (BLL) trên repository EF Core.</summary>
+    public static class NguyenLieuService
+    {
+        private static readonly EfNguyenLieuRepository Repo = new();
+
+        // =====================================================================
+        //  DANH MỤC NGUYÊN LIỆU
+        // =====================================================================
+
+        /// <summary>
+        /// Danh sách nguyên liệu kèm tồn tại chi nhánh đang đăng nhập, tổng tồn mọi chi nhánh
+        /// và số món đang dùng nguyên liệu này trong công thức.
+        /// </summary>
+        public static Task<List<NguyenLieuDong>> TimKiemAsync(string keyword, bool? hoatDong, int maChiNhanh) =>
+            Repo.TimKiemAsync((keyword ?? "").Trim(), hoatDong, maChiNhanh);
+
+        public static Task<List<LuaChon>> DonViAsync() => Repo.DonViAsync();
+
+        /// <summary>Nguyên liệu đang dùng (kèm đơn vị) cho ComboBox thêm dòng công thức.</summary>
+        public static Task<List<NguyenLieuLuaChon>> NguyenLieuDangDungAsync() => Repo.DangDungAsync();
+
+        /// <summary>Số món ĐANG BÁN có nguyên liệu này trong công thức.</summary>
+        public static Task<int> DemMonDangBanAsync(int ma) => Repo.DemMonDangBanAsync(ma);
+
+        /// <summary>Các món dùng nguyên liệu này, kèm định lượng.</summary>
+        public static Task<List<MonDungDong>> MonDungAsync(int ma) => Repo.MonDungAsync(ma);
+
+        /// <summary>Thêm mới (ma = null) hoặc cập nhật. Trả về mã nguyên liệu.</summary>
+        public static async Task<int> LuuAsync(int? ma, string ten, int maDonVi, decimal tonToiThieu, bool hoatDong)
+        {
+            ten = (ten ?? "").Trim();
+            if (ten.Length == 0)
+                throw new InvalidOperationException("Tên nguyên liệu không được để trống.");
+            if (ten.Length > 200)
+                throw new InvalidOperationException("Tên nguyên liệu tối đa 200 ký tự.");
+            if (tonToiThieu < 0)
+                throw new InvalidOperationException("Tồn tối thiểu phải lớn hơn hoặc bằng 0.");
+            if (await Repo.TrungTenAsync(ten, ma ?? 0))
+                throw new InvalidOperationException($"Đã có nguyên liệu tên \"{ten}\".");
+
+            return await Repo.LuuAsync(ma, ten, maDonVi, tonToiThieu, hoatDong);
+        }
+
+        // =====================================================================
+        //  CÔNG THỨC MÓN
+        // =====================================================================
+
+        /// <summary>Các món thành phẩm đang bán, kèm số nguyên liệu trong công thức.</summary>
+        public static Task<List<MonCongThucDong>> MonThanhPhamAsync(string keyword) =>
+            Repo.MonThanhPhamAsync((keyword ?? "").Trim());
+
+        public static Task<List<CongThucDong>> CongThucAsync(int maSanPham) => Repo.CongThucAsync(maSanPham);
+
+        /// <summary>Ghi lại toàn bộ công thức của một món trong một lần SaveChanges.</summary>
+        public static Task LuuCongThucAsync(int maSanPham, IEnumerable<(int MaNguyenLieu, decimal SoLuong)> dong)
+        {
+            var list = dong.ToList();
+            if (list.GroupBy(x => x.MaNguyenLieu).Any(g => g.Count() > 1))
+                throw new InvalidOperationException("Một nguyên liệu chỉ được xuất hiện một lần trong công thức.");
+            if (list.Any(x => x.SoLuong <= 0))
+                throw new InvalidOperationException("Định lượng phải lớn hơn 0.");
+            return Repo.LuuCongThucAsync(maSanPham, list);
+        }
+    }
+}

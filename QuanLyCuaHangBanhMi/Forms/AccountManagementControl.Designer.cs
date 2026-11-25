@@ -84,10 +84,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.cboStatus.Margin = new System.Windows.Forms.Padding(0, 3, 14, 3);
             this.cboStatus.Size = new System.Drawing.Size(160, 31);
 
-            ConfigureButton(this.btnAdd, "Thêm tài khoản", System.Drawing.Color.FromArgb(39, 174, 96), 130);
-            ConfigureButton(this.btnResetPassword, "Đặt lại mật khẩu", System.Drawing.Color.FromArgb(52, 152, 219), 145);
-            ConfigureButton(this.btnToggleStatus, "Khóa / Mở khóa", System.Drawing.Color.FromArgb(230, 126, 34), 140);
-            ConfigureButton(this.btnReload, "Tải lại", System.Drawing.Color.FromArgb(108, 117, 125), 90);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnAdd, "Thêm tài khoản", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary, 130);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnResetPassword, "Đặt lại mật khẩu", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary, 145);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnToggleStatus, "Khóa / Mở khóa", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary, 140);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnReload, "Tải lại", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Tertiary, 90);
 
             this.dgvAccounts.AllowUserToAddRows = false;
             this.dgvAccounts.AllowUserToDeleteRows = false;
@@ -124,18 +124,5 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.ResumeLayout(false);
         }
 
-        private static void ConfigureButton(System.Windows.Forms.Button button, string text, System.Drawing.Color color, int width)
-        {
-            button.BackColor = color;
-            button.Cursor = System.Windows.Forms.Cursors.Hand;
-            button.FlatAppearance.BorderSize = 0;
-            button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            button.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            button.ForeColor = System.Drawing.Color.White;
-            button.Margin = new System.Windows.Forms.Padding(0, 2, 8, 2);
-            button.Size = new System.Drawing.Size(width, 34);
-            button.Text = text;
-            button.UseVisualStyleBackColor = false;
-        }
     }
 }

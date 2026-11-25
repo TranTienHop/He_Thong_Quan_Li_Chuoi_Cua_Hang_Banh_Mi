@@ -4,7 +4,7 @@
   DBMS   : Microsoft SQL Server (LocalDB / Express / đầy đủ)
   Nội dung: Tạo CSDL + bảng + khóa chính (PK) + khóa ngoại (FK) + UNIQUE
   Ghi chú : RBAC0 | PhiShip chỉ trên HoaDon | NhatKy_Kho dùng LoaiThamChieu+MaThamChieu
-            35 bảng (gồm ThietBi, Combo_ChiTiet, KhuyenMai)
+            38 bảng (gồm ThietBi, Combo_ChiTiet, KhuyenMai, DanhMuc_CaLam, LichPhanCa, CauHinh_BanHang)
             DiaChi chỉ ghi cấp Quận/Huyện, Tỉnh/Thành phố (vd: Quận 1, TP.HCM)
 ================================================================================
 */
@@ -122,6 +122,9 @@ CREATE TABLE dbo.TaiKhoan
     DangHoatDong     BIT            NOT NULL
                         CONSTRAINT DF_TaiKhoan_Active DEFAULT (1),
     LanDangNhapCuoi  DATETIME2(0)   NULL,
+    SoLanDangNhapThatBai TINYINT    NOT NULL
+                        CONSTRAINT DF_TaiKhoan_SoLanDangNhapThatBai DEFAULT (0),
+    KhoaDen          DATETIME2(0)   NULL,
     CONSTRAINT PK_TaiKhoan PRIMARY KEY (MaTaiKhoan),
     CONSTRAINT UQ_TaiKhoan_NhanVien UNIQUE (MaNhanVien),
     CONSTRAINT UQ_TaiKhoan_TenDangNhap UNIQUE (TenDangNhap),
@@ -151,6 +154,50 @@ CREATE TABLE dbo.NhatKy_CaLam
         FOREIGN KEY (MaChiNhanh) REFERENCES dbo.ChiNhanh (MaChiNhanh),
     CONSTRAINT FK_Ca_NhanVien
         FOREIGN KEY (MaNhanVien) REFERENCES dbo.NhanVien (MaNhanVien)
+);
+GO
+
+/*------------------------------------------------------------------------------
+  2b. DANH MỤC CA LÀM + LỊCH PHÂN CA
+      (cùng nội dung migration TichHopPhanCaVaKhoaDangNhap)
+------------------------------------------------------------------------------*/
+
+CREATE TABLE dbo.DanhMuc_CaLam
+(
+    MaCaLam       INT            NOT NULL IDENTITY(1,1),
+    MaCode        NVARCHAR(30)   NOT NULL,
+    TenCa         NVARCHAR(100)  NOT NULL,
+    GioBatDau     TIME(0)        NOT NULL,
+    GioKetThuc    TIME(0)        NOT NULL,
+    DangHoatDong  BIT            NOT NULL
+                    CONSTRAINT DF_DanhMuc_CaLam_DangHoatDong DEFAULT (1),
+    CONSTRAINT PK_DanhMuc_CaLam PRIMARY KEY (MaCaLam),
+    CONSTRAINT UQ_DanhMuc_CaLam_MaCode UNIQUE (MaCode),
+    CONSTRAINT CK_DanhMuc_CaLam_GioKhacNhau CHECK (GioBatDau <> GioKetThuc)
+);
+GO
+
+CREATE TABLE dbo.LichPhanCa
+(
+    MaLich       INT            NOT NULL IDENTITY(1,1),
+    MaCaLam      INT            NOT NULL,
+    MaNhanVien   INT            NOT NULL,
+    MaChiNhanh   INT            NOT NULL,
+    NgayLam      DATE           NOT NULL,
+    TrangThai    NVARCHAR(20)   NOT NULL
+                    CONSTRAINT DF_LichPhanCa_TrangThai DEFAULT (N'DaXep'),
+    GhiChu       NVARCHAR(255)  NULL,
+    CONSTRAINT PK_LichPhanCa PRIMARY KEY (MaLich),
+    CONSTRAINT UQ_LichPhanCa_NhanVien_Ca_Ngay
+        UNIQUE (MaNhanVien, MaCaLam, NgayLam),
+    CONSTRAINT FK_LichPhanCa_CaLam
+        FOREIGN KEY (MaCaLam) REFERENCES dbo.DanhMuc_CaLam (MaCaLam),
+    CONSTRAINT FK_LichPhanCa_NhanVien
+        FOREIGN KEY (MaNhanVien) REFERENCES dbo.NhanVien (MaNhanVien),
+    CONSTRAINT FK_LichPhanCa_ChiNhanh
+        FOREIGN KEY (MaChiNhanh) REFERENCES dbo.ChiNhanh (MaChiNhanh),
+    CONSTRAINT CK_LichPhanCa_TrangThai
+        CHECK (TrangThai IN (N'DaXep', N'HoanThanh', N'Huy'))
 );
 GO
 
@@ -548,11 +595,15 @@ CREATE TABLE dbo.Phieu_NhapHang
     DaThanhToan       DECIMAL(18,2)   NOT NULL CONSTRAINT DF_PN_DaTT DEFAULT (0),
     TrangThai         NVARCHAR(20)    NOT NULL CONSTRAINT DF_PN_TT DEFAULT (N'ChoNhap'),
     TrangThaiCongNo   NVARCHAR(20)    NOT NULL CONSTRAINT DF_PN_No DEFAULT (N'ChuaTT'),
+    NguoiLap          INT             NULL,
+    GhiChu            NVARCHAR(255)   NULL,
     CONSTRAINT PK_Phieu_NhapHang PRIMARY KEY (MaPhieuNhap),
     CONSTRAINT FK_PN_ChiNhanh
         FOREIGN KEY (MaChiNhanh) REFERENCES dbo.ChiNhanh (MaChiNhanh),
     CONSTRAINT FK_PN_NCC
-        FOREIGN KEY (MaNCC) REFERENCES dbo.NhaCungCap (MaNCC)
+        FOREIGN KEY (MaNCC) REFERENCES dbo.NhaCungCap (MaNCC),
+    CONSTRAINT FK_PN_NguoiLap
+        FOREIGN KEY (NguoiLap) REFERENCES dbo.NhanVien (MaNhanVien)
 );
 GO
 
@@ -583,6 +634,7 @@ CREATE TABLE dbo.Phieu_DieuChuyen
     TrangThai   NVARCHAR(20)   NOT NULL CONSTRAINT DF_DC_TT DEFAULT (N'ChoGui'),
     NguoiGui    INT            NULL,
     NguoiNhan   INT            NULL,
+    GhiChu      NVARCHAR(255)  NULL,
     CONSTRAINT PK_Phieu_DieuChuyen PRIMARY KEY (MaPhieu),
     CONSTRAINT FK_DC_KhoGui
         FOREIGN KEY (MaKhoGui) REFERENCES dbo.ChiNhanh (MaChiNhanh),
@@ -720,6 +772,38 @@ CREATE INDEX IX_GiaoDichDiem_KH ON dbo.GiaoDich_TichDiem (MaKhachHang);
 CREATE INDEX IX_ThietBi_ChiNhanh ON dbo.ThietBi (MaChiNhanh, LoaiThietBi);
 CREATE INDEX IX_ComboChiTiet_SanPham ON dbo.Combo_ChiTiet (MaSanPham);
 CREATE INDEX IX_KhuyenMai_Ngay ON dbo.KhuyenMai (NgayBatDau, NgayKetThuc);
+CREATE INDEX IX_LichPhanCa_MaCaLam ON dbo.LichPhanCa (MaCaLam);
+CREATE INDEX IX_LichPhanCa_MaChiNhanh ON dbo.LichPhanCa (MaChiNhanh);
+CREATE INDEX IX_LichPhanCa_Ngay_ChiNhanh ON dbo.LichPhanCa (NgayLam, MaChiNhanh)
+    INCLUDE (MaNhanVien, MaCaLam, TrangThai);
+CREATE INDEX IX_Phieu_NhapHang_NguoiLap ON dbo.Phieu_NhapHang (NguoiLap);
+GO
+
+/*------------------------------------------------------------------------------
+  QUY ĐỊNH BÁN HÀNG — một dòng, khóa cố định = 1
+  (cùng nội dung migration ThemCauHinhBanHang)
+------------------------------------------------------------------------------*/
+
+CREATE TABLE dbo.CauHinh_BanHang
+(
+    MaCauHinh            INT            NOT NULL,
+    TienTichMotDiem      DECIMAL(18,2)  NOT NULL,
+    TienMotDiemDoi       DECIMAL(18,2)  NOT NULL,
+    PhiShipNoiBoMacDinh  DECIMAL(18,2)  NOT NULL,
+    CONSTRAINT PK_CauHinhBanHang PRIMARY KEY (MaCauHinh),
+    CONSTRAINT CK_CauHinhBanHang_MotDong CHECK (MaCauHinh = 1),
+    CONSTRAINT CK_CauHinhBanHang_TienTich CHECK (TienTichMotDiem > 0),
+    CONSTRAINT CK_CauHinhBanHang_TienDoi CHECK (TienMotDiemDoi > 0),
+    CONSTRAINT CK_CauHinhBanHang_PhiShip CHECK (PhiShipNoiBoMacDinh >= 0)
+);
+GO
+
+INSERT INTO dbo.CauHinh_BanHang (MaCauHinh, TienTichMotDiem, TienMotDiemDoi, PhiShipNoiBoMacDinh)
+VALUES (1, 10000, 1000, 15000);
+GO
+
+-- LocalDB/Express mặc định AUTO_CLOSE: đóng database khi hết kết nối, lần mở sau phải nạp lại từ đĩa.
+ALTER DATABASE QuanLyBanhMi SET AUTO_CLOSE OFF;
 GO
 
 PRINT N'Đã tạo CSDL QuanLyBanhMi: bảng + PK + FK + UNIQUE + CHECK.';

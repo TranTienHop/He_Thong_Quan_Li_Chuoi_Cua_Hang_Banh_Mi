@@ -1,6 +1,9 @@
 using System;
-using System.Data;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Services;
 
 namespace QuanLyCuaHangBanhMi.Forms
@@ -12,14 +15,23 @@ namespace QuanLyCuaHangBanhMi.Forms
         public EmployeeShiftScheduleControl()
         {
             InitializeComponent();
-            cboBranch.SelectedIndexChanged += (_, _) =>
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvSchedule);
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvSchedule,
+                "Chưa có lịch phân ca trong khoảng ngày này. Chọn nhân viên, ca và ngày làm rồi bấm \"Phân ca\".");
+            dgvSchedule.CellFormatting += (_, e) =>
+            {
+                if (e.RowIndex < 0 || dgvSchedule.Columns[e.ColumnIndex].Name != nameof(LichPhanCaDong.TrangThai) || e.Value is not string ma) return;
+                e.Value = ma switch { "DaXep" => "Đã xếp", "Huy" => "Đã hủy", _ => ma };
+                e.FormattingApplied = true;
+            };
+            cboBranch.SelectedIndexChanged += async (_, _) =>
             {
                 if (_loading) return;
-                LoadEmployees();
-                LoadSchedule();
+                await LoadEmployeesAsync();
+                await LoadScheduleAsync();
             };
-            dtpFrom.ValueChanged += (_, _) => LoadSchedule();
-            dtpTo.ValueChanged += (_, _) => LoadSchedule();
+            dtpFrom.ValueChanged += async (_, _) => await LoadScheduleAsync();
+            dtpTo.ValueChanged += async (_, _) => await LoadScheduleAsync();
             btnReload.Click += (_, _) => LoadData();
             btnAssign.Click += (_, _) => AssignShift();
             btnAddShift.Click += (_, _) => CreateShiftType();
@@ -28,88 +40,89 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnCancel.Click += (_, _) => CancelSelectedAssignment();
         }
 
-        public void LoadData()
+        public async void LoadData()
         {
             if (DesignMode) return;
 
             try
             {
+                List<LuaChon> branches = await LichPhanCaService.ChiNhanhAsync();
                 _loading = true;
-                cboBranch.DataSource = ShiftScheduleService.GetBranches();
-                cboBranch.DisplayMember = "HienThi";
-                cboBranch.ValueMember = "MaChiNhanh";
+                cboBranch.DisplayMember = nameof(LuaChon.TenHienThi);
+                cboBranch.ValueMember = nameof(LuaChon.Ma);
+                cboBranch.DataSource = branches;
                 _loading = false;
 
                 if (cboBranch.Items.Count == 0)
                     throw new InvalidOperationException("Không có chi nhánh hoạt động để xếp lịch.");
 
-                LoadShiftTypes();
-                LoadEmployees();
-                LoadSchedule();
+                await LoadShiftTypesAsync();
+                await LoadEmployeesAsync();
+                await LoadScheduleAsync();
             }
             catch (Exception ex)
             {
                 _loading = false;
-                MessageBox.Show(ex.Message, "Không thể tải lịch phân ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tải lịch phân ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadShiftTypes()
+        private async Task LoadShiftTypesAsync()
         {
-            DataTable shiftTypes = ShiftScheduleService.GetShiftTypes();
+            List<DanhMucCaDong> shiftTypes = await LichPhanCaService.DanhMucCaAsync();
+            cboShift.DisplayMember = nameof(DanhMucCaDong.HienThi);
+            cboShift.ValueMember = nameof(DanhMucCaDong.MaCaLam);
             cboShift.DataSource = shiftTypes;
-            cboShift.DisplayMember = "HienThi";
-            cboShift.ValueMember = "MaCaLam";
-            bool hasShiftTypes = shiftTypes.Rows.Count > 0;
+            bool hasShiftTypes = shiftTypes.Count > 0;
             btnAssign.Enabled = hasShiftTypes;
             btnEditShift.Enabled = hasShiftTypes;
             btnToggleShift.Enabled = hasShiftTypes;
         }
 
-        private void LoadEmployees()
+        private async Task LoadEmployeesAsync()
         {
-            if (cboBranch.SelectedValue is null || cboBranch.SelectedValue is DataRowView)
+            if (cboBranch.SelectedValue is not int branchId)
                 return;
 
             try
             {
-                int branchId = Convert.ToInt32(cboBranch.SelectedValue);
-                cboEmployee.DataSource = ShiftScheduleService.GetEmployees(branchId);
-                cboEmployee.DisplayMember = "HienThi";
-                cboEmployee.ValueMember = "MaNhanVien";
+                List<LuaChon> employees = await LichPhanCaService.NhanVienAsync(branchId);
+                cboEmployee.DisplayMember = nameof(LuaChon.TenHienThi);
+                cboEmployee.ValueMember = nameof(LuaChon.Ma);
+                cboEmployee.DataSource = employees;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể tải nhân viên",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tải nhân viên",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadSchedule()
+        private async Task LoadScheduleAsync()
         {
-            if (_loading || cboBranch.SelectedValue is null || cboBranch.SelectedValue is DataRowView)
+            if (_loading || cboBranch.SelectedValue is not int branchId)
                 return;
 
             try
             {
-                int branchId = Convert.ToInt32(cboBranch.SelectedValue);
-                DataTable schedule = ShiftScheduleService.GetSchedule(
+                List<LichPhanCaDong> schedule = await LichPhanCaService.LichAsync(
                     dtpFrom.Value.Date, dtpTo.Value.Date, branchId);
                 dgvSchedule.DataSource = schedule;
                 HideColumn("MaLich");
+                DatTieuDeCot();
                 lblCount.Text = cboShift.Items.Count == 0
                     ? "Chưa có danh mục ca làm; hãy tạo ca trước khi phân công."
-                    : $"{schedule.Rows.Count:N0} lịch phân ca";
+                    : $"{schedule.Count:N0} lịch phân ca";
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể tải lịch phân ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tải lịch phân ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void AssignShift()
+        private async void AssignShift()
         {
             if (cboBranch.SelectedValue is null || cboEmployee.SelectedValue is null ||
                 cboShift.SelectedValue is null)
@@ -121,11 +134,10 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                if (cboShift.SelectedItem is not DataRowView shift ||
-                    !Convert.ToBoolean(shift["DangHoatDong"]))
+                if (cboShift.SelectedItem is not DanhMucCaDong shift || !shift.DangHoatDong)
                     throw new InvalidOperationException("Chỉ có thể phân công ca đang hoạt động.");
 
-                ShiftScheduleService.Assign(
+                await LichPhanCaService.XepCaAsync(
                     Convert.ToInt32(cboEmployee.SelectedValue),
                     Convert.ToInt32(cboShift.SelectedValue),
                     Convert.ToInt32(cboBranch.SelectedValue),
@@ -140,39 +152,40 @@ namespace QuanLyCuaHangBanhMi.Forms
                     dtpTo.Value = dtpWorkDate.Value.Date;
                     _loading = false;
                 }
-                LoadSchedule();
+                await LoadScheduleAsync();
                 MessageBox.Show("Đã phân công ca làm.", "Thành công",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể phân công ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể phân công ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void CreateShiftType()
+        private async void CreateShiftType()
         {
             using Form dialog = CreateShiftTypeDialog(null, out TextBox code, out TextBox name,
                 out DateTimePicker start, out DateTimePicker end);
+            KiemTraCaLam(dialog, code, name, start, end);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                ShiftScheduleService.CreateShiftType(code.Text, name.Text,
+                await LichPhanCaService.ThemCaAsync(code.Text, name.Text,
                     start.Value.TimeOfDay, end.Value.TimeOfDay);
-                LoadShiftTypes();
+                await LoadShiftTypesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể tạo ca làm",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tạo ca làm",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void EditShiftType()
+        private async void EditShiftType()
         {
-            if (cboShift.SelectedItem is not DataRowView selected)
+            if (cboShift.SelectedItem is not DanhMucCaDong selected)
             {
                 MessageBox.Show("Vui lòng chọn ca làm cần sửa.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -181,49 +194,50 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             using Form dialog = CreateShiftTypeDialog(selected, out TextBox code, out TextBox name,
                 out DateTimePicker start, out DateTimePicker end);
+            KiemTraCaLam(dialog, code, name, start, end);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
             try
             {
-                ShiftScheduleService.UpdateShiftType(Convert.ToInt32(selected["MaCaLam"]),
+                await LichPhanCaService.SuaCaAsync(selected.MaCaLam,
                     code.Text, name.Text, start.Value.TimeOfDay, end.Value.TimeOfDay);
-                LoadShiftTypes();
+                await LoadShiftTypesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể cập nhật ca làm",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể cập nhật ca làm",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void ToggleShiftType()
+        private async void ToggleShiftType()
         {
-            if (cboShift.SelectedItem is not DataRowView selected)
+            if (cboShift.SelectedItem is not DanhMucCaDong selected)
             {
                 MessageBox.Show("Vui lòng chọn ca làm cần đổi trạng thái.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            bool active = Convert.ToBoolean(selected["DangHoatDong"]);
+            bool active = selected.DangHoatDong;
             string action = active ? "ngừng sử dụng" : "kích hoạt";
-            if (MessageBox.Show($"Bạn có chắc muốn {action} ca '{selected["TenCa"]}'?",
-                    "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), $"{char.ToUpper(action[0]) + action[1..]} ca '{selected.TenCa}'?",
+                    char.ToUpper(action[0]) + action[1..], destructive: active))
                 return;
 
             try
             {
-                ShiftScheduleService.ToggleShiftType(Convert.ToInt32(selected["MaCaLam"]));
-                LoadShiftTypes();
+                await LichPhanCaService.DoiTrangThaiCaAsync(selected.MaCaLam);
+                await LoadShiftTypesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể đổi trạng thái ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể đổi trạng thái ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private static Form CreateShiftTypeDialog(DataRowView? selected, out TextBox code,
+        private static Form CreateShiftTypeDialog(DanhMucCaDong? selected, out TextBox code,
             out TextBox name, out DateTimePicker start, out DateTimePicker end)
         {
             var dialog = new Form
@@ -254,10 +268,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             end = CreateTimePicker();
             if (selected is not null)
             {
-                code.Text = Convert.ToString(selected["MaCode"]);
-                name.Text = Convert.ToString(selected["TenCa"]);
-                start.Value = DateTime.Today.Add((TimeSpan)selected["GioBatDau"]);
-                end.Value = DateTime.Today.Add((TimeSpan)selected["GioKetThuc"]);
+                code.Text = selected.MaCode;
+                name.Text = selected.TenCa;
+                start.Value = DateTime.Today.Add(selected.GioBatDau);
+                end.Value = DateTime.Today.Add(selected.GioKetThuc);
             }
 
             AddRow(layout, 0, "Mã ca *", code);
@@ -281,6 +295,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             return dialog;
         }
 
+        private static void KiemTraCaLam(Form dialog, TextBox code, TextBox name, DateTimePicker start, DateTimePicker end)
+        {
+            new UI.BoKiemTraNhap()
+                .Them(code, () => KiemTraDuLieu.Ma(code.Text, "mã ca", 1, 30))
+                .Them(name, () => KiemTraDuLieu.BatBuoc(name.Text, "tên ca", 100))
+                .Them(end, () => end.Value.TimeOfDay == start.Value.TimeOfDay ? "Giờ kết thúc không được trùng giờ bắt đầu." : null)
+                .ChanDongKhiSai(dialog);
+        }
+
         private static DateTimePicker CreateTimePicker() => new()
         {
             Dock = DockStyle.Left,
@@ -301,36 +324,62 @@ namespace QuanLyCuaHangBanhMi.Forms
             layout.Controls.Add(control, 1, row);
         }
 
-        private void CancelSelectedAssignment()
+        private async void CancelSelectedAssignment()
         {
-            if (dgvSchedule.CurrentRow?.DataBoundItem is not DataRowView row)
+            if (dgvSchedule.CurrentRow?.DataBoundItem is not LichPhanCaDong row)
             {
                 MessageBox.Show("Vui lòng chọn lịch cần hủy.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            if (!string.Equals(Convert.ToString(row["TrangThai"]), "DaXep", StringComparison.Ordinal))
+            if (!string.Equals(row.TrangThai, "DaXep", StringComparison.Ordinal))
             {
                 MessageBox.Show("Chỉ lịch đang ở trạng thái Đã xếp mới được hủy.",
                     "Không thể hủy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (MessageBox.Show("Bạn có chắc muốn hủy lịch phân ca đã chọn?", "Xác nhận",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Hủy lịch phân ca đã chọn?", "Hủy lịch",
+                    destructive: true, cancelText: "Giữ lại"))
                 return;
 
             try
             {
-                ShiftScheduleService.Cancel(Convert.ToInt32(row["MaLich"]));
-                LoadSchedule();
+                await LichPhanCaService.HuyLichAsync(row.MaLich);
+                await LoadScheduleAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể hủy lịch",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể hủy lịch",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        /// <summary>Tiêu đề cột theo ngôn ngữ người dùng (không để lộ tên thuộc tính như NgayLam, MaNhanVien).</summary>
+        private void DatTieuDeCot()
+        {
+            (string Cot, string TieuDe, string? DinhDang)[] cot =
+            {
+                (nameof(LichPhanCaDong.NgayLam), "Ngày làm", "ddd dd/MM/yyyy"),
+                (nameof(LichPhanCaDong.TenChiNhanh), "Chi nhánh", null),
+                (nameof(LichPhanCaDong.MaNhanVien), "Mã NV", null),
+                (nameof(LichPhanCaDong.HoTen), "Nhân viên", null),
+                (nameof(LichPhanCaDong.MaCa), "Mã ca", null),
+                (nameof(LichPhanCaDong.TenCa), "Ca", null),
+                (nameof(LichPhanCaDong.GioBatDau), "Bắt đầu", @"hh\:mm"),
+                (nameof(LichPhanCaDong.GioKetThuc), "Kết thúc", @"hh\:mm"),
+                (nameof(LichPhanCaDong.TrangThai), "Trạng thái", null),
+                (nameof(LichPhanCaDong.GhiChu), "Ghi chú", null),
+            };
+            foreach (var (ten, tieuDe, dinhDang) in cot)
+            {
+                if (dgvSchedule.Columns[ten] is not DataGridViewColumn c) continue;
+                c.HeaderText = tieuDe;
+                if (dinhDang != null) c.DefaultCellStyle.Format = dinhDang;
+            }
+            if (dgvSchedule.Columns[nameof(LichPhanCaDong.NgayLam)] is DataGridViewColumn ngay)
+                ngay.DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("vi-VN");
         }
 
         private void HideColumn(string name)

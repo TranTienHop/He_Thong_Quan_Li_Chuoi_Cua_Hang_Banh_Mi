@@ -86,9 +86,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.txtSearch.Margin = new System.Windows.Forms.Padding(0, 3, 14, 3);
             this.txtSearch.PlaceholderText = "Mã hoặc tên vai trò...";
             this.txtSearch.Size = new System.Drawing.Size(300, 30);
-            ConfigureButton(this.btnAdd, "Thêm vai trò", System.Drawing.Color.FromArgb(39, 174, 96), 125);
-            ConfigureButton(this.btnEdit, "Sửa thông tin", System.Drawing.Color.FromArgb(52, 152, 219), 125);
-            ConfigureButton(this.btnReload, "Tải lại", System.Drawing.Color.FromArgb(108, 117, 125), 90);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnAdd, "Thêm vai trò", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary, 125);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnEdit, "Sửa thông tin", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary, 125);
+            QuanLyCuaHangBanhMi.UI.AppTheme.ToolbarButton(this.btnReload, "Tải lại", QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Tertiary, 90);
 
             this.splitMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitMain.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
@@ -134,7 +134,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.clbPermissions.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.clbPermissions.IntegralHeight = false;
 
-            this.btnSavePermissions.BackColor = System.Drawing.Color.FromArgb(230, 126, 34);
+            this.btnSavePermissions.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             this.btnSavePermissions.Dock = System.Windows.Forms.DockStyle.Right;
             this.btnSavePermissions.FlatAppearance.BorderSize = 0;
             this.btnSavePermissions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -168,18 +168,5 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.ResumeLayout(false);
         }
 
-        private static void ConfigureButton(System.Windows.Forms.Button button, string text, System.Drawing.Color color, int width)
-        {
-            button.BackColor = color;
-            button.Cursor = System.Windows.Forms.Cursors.Hand;
-            button.FlatAppearance.BorderSize = 0;
-            button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            button.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            button.ForeColor = System.Drawing.Color.White;
-            button.Margin = new System.Windows.Forms.Padding(0, 2, 8, 2);
-            button.Size = new System.Drawing.Size(width, 34);
-            button.Text = text;
-            button.UseVisualStyleBackColor = false;
-        }
     }
 }

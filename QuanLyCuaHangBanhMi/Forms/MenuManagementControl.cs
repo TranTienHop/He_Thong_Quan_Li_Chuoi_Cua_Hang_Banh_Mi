@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using QuanLyCuaHangBanhMi.Services;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 using QuanLyCuaHangBanhMi.Data;
 using QuanLyCuaHangBanhMi.Models;
-using Microsoft.Data.SqlClient;
 
 namespace QuanLyCuaHangBanhMi.Forms
 {
@@ -13,7 +16,7 @@ namespace QuanLyCuaHangBanhMi.Forms
     {
         private readonly CultureInfo _vnCulture = new CultureInfo("vi-VN");
         private readonly Color _menuMuted = Color.FromArgb(105, 119, 132);
-        private readonly Color _menuOrange = Color.FromArgb(226, 112, 45);
+        private readonly Color _menuOrange = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
         private static readonly Font _menuStatusFont = new("Segoe UI", 9F, FontStyle.Bold);
         private readonly System.Windows.Forms.Timer _menuSearchTimer = new() { Interval = 280 };
         private Action? _pendingMenuSearch;
@@ -62,6 +65,31 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureResponsiveSplit(splitMenuUnits);
             ConfigureResponsiveSplit(splitMenuPrices);
             UpdateMenuNavigationStyle();
+            KhoiTaoKiemTraNhap();
+        }
+
+        // ---------- Kiểm tra ô nhập bằng ErrorProvider (lỗi hiện cạnh ô, service vẫn kiểm tra lại) ----------
+        private QuanLyCuaHangBanhMi.UI.BoKiemTraNhap _ktDanhMuc = null!, _ktSanPham = null!, _ktDonVi = null!, _ktGia = null!;
+
+        private void KhoiTaoKiemTraNhap()
+        {
+            _ktDanhMuc = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
+                .Them(txtMenuCategoryName, () => KiemTraDuLieu.BatBuoc(txtMenuCategoryName.Text, "tên danh mục", 100));
+            _ktSanPham = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
+                .Them(txtMenuProductName, () => KiemTraDuLieu.BatBuoc(txtMenuProductName.Text, "tên sản phẩm", 200))
+                .Them(txtMenuProductSku, () => string.IsNullOrWhiteSpace(txtMenuProductSku.Text)
+                    ? null : KiemTraDuLieu.Ma(txtMenuProductSku.Text, "mã SKU", 2, 50))
+                .Them(cboMenuProductCategory, () => ReadBoundComboInteger(cboMenuProductCategory, "Ma", 0) > 0 ? null : "Chọn danh mục.")
+                .Them(cboMenuProductUnit, () => ReadBoundComboInteger(cboMenuProductUnit, "Ma", 0) > 0 ? null : "Chọn đơn vị bán.")
+                .Them(cboMenuProductType, () => string.IsNullOrEmpty(ReadBoundComboText(cboMenuProductType, "Ma")) ? "Chọn loại sản phẩm." : null);
+            _ktDonVi = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
+                .Them(txtMenuUnitName, () => KiemTraDuLieu.BatBuoc(txtMenuUnitName.Text, "tên đơn vị", 50))
+                .Them(cboMenuUnitType, () => cboMenuUnitType.SelectedItem == null ? "Chọn loại đơn vị: khối lượng, thể tích hoặc đếm." : null);
+            _ktGia = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
+                .Them(cboMenuPriceProduct, () => ReadBoundComboInteger(cboMenuPriceProduct, "Ma", 0) > 0 ? null : "Chọn sản phẩm cần thiết lập giá.")
+                .Them(cboMenuPriceBranch, () => !UserSession.IsAdmin || ReadBoundComboInteger(cboMenuPriceBranch, "Ma", -1) > 0
+                    ? null : "Chọn một chi nhánh cụ thể để thêm giá.");
+            Disposed += (_, _) => { _ktDanhMuc.Dispose(); _ktSanPham.Dispose(); _ktDonVi.Dispose(); _ktGia.Dispose(); };
         }
 
         private static void ConfigureResponsiveSplit(SplitContainer split)
@@ -74,6 +102,16 @@ namespace QuanLyCuaHangBanhMi.Forms
                 if (split.SplitterDistance != target)
                     split.SplitterDistance = target;
             };
+        }
+
+        /// <summary>Mở mục Danh mục / Sản phẩm / Đơn vị tính / Giá theo chi nhánh (0…3) từ sidebar con.</summary>
+        public void ShowSection(int index) => SelectMenuSection(index);
+
+        /// <summary>Ẩn hàng nút 01–04 khi sidebar con đã đảm nhận việc chọn mục.</summary>
+        public void HideSectionButtons()
+        {
+            tlpMenuNavigation.Visible = false;
+            tlpMenuRoot.RowStyles[1].Height = 0; // không chừa khoảng trống ở chỗ hàng nút cũ
         }
 
         private void SelectMenuSection(int index)
@@ -189,7 +227,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
         }
 
-        private static void SetMenuGridDataSource(DataGridView grid, DataTable data)
+        private static void SetMenuGridDataSource(DataGridView grid, object data)
         {
             grid.DataSource = data;
             grid.ClearSelection();
@@ -279,7 +317,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             AddMenuTextColumn(dgvMenuPrices, "GiaBan", "Giá bán", 42);
             dgvMenuPrices.Columns["GiaBan"]!.DefaultCellStyle = new DataGridViewCellStyle
             {
-                Format = "N0 'đ'",
+                Format = "#,##0 'đ'",
                 FormatProvider = _vnCulture,
                 Alignment = DataGridViewContentAlignment.MiddleRight,
                 Padding = new Padding(4, 0, 8, 0)
@@ -325,50 +363,29 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
         }
 
-        private void LoadMenuBranchOptions()
+        // ======================== DỮ LIỆU: GỌI MenuService (EF Core, bất đồng bộ) ========================
+        // Giao diện không còn viết SQL: mọi truy vấn / lưu đi qua MenuService → IMenuRepository → EF Core.
+
+        private readonly MenuService _menu = MenuService.TaoMacDinh();
+
+        private async void LoadMenuBranchOptions()
         {
             try
             {
-                if (!UserSession.IsAdmin && UserSession.MaChiNhanh <= 0)
-                {
-                    MessageBox.Show("Không xác định được chi nhánh của tài khoản. Vui lòng đăng nhập lại hoặc liên hệ quản trị viên.", "Thiếu thông tin chi nhánh", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string query = @"
-                    SELECT MaChiNhanh, MaCode, TenChiNhanh
-                    FROM dbo.ChiNhanh
-                    WHERE DangHoatDong = 1 AND (@IsAdmin = 1 OR MaChiNhanh = @MaChiNhanh)
-                    ORDER BY MaCode";
-                var parameters = new[]
-                {
-                    new SqlParameter("@IsAdmin", SqlDbType.Bit) { Value = UserSession.IsAdmin },
-                    new SqlParameter("@MaChiNhanh", SqlDbType.Int) { Value = UserSession.MaChiNhanh }
-                };
-                DataTable branches = DatabaseHelper.ExecuteQuery(query, parameters);
-                var options = new DataTable();
-                options.Columns.Add("MaChiNhanh", typeof(int));
-                options.Columns.Add("TenHienThi", typeof(string));
-                if (UserSession.IsAdmin)
-                    options.Rows.Add(-1, "Tất cả chi nhánh — chỉ xem");
-                foreach (DataRow row in branches.Rows)
-                    options.Rows.Add(Convert.ToInt32(row["MaChiNhanh"]), $"{row["MaCode"]} · {row["TenChiNhanh"]}");
-
+                List<LuaChon> options = await _menu.ChiNhanhLuaChonAsync();
                 _loadingMenuBranchOptions = true;
+                cboMenuPriceBranch.DisplayMember = nameof(LuaChon.TenHienThi);
+                cboMenuPriceBranch.ValueMember = nameof(LuaChon.Ma);
                 cboMenuPriceBranch.DataSource = options;
-                cboMenuPriceBranch.DisplayMember = "TenHienThi";
-                cboMenuPriceBranch.ValueMember = "MaChiNhanh";
-                if (UserSession.IsAdmin)
-                    cboMenuPriceBranch.SelectedValue = -1;
-                else
-                    cboMenuPriceBranch.SelectedValue = UserSession.MaChiNhanh;
+                cboMenuPriceBranch.SelectedValue = UserSession.IsAdmin ? -1 : UserSession.MaChiNhanh;
                 cboMenuPriceBranch.Enabled = UserSession.IsAdmin;
                 _loadingMenuBranchOptions = false;
+                LoadMenuPricePage();
             }
             catch (Exception ex)
             {
                 _loadingMenuBranchOptions = false;
-                MessageBox.Show("Lỗi tải danh sách chi nhánh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải danh sách chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -377,197 +394,115 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (lblMenuBranchBadge == null) return;
             if (UserSession.IsAdmin)
                 lblMenuBranchBadge.Text = "QUẢN TRỊ TOÀN HỆ THỐNG";
-            else if (cboMenuPriceBranch.SelectedItem is DataRowView branch)
-                lblMenuBranchBadge.Text = $"CHI NHÁNH {branch["TenHienThi"]}";
+            else if (cboMenuPriceBranch.SelectedItem is LuaChon branch)
+                lblMenuBranchBadge.Text = $"CHI NHÁNH {branch.TenHienThi}";
             else
                 lblMenuBranchBadge.Text = "CHI NHÁNH CỦA TÀI KHOẢN";
         }
 
-        private void LoadMenuCategoryPage()
+        private async void LoadMenuCategoryPage()
         {
             try
             {
-                const string query = @"
-                    SELECT MaDanhMuc, TenDanhMuc, DangHoatDong,
-                           CASE WHEN DangHoatDong = 1 THEN N'Đang dùng' ELSE N'Ngừng dùng' END AS TrangThai
-                    FROM dbo.DanhMuc
-                    WHERE @TuKhoa = N'' OR TenDanhMuc LIKE N'%' + @TuKhoa + N'%'
-                    ORDER BY DangHoatDong DESC, TenDanhMuc";
-                DataTable table = DatabaseHelper.ExecuteQuery(query, new[]
-                {
-                    new SqlParameter("@TuKhoa", SqlDbType.NVarChar, 100) { Value = txtMenuCategorySearch.Text.Trim() }
-                });
-                SetMenuGridDataSource(dgvMenuCategories, table);
+                SetMenuGridDataSource(dgvMenuCategories, await _menu.DanhMucAsync(txtMenuCategorySearch.Text));
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh mục món: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải danh mục món: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadMenuUnitPage()
+        private async void LoadMenuUnitPage()
         {
             try
             {
-                const string query = @"
-                    SELECT dv.MaDonVi, dv.TenDonVi, dv.LoaiDonVi,
-                           CASE dv.LoaiDonVi
-                               WHEN N'KhoiLuong' THEN N'Khối lượng'
-                               WHEN N'TheTich' THEN N'Thể tích'
-                               WHEN N'Dem' THEN N'Đếm'
-                               ELSE dv.LoaiDonVi END AS LoaiDonViHienThi,
-                           (SELECT COUNT(*) FROM dbo.SanPham sp WHERE sp.MaDonViBan = dv.MaDonVi) AS SoSanPham,
-                           (SELECT COUNT(*) FROM dbo.NguyenLieu nl WHERE nl.MaDonViGoc = dv.MaDonVi) AS SoNguyenLieu
-                    FROM dbo.DonVi dv
-                    WHERE @TuKhoa = N'' OR dv.TenDonVi LIKE N'%' + @TuKhoa + N'%'
-                    ORDER BY dv.LoaiDonVi, dv.TenDonVi";
-                DataTable table = DatabaseHelper.ExecuteQuery(query, new[]
-                {
-                    new SqlParameter("@TuKhoa", SqlDbType.NVarChar, 50) { Value = txtMenuUnitSearch.Text.Trim() }
-                });
-                SetMenuGridDataSource(dgvMenuUnits, table);
+                SetMenuGridDataSource(dgvMenuUnits, await _menu.DonViAsync(txtMenuUnitSearch.Text));
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải đơn vị tính: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải đơn vị tính: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadMenuProductLookups()
+        private static readonly (string Ma, string Ten)[] LoaiSanPham =
+        {
+            ("ThanhPham", "Thành phẩm"), ("KhongTruKho", "Không trừ kho"), ("Combo", "Combo")
+        };
+
+        private async void LoadMenuProductLookups()
         {
             try
             {
-                DataTable categories = DatabaseHelper.ExecuteQuery("SELECT MaDanhMuc, TenDanhMuc FROM dbo.DanhMuc ORDER BY TenDanhMuc");
-                cboMenuProductCategory.DataSource = categories;
-                cboMenuProductCategory.DisplayMember = "TenDanhMuc";
-                cboMenuProductCategory.ValueMember = "MaDanhMuc";
+                cboMenuProductCategory.DisplayMember = nameof(LuaChon.TenHienThi);
+                cboMenuProductCategory.ValueMember = nameof(LuaChon.Ma);
+                cboMenuProductCategory.DataSource = await _menu.DanhMucLuaChonAsync();
 
-                DataTable units = DatabaseHelper.ExecuteQuery("SELECT MaDonVi, TenDonVi FROM dbo.DonVi ORDER BY TenDonVi");
-                cboMenuProductUnit.DataSource = units;
-                cboMenuProductUnit.DisplayMember = "TenDonVi";
-                cboMenuProductUnit.ValueMember = "MaDonVi";
+                cboMenuProductUnit.DisplayMember = nameof(LuaChon.TenHienThi);
+                cboMenuProductUnit.ValueMember = nameof(LuaChon.Ma);
+                cboMenuProductUnit.DataSource = await _menu.DonViLuaChonAsync();
 
-                var productTypes = new DataTable();
-                productTypes.Columns.Add("LoaiSanPham", typeof(string));
-                productTypes.Columns.Add("TenHienThi", typeof(string));
-                productTypes.Rows.Add("ThanhPham", "Thành phẩm");
-                productTypes.Rows.Add("KhongTruKho", "Không trừ kho");
-                productTypes.Rows.Add("Combo", "Combo");
-                cboMenuProductType.DataSource = productTypes;
-                cboMenuProductType.DisplayMember = "TenHienThi";
-                cboMenuProductType.ValueMember = "LoaiSanPham";
+                if (cboMenuProductType.DataSource == null)
+                {
+                    cboMenuProductType.DisplayMember = "Ten";
+                    cboMenuProductType.ValueMember = "Ma";
+                    cboMenuProductType.DataSource = LoaiSanPham.Select(l => new { l.Ma, l.Ten }).ToList();
+                }
                 UpdateMenuRecipeControl();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh mục hoặc đơn vị cho sản phẩm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải danh mục hoặc đơn vị cho sản phẩm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadMenuProductPage()
+        private async void LoadMenuProductPage()
         {
             try
             {
-                string query = @"
-                    SELECT sp.MaSanPham, sp.MaDanhMuc, sp.MaDonViBan, sp.TenSanPham,
-                           COALESCE(sp.MaSKU, N'') AS MaSKU, sp.LoaiSanPham, sp.BatBuocCongThuc,
-                           sp.DangHoatDong, dm.TenDanhMuc, dv.TenDonVi,
-                           CASE sp.LoaiSanPham
-                               WHEN N'ThanhPham' THEN N'Thành phẩm'
-                               WHEN N'KhongTruKho' THEN N'Không trừ kho'
-                               WHEN N'Combo' THEN N'Combo'
-                               ELSE sp.LoaiSanPham END AS LoaiHienThi,
-                           CASE WHEN sp.DangHoatDong = 1 THEN N'Đang kinh doanh' ELSE N'Ngừng kinh doanh' END AS TrangThai
-                    FROM dbo.SanPham sp
-                    JOIN dbo.DanhMuc dm ON dm.MaDanhMuc = sp.MaDanhMuc
-                    JOIN dbo.DonVi dv ON dv.MaDonVi = sp.MaDonViBan
-                    WHERE (@IsAdmin = 1 OR EXISTS (
-                              SELECT 1 FROM dbo.SanPham_ChiNhanh spcn
-                              WHERE spcn.MaSanPham = sp.MaSanPham AND spcn.MaChiNhanh = @MaChiNhanh))
-                      AND (@TuKhoa = N'' OR sp.TenSanPham LIKE N'%' + @TuKhoa + N'%' OR sp.MaSKU LIKE N'%' + @TuKhoa + N'%')
-                    ORDER BY sp.DangHoatDong DESC, dm.TenDanhMuc, sp.TenSanPham";
-                var parameters = new[]
-                {
-                    new SqlParameter("@IsAdmin", SqlDbType.Bit) { Value = UserSession.IsAdmin },
-                    new SqlParameter("@MaChiNhanh", SqlDbType.Int) { Value = UserSession.MaChiNhanh },
-                    new SqlParameter("@TuKhoa", SqlDbType.NVarChar, 200) { Value = txtMenuProductSearch.Text.Trim() }
-                };
-                SetMenuGridDataSource(dgvMenuProducts, DatabaseHelper.ExecuteQuery(query, parameters));
+                SetMenuGridDataSource(dgvMenuProducts, await _menu.SanPhamAsync(txtMenuProductSearch.Text));
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách sản phẩm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải danh sách sản phẩm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadMenuPriceProductLookup()
+        private async void LoadMenuPriceProductLookup()
         {
             try
             {
-                const string query = @"
-                    SELECT sp.MaSanPham,
-                    CASE WHEN sp.MaSKU IS NULL OR sp.MaSKU = N'' THEN sp.TenSanPham
-                                ELSE sp.MaSKU + N' · ' + sp.TenSanPham END
-                           + CASE WHEN sp.DangHoatDong = 0 THEN N' [Ngừng kinh doanh]' ELSE N'' END AS TenHienThi
-                    FROM dbo.SanPham sp
-                    WHERE @IsAdmin = 1 OR EXISTS (
-                        SELECT 1 FROM dbo.SanPham_ChiNhanh spcn
-                        WHERE spcn.MaSanPham = sp.MaSanPham AND spcn.MaChiNhanh = @MaChiNhanh)
-                    ORDER BY sp.TenSanPham";
-                DataTable products = DatabaseHelper.ExecuteQuery(query, new[]
-                {
-                    new SqlParameter("@IsAdmin", SqlDbType.Bit) { Value = UserSession.IsAdmin },
-                    new SqlParameter("@MaChiNhanh", SqlDbType.Int) { Value = UserSession.MaChiNhanh }
-                });
-                cboMenuPriceProduct.DataSource = products;
-                cboMenuPriceProduct.DisplayMember = "TenHienThi";
-                cboMenuPriceProduct.ValueMember = "MaSanPham";
+                cboMenuPriceProduct.DisplayMember = nameof(LuaChon.TenHienThi);
+                cboMenuPriceProduct.ValueMember = nameof(LuaChon.Ma);
+                cboMenuPriceProduct.DataSource = await _menu.SanPhamLuaChonAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải sản phẩm để thiết lập giá: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải sản phẩm để thiết lập giá: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadMenuPricePage()
+        private async void LoadMenuPricePage() => await LoadMenuPricePageAsync();
+
+        private async Task LoadMenuPricePageAsync()
         {
             try
             {
-                int selectedBranchId = ReadBoundComboInteger(cboMenuPriceBranch, "MaChiNhanh", int.MinValue);
+                int selectedBranchId = ReadBoundComboInteger(cboMenuPriceBranch, "Ma", int.MinValue);
                 if (selectedBranchId == int.MinValue) return;
-                int branchId = UserSession.IsAdmin ? selectedBranchId : UserSession.MaChiNhanh;
-                const string query = @"
-                    SELECT spcn.MaChiNhanh, spcn.MaSanPham, cn.MaCode AS MaCodeChiNhanh, cn.TenChiNhanh,
-                           COALESCE(sp.MaSKU, N'') AS MaSKU, sp.TenSanPham, dv.TenDonVi,
-                           spcn.GiaBan, spcn.ConBan,
-                           CASE WHEN spcn.ConBan = 1 THEN N'Đang bán' ELSE N'Ngừng bán' END AS TrangThai
-                    FROM dbo.SanPham_ChiNhanh spcn
-                    JOIN dbo.ChiNhanh cn ON cn.MaChiNhanh = spcn.MaChiNhanh
-                    JOIN dbo.SanPham sp ON sp.MaSanPham = spcn.MaSanPham
-                    JOIN dbo.DonVi dv ON dv.MaDonVi = sp.MaDonViBan
-                    WHERE (@MaChiNhanh = -1 OR spcn.MaChiNhanh = @MaChiNhanh)
-                      AND (@TuKhoa = N'' OR sp.TenSanPham LIKE N'%' + @TuKhoa + N'%'
-                           OR sp.MaSKU LIKE N'%' + @TuKhoa + N'%' OR cn.MaCode LIKE N'%' + @TuKhoa + N'%')
-                    ORDER BY cn.MaCode, spcn.ConBan DESC, sp.TenSanPham";
-                var parameters = new[]
-                {
-                    new SqlParameter("@MaChiNhanh", SqlDbType.Int) { Value = branchId },
-                    new SqlParameter("@TuKhoa", SqlDbType.NVarChar, 200) { Value = txtMenuPriceSearch.Text.Trim() }
-                };
-                SetMenuGridDataSource(dgvMenuPrices, DatabaseHelper.ExecuteQuery(query, parameters));
+                SetMenuGridDataSource(dgvMenuPrices, await _menu.GiaChiNhanhAsync(selectedBranchId, txtMenuPriceSearch.Text));
                 UpdateMenuPriceEditorState();
                 UpdateMenuBranchBadge();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải bảng giá chi nhánh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải bảng giá chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void UpdateMenuPriceEditorState()
         {
             if (numMenuPrice == null || cboMenuPriceBranch == null) return;
-            int branchId = ReadBoundComboInteger(cboMenuPriceBranch, "MaChiNhanh", int.MinValue);
+            int branchId = ReadBoundComboInteger(cboMenuPriceBranch, "Ma", int.MinValue);
             bool branchSelected = branchId != int.MinValue;
             bool canEdit = branchSelected && branchId > 0;
             cboMenuPriceProduct.Enabled = canEdit && _selectedMenuPriceProductId == 0;
@@ -598,14 +533,6 @@ namespace QuanLyCuaHangBanhMi.Forms
                 value = selectedValueRow.Row.Table.Columns.Contains(valueColumn)
                     ? selectedValueRow[valueColumn]
                     : null;
-            else if (value is DataRow dataRow)
-                value = dataRow.Table.Columns.Contains(valueColumn) ? dataRow[valueColumn] : null;
-
-            if ((value == null || value == DBNull.Value) && combo.SelectedItem is DataRowView selectedItemRow)
-                value = selectedItemRow.Row.Table.Columns.Contains(valueColumn)
-                    ? selectedItemRow[valueColumn]
-                    : null;
-
             return value;
         }
 
@@ -628,34 +555,19 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (focus) txtMenuCategoryName.Focus();
         }
 
-        private void SaveMenuCategory(bool isNew)
+        private async void SaveMenuCategory(bool isNew)
         {
             if (!DemandMenuPermission(PermissionCodes.MenuCategory)) return;
-            string name = txtMenuCategoryName.Text.Trim();
-            if (name.Length == 0)
-            {
-                MessageBox.Show("Vui lòng nhập tên danh mục.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMenuCategoryName.Focus();
-                return;
-            }
             if (!isNew && _selectedMenuCategoryId == 0)
             {
                 MessageBox.Show("Hãy chọn danh mục cần cập nhật trong danh sách.", "Chưa chọn danh mục", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            if (!_ktDanhMuc.HopLe()) return;
             try
             {
-                string query = isNew
-                    ? "INSERT INTO dbo.DanhMuc (TenDanhMuc, DangHoatDong) VALUES (@TenDanhMuc, @DangHoatDong)"
-                    : "UPDATE dbo.DanhMuc SET TenDanhMuc = @TenDanhMuc, DangHoatDong = @DangHoatDong WHERE MaDanhMuc = @MaDanhMuc";
-                var parameters = new[]
-                {
-                    new SqlParameter("@TenDanhMuc", SqlDbType.NVarChar, 100) { Value = name },
-                    new SqlParameter("@DangHoatDong", SqlDbType.Bit) { Value = chkMenuCategoryActive.Checked },
-                    new SqlParameter("@MaDanhMuc", SqlDbType.Int) { Value = _selectedMenuCategoryId }
-                };
-                DatabaseHelper.ExecuteNonQuery(query, parameters);
+                await _menu.LuuDanhMucAsync(isNew ? 0 : _selectedMenuCategoryId, txtMenuCategoryName.Text, chkMenuCategoryActive.Checked);
                 MessageBox.Show(isNew ? "Đã thêm danh mục món." : "Đã cập nhật danh mục món.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuCategoryPage();
                 LoadMenuProductLookups();
@@ -663,11 +575,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu danh mục món: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không lưu được danh mục món: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMenuCategoryName.Focus();
             }
         }
 
-        private void ToggleMenuCategory()
+        private async void ToggleMenuCategory()
         {
             if (!DemandMenuPermission(PermissionCodes.MenuCategory)) return;
             if (_selectedMenuCategoryId == 0)
@@ -677,20 +590,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             try
             {
-                DatabaseHelper.ExecuteNonQuery(
-                    "UPDATE dbo.DanhMuc SET DangHoatDong = @DangHoatDong WHERE MaDanhMuc = @MaDanhMuc",
-                    new[]
-                    {
-                        new SqlParameter("@DangHoatDong", SqlDbType.Bit) { Value = !_selectedMenuCategoryActive },
-                        new SqlParameter("@MaDanhMuc", SqlDbType.Int) { Value = _selectedMenuCategoryId }
-                    });
+                await _menu.DoiTrangThaiDanhMucAsync(_selectedMenuCategoryId, _selectedMenuCategoryActive);
                 LoadMenuCategoryPage();
                 LoadMenuProductLookups();
                 ResetMenuCategoryForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thay đổi trạng thái danh mục: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi thay đổi trạng thái danh mục: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -712,7 +619,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void UpdateMenuRecipeControl()
         {
             if (chkMenuProductRecipe == null || cboMenuProductType == null) return;
-            bool isCombo = string.Equals(ReadBoundComboText(cboMenuProductType, "LoaiSanPham"), "Combo", StringComparison.Ordinal);
+            bool isCombo = string.Equals(ReadBoundComboText(cboMenuProductType, "Ma"), "Combo", StringComparison.Ordinal);
             if (isCombo) chkMenuProductRecipe.Checked = false;
             chkMenuProductRecipe.Enabled = !isCombo;
         }
@@ -731,53 +638,28 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (focus) txtMenuProductName.Focus();
         }
 
-        private void SaveMenuProduct(bool isNew)
+        private async void SaveMenuProduct(bool isNew)
         {
             if (!DemandMenuPermission(PermissionCodes.MenuProduct)) return;
-            string name = txtMenuProductName.Text.Trim();
-            string sku = txtMenuProductSku.Text.Trim();
-            if (name.Length == 0)
-            {
-                MessageBox.Show("Vui lòng nhập tên sản phẩm.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMenuProductName.Focus();
-                return;
-            }
-            int categoryId = ReadBoundComboInteger(cboMenuProductCategory, "MaDanhMuc", 0);
-            int unitId = ReadBoundComboInteger(cboMenuProductUnit, "MaDonVi", 0);
-            string productType = ReadBoundComboText(cboMenuProductType, "LoaiSanPham");
-            if (categoryId <= 0 || unitId <= 0 || string.IsNullOrWhiteSpace(productType))
-            {
-                MessageBox.Show("Cần có ít nhất một danh mục, một đơn vị và một loại sản phẩm trước khi lưu.", "Thiếu dữ liệu danh mục", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
             if (!isNew && _selectedMenuProductId == 0)
             {
                 MessageBox.Show("Hãy chọn sản phẩm cần cập nhật trong danh sách.", "Chưa chọn sản phẩm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            if (!_ktSanPham.HopLe()) return;
+            var sanPham = new SanPhamLuu(
+                isNew ? 0 : _selectedMenuProductId,
+                ReadBoundComboInteger(cboMenuProductCategory, "Ma", 0),
+                ReadBoundComboInteger(cboMenuProductUnit, "Ma", 0),
+                txtMenuProductName.Text,
+                txtMenuProductSku.Text,
+                ReadBoundComboText(cboMenuProductType, "Ma"),
+                chkMenuProductRecipe.Checked,
+                chkMenuProductActive.Checked);
             try
             {
-                string query = isNew
-                    ? @"INSERT INTO dbo.SanPham (MaDanhMuc, MaDonViBan, TenSanPham, MaSKU, LoaiSanPham, BatBuocCongThuc, DangHoatDong)
-                       VALUES (@MaDanhMuc, @MaDonViBan, @TenSanPham, @MaSKU, @LoaiSanPham, @BatBuocCongThuc, @DangHoatDong)"
-                    : @"UPDATE dbo.SanPham
-                       SET MaDanhMuc = @MaDanhMuc, MaDonViBan = @MaDonViBan, TenSanPham = @TenSanPham,
-                           MaSKU = @MaSKU, LoaiSanPham = @LoaiSanPham, BatBuocCongThuc = @BatBuocCongThuc,
-                           DangHoatDong = @DangHoatDong
-                       WHERE MaSanPham = @MaSanPham";
-                var parameters = new[]
-                {
-                    new SqlParameter("@MaDanhMuc", SqlDbType.Int) { Value = categoryId },
-                    new SqlParameter("@MaDonViBan", SqlDbType.Int) { Value = unitId },
-                    new SqlParameter("@TenSanPham", SqlDbType.NVarChar, 200) { Value = name },
-                    new SqlParameter("@MaSKU", SqlDbType.NVarChar, 50) { Value = sku.Length == 0 ? DBNull.Value : sku },
-                    new SqlParameter("@LoaiSanPham", SqlDbType.NVarChar, 30) { Value = productType },
-                    new SqlParameter("@BatBuocCongThuc", SqlDbType.Bit) { Value = chkMenuProductRecipe.Checked },
-                    new SqlParameter("@DangHoatDong", SqlDbType.Bit) { Value = chkMenuProductActive.Checked },
-                    new SqlParameter("@MaSanPham", SqlDbType.Int) { Value = _selectedMenuProductId }
-                };
-                DatabaseHelper.ExecuteNonQuery(query, parameters);
+                await _menu.LuuSanPhamAsync(sanPham);
                 MessageBox.Show(isNew ? "Đã thêm sản phẩm vào thực đơn." : "Đã cập nhật sản phẩm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuProductPage();
                 LoadMenuPriceProductLookup();
@@ -785,11 +667,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu sản phẩm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string loi = QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
+                if (loi.Contains("SKU", StringComparison.OrdinalIgnoreCase)) _ktSanPham.BaoLoi(txtMenuProductSku, loi);
+                MessageBox.Show("Không lưu được sản phẩm: " + loi, "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void DeactivateMenuProduct()
+        private async void DeactivateMenuProduct()
         {
             if (!DemandMenuPermission(PermissionCodes.MenuProduct)) return;
             if (_selectedMenuProductId == 0)
@@ -797,20 +681,18 @@ namespace QuanLyCuaHangBanhMi.Forms
                 MessageBox.Show("Hãy chọn sản phẩm cần ngừng kinh doanh.", "Chưa chọn sản phẩm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (MessageBox.Show("Ngừng kinh doanh sản phẩm này trên toàn hệ thống? Dữ liệu giá và hóa đơn cũ vẫn được giữ.", "Xác nhận ngừng kinh doanh", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Ngừng kinh doanh sản phẩm này trên toàn hệ thống? Dữ liệu giá và hóa đơn cũ vẫn được giữ.", "Ngừng kinh doanh", destructive: true))
                 return;
             try
             {
-                DatabaseHelper.ExecuteNonQuery(
-                    "UPDATE dbo.SanPham SET DangHoatDong = 0 WHERE MaSanPham = @MaSanPham",
-                    new[] { new SqlParameter("@MaSanPham", SqlDbType.Int) { Value = _selectedMenuProductId } });
+                await _menu.NgungKinhDoanhAsync(_selectedMenuProductId);
                 LoadMenuProductPage();
                 LoadMenuPriceProductLookup();
                 ResetMenuProductForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi ngừng kinh doanh sản phẩm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi ngừng kinh doanh sản phẩm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -831,32 +713,18 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (focus) txtMenuUnitName.Focus();
         }
 
-        private void SaveMenuUnit(bool isNew)
+        private async void SaveMenuUnit(bool isNew)
         {
             if (!DemandMenuPermission(PermissionCodes.MenuUnit)) return;
-            string name = txtMenuUnitName.Text.Trim();
-            if (name.Length == 0 || cboMenuUnitType.SelectedItem == null)
-            {
-                MessageBox.Show("Vui lòng nhập tên và chọn loại đơn vị.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
             if (!isNew && _selectedMenuUnitId == 0)
             {
                 MessageBox.Show("Hãy chọn đơn vị cần cập nhật trong danh sách.", "Chưa chọn đơn vị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            if (!_ktDonVi.HopLe()) return;
             try
             {
-                string query = isNew
-                    ? "INSERT INTO dbo.DonVi (TenDonVi, LoaiDonVi) VALUES (@TenDonVi, @LoaiDonVi)"
-                    : "UPDATE dbo.DonVi SET TenDonVi = @TenDonVi, LoaiDonVi = @LoaiDonVi WHERE MaDonVi = @MaDonVi";
-                var parameters = new[]
-                {
-                    new SqlParameter("@TenDonVi", SqlDbType.NVarChar, 50) { Value = name },
-                    new SqlParameter("@LoaiDonVi", SqlDbType.NVarChar, 20) { Value = Convert.ToString(cboMenuUnitType.SelectedItem)! },
-                    new SqlParameter("@MaDonVi", SqlDbType.Int) { Value = _selectedMenuUnitId }
-                };
-                DatabaseHelper.ExecuteNonQuery(query, parameters);
+                await _menu.LuuDonViAsync(isNew ? 0 : _selectedMenuUnitId, txtMenuUnitName.Text, Convert.ToString(cboMenuUnitType.SelectedItem));
                 MessageBox.Show(isNew ? "Đã thêm đơn vị tính." : "Đã cập nhật đơn vị tính.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuUnitPage();
                 LoadMenuProductLookups();
@@ -864,11 +732,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu đơn vị tính: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không lưu được đơn vị tính: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void DeleteMenuUnit()
+        private async void DeleteMenuUnit()
         {
             if (!DemandMenuPermission(PermissionCodes.MenuUnit)) return;
             if (_selectedMenuUnitId == 0)
@@ -876,13 +744,11 @@ namespace QuanLyCuaHangBanhMi.Forms
                 MessageBox.Show("Hãy chọn đơn vị cần xóa.", "Chưa chọn đơn vị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (MessageBox.Show("Xóa đơn vị đã chọn? Cơ sở dữ liệu sẽ từ chối nếu đơn vị đang được sản phẩm hoặc nguyên liệu sử dụng.", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Xóa đơn vị đã chọn? Việc này không hoàn tác được.", "Xóa đơn vị", destructive: true))
                 return;
             try
             {
-                DatabaseHelper.ExecuteNonQuery(
-                    "DELETE FROM dbo.DonVi WHERE MaDonVi = @MaDonVi",
-                    new[] { new SqlParameter("@MaDonVi", SqlDbType.Int) { Value = _selectedMenuUnitId } });
+                await _menu.XoaDonViAsync(_selectedMenuUnitId);
                 LoadMenuUnitPage();
                 LoadMenuProductLookups();
                 ResetMenuUnitForm();
@@ -890,11 +756,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể xóa đơn vị đang được sản phẩm hoặc nguyên liệu sử dụng. Chi tiết: " + ex.Message, "Không thể xóa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể xóa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void BindMenuPrice()
+        private async void BindMenuPrice()
         {
             if (dgvMenuPrices.CurrentRow == null || dgvMenuPrices.CurrentRow.Index < 0) return;
             var row = dgvMenuPrices.CurrentRow;
@@ -902,7 +768,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             int branchId = Convert.ToInt32(row.Cells["MaChiNhanh"].Value);
             decimal price = Convert.ToDecimal(row.Cells["GiaBan"].Value);
             bool isAvailable = Convert.ToBoolean(row.Cells["ConBan"].Value);
-            int currentlySelectedBranch = ReadBoundComboInteger(cboMenuPriceBranch, "MaChiNhanh", -1);
+            int currentlySelectedBranch = ReadBoundComboInteger(cboMenuPriceBranch, "Ma", -1);
             bool branchChanged = UserSession.IsAdmin && currentlySelectedBranch != branchId;
             if (branchChanged)
             {
@@ -924,7 +790,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             chkMenuPriceAvailable.Checked = isAvailable;
             if (branchChanged)
             {
-                LoadMenuPricePage();
+                await LoadMenuPricePageAsync();
                 SelectMenuPriceRow(branchId, productId);
             }
             UpdateMenuPriceEditorState();
@@ -954,7 +820,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             UpdateMenuPriceEditorState();
         }
 
-        private void SaveMenuPrice(bool updateSelected)
+        private async void SaveMenuPrice(bool updateSelected)
         {
             if (!DemandMenuPermission(PermissionCodes.MenuPrice)) return;
             if (updateSelected && (_selectedMenuPriceProductId == 0 || _selectedMenuPriceBranchId == 0))
@@ -962,48 +828,17 @@ namespace QuanLyCuaHangBanhMi.Forms
                 MessageBox.Show("Chọn một dòng giá trong danh sách trước khi cập nhật.", "Chưa chọn giá", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            int selectedBranchId = ReadBoundComboInteger(cboMenuPriceBranch, "MaChiNhanh", int.MinValue);
-            int selectedProductId = ReadBoundComboInteger(cboMenuPriceProduct, "MaSanPham", 0);
-            if (selectedBranchId == int.MinValue || (!updateSelected && selectedProductId <= 0))
-            {
-                MessageBox.Show("Hãy chọn chi nhánh và sản phẩm cần thiết lập giá.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            if (!updateSelected && !_ktGia.HopLe()) return;
+            int selectedBranchId = ReadBoundComboInteger(cboMenuPriceBranch, "Ma", int.MinValue);
+            int selectedProductId = ReadBoundComboInteger(cboMenuPriceProduct, "Ma", 0);
             int branchId = updateSelected
                 ? _selectedMenuPriceBranchId
                 : UserSession.IsAdmin ? selectedBranchId : UserSession.MaChiNhanh;
-            if (branchId <= 0)
-            {
-                MessageBox.Show("Chọn một chi nhánh cụ thể trước khi lưu giá.", "Chưa chọn chi nhánh", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (!UserSession.IsAdmin && branchId != UserSession.MaChiNhanh)
-            {
-                MessageBox.Show("Bạn chỉ được thay đổi giá tại chi nhánh được phân công.", "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
             int productId = updateSelected ? _selectedMenuPriceProductId : selectedProductId;
             try
             {
-                string query = updateSelected
-                    ? @"UPDATE dbo.SanPham_ChiNhanh
-                       SET GiaBan = @GiaBan, ConBan = @ConBan
-                       WHERE MaChiNhanh = @MaChiNhanh AND MaSanPham = @MaSanPham"
-                    : @"IF EXISTS (SELECT 1 FROM dbo.SanPham_ChiNhanh WHERE MaChiNhanh = @MaChiNhanh AND MaSanPham = @MaSanPham)
-                           UPDATE dbo.SanPham_ChiNhanh SET GiaBan = @GiaBan, ConBan = @ConBan
-                           WHERE MaChiNhanh = @MaChiNhanh AND MaSanPham = @MaSanPham;
-                       ELSE
-                           INSERT INTO dbo.SanPham_ChiNhanh (MaChiNhanh, MaSanPham, GiaBan, ConBan)
-                           VALUES (@MaChiNhanh, @MaSanPham, @GiaBan, @ConBan);";
-                var parameters = new[]
-                {
-                    new SqlParameter("@MaChiNhanh", SqlDbType.Int) { Value = branchId },
-                    new SqlParameter("@MaSanPham", SqlDbType.Int) { Value = productId },
-                    new SqlParameter("@GiaBan", SqlDbType.Decimal) { Precision = 18, Scale = 2, Value = numMenuPrice.Value },
-                    new SqlParameter("@ConBan", SqlDbType.Bit) { Value = chkMenuPriceAvailable.Checked }
-                };
-                int affectedRows = DatabaseHelper.ExecuteNonQuery(query, parameters);
-                if (updateSelected && affectedRows == 0)
+                bool saved = await _menu.LuuGiaAsync(branchId, productId, numMenuPrice.Value, chkMenuPriceAvailable.Checked, updateSelected);
+                if (!saved)
                 {
                     MessageBox.Show("Dòng giá đã bị xóa hoặc thay đổi. Hãy tải lại danh sách rồi thử lại.", "Không tìm thấy giá", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     LoadMenuPricePage();
@@ -1012,17 +847,17 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _selectedMenuPriceProductId = productId;
                 _selectedMenuPriceBranchId = branchId;
                 _selectedMenuPriceAvailable = chkMenuPriceAvailable.Checked;
-                LoadMenuPricePage();
+                await LoadMenuPricePageAsync();
                 SelectMenuPriceRow(branchId, productId);
                 MessageBox.Show("Đã lưu giá bán cho chi nhánh.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu giá bán chi nhánh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không lưu được giá bán: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void ToggleMenuPriceAvailability()
+        private async void ToggleMenuPriceAvailability()
         {
             if (!DemandMenuPermission(PermissionCodes.MenuPrice)) return;
             if (_selectedMenuPriceProductId == 0 || _selectedMenuPriceBranchId == 0)
@@ -1030,28 +865,16 @@ namespace QuanLyCuaHangBanhMi.Forms
                 MessageBox.Show("Hãy chọn dòng giá bán cần thay đổi trạng thái.", "Chưa chọn giá", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (!UserSession.IsAdmin && _selectedMenuPriceBranchId != UserSession.MaChiNhanh)
-            {
-                MessageBox.Show("Bạn chỉ được thay đổi giá tại chi nhánh được phân công.", "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
             try
             {
-                DatabaseHelper.ExecuteNonQuery(
-                    "UPDATE dbo.SanPham_ChiNhanh SET ConBan = @ConBan WHERE MaChiNhanh = @MaChiNhanh AND MaSanPham = @MaSanPham",
-                    new[]
-                    {
-                        new SqlParameter("@ConBan", SqlDbType.Bit) { Value = !_selectedMenuPriceAvailable },
-                        new SqlParameter("@MaChiNhanh", SqlDbType.Int) { Value = _selectedMenuPriceBranchId },
-                        new SqlParameter("@MaSanPham", SqlDbType.Int) { Value = _selectedMenuPriceProductId }
-                    });
+                await _menu.DoiTrangThaiBanAsync(_selectedMenuPriceBranchId, _selectedMenuPriceProductId, _selectedMenuPriceAvailable);
                 _selectedMenuPriceAvailable = !_selectedMenuPriceAvailable;
                 LoadMenuPricePage();
                 ResetMenuPriceForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thay đổi trạng thái bán tại chi nhánh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không đổi được trạng thái bán: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

@@ -1,3 +1,14 @@
 <Solution>
-  <Project Path="QuanLyCuaHangBanhMi/QuanLyCuaHangBanhMi.csproj" />
+  <Folder Name="/1. Core/">
+    <Project Path="QuanLyCuaHangBanhMi.Core/QuanLyCuaHangBanhMi.Core.csproj" />
+  </Folder>
+  <Folder Name="/2. DAL/">
+    <Project Path="QuanLyCuaHangBanhMi.DAL/QuanLyCuaHangBanhMi.DAL.csproj" />
+  </Folder>
+  <Folder Name="/3. BLL/">
+    <Project Path="QuanLyCuaHangBanhMi.BLL/QuanLyCuaHangBanhMi.BLL.csproj" />
+  </Folder>
+  <Folder Name="/4. UI/">
+    <Project Path="QuanLyCuaHangBanhMi/QuanLyCuaHangBanhMi.csproj" />
+  </Folder>
 </Solution>

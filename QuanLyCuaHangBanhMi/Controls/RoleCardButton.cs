@@ -13,14 +13,14 @@ namespace QuanLyCuaHangBanhMi.Controls
         private bool _isSelected = false;
         private bool _isHovered = false;
 
-        private Color _selectedBorderColor = Color.FromArgb(200, 122, 62);
-        private Color _selectedBackColor = Color.FromArgb(253, 244, 237);
-        private Color _selectedTextColor = Color.FromArgb(122, 62, 29);
+        private Color _selectedBorderColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
+        private Color _selectedBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
+        private Color _selectedTextColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
 
         private Color _normalBorderColor = Color.FromArgb(229, 231, 235);
         private Color _normalBackColor = Color.White;
         private Color _normalTextColor = Color.FromArgb(55, 65, 81);
-        private Color _hoverBackColor = Color.FromArgb(250, 247, 242);
+        private Color _hoverBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Background;
 
         private int _borderRadius = 10;
 

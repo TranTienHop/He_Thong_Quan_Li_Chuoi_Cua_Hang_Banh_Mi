@@ -14,8 +14,22 @@ namespace QuanLyCuaHangBanhMi.Forms
     public partial class FormLogin : Form
     {
         private readonly IAuthService _authService;
-        private string _selectedRoleCode = RoleCodes.Admin;
         private static string _rememberedUsername = string.Empty;
+        private TableLayoutPanel quickLogin = null!;
+
+        private const string MatKhauMau = "123456";
+
+        /// <summary>Cột 1: admin. Cột 2: quản lý 3 chi nhánh. Cột 3: một nhân viên mỗi chi nhánh.</summary>
+        private static readonly (string User, string Label, int Col, int Row, int RowSpan)[] TaiKhoanNhanh =
+        {
+            ("admin", "Admin", 0, 0, 3),
+            ("ql_q1", "QL Quận 1", 1, 0, 1),
+            ("ql_thuduc", "QL Thủ Đức", 1, 1, 1),
+            ("ql_govap", "QL Gò Vấp", 1, 2, 1),
+            ("nv1_q1", "NV Quận 1", 2, 0, 1),
+            ("nv1_td", "NV Thủ Đức", 2, 1, 1),
+            ("nv1_gv", "NV Gò Vấp", 2, 2, 1),
+        };
 
         // Giữ constructor không tham số để Visual Studio Designer vẫn mở được form.
         public FormLogin() : this(new AuthServiceImpl())
@@ -44,13 +58,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             string iconDir = Path.Combine(AppContext.BaseDirectory, "Assets", "Icons");
             string imageDir = Path.Combine(AppContext.BaseDirectory, "Assets", "Images");
 
-            TrySetImage(Path.Combine(imageDir, "poster_rounded.png"), image => picPoster.Image = image);
+            TrySetImage(Path.Combine(imageDir, "poster.png"), photo =>
+            {
+                using (photo)
+                    picPoster.Image = UI.LotusArt.ComposePoster(photo, UI.AppTheme.BrandName,
+                        "Hệ thống quản lý bán hàng\nvà điều hành cửa hàng bánh mì", showBrand: false);
+            });
             TrySetImage(Path.Combine(iconDir, "icon_user_clean.png"), image => txtUsername.LeftIcon = image);
             TrySetImage(Path.Combine(iconDir, "icon_lock_clean.png"), image => txtPassword.LeftIcon = image);
             TrySetImage(Path.Combine(iconDir, "icon_login_clean.png"), image => btnLogin.ButtonIcon = image);
-            TrySetImage(Path.Combine(iconDir, "icon_shield_clean.png"), image => btnRoleAdmin.RoleIcon = image);
-            TrySetImage(Path.Combine(iconDir, "icon_users_clean.png"), image => btnRoleManager.RoleIcon = image);
-            TrySetImage(Path.Combine(iconDir, "icon_store_clean.png"), image => btnRoleStaff.RoleIcon = image);
             TrySetImage(Path.Combine(iconDir, "icon_info_clean.png"), image => picInfoIcon.Image = image);
 
             string eyeOpen = Path.Combine(iconDir, "icon_eye_clean.png");
@@ -58,9 +74,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (File.Exists(eyeOpen) && File.Exists(eyeSlash))
                 txtPassword.SetEyeIcons(Image.FromFile(eyeOpen), Image.FromFile(eyeSlash));
 
-            string appIcon = Path.Combine(iconDir, "app.ico");
-            if (File.Exists(appIcon))
-                Icon = new Icon(appIcon);
+            UI.AppTheme.ApplyAppIcon(this);
         }
 
         private static void TrySetImage(string path, Action<Image> setter)
@@ -72,28 +86,65 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void SetupEventHandlers()
         {
-            btnRoleAdmin.SelectedChanged += (_, _) => SelectRole(btnRoleAdmin, RoleCodes.Admin);
-            btnRoleManager.SelectedChanged += (_, _) => SelectRole(btnRoleManager, RoleCodes.Manager);
-            btnRoleStaff.SelectedChanged += (_, _) => SelectRole(btnRoleStaff, RoleCodes.Staff);
+            // Vai trò lấy từ tài khoản, người dùng không phải tự chọn (Krug: đừng bắt người dùng nghĩ).
+            // "Quên mật khẩu" không còn là link dẫn vào ngõ cụt: thông tin hiển thị sẵn ở lblInfo.
+            divider.Visible = false;
+            btnRoleAdmin.Visible = false;
+            btnRoleManager.Visible = false;
+            btnRoleStaff.Visible = false;
+            lnkForgotPassword.Visible = false;
+            // Tên tiệm/logo đã nằm trong poster hoa sen; bỏ nhãn trùng lặp và icon màu nâu cũ.
+            lblBrand.Visible = false;
+            lblBrandSub.Visible = false;
+            picInfoIcon.Visible = false;
             btnLogin.Click += btnLogin_Click;
-            lnkForgotPassword.Click += (_, _) => ShowPasswordRecoveryInformation();
+            TaoNutDangNhapNhanh();
         }
 
-        private void SelectRole(RoleCardButton selected, string roleCode)
+        private void TaoNutDangNhapNhanh()
         {
-            if (!selected.IsSelected) return;
-            btnRoleAdmin.IsSelected = ReferenceEquals(selected, btnRoleAdmin);
-            btnRoleManager.IsSelected = ReferenceEquals(selected, btnRoleManager);
-            btnRoleStaff.IsSelected = ReferenceEquals(selected, btnRoleStaff);
-            _selectedRoleCode = roleCode;
-        }
+            quickLogin = new TableLayoutPanel
+            {
+                Name = "quickLogin",
+                ColumnCount = 3,
+                RowCount = 3,
+                BackColor = Color.Transparent,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            for (int i = 0; i < 3; i++)
+            {
+                quickLogin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+                quickLogin.RowStyles.Add(new RowStyle(SizeType.Percent, 33.33F));
+            }
 
-        private void ShowPasswordRecoveryInformation()
-        {
-            MessageBox.Show(
-                "Chức năng tự đặt lại mật khẩu chưa có bảng token/yêu cầu khôi phục trong QuanLyBanhMi. " +
-                "Vui lòng liên hệ quản trị viên để xác minh và đặt lại mật khẩu trong Quản lý tài khoản.",
-                "Quên mật khẩu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            foreach (var (user, label, col, row, span) in TaiKhoanNhanh)
+            {
+                bool laAdmin = user == "admin";
+                var nut = new Controls.ModernButton
+                {
+                    Name = "btnQuick_" + user,
+                    Text = label,
+                    Tag = user,
+                    Dock = DockStyle.Fill,
+                    Margin = new Padding(3),
+                    Font = new Font("Segoe UI", 8.25F, FontStyle.Bold),
+                    BorderRadius = 6,
+                    BorderWidth = laAdmin ? 0 : 1,
+                    ForeColor = laAdmin ? Color.White : UI.AppTheme.PrimaryDarker,
+                    NormalColor = laAdmin ? UI.AppTheme.Primary : Color.White,
+                    HoverColor = laAdmin ? UI.AppTheme.PrimaryDark : UI.AppTheme.PrimaryLight,
+                    PressedColor = laAdmin ? UI.AppTheme.PrimaryDarker : UI.AppTheme.PrimarySelect,
+                    BorderColor = laAdmin ? Color.Transparent : UI.AppTheme.PrimarySoft,
+                    Cursor = Cursors.Hand
+                };
+                nut.Click += (_, _) => DangNhapNhanh(user);
+                quickLogin.Controls.Add(nut, col, row);
+                if (span > 1)
+                    quickLogin.SetRowSpan(nut, span);
+            }
+
+            loginContentPanel.Controls.Add(quickLogin);
         }
 
         private void ApplyResponsiveLoginLayout()
@@ -102,29 +153,44 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (panelWidth <= 0)
                 return;
 
+            const int quickHeight = 132;
+            const int inputHeight = 48;
+            const int gap = 18;
+            int blockHeight = 40 + 8 + 28 + gap + inputHeight + gap + inputHeight + gap
+                + 26 + gap + 46 + gap + quickHeight + 12 + 36;
+            int y = Math.Max(20, (loginContentPanel.ClientSize.Height - blockHeight) / 2);
+
             int fieldWidth = Math.Min(390, Math.Max(300, panelWidth - 64));
             int fieldLeft = Math.Max(32, (panelWidth - fieldWidth) / 2);
             int titleWidth = Math.Min(440, Math.Max(300, panelWidth - 48));
             int titleLeft = Math.Max(24, (panelWidth - titleWidth) / 2);
 
-            lblTitle.SetBounds(titleLeft, lblTitle.Top, titleWidth, lblTitle.Height);
-            lblSubtitle.SetBounds(titleLeft, lblSubtitle.Top, titleWidth, lblSubtitle.Height);
-            txtUsername.SetBounds(fieldLeft, txtUsername.Top, fieldWidth, txtUsername.Height);
-            txtPassword.SetBounds(fieldLeft, txtPassword.Top, fieldWidth, txtPassword.Height);
-            chkRemember.Left = fieldLeft;
+            lblTitle.SetBounds(titleLeft, y, titleWidth, 40);
+            y += 40 + 6;
+            lblSubtitle.SetBounds(titleLeft, y, titleWidth, 28);
+            y += 28 + gap;
+            txtUsername.SetBounds(fieldLeft, y, fieldWidth, inputHeight);
+            y += inputHeight + gap;
+            txtPassword.SetBounds(fieldLeft, y, fieldWidth, inputHeight);
+            y += inputHeight + gap;
+            chkRemember.SetBounds(fieldLeft, y, 190, 26);
             lnkForgotPassword.Left = fieldLeft + fieldWidth - lnkForgotPassword.Width;
-            btnLogin.SetBounds(fieldLeft, btnLogin.Top, fieldWidth, btnLogin.Height);
-            divider.SetBounds(fieldLeft, divider.Top, fieldWidth, divider.Height);
+            lnkForgotPassword.Top = y;
+            y += 26 + gap;
+            btnLogin.SetBounds(fieldLeft, y, fieldWidth, 46);
+            y += 46 + gap;
+            if (quickLogin != null)
+                quickLogin.SetBounds(fieldLeft, y, fieldWidth, quickHeight);
+            y += quickHeight + 12;
+            lblInfo.SetBounds(fieldLeft, y, fieldWidth, 36);
+            lblInfo.TextAlign = ContentAlignment.MiddleCenter;
+        }
 
-            const int roleWidth = 120;
-            const int gap = 14;
-            int rolesLeft = Math.Max(24, (panelWidth - (roleWidth * 3 + gap * 2)) / 2);
-            btnRoleAdmin.Left = rolesLeft;
-            btnRoleManager.Left = rolesLeft + roleWidth + gap;
-            btnRoleStaff.Left = rolesLeft + (roleWidth + gap) * 2;
-            picInfoIcon.Left = fieldLeft + 4;
-            lblInfo.Left = picInfoIcon.Right + 10;
-            lblInfo.Width = Math.Max(200, fieldLeft + fieldWidth - lblInfo.Left);
+        private void DangNhapNhanh(string username)
+        {
+            txtUsername.InputText = username;
+            txtPassword.InputText = MatKhauMau;
+            btnLogin_Click(btnLogin, EventArgs.Empty);
         }
 
         private void btnLogin_Click(object? sender, EventArgs e)
@@ -180,14 +246,6 @@ namespace QuanLyCuaHangBanhMi.Forms
                         return;
 
                     case LoginStatus.Success:
-                        if (!UserSession.RoleName.Equals(_selectedRoleCode, StringComparison.OrdinalIgnoreCase))
-                        {
-                            UserSession.Clear();
-                            MessageBox.Show("Tài khoản không thuộc vai trò đã chọn.", "Vai trò không phù hợp",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            txtPassword.InputText = string.Empty;
-                            return;
-                        }
                         _rememberedUsername = chkRemember.Checked ? username : string.Empty;
                         DialogResult = DialogResult.OK;
                         Close();
@@ -196,11 +254,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Không thể đăng nhập vào hệ thống.\n\nChi tiết: " + ex.Message,
-                    "Lỗi kết nối cơ sở dữ liệu",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                UI.ErrorMessages.Show(this, "Không đăng nhập được", ex);
             }
             finally
             {
@@ -214,11 +268,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtUsername.Enabled = !busy;
             txtPassword.Enabled = !busy;
             chkRemember.Enabled = !busy;
-            btnRoleAdmin.Enabled = !busy;
-            btnRoleManager.Enabled = !busy;
-            btnRoleStaff.Enabled = !busy;
             btnLogin.Enabled = !busy;
             btnLogin.Text = busy ? "Đang xác thực..." : "Đăng nhập";
+            if (quickLogin != null)
+                quickLogin.Enabled = !busy;
             UseWaitCursor = busy;
         }
 
@@ -232,8 +285,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             base.OnPaint(e);
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            using var pen = new Pen(Color.FromArgb(22, 161, 82, 26), 1.2f);
-            using var brush = new SolidBrush(Color.FromArgb(18, 161, 82, 26));
+            using var pen = new Pen(Color.FromArgb(22, UI.AppTheme.Primary), 1.2f);
+            using var brush = new SolidBrush(Color.FromArgb(18, UI.AppTheme.Primary));
             DrawWheatStalk(e.Graphics, pen, brush, Width - 18, Height - 30, -55, 6);
             DrawWheatStalk(e.Graphics, pen, brush, 12, Height - 50, 45, 5);
         }

@@ -36,11 +36,14 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
         private void ConfigureUsersGrid()
         {
             // Keep the same standard DataGridView presentation used by the shift screen.
-            usersGrid.EnableHeadersVisualStyles = false;
-            usersGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(44, 62, 80);
-            usersGrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            usersGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            usersGrid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(usersGrid);
+            btnLock.NormalColor = QuanLyCuaHangBanhMi.UI.AppTheme.Surface;
+            btnLock.HoverColor = Color.FromArgb(254, 242, 242);
+            btnLock.PressedColor = Color.FromArgb(254, 226, 226);
+            btnLock.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Danger;
+            btnLock.BorderColor = Color.FromArgb(254, 202, 202);
+            btnLock.BorderWidth = 1;
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(usersGrid, "Không có tài khoản phù hợp với bộ lọc.");
             usersGrid.CellPainting += UsersGrid_CellPainting;
             usersGrid.CellMouseClick += UsersGrid_CellMouseClick;
         }
@@ -141,7 +144,7 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
                 if (txtSearch.Text == placeholder)
                 {
                     txtSearch.Clear();
-                    txtSearch.ForeColor = Color.FromArgb(50, 35, 15);
+                    txtSearch.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
                 }
             };
             txtSearch.LostFocus += (_, _) =>
@@ -156,7 +159,7 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
 
         private void pagerLayout_Paint(object? sender, PaintEventArgs e)
         {
-            using var pen = new Pen(Color.FromArgb(225, 210, 190));
+            using var pen = new Pen(QuanLyCuaHangBanhMi.UI.AppTheme.Border);
             e.Graphics.DrawLine(pen, 0, 0, pagerLayout.Width, 0);
         }
 

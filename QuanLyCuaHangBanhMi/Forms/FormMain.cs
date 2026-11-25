@@ -4,6 +4,7 @@ using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using QuanLyCuaHangBanhMi.Data;
 using QuanLyCuaHangBanhMi.Diagnostics;
@@ -25,11 +26,388 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _startTab = Math.Clamp(startTab, 0, 6);
             InitializeComponent();
+            ApplyBrandHeader();
+            SetupSidebar();
+        }
+
+        // ======================== ĐIỀU HƯỚNG 2 TẦNG ========================
+        // Tầng 1: thanh module cha (Tổng quan, Bán hàng, Quản trị, Quản lý kho, Báo cáo thống kê).
+        // Tầng 2: sidebar con liệt kê chức năng của module đang chọn.
+
+        private QuanLyCuaHangBanhMi.Controls.ModuleRail _rail = null!;
+        private QuanLyCuaHangBanhMi.Controls.SubNavPanel _subNav = null!;
+        private IReadOnlyList<UI.NavItem> _modules = Array.Empty<UI.NavItem>();
+        private readonly Dictionary<string, string> _lastChildByModule = new();
+        private string _activeKey = UI.NavigationCatalog.Dashboard;
+        private bool _subNavHidden;
+        private TabPage _tabHost = null!;
+        private Form? _hostedForm;
+
+        private static string SubNavStateFile => System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "QuanLyCuaHangBanhMi", "subnav-hidden.txt");
+
+        private void SetupSidebar()
+        {
+            panelSidebar.Controls.Clear();
+            panelSidebar.BackColor = UI.AppTheme.Sidebar;
+
+            _rail = new QuanLyCuaHangBanhMi.Controls.ModuleRail { Dock = DockStyle.Left };
+            _rail.Width = _rail.PreferredPanelWidth;
+            _rail.ModuleSelected += (_, module) => NavigateTo(module);
+
+            _subNav = new QuanLyCuaHangBanhMi.Controls.SubNavPanel { Dock = DockStyle.Fill };
+            _subNav.ItemSelected += (_, item) => NavigateTo(item);
+
+            // Thêm trước = dock trước: thanh module nằm sát trái, sidebar con bên phải nó.
+            panelSidebar.Controls.Add(_rail);
+            panelSidebar.Controls.Add(_subNav);
+            _subNav.BringToFront();
+
+            // Trang chứa các form được mở ngay trong màn hình chính (kho, tra cứu đơn).
+            _tabHost = new TabPage { BackColor = UI.AppTheme.Background };
+            tabMain.TabPages.Add(_tabHost);
+
+            // Báo cáo đã có sidebar con nên bỏ thanh tab ngang cũ ở đầu trang báo cáo.
+            if (btnSubNavDashboard?.Parent != null) btnSubNavDashboard.Parent.Visible = false;
+
+            try { _subNavHidden = System.IO.File.Exists(SubNavStateFile) && System.IO.File.ReadAllText(SubNavStateFile).Trim() == "1"; }
+            catch { /* không đọc được thì hiện sidebar con như mặc định */ }
+            panelSidebar.Visible = true;
+            UpdateSidebarWidth();
+        }
+
+        private void UpdateSidebarWidth()
+        {
+            bool showSub = !_subNavHidden && _subNav.Module != null;
+            _subNav.Visible = showSub;
+            panelSidebar.Width = _rail.Width + (showSub ? _subNav.PreferredPanelWidth : 0);
+        }
+
+        private void ToggleSubNav()
+        {
+            _subNavHidden = !_subNavHidden;
+            UpdateSidebarWidth();
+            try
+            {
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(SubNavStateFile)!);
+                System.IO.File.WriteAllText(SubNavStateFile, _subNavHidden ? "1" : "0");
+            }
+            catch { /* chỉ là tiện ích nhớ trạng thái */ }
+        }
+
+        /// <summary>Điểm điều hướng duy nhất: module cha, chức năng con, hay yêu cầu từ màn hình bán hàng.</summary>
+        private void NavigateTo(UI.NavItem item)
+        {
+            // Bấm module cha: mở lại chức năng con dùng gần nhất, hoặc chức năng đầu tiên.
+            if (item.Children.Count > 0)
+            {
+                UI.NavItem? child = UI.NavigationCatalog.Find(_modules, _lastChildByModule.GetValueOrDefault(item.Key))
+                                    ?? UI.NavigationCatalog.DefaultChild(item);
+                if (child != null) NavigateTo(child);
+                return;
+            }
+
+            if (item.Key == UI.NavigationCatalog.Pos)
+            {
+                OpenOrderScreen();
+                return;
+            }
+
+            SetActive(item);
+
+            if (item.Key == "sales.orders")
+                ShowHosted(CreateTodayOrdersForm());
+            else if (item.Key.StartsWith("inv.", StringComparison.Ordinal))
+                ShowHosted(CreateWarehouseForm(int.Parse(item.Key[4..])));
+            else if (item.Key.StartsWith("menu.", StringComparison.Ordinal))
+            {
+                ShowTab(1);
+                ucMenuManagement.ShowSection(int.Parse(item.Key[5..]));
+            }
+            else if (item.Key.StartsWith("rpt.", StringComparison.Ordinal))
+            {
+                _currentReportSubIndex = int.Parse(item.Key[4..]);
+                ShowTab(5);
+            }
+            else if (item.Key.StartsWith("admin.", StringComparison.Ordinal))
+            {
+                ShowTab(6);
+                administration.OpenSection(item.Key);
+            }
+            else
+                ShowTab(item.Tab ?? 0);
+        }
+
+        private void NavigateTo(string key)
+        {
+            UI.NavItem? item = UI.NavigationCatalog.Find(_modules, key)
+                               ?? UI.NavigationCatalog.Find(_modules, UI.NavigationCatalog.Dashboard);
+            if (item != null) NavigateTo(item);
+        }
+
+        private void SetActive(UI.NavItem item)
+        {
+            UI.NavItem module = item.Parent ?? item;
+            _activeKey = item.Key;
+            _rail.ActiveKey = module.Key;
+            _subNav.Module = module.Children.Count > 0 ? module : null;
+            _subNav.ActiveKey = item.Key;
+            if (item.Parent != null) _lastChildByModule[module.Key] = item.Key;
+            UpdateSidebarWidth();
+        }
+
+        /// <summary>Nhúng một form vào vùng nội dung thay vì mở cửa sổ riêng.</summary>
+        private void ShowHosted(Form? form)
+        {
+            DisposeHosted();
+            if (form == null) return;
+
+            form.TopLevel = false;
+            form.FormBorderStyle = FormBorderStyle.None;
+            form.WindowState = FormWindowState.Normal;
+            form.MinimumSize = Size.Empty;
+            form.Dock = DockStyle.Fill;
+            _tabHost.Controls.Add(form);
+            tabMain.SelectedTab = _tabHost;
+            form.Show();
+            _hostedForm = form;
+        }
+
+        private void DisposeHosted()
+        {
+            if (_hostedForm == null) return;
+            Form old = _hostedForm;
+            _hostedForm = null;
+            _tabHost.Controls.Remove(old);
+            old.Dispose();
+        }
+
+        private static Form CreateWarehouseForm(int functionId) => functionId switch
+        {
+            1 => new FormNguyenLieu(),
+            2 => new FormNhapXuatKho(),
+            3 => new FormDieuChuyen(),
+            4 => new FormKiemKho(),
+            5 => new FormCanhBaoTon(),
+            6 => new FormNhaCungCap(),
+            _ => new FormThietBi()
+        };
+
+        private Form? CreateTodayOrdersForm()
+        {
+            try
+            {
+                var branch = new OrderServiceImpl().GetBranchByEmployee(UserSession.EmployeeID);
+                if (branch == null)
+                {
+                    MessageBox.Show(this, "Không xác định được chi nhánh của tài khoản đang đăng nhập.",
+                        "Tra cứu đơn hàng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return null;
+                }
+                var form = new FormDonHomNay(branch.MaChiNhanh, branch.TenChiNhanh);
+                // Đang nằm trong màn hình chính nên không cần nút Đóng.
+                foreach (Control c in form.Controls.Find("btnClose", true)) c.Visible = false;
+                return form;
+            }
+            catch (Exception ex)
+            {
+                UI.ErrorMessages.Show(this, "Không mở được tra cứu đơn hàng", ex);
+                return null;
+            }
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F2 && UserSession.HasPermission(PermissionCodes.PosOrder))
+            {
+                OpenOrderScreen();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        /// <summary>Logo hoa sen + tên tiệm trên thanh tiêu đề; nút Đăng xuất là nút phụ, không phải nút đỏ.</summary>
+        private void ApplyBrandHeader()
+        {
+            UI.AppTheme.ApplyAppIcon(this);
+            BackColor = UI.AppTheme.Background;
+
+            FormBorderStyle = FormBorderStyle.None;
+            TaoNutCuaSo();
+            var logo = new QuanLyCuaHangBanhMi.Controls.LotusLogo { OnDark = true, Location = new Point(62, 12), Size = new Size(42, 42) };
+            panelTop.Controls.Add(logo);
+            lblHeaderTitle.Left = logo.Right + 8;
+            lblHeaderTitle.Text = "BÁNH MÌ NGON";
+            lblHeaderTitle.Font = UI.AppTheme.Title;
+            lblHeaderTitle.Top = (panelTop.Height - lblHeaderTitle.PreferredHeight) / 2;
+            lblUserInfo.Font = UI.AppTheme.Body;
+            // Bấm vào tên người dùng để mở Hồ sơ cá nhân (UC-24).
+            lblUserInfo.Cursor = Cursors.Hand;
+            lblUserInfo.MouseEnter += (_, _) => lblUserInfo.Font = new Font(UI.AppTheme.Body, FontStyle.Underline);
+            lblUserInfo.MouseLeave += (_, _) => lblUserInfo.Font = UI.AppTheme.Body;
+            lblUserInfo.Click += (_, _) => MoHoSoCaNhan();
+            new ToolTip().SetToolTip(lblUserInfo, "Hồ sơ cá nhân — xem và sửa thông tin của bạn");
+
+            btnLogout.BackColor = UI.AppTheme.Primary;
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Font = UI.AppTheme.BodyBold;
+            btnLogout.FlatAppearance.BorderSize = 1;
+            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(235, 160, 205);
+            btnLogout.FlatAppearance.MouseOverBackColor = UI.AppTheme.PrimaryDark;
+            btnLogout.FlatAppearance.MouseDownBackColor = UI.AppTheme.PrimaryDarker;
+            btnLogout.Width = 110;
+
+            panelTop.Resize += (_, _) => LayoutHeaderRight();
+            panelTop.MouseDown += KeoThanhTieuDe;
+            lblHeaderTitle.MouseDown += KeoThanhTieuDe;
+            logo.MouseDown += KeoThanhTieuDe;
+            panelTop.Resize += (_, _) => LayoutHeaderRight();
+            Resize += (_, _) => CapNhatNutPhongTo();
+            LayoutHeaderRight();
+        }
+
+        private Button _btnThuNho = null!;
+        private Button _btnPhongTo = null!;
+        private Button _btnDongCuaSo = null!;
+
+        private void TaoNutCuaSo()
+        {
+            _btnThuNho = NutCuaSo("—", () => WindowState = FormWindowState.Minimized);
+            _btnPhongTo = NutCuaSo("□", DoiPhongTo);
+            _btnDongCuaSo = NutCuaSo("✕", Close);
+            _btnDongCuaSo.FlatAppearance.MouseOverBackColor = Color.FromArgb(196, 43, 28);
+            _btnDongCuaSo.FlatAppearance.MouseDownBackColor = Color.FromArgb(160, 30, 20);
+            panelTop.Controls.Add(_btnDongCuaSo);
+            panelTop.Controls.Add(_btnPhongTo);
+            panelTop.Controls.Add(_btnThuNho);
+        }
+
+        private Button NutCuaSo(string text, Action click)
+        {
+            var nut = new Button
+            {
+                Text = text,
+                Width = 46,
+                FlatStyle = FlatStyle.Flat,
+                ForeColor = Color.White,
+                BackColor = UI.AppTheme.Primary,
+                Font = new Font("Segoe UI", 11F),
+                Cursor = Cursors.Hand,
+                TabStop = false
+            };
+            nut.FlatAppearance.BorderSize = 0;
+            nut.FlatAppearance.MouseOverBackColor = UI.AppTheme.PrimaryDark;
+            nut.FlatAppearance.MouseDownBackColor = UI.AppTheme.PrimaryDarker;
+            nut.Click += (_, _) => click();
+            return nut;
+        }
+
+        private void DoiPhongTo()
+        {
+            if (WindowState == FormWindowState.Maximized)
+            {
+                WindowState = FormWindowState.Normal;
+                return;
+            }
+            MaximizedBounds = Screen.FromHandle(Handle).WorkingArea;
+            WindowState = FormWindowState.Maximized;
+        }
+
+        private void CapNhatNutPhongTo()
+        {
+            if (_btnPhongTo == null) return;
+            _btnPhongTo.Text = WindowState == FormWindowState.Maximized ? "❐" : "□";
+        }
+
+        private void KeoThanhTieuDe(object? sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+            if (e.Clicks >= 2)
+            {
+                DoiPhongTo();
+                return;
+            }
+            ReleaseCapture();
+            SendMessage(Handle, 0xA1, (IntPtr)2, IntPtr.Zero);
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            MaximizedBounds = Screen.FromHandle(Handle).WorkingArea;
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            const int wmNcHitTest = 0x84;
+            if (m.Msg == wmNcHitTest && WindowState != FormWindowState.Maximized)
+            {
+                base.WndProc(ref m);
+                if ((int)m.Result == 1)
+                {
+                    Point p = PointToClient(Cursor.Position);
+                    const int g = 6;
+                    bool left = p.X <= g;
+                    bool right = p.X >= ClientSize.Width - g;
+                    bool top = p.Y <= g;
+                    bool bottom = p.Y >= ClientSize.Height - g;
+                    m.Result = (left, right, top, bottom) switch
+                    {
+                        (true, _, true, _) => (IntPtr)13,
+                        (_, true, true, _) => (IntPtr)14,
+                        (true, _, _, true) => (IntPtr)16,
+                        (_, true, _, true) => (IntPtr)17,
+                        (true, _, _, _) => (IntPtr)10,
+                        (_, true, _, _) => (IntPtr)11,
+                        (_, _, true, _) => (IntPtr)12,
+                        (_, _, _, true) => (IntPtr)15,
+                        _ => m.Result
+                    };
+                }
+                return;
+            }
+            base.WndProc(ref m);
+        }
+
+        [DllImport("user32.dll")]
+        private static extern bool ReleaseCapture();
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        /// <summary>Canh "Xin chào…" và nút Đăng xuất về bên phải, không chồng lên nhau.</summary>
+        /// <summary>Canh nút cửa sổ, Đăng xuất và tên người dùng sát mép phải.</summary>
+        private void LayoutHeaderRight()
+        {
+            int right = panelTop.ClientSize.Width;
+            foreach (Button nut in new[] { _btnDongCuaSo, _btnPhongTo, _btnThuNho })
+            {
+                if (nut == null) continue;
+                nut.Height = panelTop.Height;
+                nut.Top = 0;
+                nut.Left = right - nut.Width;
+                right = nut.Left;
+            }
+            btnLogout.Left = right - btnLogout.Width - 12;
+            lblUserInfo.Left = btnLogout.Left - lblUserInfo.PreferredWidth - 16;
+            lblUserInfo.Top = (panelTop.Height - lblUserInfo.PreferredHeight) / 2;
+        }
+
+        private void MoHoSoCaNhan()
+        {
+            using var hoSo = new FormHoSoCaNhan();
+            hoSo.ShowDialog(this);
+            if (hoSo.DaLuu)
+            {
+                lblUserInfo.Text = $"{UserSession.FullName} · {UserSession.RoleName}";
+                LayoutHeaderRight();
+            }
         }
 
         private void FormMain_Load(object sender, EventArgs e)
         {
-            lblUserInfo.Text = $"Xin chào: {UserSession.FullName} ({UserSession.RoleName})";
+            lblUserInfo.Text = $"{UserSession.FullName} · {UserSession.RoleName}";
+            LayoutHeaderRight();
 
             // InitializeComponent() đã dựng toàn bộ nội dung tab. Không khởi tạo lại ở đây:
             // lần khởi tạo thứ hai tạo các grid nằm phía sau grid đang hiển thị, khiến
@@ -44,8 +422,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (result != DialogResult.Yes) return;
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, "Đăng xuất khỏi hệ thống?", "Đăng xuất")) return;
 
             IsLoggedOut = true;
             Close();
@@ -53,9 +430,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void btnHamburger_Click(object? sender, EventArgs e)
         {
-            // Mọi trang (kể cả Dashboard): ☰ vẫn đóng/mở sidebar được.
-            panelSidebar.Visible = !panelSidebar.Visible;
-            PerformLayout();
+            // Thanh module luôn hiện; ☰ ẩn / hiện sidebar con để có thêm chỗ cho nội dung.
+            ToggleSubNav();
         }
 
         private void btnNav_Click(object sender, EventArgs e)
@@ -63,7 +439,6 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (sender == btnNavPOS)
             {
                 if (!UserSession.HasPermission(PermissionCodes.PosOrder)) return;
-                panelSidebar.Visible = false;
                 OpenOrderScreen();
                 return;
             }
@@ -91,7 +466,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             panelSubmenuIngredients.Visible = willOpen;
             btnNavIngredients.Text = willOpen ? "🥬  Kho Nguyên Liệu  ▴" : "🥬  Kho Nguyên Liệu  ▾";
             // Chuyển sang màn hình kho và giữ sidebar mở
-            NavigateToTab(4, keepSidebarOpen: true);
+            NavigateToTab(4);
         }
 
         private void btnSubIng_Click(object? sender, EventArgs e)
@@ -107,8 +482,12 @@ namespace QuanLyCuaHangBanhMi.Forms
         }
 
         /// <summary>0=Tổng quan, 1=Thực đơn, 2=Khách, 3=KM, 4=Kho, 5=Báo cáo, 6=Nhân viên</summary>
-        public void NavigateToTab(int tabIndex, bool keepSidebarOpen = false)
+        /// <summary>Mở một tab (từ ô truy cập nhanh, lúc khởi động…): đi qua NavigateTo để sidebar khớp.</summary>
+        public void NavigateToTab(int tabIndex) => NavigateTo(UI.NavigationCatalog.KeyForTab(tabIndex));
+
+        private void ShowTab(int tabIndex)
         {
+            DisposeHosted();
             var navButtons = new[]
             {
                 btnNavDashboard, btnNavProducts, btnNavCustomers, btnNavPromos,
@@ -118,20 +497,6 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!CanAccessTab(tab)) tab = 0;
             SwitchTab(tab, navButtons[tab]);
             LoadTabData(tab);
-            if (tab == 0)
-            {
-                EnsureDashboardSidebarOpen();
-            }
-            else if (keepSidebarOpen)
-            {
-                panelSidebar.Visible = true;
-                PerformLayout();
-            }
-            else
-            {
-                panelSidebar.Visible = false;
-                PerformLayout();
-            }
         }
 
         /// <summary>
@@ -152,19 +517,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
         }
 
-        /// <summary>Trang Tổng quan luôn giữ sidebar mở.</summary>
-        private void EnsureDashboardSidebarOpen()
-        {
-            if (!panelSidebar.Visible)
-            {
-                panelSidebar.Visible = true;
-                PerformLayout();
-            }
-        }
 
+        // ======================== MENU CHÍNH (MenuStrip) ========================
         private void OpenOrderScreen()
         {
             if (!UserSession.HasPermission(PermissionCodes.PosOrder)) return;
+            string returnKey = _activeKey;
             using var orderForm = new FormOrder();
             Hide();
             orderForm.ShowDialog(this);
@@ -179,15 +537,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             Show();
             Activate();
 
-            if (orderForm.RequestedAdminTab is int tab)
-                NavigateToTab(tab);
-            else
-                NavigateToTab(0);
+            NavigateTo(orderForm.RequestedNavKey ?? returnKey);
         }
 
         private void ApplyNavigationPermissions()
         {
-            btnNavPOS.Visible = UserSession.HasPermission(PermissionCodes.PosOrder);
+            _modules = UI.NavigationCatalog.BuildForCurrentUser();
+            _rail.SetModules(_modules);
             btnNavProducts.Visible = CanAccessTab(1);
             btnNavCustomers.Visible = CanAccessTab(2);
             btnNavPromos.Visible = CanAccessTab(3);
@@ -196,18 +552,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnNavEmployees.Visible = CanAccessTab(6);
         }
 
-        private static bool CanAccessTab(int tabIndex) => tabIndex switch
-        {
-            0 => true,
-            1 => HasAnyPermission(PermissionCodes.MenuCategory, PermissionCodes.MenuProduct, PermissionCodes.MenuUnit, PermissionCodes.MenuPrice),
-            2 => UserSession.HasPermission(PermissionCodes.PosCustomer),
-            3 => UserSession.HasPermission(PermissionCodes.MenuPromotion),
-            4 => HasAnyPermission(PermissionCodes.InventoryMaterial, PermissionCodes.InventoryWarning),
-            5 => HasAnyPermission(PermissionCodes.ReportRevenue, PermissionCodes.ReportTopProduct, PermissionCodes.ReportStock,
-                PermissionCodes.ReportChart, PermissionCodes.ReportExport),
-            6 => HasAnyPermission("SYS_ACCOUNT", "SYS_ROLE", "SYS_BRANCH", "SYS_SHIFT"),
-            _ => false
-        };
+        private static bool CanAccessTab(int tabIndex) => UI.NavigationCatalog.CanAccessTab(tabIndex);
 
         private static bool HasAnyPermission(params string[] codes) =>
             codes.Any(UserSession.HasPermission);
@@ -230,14 +575,14 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (active)
             {
-                btn.BackColor = Color.FromArgb(230, 126, 34);
+                btn.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
                 btn.ForeColor = Color.White;
                 btn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             }
             else
             {
-                btn.BackColor = Color.FromArgb(44, 62, 80);
-                btn.ForeColor = Color.Gainsboro;
+                btn.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
+                btn.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
                 btn.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
             }
         }
@@ -252,6 +597,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         private Label lblDashAov = null!;
         private Label lblDashLowStock = null!;
         private DataGridView dgvDashTopProducts = null!;
+        private ReportChartView chartDashDoanhThu = null!;
+        private ReportChartView chartDashDanhMuc = null!;
         private readonly System.Windows.Forms.Timer _dashClockTimer = new() { Interval = 1000 };
 
         private void InitializeDashboardTab()
@@ -330,15 +677,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             root.Controls.Add(tblKpis, 0, 1);
 
             lblDashRevenue = CreateDashKpiCard(tblKpis, 0, "💰", "DOANH THU HÔM NAY", "0 đ",
-                Color.FromArgb(39, 174, 96));
+                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
             lblDashOrders = CreateDashKpiCard(tblKpis, 1, "🧾", "ĐƠN HOÀN THÀNH", "0",
-                Color.FromArgb(52, 152, 219));
+                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
             lblDashDiscount = CreateDashKpiCard(tblKpis, 2, "🏷", "GIẢM GIÁ", "0 đ",
-                Color.FromArgb(241, 196, 15));
-            lblDashAov = CreateDashKpiCard(tblKpis, 3, "📈", "TB / ĐƠN", "0 đ",
-                Color.FromArgb(155, 89, 182));
-            lblDashLowStock = CreateDashKpiCard(tblKpis, 4, "⚠", "NL SẮP HẾT", "0",
-                Color.FromArgb(231, 76, 60));
+                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
+            lblDashAov = CreateDashKpiCard(tblKpis, 3, "📈", "TRUNG BÌNH / ĐƠN", "0 đ",
+                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
+            lblDashLowStock = CreateDashKpiCard(tblKpis, 4, "⚠", "NGUYÊN LIỆU SẮP HẾT", "0",
+                QuanLyCuaHangBanhMi.UI.AppTheme.Danger);
 
             // ----- Truy cập nhanh -----
             var pnlQuick = new Panel { Dock = DockStyle.Fill, BackColor = pageBg, Padding = new Padding(0, 8, 0, 0) };
@@ -377,25 +724,45 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             int quickColumn = 0;
             if (UserSession.HasPermission(PermissionCodes.PosOrder))
-                AddQuick(quickColumn++, "🛒", "Bán hàng", Color.FromArgb(230, 126, 34), () =>
+                AddQuick(quickColumn++, "🛒", "Bán hàng", QuanLyCuaHangBanhMi.UI.AppTheme.Primary, () =>
                 {
-                    panelSidebar.Visible = false;
                     OpenOrderScreen();
                 });
             if (CanAccessTab(1))
-                AddQuick(quickColumn++, "🥪", "Thực đơn", Color.FromArgb(52, 73, 94), () => NavigateToTab(1));
+                AddQuick(quickColumn++, "🥪", "Thực đơn", QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(1));
             if (CanAccessTab(2))
-                AddQuick(quickColumn++, "👤", "Khách hàng", Color.FromArgb(52, 152, 219), () => NavigateToTab(2));
+                AddQuick(quickColumn++, "👤", "Khách hàng", QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(2));
             if (CanAccessTab(4))
-                AddQuick(quickColumn++, "🥬", "Kho NL", Color.FromArgb(39, 174, 96), () => NavigateToTab(4));
+                AddQuick(quickColumn++, "🥬", "Kho", QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(4));
             if (quickColumn < 5 && CanAccessTab(5))
-                AddQuick(quickColumn, "📊", "Báo cáo", Color.FromArgb(142, 68, 173), () => NavigateToTab(5));
+                AddQuick(quickColumn, "📊", "Báo cáo", QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(5));
             else if (quickColumn < 5 && CanAccessTab(3))
-                AddQuick(quickColumn, "🎁", "Khuyến mãi", Color.FromArgb(142, 68, 173), () => NavigateToTab(3));
+                AddQuick(quickColumn, "🎁", "Khuyến mãi", QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(3));
+
+            // ----- Hàng dưới: 2 biểu đồ GDI+ (dữ liệu thật từ CSDL) + bảng top món -----
+            var tblBottom = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = pageBg, Margin = new Padding(0) };
+            tblBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40f));
+            tblBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 27f));
+            tblBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33f));
+            tblBottom.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            root.Controls.Add(tblBottom, 0, 3);
+
+            chartDashDoanhThu = new ReportChartView
+            {
+                Dock = DockStyle.Fill, Margin = new Padding(0, 4, 6, 0),
+                Title = "DOANH THU THEO NGÀY", ChartType = ReportChartType.Line
+            };
+            chartDashDanhMuc = new ReportChartView
+            {
+                Dock = DockStyle.Fill, Margin = new Padding(6, 4, 6, 0),
+                Title = "DOANH THU THEO DANH MỤC", ChartType = ReportChartType.Pie
+            };
+            tblBottom.Controls.Add(chartDashDoanhThu, 0, 0);
+            tblBottom.Controls.Add(chartDashDanhMuc, 1, 0);
 
             // ----- Bảng top món -----
-            var pnlTop = new Panel { Dock = DockStyle.Fill, BackColor = pageBg, Padding = new Padding(0, 4, 0, 0) };
-            root.Controls.Add(pnlTop, 0, 3);
+            var pnlTop = new Panel { Dock = DockStyle.Fill, BackColor = pageBg, Padding = new Padding(0, 4, 0, 0), Margin = new Padding(6, 0, 0, 0) };
+            tblBottom.Controls.Add(pnlTop, 2, 0);
 
             var lblTop = new Label
             {
@@ -439,15 +806,10 @@ namespace QuanLyCuaHangBanhMi.Forms
                 ColumnHeadersHeight = 36,
                 RowTemplate = { Height = 32 }
             };
-            dgvDashTopProducts.EnableHeadersVisualStyles = false;
-            dgvDashTopProducts.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dgvDashTopProducts.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(236, 239, 241);
-            dgvDashTopProducts.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(55, 65, 75);
-            dgvDashTopProducts.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-            dgvDashTopProducts.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(236, 239, 241);
-            dgvDashTopProducts.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 240, 254);
-            dgvDashTopProducts.DefaultCellStyle.SelectionForeColor = Color.FromArgb(33, 37, 41);
-            dgvDashTopProducts.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            UI.AppTheme.StyleGrid(dgvDashTopProducts);
+            UI.AppTheme.EmptyMessage(dgvDashTopProducts, () => UserSession.HasPermission(PermissionCodes.ReportTopProduct)
+                ? "Hôm nay chưa có đơn hàng nào. Món bán chạy sẽ hiện ở đây sau đơn đầu tiên."
+                : "Cần quyền xem báo cáo món bán chạy.");
             pnlGridHost.Controls.Add(dgvDashTopProducts);
 
             _dashClockTimer.Tick -= DashClockTick;
@@ -527,9 +889,10 @@ namespace QuanLyCuaHangBanhMi.Forms
                 Cursor = Cursors.Hand,
                 TextAlign = ContentAlignment.MiddleCenter
             };
-            btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseOverBackColor = ControlPaint.Dark(bg, 0.08f);
-            btn.FlatAppearance.MouseDownBackColor = ControlPaint.Dark(bg, 0.15f);
+            // Chỉ "Bán hàng" là ô chính (nền magenta); các ô còn lại là nút phụ để không tranh sự chú ý.
+            bool primary = bg.ToArgb() == UI.AppTheme.Primary.ToArgb();
+            UI.AppTheme.StyleButton(btn, primary ? UI.AppTheme.ButtonKind.Primary : UI.AppTheme.ButtonKind.Secondary);
+            btn.Font = UI.AppTheme.Subtitle;
             btn.Click += (s, e) => onClick();
             return btn;
         }
@@ -584,6 +947,18 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgvDashTopProducts.DataSource = top;
                 foreach (DataGridViewColumn col in dgvDashTopProducts.Columns)
                 {
+                    string ht = col.HeaderText;
+                    if (ht.Contains("SKU") || ht == "ĐVT" || ht.StartsWith("Danh", StringComparison.OrdinalIgnoreCase))
+                        col.Visible = false;
+                    else if (ht.StartsWith("Hạng")) { col.HeaderText = "#"; col.FillWeight = 30; }
+                    else if (ht.StartsWith("Tên")) { col.HeaderText = "Món"; col.FillWeight = 220; }
+                    else if (ht.StartsWith("Số Lượng", StringComparison.OrdinalIgnoreCase)) { col.HeaderText = "SL"; col.FillWeight = 45; }
+                    else if (ht.StartsWith("Doanh", StringComparison.OrdinalIgnoreCase)) { col.HeaderText = "Doanh thu"; col.FillWeight = 90; }
+                    else if (ht.StartsWith("Tỷ", StringComparison.OrdinalIgnoreCase)) { col.HeaderText = "%"; col.FillWeight = 45; }
+                }
+                NapBieuDoTongQuan(branchId);
+                foreach (DataGridViewColumn col in dgvDashTopProducts.Columns)
+                {
                     if (col.ValueType == typeof(decimal) || col.HeaderText.Contains("VNĐ") || col.HeaderText.Contains("Thu")
                         || col.HeaderText.Contains("%") || col.HeaderText.Contains("Trọng"))
                         col.DefaultCellStyle.Format = "N0";
@@ -598,9 +973,43 @@ namespace QuanLyCuaHangBanhMi.Forms
                 lblDashDiscount.Text = "—";
                 lblDashAov.Text = "—";
                 lblDashLowStock.Text = "—";
-                MessageBox.Show("Không tải được dữ liệu tổng quan: " + ex.Message, "Thông báo",
+                MessageBox.Show("Không tải được dữ liệu tổng quan: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        /// <summary>
+        /// Biểu đồ Tổng quan: doanh thu theo ngày và theo danh mục trong 30 ngày gần nhất.
+        /// Nếu 30 ngày qua chưa có hóa đơn (vd dữ liệu mẫu tháng 9) thì lấy 30 ngày tính đến hóa đơn gần nhất.
+        /// </summary>
+        private void NapBieuDoTongQuan(int branchId)
+        {
+            if (!UserSession.HasPermission(PermissionCodes.ReportRevenue))
+            {
+                chartDashDoanhThu.Subtitle = chartDashDanhMuc.Subtitle = "Cần quyền xem báo cáo doanh thu";
+                chartDashDoanhThu.DataPoints = new();
+                chartDashDanhMuc.DataPoints = new();
+                chartDashDoanhThu.Invalidate();
+                chartDashDanhMuc.Invalidate();
+                return;
+            }
+
+            DateTime den = DateTime.Today;
+            var theoNgay = ReportService.GetDailyRevenueChartData(den.AddDays(-29), den, branchId);
+            if (theoNgay.Count == 0 && ReportService.GetLatestPaidOrderDate(branchId) is DateTime ganNhat)
+            {
+                den = ganNhat;
+                theoNgay = ReportService.GetDailyRevenueChartData(den.AddDays(-29), den, branchId);
+            }
+            DateTime tu = den.AddDays(-29);
+            string kyBaoCao = $"{tu:dd/MM} – {den:dd/MM/yyyy}" + (den < DateTime.Today ? " (đến ngày có hóa đơn gần nhất)" : "");
+
+            chartDashDoanhThu.Subtitle = kyBaoCao;
+            chartDashDoanhThu.DataPoints = theoNgay;
+            chartDashDanhMuc.Subtitle = kyBaoCao;
+            chartDashDanhMuc.DataPoints = ReportService.GetCategoryRevenueChartData(tu, den, branchId);
+            chartDashDoanhThu.Invalidate();
+            chartDashDanhMuc.Invalidate();
         }
 
         #endregion
@@ -612,9 +1021,10 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeProductsTab()
         {
-            tabProducts.BackColor = Color.FromArgb(245, 246, 250);
+            tabProducts.BackColor = UI.AppTheme.Background;
             tabProducts.Controls.Clear();
             ucMenuManagement = new MenuManagementControl { Dock = DockStyle.Fill, Name = "ucMenuManagement" };
+            ucMenuManagement.HideSectionButtons();
             tabProducts.Controls.Add(ucMenuManagement);
         }
 
@@ -626,7 +1036,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải thực đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải thực đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -648,7 +1058,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeCustomersTab()
         {
-            tabCustomers.BackColor = Color.FromArgb(245, 246, 250);
+            tabCustomers.BackColor = UI.AppTheme.Background;
 
             var split = CreateResponsiveEditorSplit("splitCustomers");
             tabCustomers.Controls.Add(split);
@@ -656,7 +1066,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             var grpList = new GroupBox
             {
-                Text = "👤 DANH SÁCH KHÁCH HÀNG THÂN THIẾT",
+                Text = "Danh sách khách hàng thân thiết",
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 Padding = new Padding(10)
@@ -701,6 +1111,10 @@ namespace QuanLyCuaHangBanhMi.Forms
                 AllowUserToAddRows = false,
                 RowHeadersVisible = false
             };
+            UI.AppTheme.StyleGrid(dgvCustomers);
+            UI.AppTheme.EmptyMessage(dgvCustomers, () => string.IsNullOrWhiteSpace(txtCustSearch.Text)
+                ? "Chưa có khách hàng thành viên. Nhập thông tin bên phải rồi bấm \"Thêm mới\"."
+                : "Không tìm thấy khách hàng khớp với \"" + txtCustSearch.Text.Trim() + "\".");
             dgvCustomers.CellClick += (s, e) => BindCustomerToForm();
             grpList.Controls.Add(pnlSearch);
             grpList.Controls.Add(dgvCustomers);
@@ -710,7 +1124,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             var grpForm = new GroupBox
             {
-                Text = "THÔNG TIN KHÁCH HÀNG",
+                Text = "Thông tin khách hàng",
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 Padding = new Padding(15)
@@ -765,15 +1179,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             };
 
             y += 40;
-            var btnAdd = MakeActionButton("➕ Thêm Mới", new Point(20, y), new Size(130, 36), Color.FromArgb(39, 174, 96));
+            var btnAdd = MakeActionButton("Thêm mới", new Point(20, y), new Size(130, 36), UI.AppTheme.ButtonKind.Primary);
             btnAdd.Click += (s, e) => SaveCustomer(isNew: true);
-            var btnEdit = MakeActionButton("✏️ Cập Nhật", new Point(160, y), new Size(140, 36), Color.FromArgb(41, 128, 185));
+            var btnEdit = MakeActionButton("Cập nhật", new Point(160, y), new Size(140, 36), UI.AppTheme.ButtonKind.Secondary);
             btnEdit.Click += (s, e) => SaveCustomer(isNew: false);
 
             y += 45;
-            var btnDelete = MakeActionButton("🗑️ Ngưng KH", new Point(20, y), new Size(130, 36), Color.FromArgb(192, 57, 43));
+            var btnDelete = MakeActionButton("Ngưng KH", new Point(20, y), new Size(130, 36), UI.AppTheme.ButtonKind.Danger);
             btnDelete.Click += (s, e) => DeactivateCustomer();
-            var btnReset = MakeActionButton("🔄 Làm Mới", new Point(160, y), new Size(140, 36), Color.FromArgb(149, 165, 166));
+            var btnReset = MakeActionButton("Làm mới", new Point(160, y), new Size(140, 36), UI.AppTheme.ButtonKind.Tertiary);
             btnReset.Click += (s, e) => ResetCustomerForm();
 
             grpForm.Controls.AddRange(new Control[]
@@ -784,28 +1198,37 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
         }
 
-        private void LoadCustomersTab()
+        private readonly KhachHangService _customerService = KhachHangService.TaoMacDinh();
+
+        // Kiểm tra ô nhập bằng ErrorProvider; tạo một lần khi tab đã dựng xong control.
+        private UI.BoKiemTraNhap? _ktKhachHang;
+        private UI.BoKiemTraNhap KtKhachHang => _ktKhachHang ??= new UI.BoKiemTraNhap(this)
+            .Them(txtCustName, () => KiemTraDuLieu.HoTen(txtCustName.Text))
+            .Them(txtCustPhone, () => KiemTraDuLieu.SoDienThoai(txtCustPhone.Text, batBuoc: true))
+            .Them(cboCustTier, () => cboCustTier.SelectedValue is int ? null : "Chọn hạng thành viên.")
+            .Them(txtCustEmail, () => KiemTraDuLieu.Email(txtCustEmail.Text))
+            .Them(txtCustNote, () => KiemTraDuLieu.KhongBatBuoc(txtCustNote.Text, "ghi chú", 255));
+
+        private async void LoadCustomersTab()
         {
+            _ = KtKhachHang;
             try
             {
                 if (cboCustTier.DataSource == null)
                 {
-                    var dtTier = CustomerService.GetMembershipTiers();
-                    cboCustTier.DataSource = dtTier;
-                    cboCustTier.DisplayMember = "TenHienThi";
-                    cboCustTier.ValueMember = "MaHang";
+                    cboCustTier.DisplayMember = nameof(LuaChon.TenHienThi);
+                    cboCustTier.ValueMember = nameof(LuaChon.Ma);
+                    cboCustTier.DataSource = await _customerService.HangThanhVienAsync();
                 }
 
-                string keyword = (txtCustSearch?.Text ?? "").Trim();
-                var dt = CustomerService.Search(keyword);
-                dgvCustomers.DataSource = dt;
-                lblCustDataStatus.Text = dt.Rows.Count == 0
+                List<KhachHangDong> khachHang = await _customerService.TimKiemAsync(txtCustSearch?.Text ?? "");
+                dgvCustomers.DataSource = khachHang;
+                lblCustDataStatus.Text = khachHang.Count == 0
                     ? "Không có khách hàng phù hợp."
-                    : $"Đã tải {dt.Rows.Count:N0} khách hàng.";
-                lblCustDataStatus.ForeColor = dt.Rows.Count == 0 ? Color.DarkOrange : Color.SeaGreen;
-                if (dgvCustomers.Columns["MaKhachHang"] != null) dgvCustomers.Columns["MaKhachHang"].Visible = false;
-                if (dgvCustomers.Columns["MaHang"] != null) dgvCustomers.Columns["MaHang"].Visible = false;
-                if (dgvCustomers.Columns["Điểm"] != null) dgvCustomers.Columns["Điểm"].DefaultCellStyle.Format = "N0";
+                    : $"Đã tải {khachHang.Count:N0} khách hàng.";
+                lblCustDataStatus.ForeColor = khachHang.Count == 0 ? Color.DarkOrange : Color.SeaGreen;
+                if (dgvCustomers.Columns[nameof(KhachHangDong.DiemHienTai)] is DataGridViewColumn diem)
+                    diem.DefaultCellStyle.Format = "N0";
             }
             catch (Exception ex)
             {
@@ -813,26 +1236,26 @@ namespace QuanLyCuaHangBanhMi.Forms
                 lblCustDataStatus.Text = "Tải dữ liệu thất bại.";
                 lblCustDataStatus.ForeColor = Color.Firebrick;
                 ApplicationLogger.Error("Loading customers in FormMain failed.", ex);
-                MessageBox.Show("Lỗi tải khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải khách hàng: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void BindCustomerToForm()
         {
-            if (dgvCustomers.CurrentRow == null) return;
-            var row = dgvCustomers.CurrentRow;
-            _selectedCustomerId = Convert.ToInt32(row.Cells["MaKhachHang"].Value);
-            txtCustName.Text = Convert.ToString(row.Cells["Họ tên"].Value) ?? "";
-            txtCustPhone.Text = Convert.ToString(row.Cells["SĐT"].Value) ?? "";
-            cboCustTier.SelectedValue = row.Cells["MaHang"].Value;
-            numCustPoints.Value = Convert.ToDecimal(row.Cells["Điểm"].Value);
-            txtCustEmail.Text = Convert.ToString(row.Cells["Email"].Value) ?? "";
-            txtCustNote.Text = Convert.ToString(row.Cells["Ghi chú"].Value) ?? "";
-            chkCustActive.Checked = Convert.ToBoolean(row.Cells["Hoạt động"].Value);
+            if (dgvCustomers.CurrentRow?.DataBoundItem is not KhachHangDong kh) return;
+            _selectedCustomerId = kh.MaKhachHang;
+            txtCustName.Text = kh.HoTen;
+            txtCustPhone.Text = kh.SoDienThoai;
+            cboCustTier.SelectedValue = kh.MaHang;
+            numCustPoints.Value = Math.Min(kh.DiemHienTai, numCustPoints.Maximum);
+            txtCustEmail.Text = kh.Email;
+            txtCustNote.Text = kh.GhiChu;
+            chkCustActive.Checked = kh.DangHoatDong;
         }
 
         private void ResetCustomerForm()
         {
+            _ktKhachHang?.XoaHet();
             _selectedCustomerId = 0;
             txtCustName.Clear();
             txtCustPhone.Clear();
@@ -843,63 +1266,48 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (cboCustTier.Items.Count > 0) cboCustTier.SelectedIndex = 0;
         }
 
-        private void SaveCustomer(bool isNew)
+        private async void SaveCustomer(bool isNew)
         {
             if (!UserSession.HasPermission(PermissionCodes.PosCustomer)) return;
-            string name = txtCustName.Text.Trim();
-            string phone = new string(txtCustPhone.Text.Where(char.IsDigit).ToArray());
-            if (string.IsNullOrWhiteSpace(name) || phone.Length < 9)
+            if (!isNew && _selectedCustomerId == 0)
             {
-                MessageBox.Show("Vui lòng nhập họ tên và SĐT hợp lệ (ít nhất 9 số)!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (cboCustTier.SelectedValue == null)
-            {
-                MessageBox.Show("Vui lòng chọn hạng thành viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng chọn khách cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            if (!KtKhachHang.HopLe()) return;
+
             var model = new CustomerSaveModel
             {
-                CustomerId = _selectedCustomerId,
-                MaHang = Convert.ToInt32(cboCustTier.SelectedValue),
-                HoTen = name,
-                SoDienThoai = phone,
+                CustomerId = isNew ? 0 : _selectedCustomerId,
+                MaHang = cboCustTier.SelectedValue is int maHang ? maHang : 0,
+                HoTen = txtCustName.Text,
+                SoDienThoai = txtCustPhone.Text,
                 Diem = (int)numCustPoints.Value,
-                Email = string.IsNullOrWhiteSpace(txtCustEmail.Text) ? null : txtCustEmail.Text.Trim(),
-                GhiChu = string.IsNullOrWhiteSpace(txtCustNote.Text) ? null : txtCustNote.Text.Trim(),
+                Email = txtCustEmail.Text,
+                GhiChu = txtCustNote.Text,
                 DangHoatDong = chkCustActive.Checked
             };
 
             try
             {
-                if (isNew)
-                {
-                    CustomerService.Create(model);
-                    MessageBox.Show("Thêm khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    if (_selectedCustomerId == 0)
-                    {
-                        MessageBox.Show("Vui lòng chọn khách cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
-                    CustomerService.Update(model);
-                    MessageBox.Show("Cập nhật khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
+                await _customerService.LuuAsync(model);
+                MessageBox.Show(isNew ? "Thêm khách hàng thành công!" : "Cập nhật khách hàng thành công!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadCustomersTab();
                 ResetCustomerForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string loi = QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
+                // Lỗi phát hiện ở service (vd trùng SĐT) hiện ngay cạnh ô liên quan.
+                if (loi.Contains("điện thoại", StringComparison.OrdinalIgnoreCase)) KtKhachHang.BaoLoi(txtCustPhone, loi);
+                else if (loi.Contains("Email", StringComparison.OrdinalIgnoreCase)) KtKhachHang.BaoLoi(txtCustEmail, loi);
+                MessageBox.Show(loi, "Chưa lưu khách hàng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void DeactivateCustomer()
+        private async void DeactivateCustomer()
         {
             if (!UserSession.HasPermission(PermissionCodes.PosCustomer)) return;
             if (_selectedCustomerId == 0)
@@ -907,19 +1315,19 @@ namespace QuanLyCuaHangBanhMi.Forms
                 MessageBox.Show("Vui lòng chọn khách cần ngưng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (MessageBox.Show("Ngưng hoạt động khách hàng này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, "Ngưng hoạt động khách hàng này? Lịch sử mua hàng và điểm vẫn được giữ.", "Ngưng hoạt động", destructive: true))
                 return;
 
             try
             {
-                CustomerService.Deactivate(_selectedCustomerId);
+                await _customerService.NgungHoatDongAsync(_selectedCustomerId);
                 MessageBox.Show("Đã ngưng khách hàng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadCustomersTab();
                 ResetCustomerForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -944,14 +1352,14 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializePromosTab()
         {
-            tabPromos.BackColor = Color.FromArgb(245, 246, 250);
+            tabPromos.BackColor = UI.AppTheme.Background;
 
             var split = new SplitContainer { Dock = DockStyle.Fill, SplitterDistance = 760 };
             tabPromos.Controls.Add(split);
 
             var grpList = new GroupBox
             {
-                Text = "🎁 DANH SÁCH CHƯƠNG TRÌNH KHUYẾN MÃI",
+                Text = "Danh sách chương trình khuyến mãi",
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 Padding = new Padding(10)
@@ -970,6 +1378,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 AllowUserToAddRows = false,
                 RowHeadersVisible = false
             };
+            UI.AppTheme.StyleGrid(dgvPromos);
+            UI.AppTheme.EmptyMessage(dgvPromos, "Chưa có chương trình khuyến mãi. Nhập thông tin bên phải rồi bấm \"Thêm mới\".");
             dgvPromos.CellClick += (s, e) => BindPromoToForm();
             grpList.Controls.Add(dgvPromos);
 
@@ -987,7 +1397,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             var grpForm = new GroupBox
             {
-                Text = "THÔNG TIN CHƯƠNG TRÌNH",
+                Text = "Thông tin chương trình",
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 Padding = new Padding(8)
@@ -1110,15 +1520,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             };
 
             y += 36;
-            var btnAdd = MakeActionButton("➕ Thêm Mới", new Point(20, y), new Size(130, 36), Color.FromArgb(39, 174, 96));
+            var btnAdd = MakeActionButton("Thêm mới", new Point(20, y), new Size(130, 36), UI.AppTheme.ButtonKind.Primary);
             btnAdd.Click += (s, e) => SavePromo(isNew: true);
-            var btnEdit = MakeActionButton("✏️ Cập Nhật", new Point(160, y), new Size(140, 36), Color.FromArgb(41, 128, 185));
+            var btnEdit = MakeActionButton("Cập nhật", new Point(160, y), new Size(140, 36), UI.AppTheme.ButtonKind.Secondary);
             btnEdit.Click += (s, e) => SavePromo(isNew: false);
 
             y += 45;
-            var btnDelete = MakeActionButton("🗑️ Tắt KM", new Point(20, y), new Size(130, 36), Color.FromArgb(192, 57, 43));
+            var btnDelete = MakeActionButton("Tắt KM", new Point(20, y), new Size(130, 36), UI.AppTheme.ButtonKind.Danger);
             btnDelete.Click += (s, e) => DeactivatePromo();
-            var btnReset = MakeActionButton("🔄 Làm Mới", new Point(160, y), new Size(140, 36), Color.FromArgb(149, 165, 166));
+            var btnReset = MakeActionButton("Làm mới", new Point(160, y), new Size(140, 36), UI.AppTheme.ButtonKind.Tertiary);
             btnReset.Click += (s, e) => ResetPromoForm();
 
             pnlPromoForm.Controls.AddRange(new Control[]
@@ -1153,37 +1563,38 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
         }
 
-        private void LoadPromosTab()
+        private readonly KhuyenMaiService _promotionService = KhuyenMaiService.TaoMacDinh();
+
+        private UI.BoKiemTraNhap? _ktKhuyenMai;
+        private UI.BoKiemTraNhap KtKhuyenMai => _ktKhuyenMai ??= new UI.BoKiemTraNhap(this)
+            .Them(txtPromoCode, () => KiemTraDuLieu.Ma(txtPromoCode.Text, "mã khuyến mãi", 3, 30))
+            .Them(txtPromoName, () => KiemTraDuLieu.BatBuoc(txtPromoName.Text, "tên chương trình", 200))
+            .Them(numPromoValue, () => numPromoValue.Value <= 0 ? "Giá trị giảm phải lớn hơn 0."
+                : cboPromoType.SelectedIndex == 0 && numPromoValue.Value > 100 ? "Giảm theo phần trăm tối đa 100%." : null)
+            .Them(dtpPromoEnd, () => dtpPromoEnd.Value <= dtpPromoStart.Value ? "Ngày kết thúc phải sau ngày bắt đầu." : null);
+
+        private async void LoadPromosTab()
         {
+            _ = KtKhuyenMai;
             try
             {
                 if (cboPromoBranch.DataSource == null)
                 {
-                    var dtBranch = PromotionService.GetActiveBranches();
-                    // 0 = mọi chi nhánh (MaChiNhanh NULL trong DB)
-                    var combo = new DataTable();
-                    combo.Columns.Add("MaChiNhanh", typeof(int));
-                    combo.Columns.Add("TenChiNhanh", typeof(string));
-                    combo.Rows.Add(0, "Tất cả chi nhánh");
-                    foreach (DataRow r in dtBranch.Rows)
-                        combo.Rows.Add(Convert.ToInt32(r["MaChiNhanh"]), Convert.ToString(r["TenChiNhanh"]));
-                    cboPromoBranch.DataSource = combo;
-                    cboPromoBranch.DisplayMember = "TenChiNhanh";
-                    cboPromoBranch.ValueMember = "MaChiNhanh";
+                    cboPromoBranch.DisplayMember = nameof(LuaChon.TenHienThi);
+                    cboPromoBranch.ValueMember = nameof(LuaChon.Ma);
+                    cboPromoBranch.DataSource = await _promotionService.ChiNhanhLuaChonAsync();
                 }
 
-                var dt = PromotionService.GetAll();
-                dgvPromos.DataSource = dt;
-                lblPromoDataStatus.Text = dt.Rows.Count == 0
+                List<KhuyenMaiDong> khuyenMai = await _promotionService.TatCaAsync();
+                dgvPromos.DataSource = khuyenMai;
+                lblPromoDataStatus.Text = khuyenMai.Count == 0
                     ? "Chưa có chương trình khuyến mãi."
-                    : $"Đã tải {dt.Rows.Count:N0} chương trình khuyến mãi.";
-                lblPromoDataStatus.ForeColor = dt.Rows.Count == 0 ? Color.DarkOrange : Color.SeaGreen;
-                foreach (string col in new[] { "MaKhuyenMai", "LoaiGiam", "MaChiNhanh" })
-                    if (dgvPromos.Columns[col] != null) dgvPromos.Columns[col].Visible = false;
-                foreach (string col in new[] { "Giá trị", "Trần", "Đơn TT" })
+                    : $"Đã tải {khuyenMai.Count:N0} chương trình khuyến mãi.";
+                lblPromoDataStatus.ForeColor = khuyenMai.Count == 0 ? Color.DarkOrange : Color.SeaGreen;
+                foreach (string col in new[] { nameof(KhuyenMaiDong.GiaTriGiam), nameof(KhuyenMaiDong.GiamToiDa), nameof(KhuyenMaiDong.DonToiThieu) })
                     if (dgvPromos.Columns[col] != null) dgvPromos.Columns[col].DefaultCellStyle.Format = "N0";
-                foreach (string col in new[] { "Bắt đầu", "Kết thúc" })
-                    if (dgvPromos.Columns[col] != null) dgvPromos.Columns[col].DefaultCellStyle.Format = "dd/MM/yy HH:mm";
+                foreach (string col in new[] { nameof(KhuyenMaiDong.NgayBatDau), nameof(KhuyenMaiDong.NgayKetThuc) })
+                    if (dgvPromos.Columns[col] != null) dgvPromos.Columns[col].DefaultCellStyle.Format = "dd/MM/yyyy";
             }
             catch (Exception ex)
             {
@@ -1191,47 +1602,33 @@ namespace QuanLyCuaHangBanhMi.Forms
                 lblPromoDataStatus.Text = "Tải dữ liệu thất bại.";
                 lblPromoDataStatus.ForeColor = Color.Firebrick;
                 ApplicationLogger.Error("Loading promotions in FormMain failed.", ex);
-                MessageBox.Show("Lỗi tải khuyến mãi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải khuyến mãi: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void BindPromoToForm()
         {
-            if (dgvPromos.CurrentRow == null) return;
-            var row = dgvPromos.CurrentRow;
-            _selectedPromoId = Convert.ToInt32(row.Cells["MaKhuyenMai"].Value);
-            txtPromoCode.Text = Convert.ToString(row.Cells["Mã"].Value) ?? "";
-            txtPromoName.Text = Convert.ToString(row.Cells["Tên KM"].Value) ?? "";
-            string loai = Convert.ToString(row.Cells["LoaiGiam"].Value) ?? "PhanTram";
-            cboPromoType.SelectedIndex = loai == "SoTien" ? 1 : 0;
+            if (dgvPromos.CurrentRow?.DataBoundItem is not KhuyenMaiDong km) return;
+            _selectedPromoId = km.MaKhuyenMai;
+            txtPromoCode.Text = km.MaCode;
+            txtPromoName.Text = km.TenKhuyenMai;
+            cboPromoType.SelectedIndex = km.LoaiGiam == "SoTien" ? 1 : 0;
             UpdatePromoValueLimits();
-            numPromoValue.Value = Convert.ToDecimal(row.Cells["Giá trị"].Value);
+            numPromoValue.Value = Math.Min(km.GiaTriGiam, numPromoValue.Maximum);
 
-            object? max = row.Cells["Trần"].Value;
-            if (max == null || max == DBNull.Value)
-            {
-                chkPromoNoMax.Checked = true;
-                numPromoMax.Value = 0;
-            }
-            else
-            {
-                chkPromoNoMax.Checked = false;
-                numPromoMax.Value = Convert.ToDecimal(max);
-            }
+            chkPromoNoMax.Checked = km.GiamToiDa == null;
+            numPromoMax.Value = km.GiamToiDa is decimal tran ? Math.Min(tran, numPromoMax.Maximum) : 0;
 
-            numPromoMinOrder.Value = Convert.ToDecimal(row.Cells["Đơn TT"].Value);
-            object? branch = row.Cells["MaChiNhanh"].Value;
-            cboPromoBranch.SelectedValue = (branch == null || branch == DBNull.Value)
-                ? 0
-                : Convert.ToInt32(branch);
-
-            dtpPromoStart.Value = Convert.ToDateTime(row.Cells["Bắt đầu"].Value);
-            dtpPromoEnd.Value = Convert.ToDateTime(row.Cells["Kết thúc"].Value);
-            chkPromoActive.Checked = Convert.ToBoolean(row.Cells["HĐ"].Value);
+            numPromoMinOrder.Value = Math.Min(km.DonToiThieu, numPromoMinOrder.Maximum);
+            cboPromoBranch.SelectedValue = km.MaChiNhanh ?? 0;
+            dtpPromoStart.Value = km.NgayBatDau;
+            dtpPromoEnd.Value = km.NgayKetThuc;
+            chkPromoActive.Checked = km.DangHoatDong;
         }
 
         private void ResetPromoForm()
         {
+            _ktKhuyenMai?.XoaHet();
             _selectedPromoId = 0;
             txtPromoCode.Clear();
             txtPromoName.Clear();
@@ -1247,42 +1644,27 @@ namespace QuanLyCuaHangBanhMi.Forms
             UpdatePromoValueLimits();
         }
 
-        private void SavePromo(bool isNew)
+        private async void SavePromo(bool isNew)
         {
-            string code = txtPromoCode.Text.Trim().ToUpperInvariant();
-            string name = txtPromoName.Text.Trim();
-            if (string.IsNullOrWhiteSpace(code) || string.IsNullOrWhiteSpace(name))
+            if (!isNew && _selectedPromoId == 0)
             {
-                MessageBox.Show("Vui lòng nhập mã và tên chương trình!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng chọn chương trình cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (dtpPromoEnd.Value <= dtpPromoStart.Value)
-            {
-                MessageBox.Show("Ngày kết thúc phải sau ngày bắt đầu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (numPromoValue.Value <= 0)
-            {
-                MessageBox.Show("Giá trị giảm phải lớn hơn 0!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+
+            if (!KtKhuyenMai.HopLe()) return;
 
             string loai = cboPromoType.SelectedIndex == 0 ? "PhanTram" : "SoTien";
-            decimal? giamToiDa = (loai == "PhanTram" && !chkPromoNoMax.Checked && numPromoMax.Value > 0)
-                ? numPromoMax.Value
-                : null;
-
-            int branchId = cboPromoBranch.SelectedValue == null ? 0 : Convert.ToInt32(cboPromoBranch.SelectedValue);
             var model = new PromoSaveModel
             {
-                PromoId = _selectedPromoId,
-                Code = code,
-                Name = name,
+                PromoId = isNew ? 0 : _selectedPromoId,
+                Code = txtPromoCode.Text,
+                Name = txtPromoName.Text,
                 LoaiGiam = loai,
                 GiaTri = numPromoValue.Value,
-                GiamToiDa = giamToiDa,
+                GiamToiDa = !chkPromoNoMax.Checked && numPromoMax.Value > 0 ? numPromoMax.Value : null,
                 DonToiThieu = numPromoMinOrder.Value,
-                MaChiNhanh = branchId > 0 ? branchId : null,
+                MaChiNhanh = cboPromoBranch.SelectedValue is int maCN ? maCN : null,
                 NgayBatDau = dtpPromoStart.Value,
                 NgayKetThuc = dtpPromoEnd.Value,
                 DangHoatDong = chkPromoActive.Checked
@@ -1290,68 +1672,48 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                if (isNew)
-                {
-                    PromotionService.Create(model);
-                    MessageBox.Show("Thêm chương trình KM thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    if (_selectedPromoId == 0)
-                    {
-                        MessageBox.Show("Vui lòng chọn chương trình cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
-                    PromotionService.Update(model);
-                    MessageBox.Show("Cập nhật chương trình KM thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
+                await _promotionService.LuuAsync(model);
+                MessageBox.Show(isNew ? "Thêm chương trình KM thành công!" : "Cập nhật chương trình KM thành công!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadPromosTab();
                 ResetPromoForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu khuyến mãi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string loi = QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
+                if (loi.Contains("Mã khuyến mãi", StringComparison.OrdinalIgnoreCase)) KtKhuyenMai.BaoLoi(txtPromoCode, loi);
+                MessageBox.Show(loi, "Chưa lưu khuyến mãi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void DeactivatePromo()
+        private async void DeactivatePromo()
         {
             if (_selectedPromoId == 0)
             {
                 MessageBox.Show("Vui lòng chọn chương trình cần tắt!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (MessageBox.Show("Tắt chương trình khuyến mãi này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, "Tắt chương trình khuyến mãi này? Thu ngân sẽ không áp dụng được nữa.", "Tắt khuyến mãi", destructive: true))
                 return;
 
             try
             {
-                PromotionService.Deactivate(_selectedPromoId);
+                await _promotionService.TatAsync(_selectedPromoId);
                 MessageBox.Show("Đã tắt chương trình KM!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadPromosTab();
                 ResetPromoForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private static Button MakeActionButton(string text, Point location, Size size, Color backColor)
+        /// <summary>Nút trong khung nhập liệu, dùng đúng 4 cấp nút của AppTheme.</summary>
+        private static Button MakeActionButton(string text, Point location, Size size, UI.AppTheme.ButtonKind kind)
         {
-            var btn = new Button
-            {
-                Text = text,
-                Location = location,
-                Size = size,
-                BackColor = backColor,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            btn.FlatAppearance.BorderSize = 0;
+            var btn = new Button { Text = text, Location = location, Size = size };
+            UI.AppTheme.StyleButton(btn, kind);
             return btn;
         }
 
@@ -1403,202 +1765,14 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeIngredientsTab()
         {
-            tabIngredients.BackColor = Color.FromArgb(244, 246, 249);
+            // Trang danh sách 7 chức năng kho đã bỏ: các chức năng nằm trong sidebar con của "Quản lý kho"
+            // và mở ngay trong vùng nội dung.
             tabIngredients.Controls.Clear();
-
-            var pnlMainContainer = new Panel
-            {
-                Dock = DockStyle.Fill,
-                AutoScroll = true,
-                Padding = new Padding(30, 20, 30, 30)
-            };
-            tabIngredients.Controls.Add(pnlMainContainer);
-
-            // Tiêu đề
-            var pnlHeader = new Panel { Dock = DockStyle.Top, Height = 85, BackColor = Color.Transparent };
-            pnlMainContainer.Controls.Add(pnlHeader);
-
-            var lblTitle = new Label
-            {
-                Text = "📦  DANH SÁCH CHỨC NĂNG KHO NGUYÊN LIỆU",
-                Font = new Font("Segoe UI", 16F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(44, 62, 80),
-                Location = new Point(0, 5),
-                AutoSize = true
-            };
-            pnlHeader.Controls.Add(lblTitle);
-
-            var lblSubtitle = new Label
-            {
-                Text = "Chọn một chức năng bên dưới hoặc trên thanh menu bên trái để mở cửa sổ làm việc tương ứng:",
-                Font = new Font("Segoe UI", 10.5F),
-                ForeColor = Color.FromArgb(127, 140, 141),
-                Location = new Point(2, 42),
-                AutoSize = true
-            };
-            pnlHeader.Controls.Add(lblSubtitle);
-
-            // Danh sách các thẻ chức năng
-            var pnlList = new FlowLayoutPanel
-            {
-                Dock = DockStyle.Top,
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                FlowDirection = FlowDirection.TopDown,
-                WrapContents = false,
-                BackColor = Color.Transparent
-            };
-            pnlMainContainer.Controls.Add(pnlList);
-            pnlList.BringToFront();
-
-            var functions = new (int Id, string Icon, string Name, string Desc, Color Accent)[]
-            {
-                (1, "🥣", "Nguyên liệu - công thức", "Quản lý danh mục nguyên vật liệu, định lượng, công thức chế biến các món", Color.FromArgb(41, 128, 185)),
-                (2, "📥", "Nhập/xuất kho", "Quản lý phiếu nhập kho, xuất nguyên liệu bán hàng và theo dõi công nợ", Color.FromArgb(39, 174, 96)),
-                (3, "🔄", "Điều chuyển kho", "Luân chuyển, điều phối nguyên vật liệu giữa các kho và chi nhánh", Color.FromArgb(142, 68, 173)),
-                (4, "📋", "Kiểm kho", "Kiểm kê kho thực tế, đối soát số lượng và lập biên bản hao hụt", Color.FromArgb(211, 84, 0)),
-                (5, "⚠️", "Cảnh báo tồn thấp", "Danh sách nguyên liệu chạm ngưỡng tồn kho tối thiểu cần nhập hàng gấp", Color.FromArgb(192, 57, 43)),
-                (6, "🏢", "Nhà cung cấp", "Quản lý danh sách các đối tác, nhà phân phối cung cấp nguyên vật liệu", Color.FromArgb(22, 160, 133)),
-                (7, "⚙️", "Thiết bị", "Quản lý danh sách máy móc, trang thiết bị dụng cụ và lịch bảo trì quán", Color.FromArgb(52, 73, 94))
-            };
-
-            foreach (var fn in functions)
-            {
-                pnlList.Controls.Add(CreateFunctionCard(fn.Id, fn.Icon, fn.Name, fn.Desc, fn.Accent));
-            }
+            tabIngredients.BackColor = UI.AppTheme.Background;
         }
 
-        private Panel CreateFunctionCard(int id, string icon, string title, string description, Color accent)
-        {
-            var card = new Panel
-            {
-                Width = 920,
-                Height = 76,
-                Margin = new Padding(0, 0, 0, 14),
-                BackColor = Color.White,
-                Cursor = Cursors.Hand
-            };
-
-            card.Paint += (s, e) =>
-            {
-                ControlPaint.DrawBorder(e.Graphics, card.ClientRectangle,
-                    Color.FromArgb(226, 232, 240), 1, ButtonBorderStyle.Solid,
-                    Color.FromArgb(226, 232, 240), 1, ButtonBorderStyle.Solid,
-                    Color.FromArgb(226, 232, 240), 1, ButtonBorderStyle.Solid,
-                    Color.FromArgb(226, 232, 240), 1, ButtonBorderStyle.Solid);
-            };
-
-            var pnlIcon = new Panel { Size = new Size(54, 54), Location = new Point(12, 11), BackColor = Color.FromArgb(248, 249, 250), Cursor = Cursors.Hand };
-            var lblIcon = new Label { Text = icon, Font = new Font("Segoe UI Emoji", 20F), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter, Cursor = Cursors.Hand };
-            pnlIcon.Controls.Add(lblIcon);
-            card.Controls.Add(pnlIcon);
-
-            var lblTitle = new Label { Text = $"{id}. {title}", Font = new Font("Segoe UI", 12F, FontStyle.Bold), ForeColor = Color.FromArgb(33, 37, 41), Location = new Point(80, 14), AutoSize = true, Cursor = Cursors.Hand };
-            card.Controls.Add(lblTitle);
-
-            var lblDesc = new Label { Text = description, Font = new Font("Segoe UI", 9.5F), ForeColor = Color.FromArgb(108, 117, 125), Location = new Point(81, 41), AutoSize = true, Cursor = Cursors.Hand };
-            card.Controls.Add(lblDesc);
-
-            var btnOpen = new Button
-            {
-                Text = "Mở chức năng  ➔",
-                Size = new Size(145, 38),
-                Location = new Point(card.Width - 165, 19),
-                BackColor = accent,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            btnOpen.FlatAppearance.BorderSize = 0;
-            card.Controls.Add(btnOpen);
-
-            Action clickHandler = () => OpenWarehouseFunction(id, title);
-            card.Click += (s, e) => clickHandler();
-            pnlIcon.Click += (s, e) => clickHandler();
-            lblIcon.Click += (s, e) => clickHandler();
-            lblTitle.Click += (s, e) => clickHandler();
-            lblDesc.Click += (s, e) => clickHandler();
-            btnOpen.Click += (s, e) => clickHandler();
-
-            void OnHover() => card.BackColor = Color.FromArgb(248, 250, 252);
-            void OnLeave() => card.BackColor = Color.White;
-            card.MouseEnter += (s, e) => OnHover();
-            card.MouseLeave += (s, e) => OnLeave();
-            lblTitle.MouseEnter += (s, e) => OnHover();
-            lblDesc.MouseEnter += (s, e) => OnHover();
-
-            return card;
-        }
-
-        public void OpenWarehouseFunction(int functionId, string functionName)
-        {
-            switch (functionId)
-            {
-                case 1: OpenFormNguyenLieuCongThuc(); break;
-                case 2: OpenFormNhapXuatKho(); break;
-                case 3: OpenFormDieuChuyenKho(); break;
-                case 4: OpenFormKiemKho(); break;
-                case 5: OpenFormCanhBaoTonThap(); break;
-                case 6: OpenFormNhaCungCap(); break;
-                case 7: OpenFormThietBi(); break;
-                default:
-                    MessageBox.Show($"Chức năng: {functionName}", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    break;
-            }
-        }
-
-        // ==================== CÁC PHƯƠNG THỨC MỞ FORM ====================
-
-        private void OpenFormNguyenLieuCongThuc()
-        {
-            using var frm = new FormNguyenLieu();
-            frm.WindowState = FormWindowState.Maximized;
-            frm.ShowDialog(this);
-        }
-
-        private void OpenFormNhapXuatKho()
-        {
-            // TODO: Thay bằng form riêng khi tạo xong: using var frm = new FormNhapXuatKho(); frm.ShowDialog(this);
-            using var frm = new FormNhapXuatKho();
-            frm.ShowDialog(this);
-            //MessageBox.Show("Mở Form: [Nhập/xuất kho]\n(Bạn có thể gắn Form riêng tại OpenFormNhapXuatKho)", "Kho Nguyên Liệu", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void OpenFormDieuChuyenKho()
-        {
-            // TODO: using var frm = new FormDieuChuyenKho(); frm.ShowDialog(this);
-            using var frm = new FormDieuChuyen();
-            frm.ShowDialog(this);
-        }
-
-        private void OpenFormKiemKho()
-        {
-            // TODO: using var frm = new FormKiemKho(); frm.ShowDialog(this);
-            using var frm = new FormKiemKho();
-            frm.ShowDialog(this);
-        }
-
-        private void OpenFormCanhBaoTonThap()
-        {
-            // TODO: using var frm = new FormCanhBaoTonThap(); frm.ShowDialog(this);
-            using var frm = new FormCanhBaoTon();
-            frm.ShowDialog(this);
-        }
-
-        private void OpenFormNhaCungCap()
-        {
-            // TODO: using var frm = new FormNhaCungCap(); frm.ShowDialog(this);
-            using var frm = new FormNhaCungCap();
-            frm.ShowDialog(this);
-        }
-
-        private void OpenFormThietBi()
-        {
-            // TODO: using var frm = new FormThietBi(); frm.ShowDialog(this);
-            using var frm = new FormThietBi();
-            frm.ShowDialog(this);
-        }
+        /// <summary>Mở chức năng kho ngay trong màn hình chính và tô sáng mục tương ứng ở sidebar con.</summary>
+        public void OpenWarehouseFunction(int functionId, string functionName) => NavigateTo($"inv.{functionId}");
 
         private void ApplyInventoryPermissions()
         {
@@ -1707,14 +1881,14 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeReportsTab()
         {
-            tabReports.BackColor = Color.FromArgb(245, 246, 250);
+            tabReports.BackColor = UI.AppTheme.Background;
 
             // ================= SUB-NAVIGATION BAR =================
             var pnlSubNav = new Panel
             {
                 Dock = DockStyle.Top,
                 Height = 52,
-                BackColor = Color.FromArgb(44, 62, 80),
+                BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar,
                 Padding = new Padding(10, 5, 10, 5)
             };
             tabReports.Controls.Add(pnlSubNav);
@@ -1735,7 +1909,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             pnlReportSubContainer = new Panel
             {
                 Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(245, 246, 250)
+                BackColor = UI.AppTheme.Background
             };
             tabReports.Controls.Add(pnlReportSubContainer);
             pnlReportSubContainer.BringToFront();
@@ -1761,8 +1935,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 Width = width,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                ForeColor = Color.Gainsboro,
-                BackColor = Color.FromArgb(44, 62, 80),
+                ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText,
+                BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar,
                 Cursor = Cursors.Hand
             };
             btn.FlatAppearance.BorderSize = 0;
@@ -1787,15 +1961,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 if (i == index)
                 {
-                    buttons[i].BackColor = Color.FromArgb(230, 126, 34);
+                    buttons[i].BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
                     buttons[i].ForeColor = Color.White;
                     panels[i].BringToFront();
                     panels[i].Visible = true;
                 }
                 else
                 {
-                    buttons[i].BackColor = Color.FromArgb(44, 62, 80);
-                    buttons[i].ForeColor = Color.Gainsboro;
+                    buttons[i].BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
+                    buttons[i].ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
                     panels[i].Visible = false;
                 }
             }
@@ -1851,7 +2025,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeDashboardSubView()
         {
-            pnlSubDashboard = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(245, 246, 250) };
+            pnlSubDashboard = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background };
             pnlReportSubContainer.Controls.Add(pnlSubDashboard);
 
             // 1. Filter Bar
@@ -1916,7 +2090,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             var btnExportExcel = CreateActionButton("📊 Xuất Excel", Color.FromArgb(39, 174, 96), new Point(948, 11), 105);
             btnExportExcel.Click += (s, e) => ExportDashboardExcel();
 
-            var btnExportPdf = CreateActionButton("📕 Xuất PDF", Color.FromArgb(230, 126, 34), new Point(1060, 11), 95);
+            var btnExportPdf = CreateActionButton("📕 Xuất PDF", QuanLyCuaHangBanhMi.UI.AppTheme.Primary, new Point(1060, 11), 95);
             btnExportPdf.Click += (s, e) => ExportDashboardPdf();
 
             pnlFilter.Controls.AddRange(new Control[]
@@ -1926,14 +2100,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
 
             // 2. KPI Cards Panel
-            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = Color.FromArgb(245, 246, 250), Padding = new Padding(12, 10, 12, 10) };
+            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = UI.AppTheme.Background, Padding = new Padding(12, 10, 12, 10) };
             pnlSubDashboard.Controls.Add(pnlCards);
 
-            CreateKpiCard(pnlCards, "TỔNG THỰC THU", out lblRptDashTotalRevenue, Color.FromArgb(39, 174, 96), 12, 10, 240, 75);
-            CreateKpiCard(pnlCards, "TỔNG ĐƠN HÀNG", out lblRptDashTotalOrders, Color.FromArgb(41, 128, 185), 258, 10, 210, 75);
-            CreateKpiCard(pnlCards, "SỐ LƯỢNG MÓN BÁN", out lblRptDashTotalItems, Color.FromArgb(22, 160, 133), 474, 10, 210, 75);
-            CreateKpiCard(pnlCards, "GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)", out lblRptDashAov, Color.FromArgb(142, 68, 173), 690, 10, 240, 75);
-            CreateKpiCard(pnlCards, "TỔNG TIỀN GIẢM GIÁ", out lblRptDashTotalDiscount, Color.FromArgb(230, 126, 34), 936, 10, 220, 75);
+            CreateKpiCard(pnlCards, "TỔNG THỰC THU", out lblRptDashTotalRevenue, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 12, 10, 240, 75);
+            CreateKpiCard(pnlCards, "TỔNG ĐƠN HÀNG", out lblRptDashTotalOrders, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 258, 10, 210, 75);
+            CreateKpiCard(pnlCards, "SỐ LƯỢNG MÓN BÁN", out lblRptDashTotalItems, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 474, 10, 210, 75);
+            CreateKpiCard(pnlCards, "GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)", out lblRptDashAov, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 690, 10, 240, 75);
+            CreateKpiCard(pnlCards, "TỔNG TIỀN GIẢM GIÁ", out lblRptDashTotalDiscount, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 936, 10, 220, 75);
 
             // 3. Vùng chứa 4 Biểu Đồ Thống Kê (2x2 Grid)
             var tableCharts = new TableLayoutPanel
@@ -1942,7 +2116,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 RowCount = 2,
                 ColumnCount = 2,
                 Padding = new Padding(12, 4, 12, 12),
-                BackColor = Color.FromArgb(245, 246, 250)
+                BackColor = UI.AppTheme.Background
             };
             tableCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
@@ -1985,28 +2159,28 @@ namespace QuanLyCuaHangBanhMi.Forms
                 string branchText = cboRptDashBranch.Text;
 
                 // 2. Biểu đồ doanh thu theo ngày
-                chartRptDashRevenueTrend.Title = "📈 DOANH THU THEO NGÀY";
+                chartRptDashRevenueTrend.Title = "DOANH THU THEO NGÀY";
                 chartRptDashRevenueTrend.Subtitle = $"{periodStr} | {branchText}";
                 chartRptDashRevenueTrend.ChartType = ReportChartType.Bar;
                 chartRptDashRevenueTrend.DataPoints = ReportService.GetDailyRevenueChartData(from, to, branchId);
                 chartRptDashRevenueTrend.Invalidate();
 
                 // 3. Biểu đồ doanh thu theo chi nhánh
-                chartRptDashBranch.Title = "🏪 DOANH THU THEO CHI NHÁNH";
+                chartRptDashBranch.Title = "DOANH THU THEO CHI NHÁNH";
                 chartRptDashBranch.Subtitle = periodStr;
                 chartRptDashBranch.ChartType = ReportChartType.Bar;
                 chartRptDashBranch.DataPoints = ReportService.GetBranchRevenueChartData(from, to);
                 chartRptDashBranch.Invalidate();
 
                 // 4. Biểu đồ món bán chạy
-                chartRptDashTopDishes.Title = "🏆 TOP 10 MÓN BÁN CHẠY NHẤT";
+                chartRptDashTopDishes.Title = "TOP 10 MÓN BÁN CHẠY NHẤT";
                 chartRptDashTopDishes.Subtitle = $"{periodStr} | {branchText}";
                 chartRptDashTopDishes.ChartType = ReportChartType.HorizontalBar;
                 chartRptDashTopDishes.DataPoints = ReportService.GetTopProductsChartData(from, to, branchId, 10);
                 chartRptDashTopDishes.Invalidate();
 
                 // 5. Biểu đồ cơ cấu doanh thu theo danh mục
-                chartRptDashCategory.Title = "🥧 CƠ CẤU DOANH THU THEO DANH MỤC";
+                chartRptDashCategory.Title = "CƠ CẤU DOANH THU THEO DANH MỤC";
                 chartRptDashCategory.Subtitle = $"{periodStr} | {branchText}";
                 chartRptDashCategory.ChartType = ReportChartType.Pie;
                 chartRptDashCategory.DataPoints = ReportService.GetCategoryRevenueChartData(from, to, branchId);
@@ -2014,7 +2188,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi cập nhật Dashboard: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi cập nhật Dashboard: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2052,7 +2226,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi xuất Excel Dashboard: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi xuất Excel Dashboard: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2090,7 +2264,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi xuất PDF Dashboard: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi xuất PDF Dashboard: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2100,7 +2274,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeRevenueSubView()
         {
-            pnlSubRev = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(245, 246, 250) };
+            pnlSubRev = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background };
             pnlReportSubContainer.Controls.Add(pnlSubRev);
 
             // 1. Filter Bar
@@ -2136,7 +2310,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             var btnExportCsv = CreateActionButton("📊 Xuất Excel", Color.FromArgb(39, 174, 96), new Point(1115, 11), 100);
             btnExportCsv.Click += (s, e) => ExportRevenueData(false);
 
-            var btnExportHtml = CreateActionButton("🖨️ In / PDF", Color.FromArgb(230, 126, 34), new Point(1220, 11), 95);
+            var btnExportHtml = CreateActionButton("🖨️ In / PDF", QuanLyCuaHangBanhMi.UI.AppTheme.Primary, new Point(1220, 11), 95);
             btnExportHtml.Click += (s, e) => ExportRevenueData(true);
 
             pnlFilter.Controls.AddRange(new Control[]
@@ -2146,13 +2320,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
 
             // 2. KPI Cards Panel
-            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = Color.FromArgb(245, 246, 250), Padding = new Padding(12, 10, 12, 10) };
+            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = UI.AppTheme.Background, Padding = new Padding(12, 10, 12, 10) };
             pnlSubRev.Controls.Add(pnlCards);
 
-            CreateKpiCard(pnlCards, "TỔNG THỰC THU", out lblRevTotalAmount, Color.FromArgb(39, 174, 96), 12, 10, 290, 75);
-            CreateKpiCard(pnlCards, "TỔNG ĐƠN HOÀN THÀNH", out lblRevTotalOrders, Color.FromArgb(41, 128, 185), 312, 10, 240, 75);
-            CreateKpiCard(pnlCards, "TỔNG TIỀN GIẢM GIÁ", out lblRevTotalDiscount, Color.FromArgb(230, 126, 34), 562, 10, 240, 75);
-            CreateKpiCard(pnlCards, "GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)", out lblRevAov, Color.FromArgb(142, 68, 173), 812, 10, 280, 75);
+            CreateKpiCard(pnlCards, "TỔNG THỰC THU", out lblRevTotalAmount, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 12, 10, 290, 75);
+            CreateKpiCard(pnlCards, "TỔNG ĐƠN HOÀN THÀNH", out lblRevTotalOrders, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 312, 10, 240, 75);
+            CreateKpiCard(pnlCards, "TỔNG TIỀN GIẢM GIÁ", out lblRevTotalDiscount, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 562, 10, 240, 75);
+            CreateKpiCard(pnlCards, "GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)", out lblRevAov, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 812, 10, 280, 75);
 
             // 3. DataGridView Doanh thu
             var pnlGrid = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12, 0, 12, 12) };
@@ -2200,7 +2374,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải báo cáo doanh thu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải báo cáo doanh thu: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2244,7 +2418,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeBestSellerSubView()
         {
-            pnlSubBestSeller = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(245, 246, 250) };
+            pnlSubBestSeller = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background };
             pnlReportSubContainer.Controls.Add(pnlSubBestSeller);
 
             // Filter Bar
@@ -2287,12 +2461,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
 
             // KPI Cards Panel
-            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = Color.FromArgb(245, 246, 250), Padding = new Padding(12, 10, 12, 10) };
+            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = UI.AppTheme.Background, Padding = new Padding(12, 10, 12, 10) };
             pnlSubBestSeller.Controls.Add(pnlCards);
 
-            CreateKpiCard(pnlCards, "🥇 SẢN PHẨM BÁN CHẠY NHẤT", out lblTop1Name, Color.FromArgb(211, 84, 0), 12, 10, 360, 75);
-            CreateKpiCard(pnlCards, "💎 DOANH THU CAO NHẤT", out lblTop1RevName, Color.FromArgb(39, 174, 96), 382, 10, 360, 75);
-            CreateKpiCard(pnlCards, "🥪 TỔNG SẢN PHẨM BÁN RA", out lblTopTotalSold, Color.FromArgb(41, 128, 185), 752, 10, 280, 75);
+            CreateKpiCard(pnlCards, "🥇 SẢN PHẨM BÁN CHẠY NHẤT", out lblTop1Name, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 12, 10, 360, 75);
+            CreateKpiCard(pnlCards, "💎 DOANH THU CAO NHẤT", out lblTop1RevName, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 382, 10, 360, 75);
+            CreateKpiCard(pnlCards, "🥪 TỔNG SẢN PHẨM BÁN RA", out lblTopTotalSold, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 752, 10, 280, 75);
 
             // DataGridView
             var pnlGrid = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12, 0, 12, 12) };
@@ -2382,7 +2556,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải báo cáo sản phẩm bán chạy: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải báo cáo sản phẩm bán chạy: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2425,7 +2599,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeInventorySubView()
         {
-            pnlSubInventory = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(245, 246, 250) };
+            pnlSubInventory = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background };
             pnlReportSubContainer.Controls.Add(pnlSubInventory);
 
             // Filter Bar
@@ -2462,13 +2636,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
 
             // KPI Cards Panel
-            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = Color.FromArgb(245, 246, 250), Padding = new Padding(12, 10, 12, 10) };
+            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = UI.AppTheme.Background, Padding = new Padding(12, 10, 12, 10) };
             pnlSubInventory.Controls.Add(pnlCards);
 
-            CreateKpiCard(pnlCards, "📦 TỔNG MẶT HÀNG NL", out lblInvTotalItems, Color.FromArgb(41, 128, 185), 12, 10, 240, 75);
+            CreateKpiCard(pnlCards, "📦 TỔNG MẶT HÀNG NL", out lblInvTotalItems, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 12, 10, 240, 75);
             CreateKpiCard(pnlCards, "⚠️ CẢNH BÁO SẮP HẾT", out lblInvLowStockCount, Color.FromArgb(231, 76, 60), 262, 10, 240, 75);
-            CreateKpiCard(pnlCards, "📉 TIÊU HAO BÁN HÀNG", out lblInvTotalConsumed, Color.FromArgb(230, 126, 34), 512, 10, 280, 75);
-            CreateKpiCard(pnlCards, "📥 TỔNG ĐÃ NHẬP KHO", out lblInvTotalImported, Color.FromArgb(39, 174, 96), 802, 10, 280, 75);
+            CreateKpiCard(pnlCards, "📉 TIÊU HAO BÁN HÀNG", out lblInvTotalConsumed, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 512, 10, 280, 75);
+            CreateKpiCard(pnlCards, "📥 TỔNG ĐÃ NHẬP KHO", out lblInvTotalImported, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 802, 10, 280, 75);
 
             // DataGridView
             var pnlGrid = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12, 0, 12, 12) };
@@ -2540,7 +2714,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải báo cáo tồn kho & tiêu hao: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi tải báo cáo tồn kho & tiêu hao: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2584,7 +2758,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeChartSubView()
         {
-            pnlSubChart = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(245, 246, 250) };
+            pnlSubChart = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background };
             pnlReportSubContainer.Controls.Add(pnlSubChart);
 
             // Filter Bar
@@ -2658,35 +2832,35 @@ namespace QuanLyCuaHangBanhMi.Forms
                 switch (chartIdx)
                 {
                     case 0: // Cột doanh thu
-                        chartAnalyticsView.Title = "📈 BIỂU ĐỒ DOANH THU THEO NGÀY (CỘT)";
+                        chartAnalyticsView.Title = "BIỂU ĐỒ DOANH THU THEO NGÀY (CỘT)";
                         chartAnalyticsView.Subtitle = periodStr + $" | Chi nhánh: {cboChartBranch.Text}";
                         chartAnalyticsView.ChartType = ReportChartType.Bar;
                         chartAnalyticsView.DataPoints = ReportService.GetDailyRevenueChartData(from, to, branchId);
                         break;
 
                     case 1: // Đường doanh thu
-                        chartAnalyticsView.Title = "📉 XU HƯỚNG DOANH THU THEO NGÀY (ĐƯỜNG)";
+                        chartAnalyticsView.Title = "XU HƯỚNG DOANH THU THEO NGÀY (ĐƯỜNG)";
                         chartAnalyticsView.Subtitle = periodStr + $" | Chi nhánh: {cboChartBranch.Text}";
                         chartAnalyticsView.ChartType = ReportChartType.Line;
                         chartAnalyticsView.DataPoints = ReportService.GetDailyRevenueChartData(from, to, branchId);
                         break;
 
                     case 2: // Top 10 Best Seller
-                        chartAnalyticsView.Title = "🏆 TOP 10 SẢN PHẨM BÁN CHẠY NHẤT (SỐ LƯỢNG BÁN)";
+                        chartAnalyticsView.Title = "TOP 10 SẢN PHẨM BÁN CHẠY NHẤT (SỐ LƯỢNG BÁN)";
                         chartAnalyticsView.Subtitle = periodStr + $" | Chi nhánh: {cboChartBranch.Text}";
                         chartAnalyticsView.ChartType = ReportChartType.HorizontalBar;
                         chartAnalyticsView.DataPoints = ReportService.GetTopProductsChartData(from, to, branchId, 10);
                         break;
 
                     case 3: // Donut cơ cấu danh mục
-                        chartAnalyticsView.Title = "🥧 CƠ CẤU DOANH THU THEO DANH MỤC SẢN PHẨM";
+                        chartAnalyticsView.Title = "CƠ CẤU DOANH THU THEO DANH MỤC SẢN PHẨM";
                         chartAnalyticsView.Subtitle = periodStr + $" | Chi nhánh: {cboChartBranch.Text}";
                         chartAnalyticsView.ChartType = ReportChartType.Pie;
                         chartAnalyticsView.DataPoints = ReportService.GetCategoryRevenueChartData(from, to, branchId);
                         break;
 
                     case 4: // Cột so sánh chi nhánh
-                        chartAnalyticsView.Title = "🏪 SO SÁNH DOANH THU GIỮA CÁC CHI NHÁNH";
+                        chartAnalyticsView.Title = "SO SÁNH DOANH THU GIỮA CÁC CHI NHÁNH";
                         chartAnalyticsView.Subtitle = periodStr;
                         chartAnalyticsView.ChartType = ReportChartType.Bar;
                         chartAnalyticsView.DataPoints = ReportService.GetBranchRevenueChartData(from, to);
@@ -2697,7 +2871,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi hiển thị biểu đồ: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi hiển thị biểu đồ: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2720,7 +2894,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi khi lưu ảnh biểu đồ: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Lỗi khi lưu ảnh biểu đồ: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -2731,7 +2905,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeExportSubView()
         {
-            pnlSubExport = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(245, 246, 250), Padding = new Padding(15) };
+            pnlSubExport = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background, Padding = new Padding(15) };
             pnlReportSubContainer.Controls.Add(pnlSubExport);
 
             var split = new SplitContainer
@@ -2745,7 +2919,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // ================= BÊN TRÁI: CẤU HÌNH XUẤT =================
             var grpConfig = new GroupBox
             {
-                Text = "⚙️ THIẾT LẬP THÔNG SỐ XUẤT FILE",
+                Text = "Thiết lập thông số xuất file",
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(44, 62, 80),
@@ -2814,7 +2988,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 Text = "🚀 TIẾN HÀNH XUẤT FILE BÁO CÁO",
                 Location = new Point(15, 508),
                 Size = new Size(340, 48),
-                BackColor = Color.FromArgb(230, 126, 34),
+                BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary,
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 11F, FontStyle.Bold),
@@ -2838,7 +3012,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // ================= BÊN PHẢI: XEM TRƯỚC (PREVIEW) =================
             var grpPreview = new GroupBox
             {
-                Text = "📋 XEM TRƯỚC BÁO CÁO (PREVIEW)",
+                Text = "Xem trước báo cáo",
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(44, 62, 80),
@@ -2900,7 +3074,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                lblExpStatus.Text = "Lỗi khi tải dữ liệu xem trước: " + ex.Message;
+                lblExpStatus.Text = "Lỗi khi tải dữ liệu xem trước: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
             }
         }
 
@@ -2967,7 +3141,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi xem trước bản in: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi xem trước bản in: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -3082,8 +3256,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                lblExpStatus.Text = "Lỗi xuất file: " + ex.Message;
-                MessageBox.Show("Lỗi xuất file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                lblExpStatus.Text = "Lỗi xuất file: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
+                MessageBox.Show("Lỗi xuất file: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -3128,7 +3302,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khởi tạo Báo Cáo & Thống Kê: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khởi tạo Báo Cáo & Thống Kê: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -3185,14 +3359,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 Text = text,
                 Location = loc,
-                Size = new Size(width, 32),
-                BackColor = bg,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                Cursor = Cursors.Hand
+                Size = new Size(width, 32)
             };
-            btn.FlatAppearance.BorderSize = 0;
+            // Nút lọc/tra cứu là hành động chính; xuất file, lưu ảnh… là nút phụ.
+            bool primary = bg.ToArgb() == Color.FromArgb(41, 128, 185).ToArgb();
+            UI.AppTheme.StyleButton(btn, primary ? UI.AppTheme.ButtonKind.Primary : UI.AppTheme.ButtonKind.Secondary);
+            btn.Font = UI.AppTheme.Caption;
             return btn;
         }
 
@@ -3212,11 +3384,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 RowHeadersWidth = 30,
                 ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
             };
-            dgv.EnableHeadersVisualStyles = false;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(44, 62, 80);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            UI.AppTheme.StyleGrid(dgv);
+            UI.AppTheme.EmptyMessage(dgv, "Không có dữ liệu trong khoảng thời gian đã chọn. Đổi bộ lọc rồi bấm \"Xem\".");
             return dgv;
         }
 
@@ -3230,9 +3399,10 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeEmployeesTab()
         {
-            tabEmployees.BackColor = Color.FromArgb(245, 246, 250);
+            tabEmployees.BackColor = UI.AppTheme.Background;
             tabEmployees.Controls.Clear();
             administration = new AdministrationDashboardControl { Dock = DockStyle.Fill };
+            administration.UseExternalNavigation();
             tabEmployees.Controls.Add(administration);
         }
 

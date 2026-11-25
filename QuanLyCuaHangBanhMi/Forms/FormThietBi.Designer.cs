@@ -117,7 +117,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtTim.Name = "txtTim";
             txtTim.Size = new Size(265, 30);
             txtTim.TabIndex = 0;
-            txtTim.Text = "Tìm theo tên hoặc mã thiết bị...";
+            txtTim.PlaceholderText = "Tìm theo tên hoặc mã thiết bị...";
             // 
             // cboLocCN
             // 

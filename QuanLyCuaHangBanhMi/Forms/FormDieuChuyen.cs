@@ -346,7 +346,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     // Phiếu đã lưu nhưng chưa trừ kho: nói rõ để người dùng không lập trùng
                     Msg.Loi(new InvalidOperationException(
-                        $"Đã lưu phiếu {so} (Chờ gửi) nhưng chưa gửi được:\n{ex.Message}"));
+                        $"Đã lưu phiếu {so} (Chờ gửi) nhưng chưa gửi được:\n{QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex)}"));
                 }
             }
             else

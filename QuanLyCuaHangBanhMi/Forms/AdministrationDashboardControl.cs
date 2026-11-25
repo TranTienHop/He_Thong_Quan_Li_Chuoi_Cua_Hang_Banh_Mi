@@ -18,6 +18,32 @@ namespace QuanLyCuaHangBanhMi.Forms
             ShowHome();
         }
 
+        /// <summary>
+        /// Điều hướng do sidebar chính của FormMain đảm nhận: ẩn sidebar riêng của trang Quản trị
+        /// (tránh hai thanh điều hướng cạnh nhau) và nhãn người dùng trùng với thanh tiêu đề.
+        /// </summary>
+        public void UseExternalNavigation()
+        {
+            sidebar.Visible = false;
+            rootLayout.ColumnStyles[0].Width = 0;
+            lblUser.Visible = false;
+            administration.HideTabHeaders();
+        }
+
+        /// <summary>Mở một mục quản trị theo key của sidebar ("admin", "admin.accounts"…).</summary>
+        public void OpenSection(string key)
+        {
+            switch (key)
+            {
+                case "admin.accounts": ShowSection("SYS_ACCOUNT", "Tài khoản", tabAccounts: true); break;
+                case "admin.roles": ShowSection("SYS_ROLE", "Vai trò và quyền", tabRoles: true); break;
+                case "admin.branches": ShowSection("SYS_BRANCH", "Chi nhánh", tabBranches: true); break;
+                case "admin.shifts": ShowSection("SYS_SHIFT", "Ca làm", tabShifts: true); break;
+                case "admin.schedule": ShowSection("SYS_SHIFT", "Lịch phân ca", tabSchedule: true); break;
+                default: ShowHome(); break;
+            }
+        }
+
         public void ApplyPermissionsAndLoad()
         {
             btnAccounts.Visible = UserSession.HasPermission("SYS_ACCOUNT");
@@ -37,7 +63,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void ShowSection(string permission, string title,
             bool tabAccounts = false, bool tabRoles = false,
-            bool tabBranches = false, bool tabShifts = false)
+            bool tabBranches = false, bool tabShifts = false, bool tabSchedule = false)
         {
             if (!UserSession.HasPermission(permission))
             {
@@ -46,7 +72,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return;
             }
 
-            administration.NavigateToSection(tabAccounts, tabRoles, tabBranches, tabShifts);
+            administration.NavigateToSection(tabAccounts, tabRoles, tabBranches, tabShifts, tabSchedule);
             homePanel.Visible = false;
             administration.Visible = true;
             lblBreadcrumb.Text = $"Trang chủ  ›  {title}";
@@ -59,8 +85,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             foreach (Button button in new[] { btnHome, btnAccounts, btnRoles, btnBranches, btnShifts })
             {
                 button.BackColor = ReferenceEquals(button, selected)
-                    ? System.Drawing.Color.FromArgb(161, 82, 26)
-                    : System.Drawing.Color.FromArgb(117, 58, 18);
+                    ? QuanLyCuaHangBanhMi.UI.AppTheme.Primary
+                    : QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
             }
         }
     }

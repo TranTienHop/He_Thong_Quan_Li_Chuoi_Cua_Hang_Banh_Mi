@@ -11,10 +11,18 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-    <PackageReference Include="ClosedXML" Version="0.105.1" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
-    <PackageReference Include="PDFsharp" Version="6.5.0" />
+    <!-- Design chỉ cần ở project khởi động để chạy "dotnet ef" (migrations nằm ở DAL). -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Tầng giao diện (UI) chỉ phụ thuộc xuống: UI -> BLL -> DAL -> Core -->
+  <ItemGroup>
+    <ProjectReference Include="..\QuanLyCuaHangBanhMi.Core\QuanLyCuaHangBanhMi.Core.csproj" />
+    <ProjectReference Include="..\QuanLyCuaHangBanhMi.DAL\QuanLyCuaHangBanhMi.DAL.csproj" />
+    <ProjectReference Include="..\QuanLyCuaHangBanhMi.BLL\QuanLyCuaHangBanhMi.BLL.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,11 +38,6 @@
     <Content Include="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- EF Core Power Tools scaffold; app uses ADO.NET via DatabaseHelper, not DbContext. -->
-    <Compile Remove="Models\QuanLyBanhMiContext.cs" />
   </ItemGroup>
 
   <ItemGroup>

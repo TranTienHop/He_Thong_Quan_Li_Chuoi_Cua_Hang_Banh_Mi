@@ -48,14 +48,18 @@ namespace QuanLyCuaHangBanhMi.Forms
         public override void RefreshData() => NapDanhSach(null);
 
         // ================= Danh sách =================
-        private void NapDanhSach(int? chonMa)
+        private int _lanNap;                          // chỉ hiển thị kết quả của lần nạp mới nhất
+
+        private async void NapDanhSach(int? chonMa)
         {
             bool? hd = cboLoc.SelectedIndex switch { 0 => true, 1 => false, _ => null };
+            int lan = ++_lanNap;
 
             try
             {
+                var dt = await NccService.TimKiemAsync(txtTim.Text.Trim(), hd);
+                if (lan != _lanNap) return;           // người dùng đã gõ tiếp, bỏ kết quả cũ
                 _dangNap = true;
-                var dt = NccService.GetAll(txtTim.Text.Trim(), hd);
                 dgv.DataSource = dt;
 
                 dgv.HideCols("MaNCC", "DangHoatDong");
@@ -76,7 +80,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgv.Columns["ConNo"]!.AsNumber("N0");
 
                 lblTongKet.ForeColor = Theme.Muted;
-                lblTongKet.Text = $"{dt.Rows.Count} nhà cung cấp";
+                lblTongKet.Text = $"{dt.Count} nhà cung cấp";
             }
             catch (Exception ex)
             {
@@ -99,6 +103,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                     }
                 }
             }
+            else if (dgv.CurrentRow == null && dgv.Rows.Count > 0)
+                dgv.CurrentCell = dgv.Rows[0].Cells["TenNCC"];      // Nạp xong sau await thì lưới đã hiển thị nên không tự đặt dòng hiện tại: chọn dòng đầu cho khớp vệt chọn.
             HienChiTiet();
         }
 
@@ -147,7 +153,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         }
 
         // ================= Lưu =================
-        private void Luu()
+        private async void Luu()
         {
             Err.Clear();
 
@@ -176,7 +182,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                int ma = NccService.Save(_ma, ten, txtSDT.Text, txtDiaChi.Text, chkHoatDong.Checked);
+                int ma = await NccService.LuuAsync(_ma, ten, txtSDT.Text, txtDiaChi.Text, chkHoatDong.Checked);
                 NapDanhSach(ma);
                 lblTongKet.ForeColor = Theme.Success;
                 lblTongKet.Text = $"Đã lưu \"{ten}\" lúc {DateTime.Now:HH:mm:ss}.";

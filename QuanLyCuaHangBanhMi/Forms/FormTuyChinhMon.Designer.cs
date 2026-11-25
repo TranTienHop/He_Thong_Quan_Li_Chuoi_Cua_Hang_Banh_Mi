@@ -138,7 +138,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             lblPromo.Dock = DockStyle.Fill;
             lblPromo.Font = new Font("Segoe UI", 9F);
-            lblPromo.ForeColor = Color.FromArgb(39, 174, 96);
+            lblPromo.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Success;
             lblPromo.Location = new Point(0, 0);
             lblPromo.Margin = new Padding(0);
             lblPromo.Name = "lblPromo";
@@ -213,11 +213,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // btnThem
             // 
-            btnThem.BackColor = Color.FromArgb(41, 128, 185);
+            btnThem.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             btnThem.Cursor = Cursors.Hand;
             btnThem.Dock = DockStyle.Fill;
             btnThem.FlatAppearance.BorderSize = 0;
-            btnThem.FlatAppearance.MouseOverBackColor = Color.FromArgb(32, 104, 151);
+            btnThem.FlatAppearance.MouseOverBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
             btnThem.FlatStyle = FlatStyle.Flat;
             btnThem.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnThem.ForeColor = Color.White;

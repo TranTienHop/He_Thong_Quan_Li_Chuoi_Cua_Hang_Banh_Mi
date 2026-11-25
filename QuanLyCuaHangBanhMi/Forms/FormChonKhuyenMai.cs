@@ -30,6 +30,18 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             InitializeComponent();
 
+            // Thứ bậc nút theo AppTheme: "Áp dụng" là hành động chính; "Bỏ khuyến mãi" là hành động
+            // phá hủy phụ nên dùng viền chữ đỏ thay cho nút đỏ đặc. Không dùng ký hiệu ✔ / ✖ trên nút.
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnApply, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnRemove, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Danger);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnClose, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
+            btnApply.Text = "Áp dụng";
+            btnRemove.Text = "Bỏ khuyến mãi";
+            // Lưới dùng chung kiểu AppTheme (tiêu đề nền nhạt, dòng chọn magenta nhạt) như mọi màn hình khác.
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvPromos);
+            dgvPromos.DefaultCellStyle.Padding = Padding.Empty; // hộp thoại hẹp: bỏ đệm để không cắt chữ "Đủ điều kiện"
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvPromos, "Không có chương trình khuyến mãi nào đang chạy tại chi nhánh.");
+
             // AutoScaleMode.Dpi không co giãn chiều cao tiêu đề / dòng của DataGridView
             dgvPromos.ColumnHeadersHeight = S(dgvPromos.ColumnHeadersHeight);
             dgvPromos.RowTemplate.Height = S(dgvPromos.RowTemplate.Height);
@@ -40,7 +52,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblStatus.Text = _isAllowed
                 ? $"Tiền hàng tính khuyến mãi (không tính combo): {_baseAmount.ToString("N0", _vnCulture)} đ"
                 : "⚠ Khuyến mãi chỉ áp dụng cho đơn bán tại quầy (không áp cho GrabFood / ShopeeFood).";
-            if (!_isAllowed) lblStatus.ForeColor = Color.FromArgb(211, 84, 0);
+            if (!_isAllowed) lblStatus.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
 
             _viewTable.Columns.Add("MaKhuyenMai", typeof(int));
             _viewTable.Columns.Add("MaCode", typeof(string));
@@ -149,7 +161,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (e.RowIndex < 0 || dgvPromos.Columns[e.ColumnIndex].Name != "colDieuKien" || e.CellStyle == null) return;
             string text = e.Value?.ToString() ?? "";
-            e.CellStyle.ForeColor = text.StartsWith("✔") ? Color.FromArgb(39, 174, 96) : Color.FromArgb(192, 57, 43);
+            e.CellStyle.ForeColor = text.StartsWith("✔") ? QuanLyCuaHangBanhMi.UI.AppTheme.Success : QuanLyCuaHangBanhMi.UI.AppTheme.Danger;
         }
     }
 }

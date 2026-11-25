@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
+using QuanLyCuaHangBanhMi.Data.Repositories;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Services;
 
@@ -26,16 +29,26 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnOpen.Click += (_, _) => OpenShift();
             btnClose.Click += (_, _) => CloseSelectedShift();
             btnApprove.Click += (_, _) => ApproveSelectedShift();
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvShifts);
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvShifts,
+                "Không có ca làm nào trong khoảng ngày và chi nhánh đã chọn. Thử chọn \"Từ ngày\" sớm hơn.");
+            // Hiện trạng thái bằng lời thay cho mã lưu trong CSDL.
+            dgvShifts.CellFormatting += (_, e) =>
+            {
+                if (e.RowIndex < 0 || dgvShifts.Columns[e.ColumnIndex].Name != "TrangThai" || e.Value is not string ma) return;
+                e.Value = ma switch { "DangMo" => "Đang mở", "DaDong" => "Đã đóng", "DaDuyet" => "Đã duyệt", _ => ma };
+                e.FormattingApplied = true;
+            };
         }
 
-        public void LoadData()
+        public async void LoadData()
         {
             if (DesignMode) return;
             try
             {
                 if (!_initialized)
                 {
-                    BindBranches();
+                    await BindBranchesAsync();
                     _initialized = true;
                 }
 
@@ -47,7 +60,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                     3 => "DaDuyet",
                     _ => null
                 };
-                DataTable shifts = ShiftService.GetAll(dtpFrom.Value.Date, dtpTo.Value.Date,
+                List<CaLamDong> shifts = await CaLamService.TimKiemAsync(dtpFrom.Value.Date, dtpTo.Value.Date,
                     selectedBranch > 0 ? selectedBranch : null, status);
                 dgvShifts.DataSource = shifts;
                 HideColumn("MaChiNhanh");
@@ -66,46 +79,47 @@ namespace QuanLyCuaHangBanhMi.Forms
                 SetHeader("GhiChu", "Ghi chú");
                 HideColumn("TienCuoiCa");
                 FormatGrid();
-                lblRecordCount.Text = $"{shifts.Rows.Count:N0} ca làm";
+                lblRecordCount.Text = $"{shifts.Count:N0} ca làm";
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được danh sách ca làm: " + ex.Message,
+                MessageBox.Show("Không tải được danh sách ca làm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void BindBranches()
+        private async Task BindBranchesAsync()
         {
-            DataTable source = ShiftService.GetBranches();
-            DataTable choices = source.Clone();
-            choices.Rows.Add(0, "Tất cả chi nhánh");
-            foreach (DataRow row in source.Rows)
-                choices.ImportRow(row);
+            List<LuaChon> choices = await CaLamService.ChiNhanhAsync();
+            choices.Insert(0, new LuaChon(0, "Tất cả chi nhánh"));
+            cboBranch.DisplayMember = nameof(LuaChon.TenHienThi);
+            cboBranch.ValueMember = nameof(LuaChon.Ma);
             cboBranch.DataSource = choices;
-            cboBranch.DisplayMember = "HienThi";
-            cboBranch.ValueMember = "MaChiNhanh";
         }
 
-        private void OpenShift()
+        private async void OpenShift()
         {
             try
             {
-                DataTable branches = ShiftService.GetBranches();
+                List<LuaChon> branches = await CaLamService.ChiNhanhAsync();
                 using Form dialog = CreateOpenDialog(branches, out ComboBox branch,
                     out ComboBox employee, out NumericUpDown openingCash, out TextBox note);
-                void LoadEmployees()
+                async Task LoadEmployeesAsync()
                 {
                     int branchId = ReadSelectedInt(branch);
-                    employee.DataSource = branchId > 0 ? ShiftService.GetEmployees(branchId) : null;
-                    employee.DisplayMember = "HienThi";
-                    employee.ValueMember = "MaNhanVien";
+                    employee.DisplayMember = nameof(LuaChon.TenHienThi);
+                    employee.ValueMember = nameof(LuaChon.Ma);
+                    employee.DataSource = branchId > 0 ? await CaLamService.NhanVienAsync(branchId) : null;
                 }
-                branch.SelectedIndexChanged += (_, _) => LoadEmployees();
-                LoadEmployees();
+                branch.SelectedIndexChanged += async (_, _) =>
+                {
+                    try { await LoadEmployeesAsync(); }
+                    catch (Exception ex) { MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                };
+                await LoadEmployeesAsync();
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
-                ShiftService.Open(new ShiftOpenModel
+                await CaLamService.MoCaAsync(new ShiftOpenModel
                 {
                     BranchId = ReadSelectedInt(branch),
                     EmployeeId = ReadSelectedInt(employee),
@@ -116,12 +130,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể mở ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể mở ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void CloseSelectedShift()
+        private async void CloseSelectedShift()
         {
             if (!TryGetSelectedShift(out int shiftId, out string status)) return;
             if (!string.Equals(status, "DangMo", StringComparison.OrdinalIgnoreCase))
@@ -135,7 +149,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try
             {
-                ShiftService.Close(new ShiftCloseModel
+                await CaLamService.DongCaAsync(new ShiftCloseModel
                 {
                     ShiftId = shiftId,
                     CountedCash = countedCash.Value,
@@ -145,12 +159,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể đóng ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể đóng ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void ApproveSelectedShift()
+        private async void ApproveSelectedShift()
         {
             if (!TryGetSelectedShift(out int shiftId, out string status)) return;
             if (!string.Equals(status, "DaDong", StringComparison.OrdinalIgnoreCase))
@@ -159,18 +173,17 @@ namespace QuanLyCuaHangBanhMi.Forms
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (MessageBox.Show("Xác nhận duyệt ca đã chọn?", "Xác nhận",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Duyệt ca đã chọn? Sau khi duyệt, số liệu ca sẽ được chốt.", "Duyệt ca"))
                 return;
 
             try
             {
-                ShiftService.Approve(shiftId);
+                await CaLamService.DuyetCaAsync(shiftId);
                 LoadData();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Không thể duyệt ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể duyệt ca",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -179,24 +192,24 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             shiftId = 0;
             status = string.Empty;
-            if (dgvShifts.CurrentRow?.DataBoundItem is not DataRowView row)
+            if (dgvShifts.CurrentRow?.DataBoundItem is not CaLamDong row)
             {
                 MessageBox.Show("Vui lòng chọn một ca làm.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
-            shiftId = Convert.ToInt32(row["MaCa"]);
-            status = Convert.ToString(row["TrangThai"]) ?? string.Empty;
+            shiftId = row.MaCa;
+            status = row.TrangThai;
             return true;
         }
 
-        private static Form CreateOpenDialog(DataTable branches, out ComboBox branch,
+        private static Form CreateOpenDialog(List<LuaChon> branches, out ComboBox branch,
             out ComboBox employee, out NumericUpDown openingCash, out TextBox note)
         {
             Form dialog = CreateDialog("Mở ca làm", 540, 360);
             TableLayoutPanel layout = CreateDialogLayout();
             dialog.Controls.Add(layout);
-            branch = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, DataSource = branches, DisplayMember = "HienThi", ValueMember = "MaChiNhanh" };
+            branch = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, DisplayMember = nameof(LuaChon.TenHienThi), ValueMember = nameof(LuaChon.Ma), DataSource = branches };
             employee = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
             openingCash = CreateMoneyInput();
             note = new TextBox { Dock = DockStyle.Fill, MaxLength = 255, Multiline = true };
@@ -292,11 +305,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void FormatGrid()
         {
-            dgvShifts.EnableHeadersVisualStyles = false;
-            dgvShifts.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(44, 62, 80);
-            dgvShifts.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvShifts.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dgvShifts.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvShifts);
             foreach (string name in new[] { "TienDauCa", "TienHeThong", "TienThucDem", "ChenhLech" })
             {
                 DataGridViewColumn? column = dgvShifts.Columns[name];

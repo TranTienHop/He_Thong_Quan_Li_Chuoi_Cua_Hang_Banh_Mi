@@ -14,6 +14,7 @@ namespace QuanLyCuaHangBanhMi
 
         public IAuthService AuthService { get; }
 
-        public static ApplicationServices CreateDefault() => new(new AuthServiceImpl());
+        /// <summary>Đăng nhập đi qua ChoCsdlAuthService: đợi cơ sở dữ liệu (chuẩn bị nền) sẵn sàng trước khi kiểm tra tài khoản.</summary>
+        public static ApplicationServices CreateDefault() => new(new ChoCsdlAuthService(new AuthServiceImpl()));
     }
 }

@@ -7,6 +7,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using QuanLyCuaHangBanhMi.Domain;
 
 namespace QuanLyCuaHangBanhMi.Forms
 {
@@ -15,33 +16,13 @@ namespace QuanLyCuaHangBanhMi.Forms
     /// </summary>
     public sealed partial class FormTuyChinhMon : Form
     {
-        private static readonly Color SelectFill = Color.FromArgb(210, 232, 246);
+        // Màu lấy từ AppTheme: ô đang chọn tô magenta nhạt + viền magenta (thay cho xanh dương riêng).
+        private static readonly Color SelectFill = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
+        private static readonly Color SelectBorder = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
         private static readonly Color TileBorder = Color.FromArgb(210, 214, 220);
-        private static readonly Color TextDark = Color.FromArgb(33, 37, 41);
-        private static readonly Color TextMuted = Color.FromArgb(120, 120, 120);
-        private static readonly Color Success = Color.FromArgb(39, 174, 96);
-
-        private static readonly HashSet<string> SpicyIngredients = new(StringComparer.OrdinalIgnoreCase)
-        {
-            "Ớt tươi", "Tương ớt", "Wasabi"
-        };
-
-        private static readonly Dictionary<string, string> RemovableLabels = new(StringComparer.OrdinalIgnoreCase)
-        {
-            ["Pate gan"] = "Không pate",
-            ["Ngò rí"] = "Không ngò",
-            ["Lá mơ"] = "Không lá mơ",
-            ["Dưa leo"] = "Không dưa leo",
-            ["Đồ chua (cà rốt, củ cải)"] = "Không đồ chua",
-            ["Xà lách"] = "Không xà lách",
-            ["Hành tây"] = "Không hành",
-            ["Sốt mayonnaise"] = "Không mayo",
-            ["Chà bông"] = "Không chà bông",
-            ["Tương cà"] = "Không tương cà",
-            ["Mỡ hành"] = "Không mỡ hành",
-            ["Phô mai Mozzarella"] = "Không phô mai",
-            ["Bơ sáp (quả bơ)"] = "Không bơ"
-        };
+        private static readonly Color TextDark = QuanLyCuaHangBanhMi.UI.AppTheme.Text;
+        private static readonly Color TextMuted = QuanLyCuaHangBanhMi.UI.AppTheme.TextMuted;
+        private static readonly Color Success = QuanLyCuaHangBanhMi.UI.AppTheme.Success;
 
         private readonly CultureInfo _vn;
         private readonly List<OptionSection> _sections = new();
@@ -57,23 +38,32 @@ namespace QuanLyCuaHangBanhMi.Forms
         public int Quantity => _quantity;
         public decimal ExtraPrice => SelectedExtrasTotal();
         public decimal UnitPrice => _giaBan + ExtraPrice;
+        /// <summary>Các tùy chọn (topping) khách đã chọn, không gồm lựa chọn mặc định.</summary>
+        public IReadOnlyList<TuyChonMon> SelectedOptions =>
+            _sections.SelectMany(s => s.Items).Where(i => i.Selected && !i.Item.MacDinh).Select(i => i.Item).ToList();
         public int? SuggestedPromoId { get; private set; }
 
         public FormTuyChinhMon()
         {
             _vn = new CultureInfo("vi-VN");
             InitializeComponent();
+            // Nút "Thêm" là hành động chính duy nhất của hộp thoại: magenta đặc như mọi nút chính khác.
+            Font fontThem = btnThem.Font;
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnThem, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
+            btnThem.Font = fontThem;                 // giữ chữ lớn cho màn hình cảm ứng
+            btnThem.FlatAppearance.BorderSize = 0;
             ApplyBorderlessChrome();
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
                 SeedDesignerPreview();
         }
 
+        /// <summary>
+        /// Mở form cho một món. Danh sách tùy chọn do chính món tạo ra (mon.TaoNhomTuyChon) —
+        /// đồ uống, bánh mì, combo mỗi loại trả về nhóm khác nhau.
+        /// </summary>
         public FormTuyChinhMon(
-            string tenMon,
-            decimal giaBan,
+            SanPhamBanHang mon,
             decimal? coTheBan,
-            string loaiSanPham,
-            string tenDanhMuc,
             IReadOnlyList<(string TenNguyenLieu, decimal SoLuong)> congThuc,
             decimal cartNenBefore,
             DataTable promoTable,
@@ -82,24 +72,29 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _vn = vnCulture ?? new CultureInfo("vi-VN");
             InitializeComponent();
+            // Nút "Thêm" là hành động chính duy nhất của hộp thoại: magenta đặc như mọi nút chính khác.
+            Font fontThem = btnThem.Font;
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnThem, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
+            btnThem.Font = fontThem;                 // giữ chữ lớn cho màn hình cảm ứng
+            btnThem.FlatAppearance.BorderSize = 0;
             ApplyBorderlessChrome();
 
-            _giaBan = giaBan;
+            _giaBan = mon.GiaBan;
             _promoTable = promoTable;
             _cartNenBefore = cartNenBefore;
             _isPos = isPosSource;
-            _isCombo = string.Equals(loaiSanPham, "Combo", StringComparison.OrdinalIgnoreCase);
+            _isCombo = !mon.TinhVaoNenKhuyenMai;
             _maxQty = coTheBan.HasValue ? Math.Max(1, (int)Math.Floor(coTheBan.Value)) : 99;
             _quantity = 1;
 
-            lblTitle.Text = $"{tenMon.ToUpperInvariant()}  {giaBan.ToString("N0", _vn)}đ";
-            BuildSections(congThuc, tenDanhMuc, loaiSanPham);
+            lblTitle.Text = $"{mon.TenSanPham.ToUpperInvariant()}  {mon.GiaBan.ToString("N0", _vn)}đ";
+            foreach (NhomTuyChon nhom in mon.TaoNhomTuyChon(congThuc))
+                _sections.Add(new OptionSection(nhom));
             RenderSections();
             UpdateQtyUi();
             RefreshPromoHint();
         }
 
-        /// <summary>Bỏ title bar Windows. Viền vẽ tay; nút × / Esc để hủy.</summary>
         private void ApplyBorderlessChrome()
         {
             FormBorderStyle = FormBorderStyle.None;
@@ -165,112 +160,9 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void SeedDesignerPreview()
         {
             _sections.Clear();
-            _sections.Add(new OptionSection("Mức đá", exclusive: true, new[]
-            {
-                Opt("Nhiều đá", 0), Opt("Không đá", 0), Opt("Đá riêng", 0)
-            }));
-            _sections.Add(new OptionSection("Mức đường", exclusive: true, new[]
-            {
-                Opt("Ít đường", 0), Opt("Nhiều đường", 0), Opt("Không đường", 0)
-            }));
+            foreach (NhomTuyChon nhom in DanhMucTuyChon.DoUong())
+                _sections.Add(new OptionSection(nhom));
             RenderSections();
-        }
-
-        private static OptionItem Opt(string label, decimal price, bool selected = false) =>
-            new() { Label = label, ExtraPrice = price, Selected = selected };
-
-        private void AddDrinkIceSugarSections(string iceTitle = "Mức đá", string sugarTitle = "Mức đường")
-        {
-            _sections.Add(new OptionSection(iceTitle, exclusive: true, new[]
-            {
-                Opt("Nhiều đá", 0), Opt("Không đá", 0), Opt("Đá riêng", 0)
-            }));
-            _sections.Add(new OptionSection(sugarTitle, exclusive: true, new[]
-            {
-                Opt("Ít đường", 0), Opt("Nhiều đường", 0), Opt("Không đường", 0)
-            }));
-        }
-
-        private void AddFoodSections(IReadOnlyList<(string TenNguyenLieu, decimal SoLuong)> congThuc)
-        {
-            bool hasSpicy = congThuc.Any(x => SpicyIngredients.Contains(x.TenNguyenLieu));
-
-            if (hasSpicy)
-            {
-                _sections.Add(new OptionSection("Độ cay", exclusive: true, new[]
-                {
-                    Opt("Cay vừa", 0, true), Opt("Không cay", 0), Opt("Ít cay", 0), Opt("Nhiều cay", 0)
-                }));
-            }
-
-            var removable = congThuc
-                .Select(x => x.TenNguyenLieu)
-                .Where(n => RemovableLabels.ContainsKey(n))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Select(n => Opt(RemovableLabels[n], 0))
-                .ToList();
-            if (removable.Count > 0)
-                _sections.Add(new OptionSection("Bỏ thành phần", exclusive: false, removable));
-
-            var extras = new List<OptionItem>();
-            if (congThuc.Any(x => x.TenNguyenLieu.Equals("Pate gan", StringComparison.OrdinalIgnoreCase)))
-                extras.Add(Opt("Thêm pate", 5000));
-            extras.Add(Opt("Nướng giòn", 0));
-            extras.Add(Opt("Thêm ớt", 0));
-
-            if (!hasSpicy && removable.Count == 0)
-            {
-                _sections.Add(new OptionSection("Độ cay", exclusive: true, new[]
-                {
-                    Opt("Cay vừa", 0, true), Opt("Không cay", 0), Opt("Ít cay", 0), Opt("Nhiều cay", 0)
-                }));
-                _sections.Add(new OptionSection("Yêu cầu", exclusive: false, new[]
-                {
-                    Opt("Không rau", 0), Opt("Không hành", 0), Opt("Nướng giòn", 0)
-                }));
-            }
-            else if (extras.Count > 0)
-            {
-                _sections.Add(new OptionSection("Thêm / khác", exclusive: false, extras));
-            }
-        }
-
-        private void BuildSections(
-            IReadOnlyList<(string TenNguyenLieu, decimal SoLuong)> congThuc,
-            string tenDanhMuc,
-            string loaiSanPham)
-        {
-            _sections.Clear();
-            string dm = FormOrder.RemoveDiacritics(tenDanhMuc ?? "");
-            // Bánh mì ngọt: đóng gói sẵn — không tùy chỉnh
-            if (dm.Contains("ngot")) return;
-
-            bool isDrink = dm.Contains("nuoc") || dm.Contains("pha che") || dm.Contains("dong chai");
-            bool isCombo = string.Equals(loaiSanPham, "Combo", StringComparison.OrdinalIgnoreCase);
-
-            // Món nước: chỉ mức đá + mức đường
-            if (isDrink)
-            {
-                AddDrinkIceSugarSections();
-                return;
-            }
-
-            // Cách A — Combo: tùy chỉnh bánh mì + mức đá/đường cho nước trong combo
-            if (isCombo)
-            {
-                AddFoodSections(congThuc);
-                if (_sections.Count == 0)
-                {
-                    _sections.Add(new OptionSection("Yêu cầu", exclusive: false, new[]
-                    {
-                        Opt("Ít cay", 0), Opt("Không rau", 0), Opt("Không hành", 0)
-                    }));
-                }
-                AddDrinkIceSugarSections("Mức đá (nước)", "Mức đường (nước)");
-                return;
-            }
-
-            AddFoodSections(congThuc);
         }
 
         private void RenderSections()
@@ -375,7 +267,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 var rect = new Rectangle(0, 0, tile.Width - 1, tile.Height - 1);
                 using var path = Rounded(rect, S(8));
                 using var brush = new SolidBrush(item.Selected ? SelectFill : Color.White);
-                using var pen = new Pen(item.Selected ? Color.FromArgb(41, 128, 185) : TileBorder, item.Selected ? 2f : 1f);
+                using var pen = new Pen(item.Selected ? SelectBorder : TileBorder, item.Selected ? 2f : 1f);
                 g.FillPath(brush, path);
                 g.DrawPath(pen, path);
 
@@ -432,22 +324,12 @@ namespace QuanLyCuaHangBanhMi.Forms
                 foreach (var item in section.Items.Where(i => i.Selected))
                 {
                     // Exclusive mặc định (option đầu / Cay vừa / Mặc định) không ghi vào đơn
-                    if (section.Exclusive && IsDefaultSelection(section, item)) continue;
-                    string price = item.ExtraPrice <= 0 ? "0đ" : item.ExtraPrice.ToString("N0", _vn) + "đ";
-                    lines.Add($"+ {item.Label} {price}");
+                    if (item.Item.MacDinh) continue;
+                    lines.Add(item.Item.DongGhiChu(_vn));
                 }
             }
             string note = string.Join("\n", lines);
             return note.Length <= 255 ? note : note[..255];
-        }
-
-        private static bool IsDefaultSelection(OptionSection section, OptionItem item)
-        {
-            string l = item.Label;
-            return l.Equals("Mặc định", StringComparison.OrdinalIgnoreCase)
-                || l.Equals("Cay vừa", StringComparison.OrdinalIgnoreCase)
-                || (section.Items.Count > 0 && section.Items[0] == item && item.ExtraPrice == 0
-                    && (l.Contains("vừa", StringComparison.OrdinalIgnoreCase) || l.Equals("Mặc định", StringComparison.OrdinalIgnoreCase)));
         }
 
         private void RefreshPromoHint()
@@ -490,24 +372,33 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
         }
 
+        /// <summary>Nhóm tùy chọn trên form: bọc NhomTuyChon của Domain + trạng thái chọn của giao diện.</summary>
         private sealed class OptionSection
         {
+            public OptionSection(NhomTuyChon nhom)
+            {
+                Title = nhom.Ten;
+                Exclusive = nhom.ChiChonMot;
+                Items = nhom.TuyChon.Select(t => new OptionItem(t)).ToList();
+            }
+
             public string Title { get; }
             public bool Exclusive { get; }
             public List<OptionItem> Items { get; }
-
-            public OptionSection(string title, bool exclusive, IEnumerable<OptionItem> items)
-            {
-                Title = title;
-                Exclusive = exclusive;
-                Items = items.ToList();
-            }
         }
 
+        /// <summary>Một ô tùy chọn: TuyChonMon (dữ liệu) + đang được chọn hay không (giao diện).</summary>
         private sealed class OptionItem
         {
-            public string Label { get; init; } = "";
-            public decimal ExtraPrice { get; init; }
+            public OptionItem(TuyChonMon item)
+            {
+                Item = item;
+                Selected = item.MacDinh;
+            }
+
+            public TuyChonMon Item { get; }
+            public string Label => Item.TenSanPham;
+            public decimal ExtraPrice => Item.GiaThem;
             public bool Selected { get; set; }
         }
     }

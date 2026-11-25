@@ -273,7 +273,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblMenuTitle.Name = "lblMenuTitle";
             lblMenuTitle.Size = new Size(1212, 71);
             lblMenuTitle.TabIndex = 0;
-            lblMenuTitle.Text = "QUẢN LÝ THỰC ĐƠN";
+            lblMenuTitle.Text = "Quản lý thực đơn";
             lblMenuTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblMenuSubtitle
@@ -293,10 +293,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             // lblMenuBranchBadge
             // 
             lblMenuBranchBadge.AutoEllipsis = true;
-            lblMenuBranchBadge.BackColor = Color.FromArgb(255, 241, 231);
+            lblMenuBranchBadge.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             lblMenuBranchBadge.Dock = DockStyle.Fill;
             lblMenuBranchBadge.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblMenuBranchBadge.ForeColor = Color.FromArgb(166, 75, 29);
+            lblMenuBranchBadge.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
             lblMenuBranchBadge.Location = new Point(1260, 24);
             lblMenuBranchBadge.Margin = new Padding(18, 12, 0, 12);
             lblMenuBranchBadge.Name = "lblMenuBranchBadge";
@@ -1161,10 +1161,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureDataGrid(dgvMenuUnits, "dgvMenuUnits");
             ConfigureDataGrid(dgvMenuPrices, "dgvMenuPrices");
 
-            ConfigureLabel(lblMenuCategoryEditorTitle, "THÔNG TIN DANH MỤC", true);
-            ConfigureLabel(lblMenuProductEditorTitle, "THÔNG TIN SẢN PHẨM", true);
-            ConfigureLabel(lblMenuUnitEditorTitle, "THÔNG TIN ĐƠN VỊ", true);
-            ConfigureLabel(lblMenuPriceEditorTitle, "GIÁ BÁN TẠI CHI NHÁNH", true);
+            ConfigureLabel(lblMenuCategoryEditorTitle, "Thông tin danh mục", true);
+            ConfigureLabel(lblMenuProductEditorTitle, "Thông tin sản phẩm", true);
+            ConfigureLabel(lblMenuUnitEditorTitle, "Thông tin đơn vị", true);
+            ConfigureLabel(lblMenuPriceEditorTitle, "Giá bán tại chi nhánh", true);
             ConfigureLabel(lblMenuCategoryName, "Tên danh mục", false);
             ConfigureLabel(lblMenuProductName, "Tên món", false);
             ConfigureLabel(lblMenuProductSku, "Mã SKU (không bắt buộc)", false);
@@ -1224,6 +1224,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureMenuButton(btnMenuProductAdd, "＋  Thêm món", System.Drawing.Color.FromArgb(42, 145, 103));
             ConfigureMenuButton(btnMenuProductUpdate, "Lưu cập nhật", System.Drawing.Color.FromArgb(54, 119, 177));
             ConfigureMenuButton(btnMenuProductDeactivate, "Ngừng kinh doanh", System.Drawing.Color.FromArgb(190, 72, 65));
+            btnMenuProductDeactivate.Width = 176; // đủ chỗ cho chữ, không bị cắt "Ngừng kinh…"
             ConfigureMenuButton(btnMenuProductReset, "Làm mới form", System.Drawing.Color.FromArgb(111, 127, 141));
             ConfigureMenuButton(btnMenuUnitAdd, "＋  Thêm mới", System.Drawing.Color.FromArgb(42, 145, 103));
             ConfigureMenuButton(btnMenuUnitUpdate, "Lưu cập nhật", System.Drawing.Color.FromArgb(54, 119, 177));
@@ -1333,7 +1334,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 BackColor = System.Drawing.Color.White,
                 ForeColor = System.Drawing.Color.FromArgb(45, 57, 69),
-                SelectionBackColor = System.Drawing.Color.FromArgb(255, 237, 224),
+                SelectionBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect,
                 SelectionForeColor = System.Drawing.Color.FromArgb(45, 57, 69),
                 Padding = new System.Windows.Forms.Padding(8, 0, 4, 0)
             };
@@ -1424,14 +1425,15 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private static void ConfigureMenuButton(System.Windows.Forms.Button button, string text, System.Drawing.Color color)
         {
-            button.BackColor = color;
-            button.Cursor = System.Windows.Forms.Cursors.Hand;
-            button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            button.FlatAppearance.BorderSize = 0;
-            button.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(
-                Math.Min(color.R + 14, 255), Math.Min(color.G + 14, 255), Math.Min(color.B + 14, 255));
-            button.Font = new System.Drawing.Font("Segoe UI", 8.8F, System.Drawing.FontStyle.Bold);
-            button.ForeColor = System.Drawing.Color.White;
+            // Thứ bậc nút: Thêm = chính, Lưu = phụ, Ngừng/Xóa = phụ màu đỏ, Làm mới form = dạng link.
+            var kind = color.ToArgb() switch
+            {
+                var c when c == System.Drawing.Color.FromArgb(42, 145, 103).ToArgb() => QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary,
+                var c when c == System.Drawing.Color.FromArgb(190, 72, 65).ToArgb() => QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Danger,
+                var c when c == System.Drawing.Color.FromArgb(111, 127, 141).ToArgb() => QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Tertiary,
+                _ => QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary
+            };
+            QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(button, kind);
             button.Margin = new System.Windows.Forms.Padding(0, 0, 8, 8);
             button.Size = new System.Drawing.Size(148, 39);
             button.Text = text;

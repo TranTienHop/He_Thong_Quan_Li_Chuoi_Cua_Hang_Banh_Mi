@@ -113,10 +113,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.dgvOrders.BackgroundColor = System.Drawing.Color.White;
             this.dgvOrders.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             cellStyleOrdersHeader.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            cellStyleOrdersHeader.BackColor = System.Drawing.Color.FromArgb(255, 244, 222);
+            cellStyleOrdersHeader.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             cellStyleOrdersHeader.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             cellStyleOrdersHeader.ForeColor = System.Drawing.SystemColors.WindowText;
-            cellStyleOrdersHeader.SelectionBackColor = System.Drawing.Color.FromArgb(255, 244, 222);
+            cellStyleOrdersHeader.SelectionBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             cellStyleOrdersHeader.SelectionForeColor = System.Drawing.SystemColors.WindowText;
             cellStyleOrdersHeader.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvOrders.ColumnHeadersDefaultCellStyle = cellStyleOrdersHeader;
@@ -138,7 +138,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             cellStyleOrdersDefault.BackColor = System.Drawing.SystemColors.Window;
             cellStyleOrdersDefault.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             cellStyleOrdersDefault.ForeColor = System.Drawing.SystemColors.ControlText;
-            cellStyleOrdersDefault.SelectionBackColor = System.Drawing.Color.FromArgb(255, 226, 168);
+            cellStyleOrdersDefault.SelectionBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
             cellStyleOrdersDefault.SelectionForeColor = System.Drawing.Color.Black;
             cellStyleOrdersDefault.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvOrders.DefaultCellStyle = cellStyleOrdersDefault;
@@ -267,10 +267,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.dgvDetails.BackgroundColor = System.Drawing.Color.White;
             this.dgvDetails.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             cellStyleDetailsHeader.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            cellStyleDetailsHeader.BackColor = System.Drawing.Color.FromArgb(255, 244, 222);
+            cellStyleDetailsHeader.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             cellStyleDetailsHeader.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             cellStyleDetailsHeader.ForeColor = System.Drawing.SystemColors.WindowText;
-            cellStyleDetailsHeader.SelectionBackColor = System.Drawing.Color.FromArgb(255, 244, 222);
+            cellStyleDetailsHeader.SelectionBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryLight;
             cellStyleDetailsHeader.SelectionForeColor = System.Drawing.SystemColors.WindowText;
             cellStyleDetailsHeader.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvDetails.ColumnHeadersDefaultCellStyle = cellStyleDetailsHeader;
@@ -286,7 +286,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             cellStyleDetailsDefault.BackColor = System.Drawing.SystemColors.Window;
             cellStyleDetailsDefault.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             cellStyleDetailsDefault.ForeColor = System.Drawing.SystemColors.ControlText;
-            cellStyleDetailsDefault.SelectionBackColor = System.Drawing.Color.FromArgb(255, 226, 168);
+            cellStyleDetailsDefault.SelectionBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimarySelect;
             cellStyleDetailsDefault.SelectionForeColor = System.Drawing.Color.Black;
             cellStyleDetailsDefault.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvDetails.DefaultCellStyle = cellStyleDetailsDefault;
@@ -411,7 +411,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             this.lblSummary.AutoSize = true;
             this.lblSummary.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblSummary.ForeColor = System.Drawing.Color.FromArgb(204, 122, 0);
+            this.lblSummary.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
             this.lblSummary.Margin = new System.Windows.Forms.Padding(16, 7, 0, 0);
             this.lblSummary.Name = "lblSummary";
             // 
@@ -445,7 +445,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // 
             // btnPrint
             // 
-            this.btnPrint.BackColor = System.Drawing.Color.FromArgb(242, 153, 0);
+            this.btnPrint.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             this.btnPrint.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPrint.FlatAppearance.BorderSize = 0;
             this.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

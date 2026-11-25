@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tầng lõi: mô hình nghiệp vụ (Domain), entity + DTO (Models), phiên đăng nhập, ghi log. Không phụ thuộc tầng nào. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>QuanLyCuaHangBanhMi</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuanLyCuaHangBanhMi.DAL" />
+    <InternalsVisibleTo Include="QuanLyCuaHangBanhMi.BLL" />
+    <InternalsVisibleTo Include="QuanLyCuaHangBanhMi" />
+  </ItemGroup>
+</Project>

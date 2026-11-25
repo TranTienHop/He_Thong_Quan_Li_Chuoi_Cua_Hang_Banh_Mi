@@ -68,7 +68,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // Vẽ tiêu đề
             int topOffset = 20;
             using (var titleFont = new Font("Segoe UI", 13.5F, FontStyle.Bold))
-            using (var titleBrush = new SolidBrush(Color.FromArgb(44, 62, 80)))
+            using (var titleBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text))
             {
                 var titleSize = g.MeasureString(Title, titleFont);
                 g.DrawString(Title, titleFont, titleBrush, bounds.X + 25, topOffset);
@@ -102,11 +102,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return;
             }
 
+            // Chừa 14px dưới phụ đề: nhãn trục tung trên cùng được vẽ lệch nửa chiều cao chữ lên trên,
+            // không chừa thì nó đè lên phụ đề.
             Rectangle plotArea = new Rectangle(
                 bounds.X + 60,
-                topOffset,
+                topOffset + 14,
                 bounds.Width - 120,
-                bounds.Height - topOffset - 60
+                bounds.Height - topOffset - 74
             );
 
             if (plotArea.Width <= 50 || plotArea.Height <= 50) return;
@@ -181,7 +183,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 RectangleF barRect = new RectangleF(x, y, barWidth, barH);
 
                 // Màu gradient cho cột
-                Color barColor = pt.Color.IsEmpty ? Color.FromArgb(41, 128, 185) : pt.Color;
+                Color barColor = pt.Color.IsEmpty ? QuanLyCuaHangBanhMi.UI.AppTheme.Primary : pt.Color;
                 Color barColorLight = ControlPaint.Light(barColor, 0.3f);
 
                 if (barH > 2)
@@ -282,20 +284,20 @@ namespace QuanLyCuaHangBanhMi.Forms
                 using var areaBrush = new LinearGradientBrush(
                     new PointF(0, plotArea.Top),
                     new PointF(0, plotArea.Bottom),
-                    Color.FromArgb(80, 52, 152, 219),
-                    Color.FromArgb(5, 52, 152, 219));
+                    Color.FromArgb(70, QuanLyCuaHangBanhMi.UI.AppTheme.Primary),
+                    Color.FromArgb(5, QuanLyCuaHangBanhMi.UI.AppTheme.Primary));
                 g.FillPath(areaBrush, path);
             }
 
             // Vẽ đường nối nét mượt
-            using (var linePen = new Pen(Color.FromArgb(41, 128, 185), 2.5f) { LineJoin = LineJoin.Round })
+            using (var linePen = new Pen(QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 2.5f) { LineJoin = LineJoin.Round })
             {
                 g.DrawLines(linePen, points);
             }
 
             // Vẽ điểm mốc (Markers)
             using var pointBrush = new SolidBrush(Color.White);
-            using var pointPen = new Pen(Color.FromArgb(41, 128, 185), 2.5f);
+            using var pointPen = new Pen(QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 2.5f);
             for (int i = 0; i < count; i++)
             {
                 g.FillEllipse(pointBrush, points[i].X - 4f, points[i].Y - 4f, 8f, 8f);
@@ -375,7 +377,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 float barW = (float)((double)pt.Value / (double)maxValue * barAreaWidth);
                 barW = Math.Max(barW, 6f);
 
-                Color barCol = pt.Color.IsEmpty ? Color.FromArgb(230, 126, 34) : pt.Color;
+                Color barCol = pt.Color.IsEmpty ? QuanLyCuaHangBanhMi.UI.AppTheme.Primary : pt.Color;
                 using (var barBrush = new SolidBrush(barCol))
                 {
                     g.FillRectangle(barBrush, barAreaX, yBar, barW, barHeight);
@@ -448,11 +450,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
 
             // Chữ tổng cộng ở giữa Donut
-            using (var midFont = new Font("Segoe UI", 9F, FontStyle.Bold))
-            using (var midValFont = new Font("Segoe UI", 11F, FontStyle.Bold))
-            using (var midBrush = new SolidBrush(Color.FromArgb(44, 62, 80)))
+            // Chữ giữa vòng tròn tự thu nhỏ khi lỗ quá hẹp (biểu đồ nhỏ trên Tổng quan) để không tràn ra viền.
+            float coChu = holeDiameter < 90 ? 7F : 9F;
+            using (var midFont = new Font("Segoe UI", coChu, FontStyle.Bold))
+            using (var midValFont = new Font("Segoe UI", coChu + 2F, FontStyle.Bold))
+            using (var midBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text))
             {
-                string topL = "TỔNG CỘNG";
+                string topL = holeDiameter < 90 ? "TỔNG" : "TỔNG CỘNG";
                 var tSz = g.MeasureString(topL, midFont);
                 g.DrawString(topL, midFont, midBrush, holeRect.X + (holeDiameter - tSz.Width) / 2, holeRect.Y + holeDiameter / 2 - 18);
 
@@ -461,33 +465,37 @@ namespace QuanLyCuaHangBanhMi.Forms
                 g.DrawString(vL, midValFont, midBrush, holeRect.X + (holeDiameter - vSz.Width) / 2, holeRect.Y + holeDiameter / 2 + 2);
             }
 
-            // Vẽ Chú thích (Legend)
+            // Vẽ chú thích: mỗi mục 2 dòng (tên rồi "% · số tiền") và cắt "…" theo đúng bề rộng còn lại,
+            // thay vì đặt % ở vị trí cố định 155px (bị cắt mất khi biểu đồ hẹp).
             using var legFont = new Font("Segoe UI", 9F, FontStyle.Regular);
-            using var legPctFont = new Font("Segoe UI", 9F, FontStyle.Bold);
-            using var legBrush = new SolidBrush(Color.FromArgb(44, 62, 80));
+            using var legPctFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            using var legBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text);
+            using var legMuted = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.TextMuted);
+            using var catChu = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter };
 
-            int maxItems = Math.Min(DataPoints.Count, 9);
-            float legItemH = Math.Min(32f, (legendRect.Height - 10) / (float)maxItems);
+            float textWidth = Math.Max(40, legendRect.Width - 22);
+            const float itemH = 38f;
+            int maxItems = Math.Max(1, Math.Min(DataPoints.Count, (int)((legendRect.Height - 4) / itemH)));
+            bool conNua = DataPoints.Count > maxItems;
+            if (conNua) maxItems = Math.Max(1, maxItems - 1); // chừa một dòng "+N mục khác"
 
             for (int i = 0; i < maxItems; i++)
             {
                 var pt = DataPoints[i];
-                float y = legendRect.Top + i * legItemH;
+                float y = legendRect.Top + i * itemH;
                 float pct = (float)((double)pt.Value / (double)total * 100.0);
 
-                // Hộp màu
                 using (var b = new SolidBrush(pt.Color))
-                {
-                    g.FillRectangle(b, legendRect.Left, y + 4, 14, 14);
-                }
+                    g.FillRectangle(b, legendRect.Left, y + 4, 12, 12);
 
-                // Tên danh mục + %
-                string itemText = pt.Label;
-                if (itemText.Length > 18) itemText = itemText.Substring(0, 16) + "...";
-                g.DrawString(itemText, legFont, legBrush, legendRect.Left + 22, y + 2);
-
-                string pctText = $"{pct:0.0}% ({FormatCompact(pt.Value)})";
-                g.DrawString(pctText, legPctFont, legBrush, legendRect.Left + 155, y + 2);
+                g.DrawString(pt.Label, legFont, legBrush, new RectangleF(legendRect.Left + 20, y, textWidth, 18), catChu);
+                g.DrawString($"{pct:0.0}% · {FormatCompact(pt.Value)} đ", legPctFont, legMuted,
+                    new RectangleF(legendRect.Left + 20, y + 17, textWidth, 17), catChu);
+            }
+            if (conNua)
+            {
+                g.DrawString($"+ {DataPoints.Count - maxItems} mục khác", legFont, legMuted,
+                    new RectangleF(legendRect.Left + 20, legendRect.Top + maxItems * itemH, textWidth, 18), catChu);
             }
         }
 

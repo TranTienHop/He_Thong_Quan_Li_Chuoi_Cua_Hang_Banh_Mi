@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tầng nghiệp vụ (BLL): service kiểm tra dữ liệu, phân quyền, điều phối use case; xuất báo cáo Excel/PDF/CSV. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>QuanLyCuaHangBanhMi</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="PDFsharp" Version="6.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\QuanLyCuaHangBanhMi.Core\QuanLyCuaHangBanhMi.Core.csproj" />
+    <ProjectReference Include="..\QuanLyCuaHangBanhMi.DAL\QuanLyCuaHangBanhMi.DAL.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuanLyCuaHangBanhMi" />
+  </ItemGroup>
+</Project>

@@ -95,7 +95,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // panelTop
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Height = 65;
-            this.panelTop.BackColor = System.Drawing.Color.FromArgb(211, 84, 0); // Orange primary
+            this.panelTop.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
             this.panelTop.Controls.Add(this.lblHeaderTitle);
             this.panelTop.Controls.Add(this.lblUserInfo);
             this.panelTop.Controls.Add(this.btnLogout);
@@ -105,10 +105,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.btnHamburger.Text = "☰";
             this.btnHamburger.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.btnHamburger.ForeColor = System.Drawing.Color.White;
-            this.btnHamburger.BackColor = System.Drawing.Color.FromArgb(192, 76, 0);
+            this.btnHamburger.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDark;
             this.btnHamburger.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHamburger.FlatAppearance.BorderSize = 0;
-            this.btnHamburger.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(170, 68, 0);
+            this.btnHamburger.FlatAppearance.MouseOverBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
             this.btnHamburger.Location = new System.Drawing.Point(12, 14);
             this.btnHamburger.Size = new System.Drawing.Size(42, 38);
             this.btnHamburger.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -125,7 +125,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             // lblUserInfo
             this.lblUserInfo.Text = "Xin chào: Admin (Quản lý)";
             this.lblUserInfo.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.lblUserInfo.ForeColor = System.Drawing.Color.FromArgb(254, 237, 222);
+            this.lblUserInfo.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
             this.lblUserInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUserInfo.Location = new System.Drawing.Point(900, 22);
             this.lblUserInfo.AutoSize = true;
@@ -147,7 +147,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelSidebar.Width = 220;
             this.panelSidebar.Visible = false;
-            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(44, 62, 80);
+            this.panelSidebar.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
             this.panelSidebar.Controls.Add(this.btnNavEmployees);
             this.panelSidebar.Controls.Add(this.btnNavReports);
             this.panelSidebar.Controls.Add(this.btnNavIngredients);
@@ -170,7 +170,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             this.panelSubmenuIngredients.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelSubmenuIngredients.Height = 294; // 7 mục x 42px
             this.panelSubmenuIngredients.Visible = false;
-            this.panelSubmenuIngredients.BackColor = System.Drawing.Color.FromArgb(34, 49, 63);
+            this.panelSubmenuIngredients.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarSubmenu;
             this.panelSubmenuIngredients.Controls.Add(this.btnSubIngDevices);
             this.panelSubmenuIngredients.Controls.Add(this.btnSubIngSuppliers);
             this.panelSubmenuIngredients.Controls.Add(this.btnSubIngLowStock);
@@ -229,8 +229,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             btn.Height = 55;
             btn.Text = text;
             btn.Font = new System.Drawing.Font("Segoe UI", 11F);
-            btn.ForeColor = System.Drawing.Color.Gainsboro;
-            btn.BackColor = System.Drawing.Color.FromArgb(44, 62, 80);
+            btn.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
+            btn.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar;
+            btn.FlatAppearance.MouseOverBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarHover;
             btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btn.FlatAppearance.BorderSize = 0;
             btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -245,11 +246,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             btn.Height = 42;
             btn.Text = text;
             btn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            btn.ForeColor = System.Drawing.Color.FromArgb(200, 214, 229);
-            btn.BackColor = System.Drawing.Color.FromArgb(34, 49, 63);
+            btn.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarText;
+            btn.BackColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarSubmenu;
             btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(52, 73, 94);
+            btn.FlatAppearance.MouseOverBackColor = QuanLyCuaHangBanhMi.UI.AppTheme.SidebarHover;
             btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             btn.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
             btn.Cursor = System.Windows.Forms.Cursors.Hand;
