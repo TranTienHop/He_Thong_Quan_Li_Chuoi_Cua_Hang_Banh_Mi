@@ -45,7 +45,7 @@ namespace QuanLyCuaHangBanhMi.Data
 
             if (configurationError is not null)
                 throw new InvalidOperationException(
-                    "Không thể đọc cấu hình kết nối cơ sở dữ liệu từ appsettings.json.",
+                    L.T("Không thể đọc cấu hình kết nối cơ sở dữ liệu từ appsettings.json."),
                     configurationError);
 
             return DatabaseHelper.DefaultConnectionString;

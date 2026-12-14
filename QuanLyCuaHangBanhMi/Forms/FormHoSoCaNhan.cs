@@ -21,7 +21,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private readonly TextBox txtVaiTro = ChiDoc();
         private readonly TextBox txtChiNhanh = ChiDoc();
         private readonly TextBox txtHoTen = new() { Dock = DockStyle.Fill, MaxLength = 150 };
-        private readonly TextBox txtSoDienThoai = new() { Dock = DockStyle.Fill, MaxLength = 20, PlaceholderText = "Ví dụ: 0901 234 567" };
+        private readonly TextBox txtSoDienThoai = new() { Dock = DockStyle.Fill, MaxLength = 20, PlaceholderText = L.T("Ví dụ: 0901 234 567") };
         private readonly TextBox txtEmail = new() { Dock = DockStyle.Fill, MaxLength = 150, PlaceholderText = "ten@gmail.com" };
         private readonly Button btnLuu = new();
         private readonly Button btnDong = new();
@@ -32,7 +32,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         public FormHoSoCaNhan()
         {
-            Text = "Hồ sơ cá nhân";
+            Load += (_, _) => Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
+            Text = L.T("Hồ sơ cá nhân");
             ClientSize = new Size(560, 470);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = MinimizeBox = false;
@@ -48,17 +49,17 @@ namespace QuanLyCuaHangBanhMi.Forms
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             Controls.Add(layout);
 
-            var tieuDe = new Label { Text = "Thông tin tài khoản", Font = AppTheme.Subtitle, ForeColor = AppTheme.PrimaryDarker, AutoSize = true, Margin = new Padding(0, 0, 0, 8) };
+            var tieuDe = new Label { Text = L.T("Thông tin tài khoản"), Font = AppTheme.Subtitle, ForeColor = AppTheme.PrimaryDarker, AutoSize = true, Margin = new Padding(0, 0, 0, 8) };
             layout.Controls.Add(tieuDe, 0, 0);
             layout.SetColumnSpan(tieuDe, 2);
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
             int r = 1;
-            Dong(layout, r++, "Tên đăng nhập", txtTenDangNhap);
-            Dong(layout, r++, "Mã nhân viên", txtMaNhanVien);
-            Dong(layout, r++, "Vai trò", txtVaiTro);
-            Dong(layout, r++, "Chi nhánh", txtChiNhanh);
-            Dong(layout, r++, "Họ tên *", txtHoTen);
-            Dong(layout, r++, "Số điện thoại", txtSoDienThoai);
+            Dong(layout, r++, L.T("Tên đăng nhập"), txtTenDangNhap);
+            Dong(layout, r++, L.T("Mã nhân viên"), txtMaNhanVien);
+            Dong(layout, r++, L.T("Vai trò"), txtVaiTro);
+            Dong(layout, r++, L.T("Chi nhánh"), txtChiNhanh);
+            Dong(layout, r++, L.T("Họ tên *"), txtHoTen);
+            Dong(layout, r++, L.T("Số điện thoại"), txtSoDienThoai);
             Dong(layout, r++, "Email", txtEmail);
 
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
@@ -66,8 +67,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             layout.SetColumnSpan(lblTrangThai, 2);
             r++;
 
-            AppTheme.ToolbarButton(btnLuu, "Lưu (Ctrl+S)", AppTheme.ButtonKind.Primary, 130);
-            AppTheme.ToolbarButton(btnDong, "Đóng", AppTheme.ButtonKind.Secondary, 100);
+            AppTheme.ToolbarButton(btnLuu, L.T("Lưu (Ctrl+S)"), AppTheme.ButtonKind.Primary, 130);
+            AppTheme.ToolbarButton(btnDong, L.T("Đóng"), AppTheme.ButtonKind.Secondary, 100);
             btnDong.CausesValidation = false; // đóng form không bị chặn bởi ô đang sai
             btnDong.DialogResult = DialogResult.Cancel;
             var nut = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
@@ -105,13 +106,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                 txtHoTen.Text = hs.HoTen;
                 txtSoDienThoai.Text = hs.SoDienThoai ?? "";
                 txtEmail.Text = hs.Email ?? "";
-                lblTrangThai.Text = "Mã nhân viên, vai trò và chi nhánh do quản trị viên thay đổi.";
+                lblTrangThai.Text = L.T("Mã nhân viên, vai trò và chi nhánh do quản trị viên thay đổi.");
                 txtHoTen.Focus();
                 txtHoTen.SelectAll();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ErrorMessages.Friendly(ex), "Không tải được hồ sơ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, ErrorMessages.Friendly(ex), L.T("Không tải được hồ sơ"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Close();
             }
         }
@@ -121,7 +122,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!_kiemTra.HopLe())
             {
                 lblTrangThai.ForeColor = AppTheme.Danger;
-                lblTrangThai.Text = "Còn ô nhập chưa hợp lệ — rê chuột vào biểu tượng cảnh báo để xem chi tiết.";
+                lblTrangThai.Text = L.T("Còn ô nhập chưa hợp lệ — rê chuột vào biểu tượng cảnh báo để xem chi tiết.");
                 return;
             }
 
@@ -131,7 +132,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 await _service.LuuAsync(txtHoTen.Text, txtSoDienThoai.Text, txtEmail.Text);
                 DaLuu = true;
                 lblTrangThai.ForeColor = AppTheme.Success;
-                lblTrangThai.Text = $"Đã lưu lúc {DateTime.Now:HH:mm:ss}.";
+                lblTrangThai.Text = L.F("Đã lưu lúc {0:HH:mm:ss}.", DateTime.Now);
             }
             catch (Exception ex)
             {

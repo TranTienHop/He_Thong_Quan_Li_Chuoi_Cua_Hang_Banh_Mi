@@ -25,7 +25,7 @@ namespace QuanLyCuaHangBanhMi.Data
             {
                 object? result = DatabaseHelper.ExecuteScalar("SELECT OBJECT_ID('dbo.HoaDon', 'U')");
                 if (result == null || result == DBNull.Value)
-                    throw new InvalidOperationException("CSDL hiện tại không có schema QuanLyBanhMi (thiếu dbo.HoaDon).");
+                    throw new InvalidOperationException(L.T("CSDL hiện tại không có schema QuanLyBanhMi (thiếu dbo.HoaDon)."));
                 _isQuanLyBanhMi = true;
             }
             catch (InvalidOperationException)
@@ -34,7 +34,7 @@ namespace QuanLyCuaHangBanhMi.Data
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException("Không thể xác nhận schema QuanLyBanhMi.", ex);
+                throw new InvalidOperationException(L.T("Không thể xác nhận schema QuanLyBanhMi."), ex);
             }
             return _isQuanLyBanhMi.Value;
         }
@@ -48,7 +48,7 @@ namespace QuanLyCuaHangBanhMi.Data
             dt.Columns.Add("TenChiNhanh", typeof(string));
 
             // Thêm mục "Tất cả chi nhánh"
-            dt.Rows.Add(0, "-- Tất cả chi nhánh --");
+            dt.Rows.Add(0, L.T("-- Tất cả chi nhánh --"));
             if (!UserSession.IsAdmin)
                 dt.Rows.Clear();
 
@@ -86,7 +86,7 @@ namespace QuanLyCuaHangBanhMi.Data
             dt.Columns.Add("MaDanhMuc", typeof(int));
             dt.Columns.Add("TenDanhMuc", typeof(string));
 
-            dt.Rows.Add(0, "-- Tất cả danh mục --");
+            dt.Rows.Add(0, L.T("-- Tất cả danh mục --"));
 
             try
             {
@@ -824,9 +824,9 @@ namespace QuanLyCuaHangBanhMi.Data
                 return requestedBranchId > 0 ? requestedBranchId : 0;
 
             if (UserSession.MaChiNhanh <= 0)
-                throw new UnauthorizedAccessException("Phiên đăng nhập chưa có chi nhánh hợp lệ.");
+                throw new UnauthorizedAccessException(L.T("Phiên đăng nhập chưa có chi nhánh hợp lệ."));
             if (requestedBranchId > 0 && requestedBranchId != UserSession.MaChiNhanh)
-                throw new UnauthorizedAccessException("Bạn chỉ được xem báo cáo của chi nhánh hiện tại.");
+                throw new UnauthorizedAccessException(L.T("Bạn chỉ được xem báo cáo của chi nhánh hiện tại."));
 
             return UserSession.MaChiNhanh;
         }

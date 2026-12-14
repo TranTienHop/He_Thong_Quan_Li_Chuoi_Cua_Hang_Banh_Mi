@@ -47,6 +47,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _vn = new CultureInfo("vi-VN");
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             // Nút "Thêm" là hành động chính duy nhất của hộp thoại: magenta đặc như mọi nút chính khác.
             Font fontThem = btnThem.Font;
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnThem, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
@@ -72,6 +73,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _vn = vnCulture ?? new CultureInfo("vi-VN");
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             // Nút "Thêm" là hành động chính duy nhất của hộp thoại: magenta đặc như mọi nút chính khác.
             Font fontThem = btnThem.Font;
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnThem, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
@@ -87,7 +89,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _maxQty = coTheBan.HasValue ? Math.Max(1, (int)Math.Floor(coTheBan.Value)) : 99;
             _quantity = 1;
 
-            lblTitle.Text = $"{mon.TenSanPham.ToUpperInvariant()}  {mon.GiaBan.ToString("N0", _vn)}đ";
+            lblTitle.Text = L.F("{0}  {1}đ", mon.TenSanPham.ToUpperInvariant(), mon.GiaBan.ToString("N0", _vn));
             foreach (NhomTuyChon nhom in mon.TaoNhomTuyChon(congThuc))
                 _sections.Add(new OptionSection(nhom));
             RenderSections();
@@ -154,7 +156,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnQtyMinus.Enabled = _quantity > 1;
             btnQtyPlus.Enabled = _quantity < _maxQty;
             decimal total = UnitPrice * _quantity;
-            btnThem.Text = $"Thêm  ·  {total.ToString("N0", _vn)}đ";
+            btnThem.Text = L.F("Thêm  ·  {0}đ", total.ToString("N0", _vn));
         }
 
         private void SeedDesignerPreview()
@@ -240,7 +242,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 flpSections.Controls.Add(new Label
                 {
                     AutoSize = true,
-                    Text = "Không có tùy chọn — bấm Thêm để đưa món vào đơn.",
+                    Text = L.T("Không có tùy chọn — bấm Thêm để đưa món vào đơn."),
                     ForeColor = TextMuted,
                     Margin = new Padding(0, S(12), 0, 0)
                 });
@@ -275,7 +277,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 TextRenderer.DrawText(g, item.Label, new Font("Segoe UI", 9F), nameRect, TextDark,
                     TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.NoPrefix);
 
-                string price = item.ExtraPrice <= 0 ? "0đ" : item.ExtraPrice.ToString("N0", _vn) + "đ";
+                string price = item.ExtraPrice <= 0 ? L.T("0đ") : item.ExtraPrice.ToString("N0", _vn) + "đ";
                 var priceRect = new Rectangle(S(8), tile.Height - S(28), tile.Width - S(16), S(22));
                 TextRenderer.DrawText(g, price, new Font("Segoe UI Semibold", 10F, FontStyle.Bold), priceRect, TextDark,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
@@ -362,7 +364,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 SuggestedPromoId = bestId;
                 lblPromo.Visible = true;
                 lblPromo.ForeColor = Success;
-                lblPromo.Text = $"🎁 {bestName} (−{best.ToString("N0", _vn)} đ)";
+                lblPromo.Text = L.F("🎁 {0} (−{1} đ)", bestName, best.ToString("N0", _vn));
             }
             else
             {

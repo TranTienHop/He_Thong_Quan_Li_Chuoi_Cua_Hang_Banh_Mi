@@ -24,7 +24,7 @@ namespace QuanLyCuaHangBanhMi.Services
             if (cur == null)
             {
                 if (delta < 0)
-                    throw new InvalidOperationException("Chi nhánh chưa có tồn của nguyên liệu này.");
+                    throw new InvalidOperationException(L.T("Chi nhánh chưa có tồn của nguyên liệu này."));
                 tonSau = delta;
                 Db_QLKho.Exec(c, t,
                     @"INSERT dbo.TonKho_ChiNhanh (MaChiNhanh, MaNguyenLieu, SoLuongTon, NgayCapNhat)
@@ -36,7 +36,7 @@ namespace QuanLyCuaHangBanhMi.Services
                 tonSau = Convert.ToDecimal(cur) + delta;
                 if (tonSau < 0)
                     throw new InvalidOperationException(
-                        $"Không đủ tồn kho (hiện còn {Convert.ToDecimal(cur):#,##0.###}, cần xuất {-delta:#,##0.###}).");
+                        L.F("Không đủ tồn kho (hiện còn {0:#,##0.###}, cần xuất {1:#,##0.###}).", Convert.ToDecimal(cur), -delta));
                 Db_QLKho.Exec(c, t,
                     @"UPDATE dbo.TonKho_ChiNhanh
                       SET SoLuongTon = @ton, NgayCapNhat = SYSDATETIME()

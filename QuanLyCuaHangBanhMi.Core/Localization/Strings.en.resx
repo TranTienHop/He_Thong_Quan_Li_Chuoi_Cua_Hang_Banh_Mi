@@ -1,0 +1,4983 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    English translations. Same keys (name) as Strings.resx.
+  -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="An_Toan" xml:space="preserve">
+    <value>Safe</value>
+  </data>
+  <data name="An_Toan_2" xml:space="preserve">
+    <value>Safe</value>
+  </data>
+  <data name="Ap_Dung" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Ap_Dung_2" xml:space="preserve">
+    <value>✔ Apply</value>
+  </data>
+  <data name="BANH_MI_CAY_SIGNATURE_69_000d" xml:space="preserve">
+    <value>SIGNATURE CAY BANH MI  69,000đ</value>
+  </data>
+  <data name="BANH_MI_NGON" xml:space="preserve">
+    <value>BANH MI NGON</value>
+  </data>
+  <data name="BANH_MI_NGON_P0" xml:space="preserve">
+    <value>BANH MI NGON  ·  {0}</value>
+  </data>
+  <data name="BAN_HANG_2" xml:space="preserve">
+    <value>🛒  SALES</value>
+  </data>
+  <data name="BIEU_DO_DOANH_THU_THEO_NGAY_COT" xml:space="preserve">
+    <value>DAILY REVENUE CHART (BAR)</value>
+  </data>
+  <data name="Ban_Can_Dang_Nhap_De_Xem_Ho_So_Ca_Nhan" xml:space="preserve">
+    <value>You need to sign in to view your profile.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_P0_Cho_Chi_Nhanh_Cua_Minh" xml:space="preserve">
+    <value>You can only {0} for your own branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Quan_Ly_Ca_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>You can only manage shifts at the current branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Quan_Ly_Lich_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>You can only manage schedules at the current branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Quan_Ly_Thiet_Bi_Cua_Chi_Nhanh_Minh" xml:space="preserve">
+    <value>You can only manage equipment of your own branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Thay_Doi_Gia_Tai_Chi_Nhanh_Duoc_Phan_Cong" xml:space="preserve">
+    <value>You can only change prices at your assigned branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Xem_Bao_Cao_Cua_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>You can only view reports of the current branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Xem_Ca_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>You can only view shifts at the current branch.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Xem_Lich_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>You can only view schedules at the current branch.</value>
+  </data>
+  <data name="Ban_Co_The_Nhan_Hang_Lai_Trong_Tab_Danh_Sach_Phieu" xml:space="preserve">
+    <value>You can receive the goods again in the Slip list tab.</value>
+  </data>
+  <data name="Ban_Hang" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Ca_Lam" xml:space="preserve">
+    <value>You do not have permission to manage shifts.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Chi_Nhanh" xml:space="preserve">
+    <value>You do not have permission to manage branches.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Lich_Phan_Ca" xml:space="preserve">
+    <value>You do not have permission to manage shift schedules.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Tai_Khoan" xml:space="preserve">
+    <value>You do not have permission to manage accounts.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Vai_Tro" xml:space="preserve">
+    <value>You do not have permission to manage roles.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Truy_Cap_Chuc_Nang_Nay" xml:space="preserve">
+    <value>You do not have permission to access this function.</value>
+  </data>
+  <data name="Ban_P0" xml:space="preserve">
+    <value>   •   Table {0}</value>
+  </data>
+  <data name="Ban_P0_2" xml:space="preserve">
+    <value>Table {0}</value>
+  </data>
+  <data name="Banh_Mi_Ngon_2" xml:space="preserve">
+    <value>Banh Mi Ngon</value>
+  </data>
+  <data name="Banh_Mi_Ngon_Order_Ban_Hang" xml:space="preserve">
+    <value>Banh Mi Ngon — Sales order</value>
+  </data>
+  <data name="Banh_Mi_Ngon_Order_Ban_Hang_P0" xml:space="preserve">
+    <value>Banh Mi Ngon — Sales order — {0}</value>
+  </data>
+  <data name="Bao_Cao" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="Bao_Cao_2" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu" xml:space="preserve">
+    <value>Revenue report</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_2" xml:space="preserve">
+    <value>💰 Revenue Report</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_3" xml:space="preserve">
+    <value>📊  Revenue Report</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_Ban_Hang" xml:space="preserve">
+    <value>Sales Revenue Report</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_Ban_Hang_2" xml:space="preserve">
+    <value>💰 Sales revenue report</value>
+  </data>
+  <data name="Bao_Cao_HTML_Html" xml:space="preserve">
+    <value>🌐 HTML report (*.html)</value>
+  </data>
+  <data name="Bao_Cao_P0_P1" xml:space="preserve">
+    <value>Report {0} - {1}</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Ban_Chay_Best_Seller" xml:space="preserve">
+    <value>Best-Selling Products Report</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Best_Seller" xml:space="preserve">
+    <value>Best Seller Products Report</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Best_Seller_2" xml:space="preserve">
+    <value>Best seller products report</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Best_Seller_3" xml:space="preserve">
+    <value>🏆 Best Seller Products Report</value>
+  </data>
+  <data name="Bao_Cao_Thong_Ke" xml:space="preserve">
+    <value>Reports &amp; statistics</value>
+  </data>
+  <data name="Bao_Cao_Ton_Kho_Tieu_Hao" xml:space="preserve">
+    <value>Inventory &amp; consumption report</value>
+  </data>
+  <data name="Bao_Cao_Ton_Kho_Tieu_Hao_Nguyen_Lieu" xml:space="preserve">
+    <value>Inventory &amp; Ingredient Consumption Report</value>
+  </data>
+  <data name="Bao_Cao_Ton_Kho_Tieu_Hao_Nguyen_Lieu_2" xml:space="preserve">
+    <value>📦 Inventory &amp; Ingredient Consumption Report</value>
+  </data>
+  <data name="Bao_Cao_Tong_Quan_Dashboard_Doanh_Thu" xml:space="preserve">
+    <value>Revenue Dashboard Overview Report</value>
+  </data>
+  <data name="Bao_Quan_Lanh" xml:space="preserve">
+    <value>Refrigeration</value>
+  </data>
+  <data name="Bao_Tri" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="Bat_Buoc_Co_Cong_Thuc" xml:space="preserve">
+    <value>Recipe required</value>
+  </data>
+  <data name="Bat_Dau" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Bat_Dau_Kiem" xml:space="preserve">
+    <value>Start counting</value>
+  </data>
+  <data name="Bat_Dau_Kiem_Kho" xml:space="preserve">
+    <value>+ Start stock count</value>
+  </data>
+  <data name="Bat_Dau_Kiem_Kho_2" xml:space="preserve">
+    <value>Start stock count</value>
+  </data>
+  <data name="Bat_Dau_Luc" xml:space="preserve">
+    <value>Started at</value>
+  </data>
+  <data name="Bep_Nuong" xml:space="preserve">
+    <value>Grill oven</value>
+  </data>
+  <data name="Bieu_Do_Phan_Tich" xml:space="preserve">
+    <value>Analytics charts</value>
+  </data>
+  <data name="Bieu_Do_Phan_Tich_2" xml:space="preserve">
+    <value>📊 Analytics Charts</value>
+  </data>
+  <data name="Bieu_Do_Thong_Ke" xml:space="preserve">
+    <value>Statistics Chart</value>
+  </data>
+  <data name="Bo_Chon_Tat_Ca" xml:space="preserve">
+    <value>Deselect all</value>
+  </data>
+  <data name="Bo_Khuyen_Mai" xml:space="preserve">
+    <value>Remove promotion</value>
+  </data>
+  <data name="Bo_Khuyen_Mai_2" xml:space="preserve">
+    <value>✖ Remove promotion</value>
+  </data>
+  <data name="Bo_Moi_Thay_Doi_Chua_Luu_Va_Nap_Lai_Cong_Thuc_Tu_Co_So_Du_Li" xml:space="preserve">
+    <value>Discard all unsaved changes and reload the recipe from the database?</value>
+  </data>
+  <data name="Bo_Sap_Qua_Bo" xml:space="preserve">
+    <value>Avocado</value>
+  </data>
+  <data name="Bo_Thanh_Phan" xml:space="preserve">
+    <value>Remove ingredients</value>
+  </data>
+  <data name="Bot_1_Phan" xml:space="preserve">
+    <value>➖  Remove 1 serving</value>
+  </data>
+  <data name="Br_Giam_Gia" xml:space="preserve">
+    <value>&lt;br&gt;Discount: </value>
+  </data>
+  <data name="Br_Phi_Ship" xml:space="preserve">
+    <value>&lt;br&gt;Shipping fee: </value>
+  </data>
+  <data name="Button_Class_No_Print_Onclick_Window_Print_Style_Margin_Top" xml:space="preserve">
+    <value>                &lt;button class="no-print" onclick="window.print()" style="margin-top: 8px; padding: 6px 14px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;"&gt;🖨️ Print Report / Save as PDF&lt;/button&gt;</value>
+  </data>
+  <data name="CANH_BAO_SAP_HET_2" xml:space="preserve">
+    <value>⚠️ LOW STOCK ALERTS</value>
+  </data>
+  <data name="CHI_NHANH_CUA_TAI_KHOAN" xml:space="preserve">
+    <value>ACCOUNT BRANCH</value>
+  </data>
+  <data name="CHI_NHANH_P0_3" xml:space="preserve">
+    <value>BRANCH {0}</value>
+  </data>
+  <data name="CHI_SO_BAO_CAO" xml:space="preserve">
+    <value>REPORT METRICS:</value>
+  </data>
+  <data name="CO_CAU_DOANH_THU_THEO_DANH_MUC" xml:space="preserve">
+    <value>REVENUE BY CATEGORY</value>
+  </data>
+  <data name="CO_CAU_DOANH_THU_THEO_DANH_MUC_SAN_PHAM" xml:space="preserve">
+    <value>REVENUE BY PRODUCT CATEGORY</value>
+  </data>
+  <data name="CSDL_Hien_Tai_Khong_Co_Schema_QuanLyBanhMi_Thieu_Dbo_HoaDon" xml:space="preserve">
+    <value>The current database does not have the QuanLyBanhMi schema (missing dbo.HoaDon).</value>
+  </data>
+  <data name="Ca" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Ca_Dang_Mo" xml:space="preserve">
+    <value>Open shifts</value>
+  </data>
+  <data name="Ca_Lam" xml:space="preserve">
+    <value>Shifts</value>
+  </data>
+  <data name="Ca_Lam_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid shift.</value>
+  </data>
+  <data name="Ca_Lam_Khong_Ton_Tai" xml:space="preserve">
+    <value>The shift does not exist.</value>
+  </data>
+  <data name="Ca_Lam_Khong_Ton_Tai_Hoac_Da_Ngung_Su_Dung" xml:space="preserve">
+    <value>The shift does not exist or is no longer in use.</value>
+  </data>
+  <data name="Ca_P0_Mo_Luc_P1" xml:space="preserve">
+    <value>Shift #{0} opened at {1:HH:mm}</value>
+  </data>
+  <data name="Cac_Phieu_Nhap_Cu_Van_Duoc_Giu_Nguyen_Nhung_Nha_Cung_Cap_Se" xml:space="preserve">
+    <value>Existing purchase slips are kept, but the supplier will no longer </value>
+  </data>
+  <data name="Cam_On_Quy_Khach_Hen_Gap_Lai" xml:space="preserve">
+    <value>Thank you! See you again ♥</value>
+  </data>
+  <data name="Can_Bo_Sung" xml:space="preserve">
+    <value>Needs restocking</value>
+  </data>
+  <data name="Can_Don_Tu_P0" xml:space="preserve">
+    <value>requires orders from {0}</value>
+  </data>
+  <data name="Can_Khach_Thanh_Vien_De_Doi_Diem" xml:space="preserve">
+    <value>A member customer is required to redeem points</value>
+  </data>
+  <data name="Can_Quyen_Xem_Bao_Cao_Doanh_Thu" xml:space="preserve">
+    <value>Requires permission to view revenue reports</value>
+  </data>
+  <data name="Can_Quyen_Xem_Bao_Cao_Mon_Ban_Chay" xml:space="preserve">
+    <value>Requires permission to view the best-seller report.</value>
+  </data>
+  <data name="Canh_Bao_Sap_Het" xml:space="preserve">
+    <value>Low Stock Alerts</value>
+  </data>
+  <data name="Canh_Bao_Ton" xml:space="preserve">
+    <value>Stock alerts</value>
+  </data>
+  <data name="Canh_Bao_Ton_Thap" xml:space="preserve">
+    <value>  ⚠️  Low stock alerts</value>
+  </data>
+  <data name="Canh_Bao_Ton_Thap_2" xml:space="preserve">
+    <value>Low stock alerts</value>
+  </data>
+  <data name="Cap_Nhat" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Cap_Nhat_Chi_Nhanh" xml:space="preserve">
+    <value>Update branch</value>
+  </data>
+  <data name="Cap_Nhat_Chuong_Trinh_KM_Thanh_Cong" xml:space="preserve">
+    <value>Promotion updated successfully!</value>
+  </data>
+  <data name="Cap_Nhat_Gia" xml:space="preserve">
+    <value>Update price</value>
+  </data>
+  <data name="Cap_Nhat_Khach_Hang_Thanh_Cong" xml:space="preserve">
+    <value>Customer updated successfully!</value>
+  </data>
+  <data name="Cap_Nhat_Luc" xml:space="preserve">
+    <value>Updated at</value>
+  </data>
+  <data name="Cap_Nhat_Vai_Tro" xml:space="preserve">
+    <value>Update role</value>
+  </data>
+  <data name="Cat" xml:space="preserve">
+    <value>Hold</value>
+  </data>
+  <data name="Cat_F8" xml:space="preserve">
+    <value>Hold  (F8)</value>
+  </data>
+  <data name="Cat_Va_Mo_Don" xml:space="preserve">
+    <value>Hold and open order</value>
+  </data>
+  <data name="Cay_Vua" xml:space="preserve">
+    <value>Medium spicy</value>
+  </data>
+  <data name="Cha_Bong" xml:space="preserve">
+    <value>Pork floss</value>
+  </data>
+  <data name="Chenh_Lech" xml:space="preserve">
+    <value>Difference</value>
+  </data>
+  <data name="Chi_Ap_Dung_Don_Tai_Quay" xml:space="preserve">
+    <value>counter orders only</value>
+  </data>
+  <data name="Chi_Ca_Da_Dong_Moi_Co_The_Duyet" xml:space="preserve">
+    <value>Only a closed shift can be approved.</value>
+  </data>
+  <data name="Chi_Ca_Dang_Mo_Moi_Co_The_Dong" xml:space="preserve">
+    <value>Only an open shift can be closed.</value>
+  </data>
+  <data name="Chi_Co_The_Phan_Cong_Ca_Dang_Hoat_Dong" xml:space="preserve">
+    <value>Only active shifts can be assigned.</value>
+  </data>
+  <data name="Chi_Hien_Dong_Lech" xml:space="preserve">
+    <value>Show differences only</value>
+  </data>
+  <data name="Chi_Hien_Hang_Sap_Het" xml:space="preserve">
+    <value>Show low stock only</value>
+  </data>
+  <data name="Chi_Huy_Duoc_Phieu_Dang_Cho_Gui_Hang_Da_Gui_Thi_Khong_Huy_Du" xml:space="preserve">
+    <value>Only slips waiting to be sent can be cancelled (sent goods cannot be cancelled).</value>
+  </data>
+  <data name="Chi_Huy_Duoc_Phieu_Dang_Cho_Nhap_Hang" xml:space="preserve">
+    <value>Only slips waiting for receipt can be cancelled.</value>
+  </data>
+  <data name="Chi_Lich_Dang_O_Trang_Thai_Da_Xep_Moi_Duoc_Huy" xml:space="preserve">
+    <value>Only schedules in Scheduled status can be cancelled.</value>
+  </data>
+  <data name="Chi_Mon_Thanh_Pham_Moi_Co_Cong_Thuc_Combo_Tru_Kho_Qua_Cong_T" xml:space="preserve">
+    <value>Only finished products have recipes (combos deduct stock through the recipes of their items).</value>
+  </data>
+  <data name="Chi_Nhanh" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Chi_Nhanh_2" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Chi_Nhanh_3" xml:space="preserve">
+    <value>Branch *</value>
+  </data>
+  <data name="Chi_Nhanh_4" xml:space="preserve">
+    <value>Branch:</value>
+  </data>
+  <data name="Chi_Nhanh_5" xml:space="preserve">
+    <value>Branch: </value>
+  </data>
+  <data name="Chi_Nhanh_6" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Chi_Nhanh_Ap_Dung" xml:space="preserve">
+    <value>Applies to branch:</value>
+  </data>
+  <data name="Chi_Nhanh_Chi_Con_Du_Nguyen_Lieu_Cho_P0_Phan_P1" xml:space="preserve">
+    <value>The branch only has enough ingredients for {0:N0} servings of "{1}".</value>
+  </data>
+  <data name="Chi_Nhanh_Chi_Con_Du_Nguyen_Lieu_Cho_P0_Phan_P1_Da_Chinh_So" xml:space="preserve">
+    <value>The branch only has enough ingredients for {0:N0} servings of "{1}". Quantity adjusted to {2}.</value>
+  </data>
+  <data name="Chi_Nhanh_Chua_Co_Mon_Nao_Dang_Ban" xml:space="preserve">
+    <value>This branch has no items on sale yet.</value>
+  </data>
+  <data name="Chi_Nhanh_Chua_Co_Ton_Cua_Nguyen_Lieu_Nay" xml:space="preserve">
+    <value>This branch has no stock of this ingredient yet.</value>
+  </data>
+  <data name="Chi_Nhanh_Da_Co_Mot_Ca_Dang_Mo" xml:space="preserve">
+    <value>This branch already has an open shift.</value>
+  </data>
+  <data name="Chi_Nhanh_Dang_Co_Mot_Phieu_Kiem_Kho_Chua_Hoan_Thanh_Hay_Hoa" xml:space="preserve">
+    <value>This branch has an unfinished stock count slip. Complete or delete it first.</value>
+  </data>
+  <data name="Chi_Nhanh_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid branch.</value>
+  </data>
+  <data name="Chi_Nhanh_Khong_Ton_Tai" xml:space="preserve">
+    <value>The branch does not exist.</value>
+  </data>
+  <data name="Chi_Nhanh_Khong_Ton_Tai_Hoac_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>The branch does not exist or is no longer active.</value>
+  </data>
+  <data name="Chi_Nhanh_P0" xml:space="preserve">
+    <value> | Branch: {0}</value>
+  </data>
+  <data name="Chi_Nhanh_P0_2" xml:space="preserve">
+    <value>"Branch:","{0}"</value>
+  </data>
+  <data name="Chi_Phieu_Can_Toi_Xu_Ly" xml:space="preserve">
+    <value>Only slips I need to handle</value>
+  </data>
+  <data name="Chi_Phieu_Con_No" xml:space="preserve">
+    <value>Unpaid slips only</value>
+  </data>
+  <data name="Chi_Thanh_Toan_Cong_No_Cho_Phieu_Da_Nhap_Hang" xml:space="preserve">
+    <value>Supplier payments are only for received slips.</value>
+  </data>
+  <data name="Chi_Tiet_Don_Dang_Chon" xml:space="preserve">
+    <value>Selected order details</value>
+  </data>
+  <data name="Chi_Tiet_Ky_Thuat_Da_Duoc_Ghi_Vao_Nhat_Ky" xml:space="preserve">
+    <value>(technical details have been written to the log).</value>
+  </data>
+  <data name="Chi_Tiet_Phieu" xml:space="preserve">
+    <value>Slip details</value>
+  </data>
+  <data name="Chi_Tiet_Phieu_P0_Nguoi_Lap" xml:space="preserve">
+    <value>Slip details {0}  •  Created by: </value>
+  </data>
+  <data name="Chi_Tiet_Phieu_P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>Slip details {0}  •  Created by: {1}</value>
+  </data>
+  <data name="Chi_Tiet_Tung_Hoa_Don" xml:space="preserve">
+    <value>🧾 Invoice details</value>
+  </data>
+  <data name="Chi_Tu_Choi_Duoc_Phieu_Dang_O_Trang_Thai_Nhap" xml:space="preserve">
+    <value>Only Draft slips can be rejected.</value>
+  </data>
+  <data name="Chi_Xoa_Duoc_Phieu_Dang_Kiem_Phieu_Da_Hoan_Thanh_Duoc_Giu_La" xml:space="preserve">
+    <value>Only slips in counting can be deleted; completed slips are kept as records.</value>
+  </data>
+  <data name="Cho_Duyet" xml:space="preserve">
+    <value>Pending approval</value>
+  </data>
+  <data name="Cho_Gui" xml:space="preserve">
+    <value>Waiting to send</value>
+  </data>
+  <data name="Cho_Gui_Dang_Chuyen_Da_Nhan" xml:space="preserve">
+    <value>●  Waiting to send     →     ○  In transit     →     ○  Received</value>
+  </data>
+  <data name="Cho_Gui_Dang_Chuyen_Da_Nhan_2" xml:space="preserve">
+    <value>✔  Waiting to send     →     ●  In transit     →     ○  Received</value>
+  </data>
+  <data name="Cho_Gui_Dang_Chuyen_Da_Nhan_3" xml:space="preserve">
+    <value>✔  Waiting to send     →     ✔  In transit     →     ●  Received</value>
+  </data>
+  <data name="Cho_Nhap" xml:space="preserve">
+    <value>Waiting for receipt</value>
+  </data>
+  <data name="Cho_Phep_Dang_Nhap" xml:space="preserve">
+    <value>Allow sign-in</value>
+  </data>
+  <data name="Chon_Ban_1_4_Cho_Don_Tai_Ban_Via_He" xml:space="preserve">
+    <value>Choose a table (1–4) for a sidewalk table order.</value>
+  </data>
+  <data name="Chon_Cac_Nguyen_Lieu_Can_Kiem_Tai_P0" xml:space="preserve">
+    <value>Choose the ingredients to count at {0}.
+</value>
+  </data>
+  <data name="Chon_Chi_Nhanh" xml:space="preserve">
+    <value>Choose branch</value>
+  </data>
+  <data name="Chon_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Choose a promotion</value>
+  </data>
+  <data name="Chon_Danh_Muc" xml:space="preserve">
+    <value>Choose a category.</value>
+  </data>
+  <data name="Chon_Danh_Muc_Va_Don_Vi_Ban" xml:space="preserve">
+    <value>Choose a category and a sales unit.</value>
+  </data>
+  <data name="Chon_Don_Vi_Ban" xml:space="preserve">
+    <value>Choose a sales unit.</value>
+  </data>
+  <data name="Chon_Don_Vi_Goc" xml:space="preserve">
+    <value>Choose base unit</value>
+  </data>
+  <data name="Chon_Hang_Thanh_Vien" xml:space="preserve">
+    <value>Choose a membership tier.</value>
+  </data>
+  <data name="Chon_Kho_Nhan" xml:space="preserve">
+    <value>Choose receiving warehouse</value>
+  </data>
+  <data name="Chon_Khuyen_Mai" xml:space="preserve">
+    <value>Choose promotion</value>
+  </data>
+  <data name="Chon_Loai_Don_Vi_Khoi_Luong_The_Tich_Hoac_Dem" xml:space="preserve">
+    <value>Choose the unit type: weight, volume or count.</value>
+  </data>
+  <data name="Chon_Loai_San_Pham" xml:space="preserve">
+    <value>Choose a product type.</value>
+  </data>
+  <data name="Chon_Loai_Thiet_Bi" xml:space="preserve">
+    <value>Choose equipment type</value>
+  </data>
+  <data name="Chon_Mot_Chi_Nhanh_Cu_The_De_Them_Gia" xml:space="preserve">
+    <value>Choose a specific branch to add a price.</value>
+  </data>
+  <data name="Chon_Mot_Chi_Nhanh_Cu_The_Truoc_Khi_Luu_Gia" xml:space="preserve">
+    <value>Choose a specific branch before saving the price.</value>
+  </data>
+  <data name="Chon_Mot_Chuc_Nang_O_Thanh_Dieu_Huong_De_Bat_Dau" xml:space="preserve">
+    <value>Choose a function in the navigation bar to get started.</value>
+  </data>
+  <data name="Chon_Mot_Don_O_Bang_Tren_De_Xem_Chi_Tiet_Mon" xml:space="preserve">
+    <value>Select an order in the table above to see its items.</value>
+  </data>
+  <data name="Chon_Mot_Dong_Gia_Trong_Danh_Sach_Truoc_Khi_Cap_Nhat" xml:space="preserve">
+    <value>Select a price row in the list before updating.</value>
+  </data>
+  <data name="Chon_Nguyen_Lieu_Trong_Danh_Sach" xml:space="preserve">
+    <value>Choose an ingredient from the list</value>
+  </data>
+  <data name="Chon_Nha_Cung_Cap" xml:space="preserve">
+    <value>Choose supplier</value>
+  </data>
+  <data name="Chon_Nhan_Vien" xml:space="preserve">
+    <value>Choose an employee.</value>
+  </data>
+  <data name="Chon_San_Pham_Can_Thiet_Lap_Gia" xml:space="preserve">
+    <value>Choose the product to set a price for.</value>
+  </data>
+  <data name="Chon_Tat_Ca" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="Chon_Tinh_Trang" xml:space="preserve">
+    <value>Choose status</value>
+  </data>
+  <data name="Chon_Vai_Tro" xml:space="preserve">
+    <value>Choose a role.</value>
+  </data>
+  <data name="Chon_Vai_Tro_De_Xem_Quyen" xml:space="preserve">
+    <value>Choose a role to see its permissions</value>
+  </data>
+  <data name="Chua_Chon_Danh_Muc" xml:space="preserve">
+    <value>No category selected</value>
+  </data>
+  <data name="Chua_Chon_Don_Vi" xml:space="preserve">
+    <value>No unit selected</value>
+  </data>
+  <data name="Chua_Chon_Gia" xml:space="preserve">
+    <value>No price selected</value>
+  </data>
+  <data name="Chua_Chon_Mon" xml:space="preserve">
+    <value>No item selected</value>
+  </data>
+  <data name="Chua_Chon_San_Pham" xml:space="preserve">
+    <value>No product selected</value>
+  </data>
+  <data name="Chua_Co_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>No promotions yet.</value>
+  </data>
+  <data name="Chua_Co_Chuong_Trinh_Khuyen_Mai_Nhap_Thong_Tin_Ben_Phai_Roi" xml:space="preserve">
+    <value>No promotions yet. Enter the details on the right and click "Add new".</value>
+  </data>
+  <data name="Chua_Co_Danh_Muc_Ca_Lam_Hay_Tao_Ca_Truoc_Khi_Phan_Cong" xml:space="preserve">
+    <value>No shift types yet; create a shift before assigning.</value>
+  </data>
+  <data name="Chua_Co_Don_Nao_Dang_Cho" xml:space="preserve">
+    <value>No orders on hold</value>
+  </data>
+  <data name="Chua_Co_Du_Lieu" xml:space="preserve">
+    <value>No data yet</value>
+  </data>
+  <data name="Chua_Co_Giam_Gia" xml:space="preserve">
+    <value>No discount yet</value>
+  </data>
+  <data name="Chua_Co_Khach_Hang_Thanh_Vien_Nhap_Thong_Tin_Ben_Phai_Roi_Ba" xml:space="preserve">
+    <value>No member customers yet. Enter the details on the right and click "Add new".</value>
+  </data>
+  <data name="Chua_Co_Lich_Phan_Ca_Trong_Khoang_Ngay_Nay_Chon_Nhan_Vien_Ca" xml:space="preserve">
+    <value>No shift schedule in this date range. Choose an employee, shift and work date, then click "Assign".</value>
+  </data>
+  <data name="Chua_Co_Mon_Nao_Trong_Don_Bam_Vao_Mon_O_Thuc_Don_Ben_Trai_De" xml:space="preserve">
+    <value>🛒  No items in the order yet
+Click an item in the menu on the left to add it</value>
+  </data>
+  <data name="Chua_Co_Quy_Dinh_Ban_Hang_Bang_CauHinh_BanHang_Hay_Khoi_Dong" xml:space="preserve">
+    <value>No sales settings found (table CauHinh_BanHang). Please restart the application to update the database.</value>
+  </data>
+  <data name="Chua_Du_Dieu_Kien" xml:space="preserve">
+    <value>not eligible yet</value>
+  </data>
+  <data name="Chua_Ket_Noi_Duoc_Co_So_Du_Lieu_SQL_Server_LocalDB_Chua_Khoi" xml:space="preserve">
+    <value>Cannot connect to the database yet (SQL Server LocalDB has not finished starting or the connection string </value>
+  </data>
+  <data name="Chua_Luu" xml:space="preserve">
+    <value>Not saved</value>
+  </data>
+  <data name="Chua_Luu_Khach_Hang" xml:space="preserve">
+    <value>Customer not saved</value>
+  </data>
+  <data name="Chua_Luu_Khuyen_Mai" xml:space="preserve">
+    <value>Promotion not saved</value>
+  </data>
+  <data name="Chua_Mo_Ca" xml:space="preserve">
+    <value>No shift open</value>
+  </data>
+  <data name="Chua_Nhap_Don_Gia" xml:space="preserve">
+    <value>— (no unit price yet)</value>
+  </data>
+  <data name="Chua_Thanh_Toan" xml:space="preserve">
+    <value>Unpaid</value>
+  </data>
+  <data name="Chua_The_Thanh_Toan" xml:space="preserve">
+    <value>Cannot pay yet</value>
+  </data>
+  <data name="Chuc_Vu" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Chung_Tu" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Chung_Tu_Goc" xml:space="preserve">
+    <value>Source document</value>
+  </data>
+  <data name="Chuong_Trinh_KM" xml:space="preserve">
+    <value>🎁  Promotions</value>
+  </data>
+  <data name="Chuong_Trinh_Khuyen_Mai_Da_Het_Han_Hoac_Bi_Tat_Vui_Long_Chon" xml:space="preserve">
+    <value>The promotion has expired or been disabled. Please choose again.</value>
+  </data>
+  <data name="Chuong_Trinh_Khuyen_Mai_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>The promotion no longer exists.</value>
+  </data>
+  <data name="Chuyen_Den" xml:space="preserve">
+    <value>Transferred in</value>
+  </data>
+  <data name="Chuyen_Di" xml:space="preserve">
+    <value>Transferred out</value>
+  </data>
+  <data name="Chuyen_Khoan" xml:space="preserve">
+    <value>Bank transfer</value>
+  </data>
+  <data name="Chuyen_Sang_P0_P1" xml:space="preserve">
+    <value>Transferred to {0} - {1}</value>
+  </data>
+  <data name="Chuyen_Sang_Quan_Ly" xml:space="preserve">
+    <value>Switch to management</value>
+  </data>
+  <data name="Chuyen_Thiet_Bi_Nay_Sang_Da_Thanh_Ly" xml:space="preserve">
+    <value>Mark this equipment as "Disposed"?
+
+</value>
+  </data>
+  <data name="Co_Cau_Doanh_Thu_Theo_Danh_Muc_Bieu_Do_Donut" xml:space="preserve">
+    <value>🥧 Revenue mix by category (Donut chart)</value>
+  </data>
+  <data name="Co_Dong_Chua_Chon_Nguyen_Lieu" xml:space="preserve">
+    <value>Some rows have no ingredient selected.</value>
+  </data>
+  <data name="Co_Dong_Don_Gia_Bang_0_Van_Luu_Phieu" xml:space="preserve">
+    <value>Some rows have a unit price of 0. Save the slip anyway?</value>
+  </data>
+  <data name="Co_Dong_Nhan_IT_HON_So_Da_Gui_Hao_Hut_Van_Chuyen_Xac_Nhan_Nh" xml:space="preserve">
+    <value>Some rows received LESS than sent (transport loss).
+Confirm receipt of slip {0} with the actual quantities?</value>
+  </data>
+  <data name="Co_Loi_Xay_Ra" xml:space="preserve">
+    <value>An error occurred</value>
+  </data>
+  <data name="Co_Nguyen_Lieu_Da_Ngung_Su_Dung_Hoac_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Some ingredients are inactive or no longer exist.</value>
+  </data>
+  <data name="Co_Nguyen_Lieu_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Some ingredients no longer exist.</value>
+  </data>
+  <data name="Co_O_Nhap_Qua_Dai_So_Voi_Gioi_Han_Cho_Phep_Hay_Rut_Ngan_Noi" xml:space="preserve">
+    <value>Some fields are longer than allowed. Please shorten them.</value>
+  </data>
+  <data name="Co_P0_Dong_Chenh_Lech_Ton_Kho_Se_Duoc_Dieu_Chinh_Theo_Muc_Ch" xml:space="preserve">
+    <value>There are {0} rows with differences. Stock will be adjusted by the difference.</value>
+  </data>
+  <data name="Co_So_Du_Lieu_Phan_Hoi_Qua_Lau_Hay_Thu_Lai_Neu_Lap_Lai_Bao_Q" xml:space="preserve">
+    <value>The database is taking too long to respond. Try again; if it keeps happening, contact the administrator.</value>
+  </data>
+  <data name="Co_So_Du_Lieu_Tu_Choi_Thao_Tac_Nay_Hay_Kiem_Tra_Lai_Du_Lieu" xml:space="preserve">
+    <value>The database rejected this action. Please check the data you entered; </value>
+  </data>
+  <data name="Co_Thay_Doi_Chua_Luu_P0_Nguyen_Lieu" xml:space="preserve">
+    <value>● Unsaved changes ({0} ingredients)</value>
+  </data>
+  <data name="Con" xml:space="preserve">
+    <value>Left </value>
+  </data>
+  <data name="Con_Hang" xml:space="preserve">
+    <value>✔ In stock</value>
+  </data>
+  <data name="Con_No" xml:space="preserve">
+    <value>Outstanding</value>
+  </data>
+  <data name="Con_No_D" xml:space="preserve">
+    <value>Outstanding (đ)</value>
+  </data>
+  <data name="Con_O_Nhap_Chua_Hop_Le_Re_Chuot_Vao_Bieu_Tuong_Canh_Bao_De_X" xml:space="preserve">
+    <value>Some fields are invalid — hover over the warning icon to see details.</value>
+  </data>
+  <data name="Con_P0_Chua_Thanh_Toan_Se_Bi_Mat" xml:space="preserve">
+    <value>{0} unpaid will be lost.</value>
+  </data>
+  <data name="Con_P0_P1" xml:space="preserve">
+    <value>{0} {1} left</value>
+  </data>
+  <data name="Con_Thieu_Thong_Tin_Bat_Buoc_Hay_Dien_Du_Cac_O_Can_Thiet" xml:space="preserve">
+    <value>Some required information is missing. Please fill in all required fields.</value>
+  </data>
+  <data name="Cong_No" xml:space="preserve">
+    <value>Payables</value>
+  </data>
+  <data name="Cong_Thuc_Dang_Sua_Chua_Duoc_Luu_Dong_Form_Va_Bo_Cac_Thay_Do" xml:space="preserve">
+    <value>The recipe being edited has not been saved.
+Close the form and discard the changes?</value>
+  </data>
+  <data name="Cong_Thuc_Mon" xml:space="preserve">
+    <value>Item recipe</value>
+  </data>
+  <data name="Cong_Thuc_Mon_P0_Dang_Sua_Chua_Luu_Bo_Cac_Thay_Doi_Nay" xml:space="preserve">
+    <value>The recipe of "{0}" has unsaved changes.
+Discard these changes?</value>
+  </data>
+  <data name="Cong_Thuc_P0" xml:space="preserve">
+    <value>Recipe: {0}</value>
+  </data>
+  <data name="Cot_Ton_Hien_Tai_Mau_Cam_Dieu_Chinh_Van_Tinh_Theo_Chenh_Lech" xml:space="preserve">
+    <value>(the "Current stock" column in orange). Adjustments are still based on the difference, not overwritten with the actual count.</value>
+  </data>
+  <data name="Cua_Hang" xml:space="preserve">
+    <value>Store</value>
+  </data>
+  <data name="D" xml:space="preserve">
+    <value> đ</value>
+  </data>
+  <data name="DA_HUY" xml:space="preserve">
+    <value>(CANCELLED)</value>
+  </data>
+  <data name="DOANH_THU_CAO_NHAT_2" xml:space="preserve">
+    <value>💎 HIGHEST REVENUE</value>
+  </data>
+  <data name="DOANH_THU_HOM_NAY" xml:space="preserve">
+    <value>TODAY'S REVENUE</value>
+  </data>
+  <data name="DOANH_THU_THEO_CHI_NHANH" xml:space="preserve">
+    <value>REVENUE BY BRANCH</value>
+  </data>
+  <data name="DOANH_THU_THEO_DANH_MUC" xml:space="preserve">
+    <value>REVENUE BY CATEGORY</value>
+  </data>
+  <data name="DOANH_THU_THEO_NGAY" xml:space="preserve">
+    <value>REVENUE BY DAY</value>
+  </data>
+  <data name="DON_HOAN_THANH" xml:space="preserve">
+    <value>COMPLETED ORDERS</value>
+  </data>
+  <data name="DT" xml:space="preserve">
+    <value>Tel: </value>
+  </data>
+  <data name="DVT" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="D_2" xml:space="preserve">
+    <value>đ</value>
+  </data>
+  <data name="D_Don" xml:space="preserve">
+    <value> đ/order</value>
+  </data>
+  <data name="Da_Cap_Nhat_Danh_Muc_Mon" xml:space="preserve">
+    <value>Menu category updated.</value>
+  </data>
+  <data name="Da_Cap_Nhat_Don_Vi_Tinh" xml:space="preserve">
+    <value>Unit updated.</value>
+  </data>
+  <data name="Da_Cap_Nhat_San_Pham" xml:space="preserve">
+    <value>Product updated.</value>
+  </data>
+  <data name="Da_Co_Ban_Ghi_Trung_Ma_Hoac_Ten_Hay_Dung_Gia_Tri_Khac" xml:space="preserve">
+    <value>A record with the same code or name already exists. Use a different value.</value>
+  </data>
+  <data name="Da_Co_Nguyen_Lieu_Ten_P0" xml:space="preserve">
+    <value>An ingredient named "{0}" already exists.</value>
+  </data>
+  <data name="Da_Co_Nha_Cung_Cap_Ten_P0" xml:space="preserve">
+    <value>A supplier named "{0}" already exists.</value>
+  </data>
+  <data name="Da_Dat_Lai_Mat_Khau_Cho_Tai_Khoan_P0" xml:space="preserve">
+    <value>Password reset for account '{0}'.</value>
+  </data>
+  <data name="Da_Dong" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="Da_Duyet" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Da_Hoan_Thanh_Phieu_P0_Da_Dieu_Chinh_Ton_Kho_Cho_P1_Nguyen_L" xml:space="preserve">
+    <value>Slip {0} completed. Stock adjusted for {1} ingredients.</value>
+  </data>
+  <data name="Da_Hoan_Thanh_Phieu_P0_Khong_Co_Chenh_Lech_Nen_Kho_Khong_Doi" xml:space="preserve">
+    <value>Slip {0} completed. No differences, so stock is unchanged.</value>
+  </data>
+  <data name="Da_Huy_2" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Da_Khoa" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="Da_Lap_Phieu_P0_Va_Gui_Hang_Kho_Gui_Da_Bi_Tru" xml:space="preserve">
+    <value>Created slip {0} and sent the goods. The sending warehouse has been deducted.</value>
+  </data>
+  <data name="Da_Lap_Phieu_P0_Va_Nhan_Hang_Kho_Da_Duoc_Cong" xml:space="preserve">
+    <value>Created slip {0} and received the goods. Stock has been credited.</value>
+  </data>
+  <data name="Da_Lap_Va_Duyet_Phieu_P0_Kho_Da_Bi_Tru" xml:space="preserve">
+    <value>Created and approved slip {0}. Stock has been deducted.</value>
+  </data>
+  <data name="Da_Luu_Cong_Thuc_P0_Luc_P1" xml:space="preserve">
+    <value>Saved recipe "{0}" at {1:HH:mm:ss}.</value>
+  </data>
+  <data name="Da_Luu_Gia_Ban_Cho_Chi_Nhanh" xml:space="preserve">
+    <value>Branch selling price saved.</value>
+  </data>
+  <data name="Da_Luu_Luc_P0" xml:space="preserve">
+    <value>Saved at {0:HH:mm:ss}.</value>
+  </data>
+  <data name="Da_Luu_P0_Luc_P1" xml:space="preserve">
+    <value>Saved "{0}" at {1:HH:mm:ss}.</value>
+  </data>
+  <data name="Da_Luu_Phan_Quyen" xml:space="preserve">
+    <value>Permissions saved.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Cho_Gui_Kho_Chua_Bi_Tru_Cho_Toi_Khi_Bam_Gui" xml:space="preserve">
+    <value>Saved slip {0} (waiting to send).
+Stock is not deducted until you click 'Send goods' in the Slip list tab.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Cho_Gui_Nhung_Chua_Gui_Duoc_P1" xml:space="preserve">
+    <value>Saved slip {0} (Waiting to send) but could not send it:
+{1}</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Cho_Nhap_Khi_Hang_Ve_Toi_Kho_Vao_Danh_Sach_P" xml:space="preserve">
+    <value>Saved slip {0} (waiting for receipt).
+When the goods arrive, go to 'Slip list' to confirm receipt.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Nhap_Kho_Chi_Bi_Tru_Khi_Quan_Ly_Duyet_Phieu" xml:space="preserve">
+    <value>Saved slip {0} (Draft).
+Stock is only deducted when a manager approves the slip in the 'Slip list' tab.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Nhap_Nhung_Chua_Duyet_Duoc_P1" xml:space="preserve">
+    <value>Saved slip {0} (Draft) but could not approve it:
+{1}</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Nhung_Chua_Nhan_Hang_Duoc_P1" xml:space="preserve">
+    <value>Saved slip {0} but could not receive the goods:
+{1}
+
+</value>
+  </data>
+  <data name="Da_Ngung_Khach_Hang" xml:space="preserve">
+    <value>Customer deactivated!</value>
+  </data>
+  <data name="Da_Nhan" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Da_Nhap" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Da_Phan_Cong_Ca_Lam" xml:space="preserve">
+    <value>Shift assigned.</value>
+  </data>
+  <data name="Da_Rieng" xml:space="preserve">
+    <value>Ice on the side</value>
+  </data>
+  <data name="Da_Sao_Chep_Anh_Bieu_Do_Vao_Clipboard_Ban_Co_The_Dan_Ctrl_V" xml:space="preserve">
+    <value>Chart image copied to the clipboard! You can paste it (Ctrl+V) into Word, Excel, Zalo...</value>
+  </data>
+  <data name="Da_Tai_P0_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Loaded {0:N0} promotions.</value>
+  </data>
+  <data name="Da_Tai_P0_Khach_Hang" xml:space="preserve">
+    <value>Loaded {0:N0} customers.</value>
+  </data>
+  <data name="Da_Tao_Phieu_P0_P1_Nguyen_Lieu" xml:space="preserve">
+    <value>Created slip {0} ({1} ingredients).
+
+</value>
+  </data>
+  <data name="Da_Tao_Tai_Khoan_Thanh_Cong" xml:space="preserve">
+    <value>Account created successfully.</value>
+  </data>
+  <data name="Da_Tat_Chuong_Trinh_KM" xml:space="preserve">
+    <value>Promotion disabled!</value>
+  </data>
+  <data name="Da_Thanh_Ly" xml:space="preserve">
+    <value>Disposed</value>
+  </data>
+  <data name="Da_Thanh_Toan" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Da_Thanh_Toan_Don_P0" xml:space="preserve">
+    <value>Paid order {0}</value>
+  </data>
+  <data name="Da_Them_Danh_Muc_Mon" xml:space="preserve">
+    <value>Menu category added.</value>
+  </data>
+  <data name="Da_Them_Don_Vi_Tinh" xml:space="preserve">
+    <value>Unit added.</value>
+  </data>
+  <data name="Da_Them_San_Pham_Vao_Thuc_Don" xml:space="preserve">
+    <value>Product added to the menu.</value>
+  </data>
+  <data name="Da_Xay_Ra_Loi_Ngoai_Du_Kien_Hay_Thu_Lai_Neu_Van_Loi_Bao_Quan" xml:space="preserve">
+    <value>An unexpected error occurred. Try again; if it persists, contact the administrator </value>
+  </data>
+  <data name="Da_Xep" xml:space="preserve">
+    <value>Scheduled</value>
+  </data>
+  <data name="Da_Xoa_Don_Vi_Tinh" xml:space="preserve">
+    <value>Unit deleted.</value>
+  </data>
+  <data name="Da_Xuat_P0_Dong" xml:space="preserve">
+    <value>Exported {0:N0} rows.</value>
+  </data>
+  <data name="Dang_Ban" xml:space="preserve">
+    <value>On sale</value>
+  </data>
+  <data name="Dang_Ban_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>On sale at branch</value>
+  </data>
+  <data name="Dang_Chuan_Bi_Co_So_Du_Lieu_Lan_Dau_Tren_May_Moi_Co_The_Mat" xml:space="preserve">
+    <value>Preparing the database…
+The first run on a new machine may take about a minute.</value>
+  </data>
+  <data name="Dang_Chuan_Bi_Du_Lieu_Bao_Cao" xml:space="preserve">
+    <value>Preparing report data...</value>
+  </data>
+  <data name="Dang_Chuan_Bi_Du_Lieu_Xuat_Excel" xml:space="preserve">
+    <value>Preparing data for Excel export...</value>
+  </data>
+  <data name="Dang_Chuyen" xml:space="preserve">
+    <value>In transit</value>
+  </data>
+  <data name="Dang_Con_Ton_Tong_P0_O_Cac_Chi_Nhanh_Nen_Xu_Ly_Het_Ton_Truoc" xml:space="preserve">
+    <value>
+• There is still a total stock of {0:#,##0.###} across branches (clear the stock first).</value>
+  </data>
+  <data name="Dang_Dinh_Dang_Cac_Chi_So_KPI" xml:space="preserve">
+    <value>Formatting KPI metrics...</value>
+  </data>
+  <data name="Dang_Dung" xml:space="preserve">
+    <value>In use</value>
+  </data>
+  <data name="Dang_Ghi_Du_Lieu_Bao_Cao_Vao_Excel" xml:space="preserve">
+    <value>Writing report data to Excel...</value>
+  </data>
+  <data name="Dang_Hien_Thi_Xem_Truoc_P0_P1_Dong_Du_Lieu" xml:space="preserve">
+    <value>Showing preview of {0} ({1} data rows).</value>
+  </data>
+  <data name="Dang_Hoan_Thien_Danh_So_Trang" xml:space="preserve">
+    <value>Finalizing page numbers...</value>
+  </data>
+  <data name="Dang_Hoat_Dong" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Dang_Hop_Tac" xml:space="preserve">
+    <value>Partnered</value>
+  </data>
+  <data name="Dang_Kiem" xml:space="preserve">
+    <value>Counting</value>
+  </data>
+  <data name="Dang_Kinh_Doanh" xml:space="preserve">
+    <value>In business</value>
+  </data>
+  <data name="Dang_Luu_Tep_Excel_Vao_Dia" xml:space="preserve">
+    <value>Saving the Excel file to disk...</value>
+  </data>
+  <data name="Dang_Luu_Tep_PDF_Vao_Dia" xml:space="preserve">
+    <value>Saving the PDF file to disk...</value>
+  </data>
+  <data name="Dang_Mo" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Dang_Nam_Trong_Cong_Thuc_Cua_P0_Mon_Dang_Ban_Cong_Thuc_Giu_N" xml:space="preserve">
+    <value>• Used in the recipes of {0} items on sale (recipes are kept).</value>
+  </data>
+  <data name="Dang_Nhap" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Dang_Nhap_Banh_Mi_Ngon" xml:space="preserve">
+    <value>Sign in – Banh Mi Ngon</value>
+  </data>
+  <data name="Dang_Nhap_Cuoi" xml:space="preserve">
+    <value>Last sign-in</value>
+  </data>
+  <data name="Dang_Nhap_That_Bai" xml:space="preserve">
+    <value>Sign-in failed</value>
+  </data>
+  <data name="Dang_Su_Dung" xml:space="preserve">
+    <value>In use</value>
+  </data>
+  <data name="Dang_Tai_Pham_Vi_Chi_Nhanh" xml:space="preserve">
+    <value>Loading branch scope...</value>
+  </data>
+  <data name="Dang_Tu_Dong_Can_Chinh_Kich_Thuoc_Cot" xml:space="preserve">
+    <value>Auto-fitting column widths...</value>
+  </data>
+  <data name="Dang_Ve_Bang_Chi_So_Tong_Quan" xml:space="preserve">
+    <value>Drawing the overview metrics table...</value>
+  </data>
+  <data name="Dang_Ve_Du_Lieu_Cac_Dong" xml:space="preserve">
+    <value>Drawing data rows...</value>
+  </data>
+  <data name="Dang_Xac_Thuc" xml:space="preserve">
+    <value>Signing in...</value>
+  </data>
+  <data name="Dang_Xuat" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Dang_Xuat_Khoi_He_Thong" xml:space="preserve">
+    <value>Sign out of the system?</value>
+  </data>
+  <data name="Danh_Muc" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Danh_Muc_2" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Danh_Muc_3" xml:space="preserve">
+    <value>Category:</value>
+  </data>
+  <data name="Danh_Muc_Ca" xml:space="preserve">
+    <value>Shift types:</value>
+  </data>
+  <data name="Danh_Muc_Dang_Hoat_Dong" xml:space="preserve">
+    <value>Active categories</value>
+  </data>
+  <data name="Danh_Muc_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>The category no longer exists.</value>
+  </data>
+  <data name="Danh_Muc_Mon" xml:space="preserve">
+    <value>Menu categories</value>
+  </data>
+  <data name="Danh_Muc_Mon_An_Don_Vi_Tinh_Va_Gia_Ban_Theo_Tung_Chi_Nhanh" xml:space="preserve">
+    <value>Categories, items, units and prices per branch</value>
+  </data>
+  <data name="Danh_Muc_Nay_Chua_Co_Mon" xml:space="preserve">
+    <value>This category has no items yet.</value>
+  </data>
+  <data name="Danh_Muc_Nguyen_Lieu" xml:space="preserve">
+    <value>Ingredient catalog</value>
+  </data>
+  <data name="Danh_Sach_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Promotion list</value>
+  </data>
+  <data name="Danh_Sach_Khach_Hang_Than_Thiet" xml:space="preserve">
+    <value>Loyal customer list</value>
+  </data>
+  <data name="Danh_Sach_Phieu" xml:space="preserve">
+    <value>Slip list</value>
+  </data>
+  <data name="Danh_Sach_Quyen_Chua_Menu_Khong_Ton_Tai" xml:space="preserve">
+    <value>The permission list contains a menu that does not exist.</value>
+  </data>
+  <data name="Danh_Sach_Quyen_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid permission list.</value>
+  </data>
+  <data name="Dashboard_Tong_Quan" xml:space="preserve">
+    <value>📈 Overview Dashboard</value>
+  </data>
+  <data name="Dat_Lai_Mat_Khau" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Dau_Ca" xml:space="preserve">
+    <value>Opening</value>
+  </data>
+  <data name="Dem" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Den" xml:space="preserve">
+    <value>To:</value>
+  </data>
+  <data name="Den_Ngay" xml:space="preserve">
+    <value>To date</value>
+  </data>
+  <data name="Den_Ngay_2" xml:space="preserve">
+    <value>To date:</value>
+  </data>
+  <data name="Den_Ngay_Co_Hoa_Don_Gan_Nhat" xml:space="preserve">
+    <value> (up to the latest invoice date)</value>
+  </data>
+  <data name="Dia_Chi" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Dia_Chi_2" xml:space="preserve">
+    <value>Address </value>
+  </data>
+  <data name="Dia_Chi_3" xml:space="preserve">
+    <value>address</value>
+  </data>
+  <data name="Dia_Chi_Giao" xml:space="preserve">
+    <value>📍 Delivery address</value>
+  </data>
+  <data name="Dia_Chi_Khong_Duoc_Vuot_Qua_255_Ky_Tu" xml:space="preserve">
+    <value>Address cannot exceed 255 characters.</value>
+  </data>
+  <data name="Diem" xml:space="preserve">
+    <value>points</value>
+  </data>
+  <data name="Diem_2" xml:space="preserve">
+    <value>⭐ Points</value>
+  </data>
+  <data name="Diem_Hien_Tai" xml:space="preserve">
+    <value>Current points:</value>
+  </data>
+  <data name="Diem_Khong_Duoc_Am" xml:space="preserve">
+    <value>Points cannot be negative.</value>
+  </data>
+  <data name="Diem_Tich_Luy" xml:space="preserve">
+    <value>Loyalty points</value>
+  </data>
+  <data name="Diem_Tich_Luy_P0" xml:space="preserve">
+    <value>Loyalty points:  +{0:N0}</value>
+  </data>
+  <data name="Dien_Thoai" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Dieu_Chinh_Theo_Phieu_Kiem_Kho_KK_P0" xml:space="preserve">
+    <value>Adjusted per stock count slip KK{0:D5}</value>
+  </data>
+  <data name="Dieu_Chuyen_Kho" xml:space="preserve">
+    <value>  🔄  Stock transfer</value>
+  </data>
+  <data name="Dieu_Chuyen_Kho_2" xml:space="preserve">
+    <value>Stock transfer</value>
+  </data>
+  <data name="Dieu_Kien" xml:space="preserve">
+    <value>Conditions</value>
+  </data>
+  <data name="Dinh_Luong_1_Phan" xml:space="preserve">
+    <value>Quantity / 1 serving</value>
+  </data>
+  <data name="Dinh_Luong_Phai_La_So_Lon_Hon_0_Dung_Dau_Phay_Cho_Phan_Thap" xml:space="preserve">
+    <value>Quantity must be a number greater than 0 (use a comma for decimals, e.g. 0,5). Press Esc to undo.</value>
+  </data>
+  <data name="Dinh_Luong_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Quantity must be greater than 0</value>
+  </data>
+  <data name="Dinh_Luong_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Quantity must be greater than 0.</value>
+  </data>
+  <data name="Div_Class_Meta_Info_Khoang_Thoi_Gian_B_P0_B_Chi_Nhanh_B_P1_B" xml:space="preserve">
+    <value>                &lt;div class="meta-info"&gt;Period: &lt;b&gt;{0}&lt;/b&gt; | Branch: &lt;b&gt;{1}&lt;/b&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Meta_Info_Ngay_Lap_P0_Div" xml:space="preserve">
+    <value>                &lt;div class="meta-info"&gt;Created on: {0:dd/MM/yyyy HH:mm}&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Muted_Khach_Dua" xml:space="preserve">
+    <value>&lt;div class="muted"&gt;Cash received </value>
+  </data>
+  <data name="Div_Class_Shop_Name_TIEM_BANH_MI_NGON_Div" xml:space="preserve">
+    <value>                &lt;div class="shop-name"&gt;🥪 BANH MI NGON BAKERY&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Sig_Box_Div_Class_Sig_Title_Giam_Doc_Chu_Quan_Div" xml:space="preserve">
+    <value>            &lt;div class="sig-box"&gt;&lt;div class="sig-title"&gt;Director / Owner&lt;/div&gt;&lt;div&gt;(Signature and stamp)&lt;/div&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Sig_Box_Div_Class_Sig_Title_Ke_Toan_Truong_Div_Div" xml:space="preserve">
+    <value>            &lt;div class="sig-box"&gt;&lt;div class="sig-title"&gt;Chief Accountant&lt;/div&gt;&lt;div&gt;(Signature and full name)&lt;/div&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Sig_Box_Div_Class_Sig_Title_Nguoi_Lap_Bieu_Div_Div" xml:space="preserve">
+    <value>            &lt;div class="sig-box"&gt;&lt;div class="sig-title"&gt;Prepared By&lt;/div&gt;&lt;div&gt;(Signature and full name)&lt;/div&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Do_Cay" xml:space="preserve">
+    <value>Spiciness</value>
+  </data>
+  <data name="Do_Chua_Ca_Rot_Cu_Cai" xml:space="preserve">
+    <value>Pickled carrot &amp; daikon</value>
+  </data>
+  <data name="Doanh_Thu" xml:space="preserve">
+    <value>Revenue</value>
+  </data>
+  <data name="Doanh_Thu_Cao_Nhat" xml:space="preserve">
+    <value>Highest Revenue</value>
+  </data>
+  <data name="Doanh_Thu_Theo_Ngay_Bieu_Do_Cot" xml:space="preserve">
+    <value>📈 Daily revenue (Bar chart)</value>
+  </data>
+  <data name="Doanh_Thu_Thuc_VND" xml:space="preserve">
+    <value>Net Revenue (VND)</value>
+  </data>
+  <data name="Doanh_Thu_VND" xml:space="preserve">
+    <value>Revenue (VND)</value>
+  </data>
+  <data name="Doctype_Html_Html_Lang_Vi_Head_Meta_Charset_Utf_8_Title_Hoa" xml:space="preserve">
+    <value>&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Invoice </value>
+  </data>
+  <data name="Doi_Kho_Gui_Se_Xoa_Cac_Dong_Da_Nhap_Ton_Cua_Moi_Kho_Khac_Nha" xml:space="preserve">
+    <value>Changing the sending warehouse will clear the entered rows (each warehouse has different stock).
+Continue?</value>
+  </data>
+  <data name="Doi_Ngon_Ngu_Giao_Dien" xml:space="preserve">
+    <value>Change display language</value>
+  </data>
+  <data name="Doi_P0_Diem" xml:space="preserve">
+    <value>   Redeemed {0:N0} points</value>
+  </data>
+  <data name="Doi_P0_Diem_2" xml:space="preserve">
+    <value>Redeemed {0:N0} points: -</value>
+  </data>
+  <data name="Doi_Toi_Da_P0_Diem_Cho_Don_Nay_1_Diem_P1" xml:space="preserve">
+    <value>Redeem at most {0:N0} points for this order (1 point = {1})</value>
+  </data>
+  <data name="Don" xml:space="preserve">
+    <value> orders</value>
+  </data>
+  <data name="Don_Cho_P0" xml:space="preserve">
+    <value>Held orders ({0})</value>
+  </data>
+  <data name="Don_Chua_Co_Mon_Nao" xml:space="preserve">
+    <value>The order has no items yet.</value>
+  </data>
+  <data name="Don_Dang_Order" xml:space="preserve">
+    <value>current order</value>
+  </data>
+  <data name="Don_Dang_Order_Se_Duoc_Cat_Vao_Danh_Sach_Cho_De_Mo_Don_Da_Ch" xml:space="preserve">
+    <value>The current order will be put on hold so the selected order can be opened.</value>
+  </data>
+  <data name="Don_Dang_Trong_Khong_Co_Gi_De_Cat" xml:space="preserve">
+    <value>The order is empty, nothing to hold.</value>
+  </data>
+  <data name="Don_Gia" xml:space="preserve">
+    <value>Unit price</value>
+  </data>
+  <data name="Don_Gia_D" xml:space="preserve">
+    <value>Unit price (đ)</value>
+  </data>
+  <data name="Don_Gia_D_Don_Vi" xml:space="preserve">
+    <value>Unit price (đ/unit):</value>
+  </data>
+  <data name="Don_Gia_Khong_Duoc_Am" xml:space="preserve">
+    <value>Unit price cannot be negative.</value>
+  </data>
+  <data name="Don_Gia_Mua" xml:space="preserve">
+    <value>Purchase price</value>
+  </data>
+  <data name="Don_Gia_Mua_D" xml:space="preserve">
+    <value>Purchase price (đ)</value>
+  </data>
+  <data name="Don_Gia_Mua_Khong_Duoc_Am" xml:space="preserve">
+    <value>Purchase price cannot be negative.</value>
+  </data>
+  <data name="Don_Gia_Phai_La_So_Khong_Am_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Unit price must be a non-negative number. Press Esc to undo.</value>
+  </data>
+  <data name="Don_Giao_Hang_Can_Nhap_Dia_Chi_Giao" xml:space="preserve">
+    <value>Delivery orders need a delivery address.</value>
+  </data>
+  <data name="Don_Hang" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Don_Hang_Chua_Du_Dieu_Kien_Ap_Dung_Chuong_Trinh_Nay" xml:space="preserve">
+    <value>The order is not yet eligible for this promotion.</value>
+  </data>
+  <data name="Don_Hang_Dang_Trong_Hay_Chon_Mon" xml:space="preserve">
+    <value>The order is empty. Please choose items.</value>
+  </data>
+  <data name="Don_Hang_P0" xml:space="preserve">
+    <value>Orders ({0})</value>
+  </data>
+  <data name="Don_Hang_Trong_Ngay" xml:space="preserve">
+    <value>Today's orders</value>
+  </data>
+  <data name="Don_Hang_Trong_Ngay_2" xml:space="preserve">
+    <value>Today's orders — </value>
+  </data>
+  <data name="Don_Toi_Thieu_D" xml:space="preserve">
+    <value>Minimum order (đ):</value>
+  </data>
+  <data name="Don_Toi_Thieu_Khong_Duoc_Am" xml:space="preserve">
+    <value>Minimum order cannot be negative.</value>
+  </data>
+  <data name="Don_Trong_Ngay" xml:space="preserve">
+    <value>Today's orders</value>
+  </data>
+  <data name="Don_Tu" xml:space="preserve">
+    <value>Orders from</value>
+  </data>
+  <data name="Don_Vi" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Don_Vi_Ban" xml:space="preserve">
+    <value>Sales unit</value>
+  </data>
+  <data name="Don_Vi_Goc" xml:space="preserve">
+    <value> (base unit)</value>
+  </data>
+  <data name="Don_Vi_Goc_2" xml:space="preserve">
+    <value>Base unit *</value>
+  </data>
+  <data name="Don_Vi_Goc_Da_Khoa_Da_Co_Du_Lieu_Phat_Sinh" xml:space="preserve">
+    <value>
+The base unit is locked (data already exists).</value>
+  </data>
+  <data name="Don_Vi_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>The unit no longer exists.</value>
+  </data>
+  <data name="Don_Vi_Tinh" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="Dong" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Dong_Ca" xml:space="preserve">
+    <value>Close shift</value>
+  </data>
+  <data name="Dong_Ca_Lam" xml:space="preserve">
+    <value>Close shift</value>
+  </data>
+  <data name="Dong_Gia_Da_Bi_Xoa_Hoac_Thay_Doi_Hay_Tai_Lai_Danh_Sach_Roi_T" xml:space="preserve">
+    <value>The price row was deleted or changed. Reload the list and try again.</value>
+  </data>
+  <data name="Dong_Lech" xml:space="preserve">
+    <value>Rows with difference</value>
+  </data>
+  <data name="Dong_Nay_Khong_Gan_Voi_Chung_Tu_Nao" xml:space="preserve">
+    <value>This row is not linked to any document.</value>
+  </data>
+  <data name="Dong_Van_Duoc_Giu_Lai_De_Tra_Cuu" xml:space="preserve">
+    <value>The row is still kept for lookup.</value>
+  </data>
+  <data name="Dong_Y" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Du_Dieu_Kien" xml:space="preserve">
+    <value>✔ Eligible</value>
+  </data>
+  <data name="Du_Lieu_Dang_Duoc_Nguoi_Khac_Cap_Nhat_Cung_Luc_Hay_Thu_Lai_S" xml:space="preserve">
+    <value>The data is being updated by someone else at the same time. Try again in a few seconds.</value>
+  </data>
+  <data name="Du_Lieu_Mau_Thang_9_2026" xml:space="preserve">
+    <value>⚡ Sample data (September 2026)</value>
+  </data>
+  <data name="Du_Tien" xml:space="preserve">
+    <value>Exact cash</value>
+  </data>
+  <data name="Dua_Leo" xml:space="preserve">
+    <value>Cucumber</value>
+  </data>
+  <data name="Dung_Tai_Khoan_Do_Quan_Tri_Vien_Cap" xml:space="preserve">
+    <value>Use the account provided by your administrator</value>
+  </data>
+  <data name="Dung_Trong_P0_Mon" xml:space="preserve">
+    <value>Used in {0} items</value>
+  </data>
+  <data name="Duoc_Giam" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="Duyet_Ca" xml:space="preserve">
+    <value>Approve shift</value>
+  </data>
+  <data name="Duyet_Ca_Da_Chon_Sau_Khi_Duyet_So_Lieu_Ca_Se_Duoc_Chot" xml:space="preserve">
+    <value>Approve the selected shift? After approval, the shift figures will be finalized.</value>
+  </data>
+  <data name="Duyet_Ngay_Tru_Kho_Luon" xml:space="preserve">
+    <value>Approve now (deduct stock immediately)</value>
+  </data>
+  <data name="Duyet_Phieu" xml:space="preserve">
+    <value>Approve slip</value>
+  </data>
+  <data name="Duyet_Phieu_P0_Kho_Se_Bi_Tru_Ngay_Va_Khong_The_Hoan_Tac" xml:space="preserve">
+    <value>Approve slip {0}?
+
+Stock will be deducted immediately and this cannot be undone.</value>
+  </data>
+  <data name="Email_Khong_Dung_Dinh_Dang_Vi_Du_Ten_Gmail_Com" xml:space="preserve">
+    <value>Invalid email format (e.g. name@gmail.com).</value>
+  </data>
+  <data name="Email_Toi_Da_P0_Ky_Tu" xml:space="preserve">
+    <value>Email can be at most {0} characters.</value>
+  </data>
+  <data name="GIAM_GIA" xml:space="preserve">
+    <value>DISCOUNT</value>
+  </data>
+  <data name="GIA_TRI_DON_TRUNG_BINH_AOV" xml:space="preserve">
+    <value>AVERAGE ORDER VALUE (AOV)</value>
+  </data>
+  <data name="Ghi_Chu" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Ghi_Chu_2" xml:space="preserve">
+    <value>note</value>
+  </data>
+  <data name="Ghi_Chu_Cua_Moi_Dong_Toi_Da_255_Ky_Tu" xml:space="preserve">
+    <value>Each row note can be at most 255 characters.</value>
+  </data>
+  <data name="Ghi_Chu_Dong" xml:space="preserve">
+    <value>Row note:</value>
+  </data>
+  <data name="Ghi_Chu_Dot_Kiem_Khong_Bat_Buoc" xml:space="preserve">
+    <value>Count note (optional)</value>
+  </data>
+  <data name="Ghi_Chu_Khong_Duoc_Vuot_Qua_255_Ky_Tu" xml:space="preserve">
+    <value>Note cannot exceed 255 characters.</value>
+  </data>
+  <data name="Ghi_Chu_Mon" xml:space="preserve">
+    <value>Item note</value>
+  </data>
+  <data name="Ghi_Chu_Mon_2" xml:space="preserve">
+    <value>📝  Item note...</value>
+  </data>
+  <data name="Ghi_Chu_P0" xml:space="preserve">
+    <value>
+Note: {0}</value>
+  </data>
+  <data name="Ghi_Chu_P0_2" xml:space="preserve">
+    <value>   •   Note: {0}</value>
+  </data>
+  <data name="Ghi_Chu_P0_3" xml:space="preserve">
+    <value>  •  Note: {0}</value>
+  </data>
+  <data name="Ghi_Chu_The_Nhan" xml:space="preserve">
+    <value>Note / pickup tag:</value>
+  </data>
+  <data name="Ghi_Chu_Toi_Da_255_Ky_Tu" xml:space="preserve">
+    <value>Note can be at most 255 characters.</value>
+  </data>
+  <data name="Ghi_Chu_Tuy_Chon" xml:space="preserve">
+    <value>Note (optional)</value>
+  </data>
+  <data name="Ghi_Nho_Tai_Khoan" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Gia_Ban" xml:space="preserve">
+    <value>Selling price</value>
+  </data>
+  <data name="Gia_Ban_Chi_Nhanh" xml:space="preserve">
+    <value>Branch selling price</value>
+  </data>
+  <data name="Gia_Ban_Khong_Duoc_Am" xml:space="preserve">
+    <value>Selling price cannot be negative.</value>
+  </data>
+  <data name="Gia_Ban_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>Selling price at branch</value>
+  </data>
+  <data name="Gia_Ban_VND" xml:space="preserve">
+    <value>Selling price (VND)</value>
+  </data>
+  <data name="Gia_Duoc_Luu_Rieng_Cho_Tung_Chi_Nhanh_Chon_Mot_Chi_Nhanh_De" xml:space="preserve">
+    <value>Prices are stored separately for each branch. Choose a branch to add or update a price.</value>
+  </data>
+  <data name="Gia_Mon_P0_Da_Thay_Doi_P1_D_Hay_Tai_Lai_Thuc_Don_Roi_Thanh_T" xml:space="preserve">
+    <value>The price of "{0}" has changed ({1:N0} đ). Reload the menu and then pay.</value>
+  </data>
+  <data name="Gia_Nhap_Gan_Nhat_P0_D" xml:space="preserve">
+    <value>  •  Last purchase price: {0:N0} đ</value>
+  </data>
+  <data name="Gia_Theo_Chi_Nhanh" xml:space="preserve">
+    <value>Branch prices</value>
+  </data>
+  <data name="Gia_Tri" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Gia_Tri_Don_Trung_Binh" xml:space="preserve">
+    <value>Average Order Value</value>
+  </data>
+  <data name="Gia_Tri_Giam" xml:space="preserve">
+    <value>Discount value:</value>
+  </data>
+  <data name="Gia_Tri_Giam_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Discount value must be greater than 0.</value>
+  </data>
+  <data name="Giam" xml:space="preserve">
+    <value>Out</value>
+  </data>
+  <data name="Giam_Gia_2" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="Giam_Gia_KM" xml:space="preserve">
+    <value>Discount / Promo</value>
+  </data>
+  <data name="Giam_Gia_VND" xml:space="preserve">
+    <value>Discount (VND)</value>
+  </data>
+  <data name="Giam_P0" xml:space="preserve">
+    <value> ({0:0.##}% off)</value>
+  </data>
+  <data name="Giam_P0_2" xml:space="preserve">
+    <value>Discount ({0})</value>
+  </data>
+  <data name="Giam_Theo_Phan_Tram_Toi_Da_100" xml:space="preserve">
+    <value>Percentage discount is at most 100%.</value>
+  </data>
+  <data name="Giam_Toi_Da_Chi" xml:space="preserve">
+    <value>Max discount (% only):</value>
+  </data>
+  <data name="Giao" xml:space="preserve">
+    <value>🛵 Delivery</value>
+  </data>
+  <data name="Giao_Den" xml:space="preserve">
+    <value>Deliver to: </value>
+  </data>
+  <data name="Giao_Dich" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Giao_Hang" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="Gio" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Gio_Bat_Dau" xml:space="preserve">
+    <value>Start time *</value>
+  </data>
+  <data name="Gio_Bat_Dau_Va_Ket_Thuc_Khong_Duoc_Trung_Nhau" xml:space="preserve">
+    <value>Start and end time cannot be the same.</value>
+  </data>
+  <data name="Gio_Dong" xml:space="preserve">
+    <value>Closing time</value>
+  </data>
+  <data name="Gio_Ket_Thuc" xml:space="preserve">
+    <value>End time *</value>
+  </data>
+  <data name="Gio_Ket_Thuc_Khong_Duoc_Trung_Gio_Bat_Dau" xml:space="preserve">
+    <value>End time cannot be the same as the start time.</value>
+  </data>
+  <data name="Gio_Mo" xml:space="preserve">
+    <value>Opening time</value>
+  </data>
+  <data name="Giu_Lai" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="Goi_Y" xml:space="preserve">
+    <value>Suggestion</value>
+  </data>
+  <data name="Gui_Hang" xml:space="preserve">
+    <value>Send goods</value>
+  </data>
+  <data name="Gui_Hang_2" xml:space="preserve">
+    <value>send goods</value>
+  </data>
+  <data name="Gui_Hang_Ngay" xml:space="preserve">
+    <value>Send goods now</value>
+  </data>
+  <data name="Gui_Hang_Phieu_P0_Kho_Gui_Se_Bi_Tru_Ngay_Va_Khong_The_Hoan_T" xml:space="preserve">
+    <value>Send goods for slip {0}?
+
+The sending warehouse will be deducted immediately and this cannot be undone.</value>
+  </data>
+  <data name="Gui_P0_Nhan_P1" xml:space="preserve">
+    <value>Sent {0}  •  received {1}</value>
+  </data>
+  <data name="HOA_DON_BAN_HANG" xml:space="preserve">
+    <value>SALES INVOICE</value>
+  </data>
+  <data name="Han_Dung" xml:space="preserve">
+    <value>Valid until</value>
+  </data>
+  <data name="Hang" xml:space="preserve">
+    <value>Rank</value>
+  </data>
+  <data name="Hang_2" xml:space="preserve">
+    <value>tier</value>
+  </data>
+  <data name="Hang_Da_Xuat_Huy_Hoac_Chuyen_Di_Sau_Luc_Bat_Dau_Kiem_Phieu_V" xml:space="preserve">
+    <value>(stock issued, disposed or transferred after the count started). The slip stays In counting:
+
+</value>
+  </data>
+  <data name="Hang_Thanh_Vien" xml:space="preserve">
+    <value>Membership tier:</value>
+  </data>
+  <data name="Hang_Thanh_Vien_P0" xml:space="preserve">
+    <value>Membership tier {0:0.##}%: -</value>
+  </data>
+  <data name="Hanh_Tay" xml:space="preserve">
+    <value>Onion</value>
+  </data>
+  <data name="Hao_Hut" xml:space="preserve">
+    <value>Loss</value>
+  </data>
+  <data name="Hao_Hut_Khi_Che_Bien" xml:space="preserve">
+    <value>Processing loss</value>
+  </data>
+  <data name="Hay_Chon_Danh_Muc_Can_Cap_Nhat_Trong_Danh_Sach" xml:space="preserve">
+    <value>Select the category to update in the list.</value>
+  </data>
+  <data name="Hay_Chon_Danh_Muc_Can_Thay_Doi_Trang_Thai" xml:space="preserve">
+    <value>Select the category to change status.</value>
+  </data>
+  <data name="Hay_Chon_Don_Vi_Can_Cap_Nhat_Trong_Danh_Sach" xml:space="preserve">
+    <value>Select the unit to update in the list.</value>
+  </data>
+  <data name="Hay_Chon_Don_Vi_Can_Xoa" xml:space="preserve">
+    <value>Select the unit to delete.</value>
+  </data>
+  <data name="Hay_Chon_Dong_Gia_Ban_Can_Thay_Doi_Trang_Thai" xml:space="preserve">
+    <value>Select the price row to change status.</value>
+  </data>
+  <data name="Hay_Chon_It_Nhat_Mot_Nguyen_Lieu_De_Kiem" xml:space="preserve">
+    <value>Select at least one ingredient to count.</value>
+  </data>
+  <data name="Hay_Chon_Mot_Mon_O_Danh_Sach_Ben_Trai" xml:space="preserve">
+    <value>Select an item in the list on the left.</value>
+  </data>
+  <data name="Hay_Chon_San_Pham_Can_Cap_Nhat_Trong_Danh_Sach" xml:space="preserve">
+    <value>Select the product to update in the list.</value>
+  </data>
+  <data name="Hay_Chon_San_Pham_Can_Ngung_Kinh_Doanh" xml:space="preserve">
+    <value>Select the product to discontinue.</value>
+  </data>
+  <data name="Hay_Chuyen_Sang_Trang_Thai_Ngung_Hoat_Dong_Thay_Vi_Xoa" xml:space="preserve">
+    <value>Set it to inactive instead of deleting it.</value>
+  </data>
+  <data name="Hay_Dem_Hang_Va_Nhap_So_Thuc_Te_Vao_Cot_SL_Thuc_Te_Nhap_Dup" xml:space="preserve">
+    <value>Count the stock and enter the actual quantity in the "Actual qty" column (double-click the cell). Entered values are saved immediately.</value>
+  </data>
+  <data name="Hay_Dem_Lai_Cac_Dong_Nay_Hoac_Xoa_Phieu_Va_Kiem_Lai" xml:space="preserve">
+    <value>
+Please recount these rows, or delete the slip and count again.</value>
+  </data>
+  <data name="Hay_Nhap_Ly_Do_Huy" xml:space="preserve">
+    <value>Enter the cancellation reason.</value>
+  </data>
+  <data name="Hay_Thu_Hep_Khoang_Ngay_Hoac_Loc_Theo_Loai_Nguyen_Lieu" xml:space="preserve">
+    <value>Narrow the date range or filter by type / ingredient.</value>
+  </data>
+  <data name="Hay_Thu_Lai_Sau_Vai_Giay" xml:space="preserve">
+    <value>Try again in a few seconds.</value>
+  </data>
+  <data name="He_Thong" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Ban_Hang_Quan_Banh_Mi" xml:space="preserve">
+    <value>Banh Mi Shop Management &amp; Sales System</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Ban_Hang_Va_Dieu_Hanh_Cua_Hang_Banh_Mi" xml:space="preserve">
+    <value>Sales management and
+banh mi store operations system</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Banh_Mi" xml:space="preserve">
+    <value>Banh Mi Management System</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Cua_Hang" xml:space="preserve">
+    <value>Store management system</value>
+  </data>
+  <data name="Het_Han_Su_Dung" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Het_Hang" xml:space="preserve">
+    <value>Out of stock</value>
+  </data>
+  <data name="Het_Hang_2" xml:space="preserve">
+    <value>● Out of stock</value>
+  </data>
+  <data name="Hien_Chi_Nhanh_Khong_Co_Chuong_Trinh_Khuyen_Mai_Nao_Dang_Cha" xml:space="preserve">
+    <value>This branch currently has no running promotions.</value>
+  </data>
+  <data name="Hien_Thi" xml:space="preserve">
+    <value>Show:</value>
+  </data>
+  <data name="Hien_Thi_0_0_Trong_0_Ban_Ghi" xml:space="preserve">
+    <value>Showing 0-0 of 0 records</value>
+  </data>
+  <data name="Hien_Thi_1_P0_Trong_P1_Ban_Ghi" xml:space="preserve">
+    <value>Showing 1-{0} of {1} records</value>
+  </data>
+  <data name="Hien_Thi_P0_Dong_Moi_Nhat_Con_Nhieu_Dong_Nua" xml:space="preserve">
+    <value>Showing the latest {0:N0} rows, there are more. </value>
+  </data>
+  <data name="Hinh_Anh_PNG_Png_Png_Tat_Ca_Tep" xml:space="preserve">
+    <value>PNG image (*.png)|*.png|All files (*.*)|*.*</value>
+  </data>
+  <data name="Ho_So_Ca_Nhan" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="Ho_So_Ca_Nhan_Xem_Va_Sua_Thong_Tin_Cua_Ban" xml:space="preserve">
+    <value>My profile — view and edit your information</value>
+  </data>
+  <data name="Ho_Ten" xml:space="preserve">
+    <value>Full name *</value>
+  </data>
+  <data name="Ho_Ten_2" xml:space="preserve">
+    <value>Full name:</value>
+  </data>
+  <data name="Ho_Ten_Chi_Gom_Chu_Cai_Va_Khoang_Trang" xml:space="preserve">
+    <value>Full name may only contain letters and spaces.</value>
+  </data>
+  <data name="Ho_Ten_Phai_Tu_2_Den_150_Ky_Tu" xml:space="preserve">
+    <value>Full name must be 2 to 150 characters.</value>
+  </data>
+  <data name="Ho_Va_Ten" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Hoa_Don_Chua_Duoc_Luu_Vui_Long_Bot_Mon_Hoac_Bao_Quan_Ly_Nhap" xml:space="preserve">
+    <value>
+The invoice has not been saved. Please remove some items or ask a manager to restock.</value>
+  </data>
+  <data name="Hoa_Don_Dien_Tu" xml:space="preserve">
+    <value>E-invoice</value>
+  </data>
+  <data name="Hoa_Don_Giay" xml:space="preserve">
+    <value>Paper invoice</value>
+  </data>
+  <data name="Hoa_Don_P0_P1" xml:space="preserve">
+    <value>Invoice {0}  •  {1}
+</value>
+  </data>
+  <data name="Hoac" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="Hoac_Chon_Vai_Tro" xml:space="preserve">
+    <value>or choose a role</value>
+  </data>
+  <data name="Hoac_Thu_Muc_Khong_Cho_Phep_Ghi_Hay_Dong_File_Hoac_Chon_Thu" xml:space="preserve">
+    <value>or the folder is not writable. Close the file or choose another folder.</value>
+  </data>
+  <data name="Hoan_Thanh" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Hoan_Thanh_Dieu_Chinh_Kho" xml:space="preserve">
+    <value>Complete - adjust stock</value>
+  </data>
+  <data name="Hoan_Thanh_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>complete stock count slips</value>
+  </data>
+  <data name="Hoan_Thanh_Phieu_P0_Viec_Nay_Khong_The_Hoan_Tac_Va_Phieu_Se" xml:space="preserve">
+    <value>
+Complete slip {0}? This cannot be undone and the slip will be locked.</value>
+  </data>
+  <data name="Hoat_Dong" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Hom_Nay" xml:space="preserve">
+    <value>📅 Today</value>
+  </data>
+  <data name="Hom_Nay_Chua_Co_Don_Hang_Nao_Mon_Ban_Chay_Se_Hien_O_Day_Sau" xml:space="preserve">
+    <value>No orders today yet. Best sellers will appear here after the first order.</value>
+  </data>
+  <data name="Hu_Hong" xml:space="preserve">
+    <value>Broken</value>
+  </data>
+  <data name="Hu_Hong_Heo_Dap" xml:space="preserve">
+    <value>Damaged, wilted, bruised</value>
+  </data>
+  <data name="Huy" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Huy_Hao_Hut" xml:space="preserve">
+    <value>Write-off</value>
+  </data>
+  <data name="Huy_Lich" xml:space="preserve">
+    <value>Cancel schedule</value>
+  </data>
+  <data name="Huy_Lich_Da_Chon" xml:space="preserve">
+    <value>Cancel selected schedule</value>
+  </data>
+  <data name="Huy_Lich_Phan_Ca_Da_Chon" xml:space="preserve">
+    <value>Cancel the selected shift schedule?</value>
+  </data>
+  <data name="Huy_Phieu" xml:space="preserve">
+    <value>Cancel slip</value>
+  </data>
+  <data name="Huy_Phieu_2" xml:space="preserve">
+    <value>cancel slips</value>
+  </data>
+  <data name="Huy_Phieu_P0_Phieu_Chua_Gui_Nen_Kho_Khong_Bi_Anh_Huong" xml:space="preserve">
+    <value>Cancel slip {0}?
+
+The slip has not been sent, so stock is not affected.</value>
+  </data>
+  <data name="Huy_Phieu_P0_Phieu_Chua_Nhap_Hang_Nen_Kho_Khong_Bi_Anh_Huong" xml:space="preserve">
+    <value>Cancel slip {0}?
+
+The goods have not been received, so stock is not affected.</value>
+  </data>
+  <data name="Huy_Thay_Doi" xml:space="preserve">
+    <value>Discard changes</value>
+  </data>
+  <data name="In_Bill" xml:space="preserve">
+    <value>🖨 Print receipt</value>
+  </data>
+  <data name="In_Lai_Hoa_Don" xml:space="preserve">
+    <value>🖨 Reprint invoice</value>
+  </data>
+  <data name="It_Cay" xml:space="preserve">
+    <value>Mild spicy</value>
+  </data>
+  <data name="It_Da" xml:space="preserve">
+    <value>Less ice</value>
+  </data>
+  <data name="It_Duong" xml:space="preserve">
+    <value>Less sugar</value>
+  </data>
+  <data name="It_Ngot" xml:space="preserve">
+    <value>Less sweet</value>
+  </data>
+  <data name="KHACH_PHAI_TRA" xml:space="preserve">
+    <value>AMOUNT DUE</value>
+  </data>
+  <data name="Kenh_Ban" xml:space="preserve">
+    <value>Sales Channel</value>
+  </data>
+  <data name="Ket_Thuc" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Khac" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Khach" xml:space="preserve">
+    <value>Customer: </value>
+  </data>
+  <data name="Khach_Chi_Con_P0_Diem_Khong_Du_De_Doi_P1_Diem" xml:space="preserve">
+    <value>The customer only has {0:N0} points, not enough to redeem {1:N0} points.</value>
+  </data>
+  <data name="Khach_Chi_Doi_Duoc_Toi_Da_P0_Diem_Cho_Don_Nay" xml:space="preserve">
+    <value>The customer can redeem at most {0:N0} points for this order.</value>
+  </data>
+  <data name="Khach_Dua" xml:space="preserve">
+    <value>Cash received</value>
+  </data>
+  <data name="Khach_Dua_Chua_Du_Tien_Con_Thieu_P0" xml:space="preserve">
+    <value>Not enough cash received. Still missing {0}.</value>
+  </data>
+  <data name="Khach_Hang" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Khach_Hang_2" xml:space="preserve">
+    <value>👤  Customers</value>
+  </data>
+  <data name="Khach_Hang_3" xml:space="preserve">
+    <value>👤 Customer</value>
+  </data>
+  <data name="Khach_Hang_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>The customer no longer exists.</value>
+  </data>
+  <data name="Khach_Hang_Khong_Ton_Tai_Hoac_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>The customer does not exist or is inactive.</value>
+  </data>
+  <data name="Khach_Le_Nhap_SDT_De_Tich_Diem" xml:space="preserve">
+    <value>Walk-in customer — enter phone number to earn points</value>
+  </data>
+  <data name="Kho" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="Kho_Gui" xml:space="preserve">
+    <value>Sending warehouse</value>
+  </data>
+  <data name="Kho_Gui_2" xml:space="preserve">
+    <value>Sending warehouse *</value>
+  </data>
+  <data name="Kho_Gui_Hoac_Kho_Nhan_Khong_Ton_Tai_Hoac_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>The sending or receiving warehouse does not exist or is inactive.</value>
+  </data>
+  <data name="Kho_Gui_Khong_Du_Ton_De_Gui_Hang_Phieu_Van_Giu_Trang_Thai_Ch" xml:space="preserve">
+    <value>The sending warehouse does not have enough stock; the slip stays Waiting to send:
+
+</value>
+  </data>
+  <data name="Kho_Gui_Va_Kho_Nhan_Phai_Khac_Nhau" xml:space="preserve">
+    <value>Sending and receiving warehouses must be different.</value>
+  </data>
+  <data name="Kho_Nguyen_Lieu" xml:space="preserve">
+    <value>🥬  Ingredient Inventory</value>
+  </data>
+  <data name="Kho_Nguyen_Lieu_2" xml:space="preserve">
+    <value>🥬  Ingredient Inventory  ▴</value>
+  </data>
+  <data name="Kho_Nguyen_Lieu_3" xml:space="preserve">
+    <value>🥬  Ingredient Inventory  ▾</value>
+  </data>
+  <data name="Kho_Nhan" xml:space="preserve">
+    <value>Receiving warehouse</value>
+  </data>
+  <data name="Kho_Nhan_2" xml:space="preserve">
+    <value>Receiving warehouse *</value>
+  </data>
+  <data name="Kho_Nhan_Se_Duoc_Cong_Ngay_Va_Khong_The_Hoan_Tac" xml:space="preserve">
+    <value>
+
+The receiving warehouse will be credited immediately and this cannot be undone.</value>
+  </data>
+  <data name="Khoa" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="Khoa_2" xml:space="preserve">
+    <value>lock</value>
+  </data>
+  <data name="Khoa_Mo" xml:space="preserve">
+    <value>Lock / Unlock</value>
+  </data>
+  <data name="Khoa_Mo_Khoa" xml:space="preserve">
+    <value>Lock / Unlock</value>
+  </data>
+  <data name="Khoa_Tai_Khoan" xml:space="preserve">
+    <value>Lock account</value>
+  </data>
+  <data name="Khoang_Ngay_Tra_Cuu_Khong_Duoc_Vuot_Qua_366_Ngay" xml:space="preserve">
+    <value>The lookup date range cannot exceed 366 days.</value>
+  </data>
+  <data name="Khoang_Thoi_Gian" xml:space="preserve">
+    <value>Period:</value>
+  </data>
+  <data name="Khoang_Tra_Cuu_Lich_Phan_Ca_Khong_Duoc_Vuot_Qua_31_Ngay" xml:space="preserve">
+    <value>The shift schedule lookup range cannot exceed 31 days.</value>
+  </data>
+  <data name="Khoi_Luong" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="Khoi_Tao_Cau_Truc_Tai_Lieu_PDF" xml:space="preserve">
+    <value>Initializing the PDF document structure...</value>
+  </data>
+  <data name="Khong_Ap_Dung" xml:space="preserve">
+    <value>Not applicable</value>
+  </data>
+  <data name="Khong_Bo" xml:space="preserve">
+    <value>No avocado</value>
+  </data>
+  <data name="Khong_Cay" xml:space="preserve">
+    <value>Not spicy</value>
+  </data>
+  <data name="Khong_Cha_Bong" xml:space="preserve">
+    <value>No pork floss</value>
+  </data>
+  <data name="Khong_Co_Ca_Lam_Nao_Trong_Khoang_Ngay_Va_Chi_Nhanh_Da_Chon_T" xml:space="preserve">
+    <value>No shifts in the selected date range and branch. Try an earlier "From date".</value>
+  </data>
+  <data name="Khong_Co_Chi_Nhanh_Hoat_Dong_De_Xep_Lich" xml:space="preserve">
+    <value>There is no active branch to schedule.</value>
+  </data>
+  <data name="Khong_Co_Chuong_Trinh_Khuyen_Mai_Nao_Dang_Chay_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>There are no running promotions at this branch.</value>
+  </data>
+  <data name="Khong_Co_Don_Hang_Nao_Trong_Ngay_Da_Chon" xml:space="preserve">
+    <value>No orders on the selected day.</value>
+  </data>
+  <data name="Khong_Co_Dong_Nao_Chenh_Lech_Ton_Kho_Se_Khong_Thay_Doi" xml:space="preserve">
+    <value>No rows have differences; stock will not change.</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_De_Xuat" xml:space="preserve">
+    <value>No data to export!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_De_Xuat_2" xml:space="preserve">
+    <value>No data to export.</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon" xml:space="preserve">
+    <value>No data in the selected period</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_2" xml:space="preserve">
+    <value>No data in the selected period.</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_De_In" xml:space="preserve">
+    <value>No data in the selected period to print!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_De_Xuat" xml:space="preserve">
+    <value>No data in the selected period to export!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_De_Xuat_File" xml:space="preserve">
+    <value>No data in the selected period to export!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_Doi_Bo_Loc_R" xml:space="preserve">
+    <value>No data in the selected period. Change the filter and click "View".</value>
+  </data>
+  <data name="Khong_Co_Khach_Hang_Phu_Hop" xml:space="preserve">
+    <value>No matching customers.</value>
+  </data>
+  <data name="Khong_Co_Khuyen_Mai" xml:space="preserve">
+    <value>🎁  No promotion</value>
+  </data>
+  <data name="Khong_Co_Nguyen_Lieu_Hop_Le_De_Kiem" xml:space="preserve">
+    <value>No valid ingredients to count.</value>
+  </data>
+  <data name="Khong_Co_Tai_Khoan_Phu_Hop_Voi_Bo_Loc" xml:space="preserve">
+    <value>No accounts match the filter.</value>
+  </data>
+  <data name="Khong_Co_Tuy_Chon_Bam_Them_De_Dua_Mon_Vao_Don" xml:space="preserve">
+    <value>No options — click Add to put the item in the order.</value>
+  </data>
+  <data name="Khong_Con_Nhan_Vien_Hoat_Dong_Nao_Chua_Co_Tai_Khoan" xml:space="preserve">
+    <value>There are no active employees without an account.</value>
+  </data>
+  <data name="Khong_Da" xml:space="preserve">
+    <value>No ice</value>
+  </data>
+  <data name="Khong_Dang_Nhap_Duoc" xml:space="preserve">
+    <value>Sign-in failed</value>
+  </data>
+  <data name="Khong_Do_Chua" xml:space="preserve">
+    <value>No pickles</value>
+  </data>
+  <data name="Khong_Doc_Duoc_Ca_Lam" xml:space="preserve">
+    <value>Could not read the shift: </value>
+  </data>
+  <data name="Khong_Doi_Duoc_Trang_Thai_Ban" xml:space="preserve">
+    <value>Could not change the sales status: </value>
+  </data>
+  <data name="Khong_Du_Nguyen_Lieu" xml:space="preserve">
+    <value>Not enough ingredients</value>
+  </data>
+  <data name="Khong_Du_Nguyen_Lieu_Tai_Chi_Nhanh_De_Lam_Don_Nay" xml:space="preserve">
+    <value>Not enough ingredients at the branch for this order:
+
+</value>
+  </data>
+  <data name="Khong_Du_Quyen" xml:space="preserve">
+    <value>Insufficient permission</value>
+  </data>
+  <data name="Khong_Du_Ton_Kho_De_Duyet_Phieu_Phieu_Van_Giu_Trang_Thai_Nha" xml:space="preserve">
+    <value>Not enough stock to approve the slip; it stays in Draft:
+
+</value>
+  </data>
+  <data name="Khong_Du_Ton_Kho_Hien_Con_P0_Can_Xuat_P1" xml:space="preserve">
+    <value>Not enough stock (currently {0:#,##0.###}, need to issue {1:#,##0.###}).</value>
+  </data>
+  <data name="Khong_Dua_Leo" xml:space="preserve">
+    <value>No cucumber</value>
+  </data>
+  <data name="Khong_Duoc_Nhan_Nhieu_Hon_So_Da_Gui_P0_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Cannot receive more than was sent ({0:#,##0.###}). Press Esc to undo.</value>
+  </data>
+  <data name="Khong_Duong" xml:space="preserve">
+    <value>No sugar</value>
+  </data>
+  <data name="Khong_Ghi_Duoc_File_Co_The_File_Dang_Mo_Trong_Chuong_Trinh_K" xml:space="preserve">
+    <value>Could not write the file. It may be open in another program (Excel, PDF reader) </value>
+  </data>
+  <data name="Khong_Hanh" xml:space="preserve">
+    <value>No onion</value>
+  </data>
+  <data name="Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid</value>
+  </data>
+  <data name="Khong_Ket_Noi_Duoc_Co_So_Du_Lieu_Hay_Kiem_Tra_SQL_Server_Dan" xml:space="preserve">
+    <value>Cannot connect to the database. Check that SQL Server is running </value>
+  </data>
+  <data name="Khong_La_Mo" xml:space="preserve">
+    <value>No perilla leaves</value>
+  </data>
+  <data name="Khong_Luu_Duoc_Danh_Muc_Mon" xml:space="preserve">
+    <value>Could not save the menu category: </value>
+  </data>
+  <data name="Khong_Luu_Duoc_Don_Vi_Tinh" xml:space="preserve">
+    <value>Could not save the unit: </value>
+  </data>
+  <data name="Khong_Luu_Duoc_Gia_Ban" xml:space="preserve">
+    <value>Could not save the selling price: </value>
+  </data>
+  <data name="Khong_Luu_Duoc_San_Pham" xml:space="preserve">
+    <value>Could not save the product: </value>
+  </data>
+  <data name="Khong_Mayo" xml:space="preserve">
+    <value>No mayo</value>
+  </data>
+  <data name="Khong_Mo_Duoc_Ban_In_May_Chua_Cai_May_In" xml:space="preserve">
+    <value>Could not open the print preview (no printer installed?): </value>
+  </data>
+  <data name="Khong_Mo_Duoc_Tra_Cuu_Don_Hang" xml:space="preserve">
+    <value>Could not open order lookup</value>
+  </data>
+  <data name="Khong_Mo_Hanh" xml:space="preserve">
+    <value>No scallion oil</value>
+  </data>
+  <data name="Khong_Ngo" xml:space="preserve">
+    <value>No cilantro</value>
+  </data>
+  <data name="Khong_Pate" xml:space="preserve">
+    <value>No pate</value>
+  </data>
+  <data name="Khong_Pho_Mai" xml:space="preserve">
+    <value>No cheese</value>
+  </data>
+  <data name="Khong_Rau" xml:space="preserve">
+    <value>No vegetables</value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Ca_Lam" xml:space="preserve">
+    <value>Could not load the shift list: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Chi_Nhanh" xml:space="preserve">
+    <value>Could not load the branch list: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Tai_Khoan" xml:space="preserve">
+    <value>Could not load the account list: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Vai_Tro" xml:space="preserve">
+    <value>Could not load the role list: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Du_Lieu_Tong_Quan" xml:space="preserve">
+    <value>Could not load the overview data: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Du_Lieu_Vai_Tro" xml:space="preserve">
+    <value>Could not load role data: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Ho_So" xml:space="preserve">
+    <value>Could not load the profile</value>
+  </data>
+  <data name="Khong_Tai_Duoc_Phan_Quyen" xml:space="preserve">
+    <value>Could not load permissions</value>
+  </data>
+  <data name="Khong_Tai_Duoc_Phan_Quyen_2" xml:space="preserve">
+    <value>Could not load permissions: </value>
+  </data>
+  <data name="Khong_Tao_Duoc_Hoa_Don_Dien_Tu" xml:space="preserve">
+    <value>Could not create the e-invoice</value>
+  </data>
+  <data name="Khong_The_Cap_Nhat_Ca_Lam" xml:space="preserve">
+    <value>Cannot update the shift</value>
+  </data>
+  <data name="Khong_The_Cap_Nhat_Chi_Nhanh" xml:space="preserve">
+    <value>Cannot update the branch</value>
+  </data>
+  <data name="Khong_The_Cap_Nhat_Vai_Tro" xml:space="preserve">
+    <value>Cannot update the role</value>
+  </data>
+  <data name="Khong_The_Cap_Tai_Khoan_Cho_Nhan_Vien_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Cannot create an account for an inactive employee.</value>
+  </data>
+  <data name="Khong_The_Cap_Tai_Khoan_Tai_Chi_Nhanh_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Cannot create an account at an inactive branch.</value>
+  </data>
+  <data name="Khong_The_Dat_Lai_Mat_Khau" xml:space="preserve">
+    <value>Cannot reset the password</value>
+  </data>
+  <data name="Khong_The_Dieu_Chinh_Vi_Ton_Hien_Tai_Thap_Hon_Muc_Giam_Theo" xml:space="preserve">
+    <value>Cannot adjust because current stock is lower than the decrease from the count </value>
+  </data>
+  <data name="Khong_The_Doc_Cau_Hinh_Ket_Noi_Co_So_Du_Lieu_Chi_Tiet" xml:space="preserve">
+    <value>Cannot read the database connection settings.
+
+Details: </value>
+  </data>
+  <data name="Khong_The_Doc_Cau_Hinh_Ket_Noi_Co_So_Du_Lieu_Tu_Appsettings" xml:space="preserve">
+    <value>Cannot read the database connection settings from appsettings.json.</value>
+  </data>
+  <data name="Khong_The_Doi_Trang_Thai_Ca" xml:space="preserve">
+    <value>Cannot change the shift status</value>
+  </data>
+  <data name="Khong_The_Dong_Ca" xml:space="preserve">
+    <value>Cannot close the shift</value>
+  </data>
+  <data name="Khong_The_Duyet_Ca" xml:space="preserve">
+    <value>Cannot approve the shift</value>
+  </data>
+  <data name="Khong_The_Huy" xml:space="preserve">
+    <value>Cannot cancel</value>
+  </data>
+  <data name="Khong_The_Huy_Lich" xml:space="preserve">
+    <value>Cannot cancel the schedule</value>
+  </data>
+  <data name="Khong_The_Khoa_Chi_Nhanh_Cua_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Cannot lock the branch of the signed-in account.</value>
+  </data>
+  <data name="Khong_The_Khoa_Chi_Nhanh_Khi_Van_Con_Ca_Dang_Mo" xml:space="preserve">
+    <value>Cannot lock a branch that still has open shifts.</value>
+  </data>
+  <data name="Khong_The_Khoa_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Cannot lock the signed-in account.</value>
+  </data>
+  <data name="Khong_The_Luu_Phan_Quyen" xml:space="preserve">
+    <value>Cannot save permissions</value>
+  </data>
+  <data name="Khong_The_Mo_Ca" xml:space="preserve">
+    <value>Cannot open the shift</value>
+  </data>
+  <data name="Khong_The_Mo_Ca_Cho_Nhan_Vien_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Cannot open a shift for an inactive employee.</value>
+  </data>
+  <data name="Khong_The_Mo_Ca_Tai_Chi_Nhanh_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Cannot open a shift at an inactive branch.</value>
+  </data>
+  <data name="Khong_The_Phan_Cong_Ca" xml:space="preserve">
+    <value>Cannot assign the shift</value>
+  </data>
+  <data name="Khong_The_Tai_Lich_Phan_Ca" xml:space="preserve">
+    <value>Cannot load the shift schedule</value>
+  </data>
+  <data name="Khong_The_Tai_Nhan_Vien" xml:space="preserve">
+    <value>Cannot load employees</value>
+  </data>
+  <data name="Khong_The_Tao_Ca_Lam" xml:space="preserve">
+    <value>Cannot create the shift</value>
+  </data>
+  <data name="Khong_The_Tao_Tai_Khoan" xml:space="preserve">
+    <value>Cannot create the account</value>
+  </data>
+  <data name="Khong_The_Thanh_Toan" xml:space="preserve">
+    <value>Cannot pay</value>
+  </data>
+  <data name="Khong_The_Thay_Doi_Trang_Thai" xml:space="preserve">
+    <value>Cannot change the status</value>
+  </data>
+  <data name="Khong_The_Thay_Doi_Trang_Thai_Chi_Nhanh" xml:space="preserve">
+    <value>Cannot change the branch status.</value>
+  </data>
+  <data name="Khong_The_Them_Chi_Nhanh" xml:space="preserve">
+    <value>Cannot add the branch</value>
+  </data>
+  <data name="Khong_The_Them_Vai_Tro" xml:space="preserve">
+    <value>Cannot add the role</value>
+  </data>
+  <data name="Khong_The_Tu_Dong_Mo_File" xml:space="preserve">
+    <value>Could not open the file automatically: </value>
+  </data>
+  <data name="Khong_The_Xac_Nhan_Schema_QuanLyBanhMi" xml:space="preserve">
+    <value>Cannot verify the QuanLyBanhMi schema.</value>
+  </data>
+  <data name="Khong_The_Xoa" xml:space="preserve">
+    <value>Cannot delete</value>
+  </data>
+  <data name="Khong_Thuc_Hien_Duoc" xml:space="preserve">
+    <value>Could not complete the action</value>
+  </data>
+  <data name="Khong_Thuc_Hien_Duoc_Vi_Du_Lieu_Nay_Dang_Duoc_Dung_O_Noi_Kha" xml:space="preserve">
+    <value>Could not complete the action because this data is used elsewhere </value>
+  </data>
+  <data name="Khong_Tim_Thay_Chung_Tu_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Document not found (it may have been deleted).</value>
+  </data>
+  <data name="Khong_Tim_Thay_Gia" xml:space="preserve">
+    <value>Price not found</value>
+  </data>
+  <data name="Khong_Tim_Thay_Hoa_Don_Can_In" xml:space="preserve">
+    <value>The invoice to print was not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Khach_Hang_Khop_Voi" xml:space="preserve">
+    <value>No customer found matching "</value>
+  </data>
+  <data name="Khong_Tim_Thay_Khach_Hang_Than_Thiet_Co_SDT_P0_Don_Se_Duoc_T" xml:space="preserve">
+    <value>No loyal customer found with phone number {0}.
+The order will be treated as a walk-in customer.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Mon" xml:space="preserve">
+    <value>Item not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Nguyen_Lieu_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Ingredient not found (it may have been deleted).</value>
+  </data>
+  <data name="Khong_Tim_Thay_Nha_Cung_Cap_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Supplier not found (it may have been deleted).</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Dieu_Chuyen" xml:space="preserve">
+    <value>Transfer slip not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Huy" xml:space="preserve">
+    <value>Write-off slip not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>Stock count slip not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Nhap" xml:space="preserve">
+    <value>Purchase slip not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>The signed-in account was not found.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Thiet_Bi_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Equipment not found (it may have been deleted).</value>
+  </data>
+  <data name="Khong_Tran" xml:space="preserve">
+    <value>No cap</value>
+  </data>
+  <data name="Khong_Tru_Kho" xml:space="preserve">
+    <value>No stock deduction</value>
+  </data>
+  <data name="Khong_Tuong_Ca" xml:space="preserve">
+    <value>No ketchup</value>
+  </data>
+  <data name="Khong_Xa_Lach" xml:space="preserve">
+    <value>No lettuce</value>
+  </data>
+  <data name="Khong_Xac_Dinh_Duoc_Chi_Nhanh_Cua_Nhan_Vien_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Cannot determine the branch of the signed-in employee.</value>
+  </data>
+  <data name="Khong_Xac_Dinh_Duoc_Chi_Nhanh_Cua_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Cannot determine the branch of the signed-in account.</value>
+  </data>
+  <data name="Khong_Xac_Dinh_Duoc_Chi_Nhanh_Cua_Tai_Khoan_Hay_Dang_Nhap_La" xml:space="preserve">
+    <value>Cannot determine the account's branch. Please sign in again or contact the administrator.</value>
+  </data>
+  <data name="Khong_Xoa_Duoc_P0_Dang_Dung_Cho_P1_San_Pham_Va_P2_Nguyen_Lie" xml:space="preserve">
+    <value>Cannot delete "{0}": used by {1} products and {2} ingredients.</value>
+  </data>
+  <data name="Khuyen_Mai" xml:space="preserve">
+    <value>Promotions</value>
+  </data>
+  <data name="Khuyen_Mai_2" xml:space="preserve">
+    <value>Promotion: -</value>
+  </data>
+  <data name="Khuyen_Mai_Chi_Ap_Dung_Cho_Don_Ban_Tai_Quay_Khong_Ap_Cho_Gra" xml:space="preserve">
+    <value>⚠ Promotions only apply to counter orders (not GrabFood / ShopeeFood).</value>
+  </data>
+  <data name="Khuyen_Mai_F4" xml:space="preserve">
+    <value>🎁  Promotions  (F4)</value>
+  </data>
+  <data name="Khuyen_Mai_F4_2" xml:space="preserve">
+    <value>🎁 Promotions (F4)</value>
+  </data>
+  <data name="Kich_Hoat" xml:space="preserve">
+    <value>activate</value>
+  </data>
+  <data name="Kich_Hoat_Ngung_Ca" xml:space="preserve">
+    <value>Activate / deactivate shift</value>
+  </data>
+  <data name="Kiem_Ke" xml:space="preserve">
+    <value>Stock count</value>
+  </data>
+  <data name="Kiem_Kho" xml:space="preserve">
+    <value>  📋  Stock count</value>
+  </data>
+  <data name="Kiem_Kho_2" xml:space="preserve">
+    <value>Stock count</value>
+  </data>
+  <data name="Ky_Bao_Cao" xml:space="preserve">
+    <value>Report period:</value>
+  </data>
+  <data name="Ky_Tieu_Hao" xml:space="preserve">
+    <value>Consumption period:</value>
+  </data>
+  <data name="La_Mo" xml:space="preserve">
+    <value>Perilla leaves</value>
+  </data>
+  <data name="Lam_Moi" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Lam_Moi_2" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Lam_Moi_3" xml:space="preserve">
+    <value>⟳  Refresh</value>
+  </data>
+  <data name="Lam_Moi_Form" xml:space="preserve">
+    <value>Reset form</value>
+  </data>
+  <data name="Lap_Phieu_Dieu_Chuyen" xml:space="preserve">
+    <value>Create transfer slip</value>
+  </data>
+  <data name="Lap_Phieu_Dieu_Chuyen_2" xml:space="preserve">
+    <value>create transfer slips</value>
+  </data>
+  <data name="Lap_Phieu_Huy" xml:space="preserve">
+    <value>Create write-off slip</value>
+  </data>
+  <data name="Lap_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>create stock count slips</value>
+  </data>
+  <data name="Lap_Phieu_Moi" xml:space="preserve">
+    <value>Create new slip</value>
+  </data>
+  <data name="Lich_Khong_Ton_Tai_Da_Xu_Ly_Hoac_Nam_Ngoai_Chi_Nhanh_Duoc_Ph" xml:space="preserve">
+    <value>The schedule does not exist, has been processed or is outside the allowed branch.</value>
+  </data>
+  <data name="Lich_Phan_Ca" xml:space="preserve">
+    <value>Shift schedule</value>
+  </data>
+  <data name="Lich_Phan_Ca_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid shift schedule.</value>
+  </data>
+  <data name="Lich_Su_Kho" xml:space="preserve">
+    <value>Stock history</value>
+  </data>
+  <data name="Lo_Kho_Tong" xml:space="preserve">
+    <value>Bakery / central warehouse</value>
+  </data>
+  <data name="Lo_Kho_Tong_2" xml:space="preserve">
+    <value>Bakery/Central warehouse</value>
+  </data>
+  <data name="Loai" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Loai_2" xml:space="preserve">
+    <value>Type *</value>
+  </data>
+  <data name="Loai_Bieu_Do" xml:space="preserve">
+    <value>Chart type:</value>
+  </data>
+  <data name="Loai_Chi_Nhanh_Chi_Nhan_1_Cua_Hang_Hoac_2_Lo_Kho_Tong" xml:space="preserve">
+    <value>Branch type only accepts 1 (store) or 2 (bakery/central warehouse).</value>
+  </data>
+  <data name="Loai_Don" xml:space="preserve">
+    <value>Order Type</value>
+  </data>
+  <data name="Loai_Don_2" xml:space="preserve">
+    <value>Order type</value>
+  </data>
+  <data name="Loai_Don_Vi" xml:space="preserve">
+    <value>Unit type</value>
+  </data>
+  <data name="Loai_Don_Vi_Theo_Du_Lieu_Chuan_KhoiLuong_TheTich_Hoac_Dem" xml:space="preserve">
+    <value>Unit type per standard data: KhoiLuong, TheTich or Dem.</value>
+  </data>
+  <data name="Loai_Giam" xml:space="preserve">
+    <value>Discount type:</value>
+  </data>
+  <data name="Loai_Giam_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid discount type.</value>
+  </data>
+  <data name="Loai_Giao_Dich" xml:space="preserve">
+    <value>Transaction type</value>
+  </data>
+  <data name="Loai_San_Pham" xml:space="preserve">
+    <value>Product type</value>
+  </data>
+  <data name="Loai_San_Pham_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid product type.</value>
+  </data>
+  <data name="Loai_Thiet_Bi_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid equipment type.</value>
+  </data>
+  <data name="Loc" xml:space="preserve">
+    <value>🔍 Filter</value>
+  </data>
+  <data name="Loi" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Loi_2" xml:space="preserve">
+    <value>Error: </value>
+  </data>
+  <data name="Loi_Cap_Nhat_Dashboard" xml:space="preserve">
+    <value>Dashboard update error: </value>
+  </data>
+  <data name="Loi_Cau_Hinh" xml:space="preserve">
+    <value>Configuration error</value>
+  </data>
+  <data name="Loi_Chua_Xu_Ly_Tren_Giao_Dien" xml:space="preserve">
+    <value>Unhandled error in the user interface</value>
+  </data>
+  <data name="Loi_Hien_Thi_Bieu_Do" xml:space="preserve">
+    <value>Chart display error: </value>
+  </data>
+  <data name="Loi_In" xml:space="preserve">
+    <value>Print error</value>
+  </data>
+  <data name="Loi_In_An" xml:space="preserve">
+    <value>Printing Error</value>
+  </data>
+  <data name="Loi_In_An_2" xml:space="preserve">
+    <value>Printing error</value>
+  </data>
+  <data name="Loi_Khi_Gui_Lenh_In" xml:space="preserve">
+    <value>Error sending the print job: </value>
+  </data>
+  <data name="Loi_Khi_Gui_Lenh_In_P0" xml:space="preserve">
+    <value>Error sending the print job: {0}</value>
+  </data>
+  <data name="Loi_Khi_Luu_Anh_Bieu_Do" xml:space="preserve">
+    <value>Error saving the chart image: </value>
+  </data>
+  <data name="Loi_Khi_Mo_Xem_Truoc_Ban_In_P0" xml:space="preserve">
+    <value>Error opening the print preview: {0}</value>
+  </data>
+  <data name="Loi_Khi_Tai_Du_Lieu_Xem_Truoc" xml:space="preserve">
+    <value>Error loading preview data: </value>
+  </data>
+  <data name="Loi_Khi_Xuat_File_P0_P1" xml:space="preserve">
+    <value>Error exporting {0} file:
+{1}</value>
+  </data>
+  <data name="Loi_Khoi_Tao_Bao_Cao_Thong_Ke" xml:space="preserve">
+    <value>Error initializing Reports &amp; Statistics: </value>
+  </data>
+  <data name="Loi_Luu_Hoa_Don" xml:space="preserve">
+    <value>Error saving the invoice: </value>
+  </data>
+  <data name="Loi_Nghiem_Trong" xml:space="preserve">
+    <value>Fatal error</value>
+  </data>
+  <data name="Loi_Nghiem_Trong_Tren_Luong_Nen" xml:space="preserve">
+    <value>Fatal error on a background thread</value>
+  </data>
+  <data name="Loi_Ngung_Kinh_Doanh_San_Pham" xml:space="preserve">
+    <value>Error discontinuing the product: </value>
+  </data>
+  <data name="Loi_Tai_Bang_Gia_Chi_Nhanh" xml:space="preserve">
+    <value>Error loading the branch price list: </value>
+  </data>
+  <data name="Loi_Tai_Bao_Cao_Doanh_Thu" xml:space="preserve">
+    <value>Error loading the revenue report: </value>
+  </data>
+  <data name="Loi_Tai_Bao_Cao_San_Pham_Ban_Chay" xml:space="preserve">
+    <value>Error loading the best-seller report: </value>
+  </data>
+  <data name="Loi_Tai_Bao_Cao_Ton_Kho_Tieu_Hao" xml:space="preserve">
+    <value>Error loading the inventory &amp; consumption report: </value>
+  </data>
+  <data name="Loi_Tai_Chi_Tiet_Don" xml:space="preserve">
+    <value>Error loading order details: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Muc_Hoac_Don_Vi_Cho_San_Pham" xml:space="preserve">
+    <value>Error loading categories or units for the product: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Muc_Mon" xml:space="preserve">
+    <value>Error loading menu categories: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Sach_Chi_Nhanh" xml:space="preserve">
+    <value>Error loading the branch list: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Sach_Don" xml:space="preserve">
+    <value>Error loading the order list: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Sach_San_Pham" xml:space="preserve">
+    <value>Error loading the product list: </value>
+  </data>
+  <data name="Loi_Tai_Don_Vi_Tinh" xml:space="preserve">
+    <value>Error loading units: </value>
+  </data>
+  <data name="Loi_Tai_Du_Lieu_Hoa_Don_De_In" xml:space="preserve">
+    <value>Error loading invoice data for printing: </value>
+  </data>
+  <data name="Loi_Tai_Khach_Hang" xml:space="preserve">
+    <value>Error loading customers: </value>
+  </data>
+  <data name="Loi_Tai_Khuyen_Mai" xml:space="preserve">
+    <value>Error loading promotions: </value>
+  </data>
+  <data name="Loi_Tai_Khuyen_Mai_Quy_Dinh_Ban_Hang" xml:space="preserve">
+    <value>Error loading promotions / sales settings: </value>
+  </data>
+  <data name="Loi_Tai_San_Pham_De_Thiet_Lap_Gia" xml:space="preserve">
+    <value>Error loading products for pricing: </value>
+  </data>
+  <data name="Loi_Tai_Thong_Tin_Chi_Nhanh" xml:space="preserve">
+    <value>Error loading branch information: </value>
+  </data>
+  <data name="Loi_Tai_Thuc_Don" xml:space="preserve">
+    <value>Error loading the menu: </value>
+  </data>
+  <data name="Loi_Thay_Doi_Trang_Thai_Danh_Muc" xml:space="preserve">
+    <value>Error changing the category status: </value>
+  </data>
+  <data name="Loi_Tra_Cuu_Khach_Hang" xml:space="preserve">
+    <value>Customer lookup error: </value>
+  </data>
+  <data name="Loi_Xem_Truoc_Ban_In" xml:space="preserve">
+    <value>Print preview error: </value>
+  </data>
+  <data name="Loi_Xuat_Excel_Dashboard" xml:space="preserve">
+    <value>Dashboard Excel export error: </value>
+  </data>
+  <data name="Loi_Xuat_File" xml:space="preserve">
+    <value>File export error</value>
+  </data>
+  <data name="Loi_Xuat_File_2" xml:space="preserve">
+    <value>File export error: </value>
+  </data>
+  <data name="Loi_Xuat_File_Excel_Xlsx_P0" xml:space="preserve">
+    <value>Excel (.xlsx) export error:
+{0}</value>
+  </data>
+  <data name="Loi_Xuat_File_PDF_Pdf_P0" xml:space="preserve">
+    <value>PDF (.pdf) export error:
+{0}</value>
+  </data>
+  <data name="Loi_Xuat_PDF_Dashboard" xml:space="preserve">
+    <value>Dashboard PDF export error: </value>
+  </data>
+  <data name="Luu" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Luu_Anh_PNG" xml:space="preserve">
+    <value>💾 Save PNG Image</value>
+  </data>
+  <data name="Luu_Bao_Cao_Excel_Xlsx" xml:space="preserve">
+    <value>Save Excel Report (.xlsx)</value>
+  </data>
+  <data name="Luu_Bao_Cao_P0" xml:space="preserve">
+    <value>Save report ({0})</value>
+  </data>
+  <data name="Luu_Bao_Cao_PDF_Pdf" xml:space="preserve">
+    <value>Save PDF Report (.pdf)</value>
+  </data>
+  <data name="Luu_Bieu_Do_Ra_Hinh_Anh" xml:space="preserve">
+    <value>Save Chart as Image</value>
+  </data>
+  <data name="Luu_Cap_Nhat" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Luu_Cong_Thuc" xml:space="preserve">
+    <value>Save recipe</value>
+  </data>
+  <data name="Luu_Ctrl_S" xml:space="preserve">
+    <value>Save (Ctrl+S)</value>
+  </data>
+  <data name="Luu_Ghi_Chu" xml:space="preserve">
+    <value>✔ Save note</value>
+  </data>
+  <data name="Luu_Phan_Quyen" xml:space="preserve">
+    <value>Save permissions</value>
+  </data>
+  <data name="Luu_Phieu" xml:space="preserve">
+    <value>Save slip</value>
+  </data>
+  <data name="Luu_Phieu_Cho_Duyet" xml:space="preserve">
+    <value>Save slip (pending approval)</value>
+  </data>
+  <data name="Luu_Y_P0_Nguyen_Lieu_Da_Co_Nhap_Xuat_Hoac_Huy_Ke_Tu_Luc_Bat" xml:space="preserve">
+    <value>
+Note: {0} ingredients have had receipts, issues or disposals since the count started </value>
+  </data>
+  <data name="Ly_Do" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Ly_Do_2" xml:space="preserve">
+    <value>Reason *</value>
+  </data>
+  <data name="Ly_Do_P0" xml:space="preserve">
+    <value>Reason: {0}</value>
+  </data>
+  <data name="Ly_Do_Toi_Da_255_Ky_Tu" xml:space="preserve">
+    <value>Reason can be at most 255 characters.</value>
+  </data>
+  <data name="Ma" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Ma_CN" xml:space="preserve">
+    <value>Branch code</value>
+  </data>
+  <data name="Ma_Ca" xml:space="preserve">
+    <value>Shift code</value>
+  </data>
+  <data name="Ma_Ca_2" xml:space="preserve">
+    <value>Shift code *</value>
+  </data>
+  <data name="Ma_Ca_3" xml:space="preserve">
+    <value>shift code</value>
+  </data>
+  <data name="Ma_Ca_Lam_Da_Duoc_Mot_Ca_Khac_Su_Dung" xml:space="preserve">
+    <value>The shift code is already used by another shift.</value>
+  </data>
+  <data name="Ma_Ca_Lam_Da_Ton_Tai" xml:space="preserve">
+    <value>The shift code already exists.</value>
+  </data>
+  <data name="Ma_Ca_Phai_Co_Tu_1_Den_30_Ky_Tu" xml:space="preserve">
+    <value>Shift code must be 1 to 30 characters.</value>
+  </data>
+  <data name="Ma_Chi_Nhanh" xml:space="preserve">
+    <value>Branch code *</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_2" xml:space="preserve">
+    <value>branch code</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_Chi_Duoc_Chua_Chu_Cai_Khong_Dau_Chu_So_Gach_Nga" xml:space="preserve">
+    <value>Branch code may only contain unaccented letters, digits, hyphens and underscores.</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_Da_Ton_Tai" xml:space="preserve">
+    <value>The branch code already exists.</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_Phai_Co_Tu_2_Den_20_Ky_Tu" xml:space="preserve">
+    <value>Branch code must be 2 to 20 characters.</value>
+  </data>
+  <data name="Ma_Don" xml:space="preserve">
+    <value>Order No.</value>
+  </data>
+  <data name="Ma_Don_2" xml:space="preserve">
+    <value>Order no.</value>
+  </data>
+  <data name="Ma_Don_Tren" xml:space="preserve">
+    <value>Order no. on </value>
+  </data>
+  <data name="Ma_GD" xml:space="preserve">
+    <value>Txn ID</value>
+  </data>
+  <data name="Ma_Giao_Dich_4_So_Cuoi_The" xml:space="preserve">
+    <value>Transaction ID / last 4 card digits</value>
+  </data>
+  <data name="Ma_Giao_Dich_4_So_Cuoi_The_Neu_Co" xml:space="preserve">
+    <value>Transaction ID / last 4 card digits (if any)</value>
+  </data>
+  <data name="Ma_HD" xml:space="preserve">
+    <value>Invoice No.</value>
+  </data>
+  <data name="Ma_Hoac_Ten_Vai_Tro" xml:space="preserve">
+    <value>Role code or name...</value>
+  </data>
+  <data name="Ma_KM" xml:space="preserve">
+    <value>Promo code:</value>
+  </data>
+  <data name="Ma_Khuyen_Mai" xml:space="preserve">
+    <value>promo code</value>
+  </data>
+  <data name="Ma_Khuyen_Mai_P0_Da_Ton_Tai" xml:space="preserve">
+    <value>Promo code "{0}" already exists.</value>
+  </data>
+  <data name="Ma_Khuyen_Mai_Toi_Da_30_Ky_Tu" xml:space="preserve">
+    <value>Promo code can be at most 30 characters.</value>
+  </data>
+  <data name="Ma_Mon" xml:space="preserve">
+    <value>Item Code</value>
+  </data>
+  <data name="Ma_NCC" xml:space="preserve">
+    <value>Supplier code</value>
+  </data>
+  <data name="Ma_NL" xml:space="preserve">
+    <value>Ingredient Code</value>
+  </data>
+  <data name="Ma_NV" xml:space="preserve">
+    <value>Employee Code</value>
+  </data>
+  <data name="Ma_Nhan_Vien" xml:space="preserve">
+    <value>Employee code</value>
+  </data>
+  <data name="Ma_Nhan_Vien_Vai_Tro_Va_Chi_Nhanh_Do_Quan_Tri_Vien_Thay_Doi" xml:space="preserve">
+    <value>Employee code, role and branch are changed by the administrator.</value>
+  </data>
+  <data name="Ma_SKU" xml:space="preserve">
+    <value>SKU</value>
+  </data>
+  <data name="Ma_SKU_2" xml:space="preserve">
+    <value>SKU</value>
+  </data>
+  <data name="Ma_SKU_Khong_Bat_Buoc" xml:space="preserve">
+    <value>SKU (optional)</value>
+  </data>
+  <data name="Ma_SKU_P0_Da_Duoc_Dung_Cho_San_Pham_Khac" xml:space="preserve">
+    <value>SKU "{0}" is already used by another product.</value>
+  </data>
+  <data name="Ma_SKU_Toi_Da_50_Ky_Tu" xml:space="preserve">
+    <value>SKU can be at most 50 characters.</value>
+  </data>
+  <data name="Ma_Ten_Dia_Chi" xml:space="preserve">
+    <value>Code, name, address...</value>
+  </data>
+  <data name="Ma_Thiet_Bi" xml:space="preserve">
+    <value>Equipment code *</value>
+  </data>
+  <data name="Ma_Thiet_Bi_Da_Ton_Tai_Hay_Dung_Ma_Khac_Bam_Goi_Y" xml:space="preserve">
+    <value>The equipment code already exists; use another one (click 'Suggest').</value>
+  </data>
+  <data name="Ma_Thiet_Bi_Gom_Chu_So_Va_Dau_Gach_Ngang_Dai_3_Den_20_Ky_Tu" xml:space="preserve">
+    <value>Equipment code consists of letters, digits and hyphens, 3 to 20 characters long, without spaces (e.g. TB-CN01-16).</value>
+  </data>
+  <data name="Ma_Vai_Tro" xml:space="preserve">
+    <value>Role code</value>
+  </data>
+  <data name="Ma_Vai_Tro_2" xml:space="preserve">
+    <value>Role code *</value>
+  </data>
+  <data name="Ma_Vai_Tro_3" xml:space="preserve">
+    <value>role code</value>
+  </data>
+  <data name="Ma_Vai_Tro_Chi_Duoc_Chua_Chu_Cai_Khong_Dau_Chu_So_Va_Dau_Gac" xml:space="preserve">
+    <value>Role code may only contain unaccented letters, digits and underscores.</value>
+  </data>
+  <data name="Ma_Vai_Tro_Chi_Gom_Chu_Khong_Dau_So_Va_Dau_Gach_Duoi" xml:space="preserve">
+    <value>Role code may only contain unaccented letters, digits and underscores.</value>
+  </data>
+  <data name="Ma_Vai_Tro_Da_Ton_Tai" xml:space="preserve">
+    <value>The role code already exists.</value>
+  </data>
+  <data name="Ma_Vai_Tro_Phai_Co_Tu_2_Den_30_Ky_Tu" xml:space="preserve">
+    <value>Role code must be 2 to 30 characters.</value>
+  </data>
+  <data name="Mac_Dinh_Kiem_Tat_Ca_Bo_Chon_Nhung_Thu_Khong_Kiem_Lan_Nay_Vi" xml:space="preserve">
+    <value>All are counted by default; uncheck what you will not count this time (e.g. only count high-value items).</value>
+  </data>
+  <data name="Mang_Ve" xml:space="preserve">
+    <value>   •   Take away</value>
+  </data>
+  <data name="Mang_Ve_2" xml:space="preserve">
+    <value>Take away</value>
+  </data>
+  <data name="Mang_Ve_3" xml:space="preserve">
+    <value>🛍 Take away</value>
+  </data>
+  <data name="Mat_Hang" xml:space="preserve">
+    <value> items</value>
+  </data>
+  <data name="Mat_Khau" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Mat_Khau_2" xml:space="preserve">
+    <value>Password *</value>
+  </data>
+  <data name="Mat_Khau_Khong_Duoc_Vuot_Qua_128_Ky_Tu" xml:space="preserve">
+    <value>Password cannot exceed 128 characters.</value>
+  </data>
+  <data name="Mat_Khau_Moi" xml:space="preserve">
+    <value>New password *</value>
+  </data>
+  <data name="Mat_Khau_Phai_Co_It_Nhat_6_Ky_Tu" xml:space="preserve">
+    <value>Password must be at least 6 characters.</value>
+  </data>
+  <data name="Mat_Khau_Xac_Nhan_Khong_Khop" xml:space="preserve">
+    <value>The confirmation password does not match.</value>
+  </data>
+  <data name="Mat_Lanh_Doi_Mau" xml:space="preserve">
+    <value>Lost refrigeration, discolored</value>
+  </data>
+  <data name="May_Tinh_Chua_Cai_May_In_Hoac_May_In_Dang_Tat_Hay_Kiem_Tra_M" xml:space="preserve">
+    <value>No printer is installed or the printer is off. Check the printer and try again.</value>
+  </data>
+  <data name="Mo_Ban_Hang" xml:space="preserve">
+    <value>Open sales</value>
+  </data>
+  <data name="Mo_Ca" xml:space="preserve">
+    <value>Open shift</value>
+  </data>
+  <data name="Mo_Ca_Lam" xml:space="preserve">
+    <value>Open shift</value>
+  </data>
+  <data name="Mo_Don_Cho" xml:space="preserve">
+    <value>Open held order</value>
+  </data>
+  <data name="Mo_Hanh" xml:space="preserve">
+    <value>Scallion oil</value>
+  </data>
+  <data name="Mo_Khoa" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="Mo_Khoa_2" xml:space="preserve">
+    <value>unlock</value>
+  </data>
+  <data name="Mo_Ta" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Mo_Ta_2" xml:space="preserve">
+    <value>description</value>
+  </data>
+  <data name="Mo_Ta_Khong_Duoc_Vuot_Qua_255_Ky_Tu" xml:space="preserve">
+    <value>Description cannot exceed 255 characters.</value>
+  </data>
+  <data name="Mon" xml:space="preserve">
+    <value> items</value>
+  </data>
+  <data name="Mon_2" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Mon_Ban_Chay_Nhat" xml:space="preserve">
+    <value>Best-Selling Item</value>
+  </data>
+  <data name="Mon_Nay_Bat_Buoc_Co_Cong_Thuc_Hay_Giu_Lai_It_Nhat_Mot_Nguyen" xml:space="preserve">
+    <value>This item requires a recipe; keep at least one ingredient.</value>
+  </data>
+  <data name="Mon_P0_Bat_Buoc_Co_Cong_Thuc_Nhung_Chua_Khai_Bao_Khong_The_T" xml:space="preserve">
+    <value>Item "{0}" requires a recipe but none is defined; stock cannot be deducted.</value>
+  </data>
+  <data name="Mon_P0_Hien_Khong_Con_Ban_Tai_Chi_Nhanh_Nay" xml:space="preserve">
+    <value>Item "{0}" is no longer sold at this branch.</value>
+  </data>
+  <data name="Mot_Nguyen_Lieu_Chi_Duoc_Xuat_Hien_Mot_Lan_Trong_Cong_Thuc" xml:space="preserve">
+    <value>An ingredient can only appear once in a recipe.</value>
+  </data>
+  <data name="Mot_Nguyen_Lieu_Chi_Duoc_Xuat_Hien_Mot_Lan_Trong_Phieu" xml:space="preserve">
+    <value>An ingredient can only appear once in a slip.</value>
+  </data>
+  <data name="Muc_Da" xml:space="preserve">
+    <value>Ice level</value>
+  </data>
+  <data name="Muc_Da_Nuoc" xml:space="preserve">
+    <value>Ice level (drinks)</value>
+  </data>
+  <data name="Muc_Duong" xml:space="preserve">
+    <value>Sugar level</value>
+  </data>
+  <data name="Muc_Duong_Nuoc" xml:space="preserve">
+    <value>Sugar level (drinks)</value>
+  </data>
+  <data name="Muc_Giam" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="NGUYEN_LIEU_SAP_HET" xml:space="preserve">
+    <value>LOW STOCK INGREDIENTS</value>
+  </data>
+  <data name="NV_Go_Vap" xml:space="preserve">
+    <value>Staff Go Vap</value>
+  </data>
+  <data name="NV_Quan_1" xml:space="preserve">
+    <value>Staff Dist. 1</value>
+  </data>
+  <data name="NV_Thu_Duc" xml:space="preserve">
+    <value>Staff Thu Duc</value>
+  </data>
+  <data name="Neu_Van_Loi_Bao_Quan_Tri_Vien_Chi_Tiet_Da_Ghi_Vao_Nhat_Ky" xml:space="preserve">
+    <value>if the error persists, contact the administrator (details have been logged).</value>
+  </data>
+  <data name="Ngay" xml:space="preserve">
+    <value>📅 Date:</value>
+  </data>
+  <data name="Ngay_Ban" xml:space="preserve">
+    <value>Sale Date</value>
+  </data>
+  <data name="Ngay_Bat_Dau" xml:space="preserve">
+    <value>Start date:</value>
+  </data>
+  <data name="Ngay_Bat_Dau_Khong_Duoc_Sau_Ngay_Ket_Thuc" xml:space="preserve">
+    <value>Start date cannot be after end date.</value>
+  </data>
+  <data name="Ngay_Bat_Dau_Phai_Truoc_Hoac_Bang_Ngay_Ket_Thuc" xml:space="preserve">
+    <value>Start date must be on or before end date</value>
+  </data>
+  <data name="Ngay_Dat" xml:space="preserve">
+    <value>Order date</value>
+  </data>
+  <data name="Ngay_Dat_Khong_Duoc_O_Tuong_Lai" xml:space="preserve">
+    <value>Order date cannot be in the future</value>
+  </data>
+  <data name="Ngay_Dat_Khong_Duoc_O_Tuong_Lai_2" xml:space="preserve">
+    <value>Order date cannot be in the future.</value>
+  </data>
+  <data name="Ngay_Gui" xml:space="preserve">
+    <value>Sent date</value>
+  </data>
+  <data name="Ngay_In_P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>Printed on: {0:dd/MM/yyyy HH:mm:ss}   |   Prepared by: {1}</value>
+  </data>
+  <data name="Ngay_Ket_Thuc" xml:space="preserve">
+    <value>End date:</value>
+  </data>
+  <data name="Ngay_Ket_Thuc_Khong_Duoc_Truoc_Ngay_Bat_Dau" xml:space="preserve">
+    <value>End date cannot be before start date.</value>
+  </data>
+  <data name="Ngay_Ket_Thuc_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid end date.</value>
+  </data>
+  <data name="Ngay_Ket_Thuc_Phai_Sau_Ngay_Bat_Dau" xml:space="preserve">
+    <value>End date must be after start date.</value>
+  </data>
+  <data name="Ngay_Kiem" xml:space="preserve">
+    <value>Count date</value>
+  </data>
+  <data name="Ngay_Lam" xml:space="preserve">
+    <value>Work date</value>
+  </data>
+  <data name="Ngay_Lap" xml:space="preserve">
+    <value>Created date</value>
+  </data>
+  <data name="Ngay_Mua" xml:space="preserve">
+    <value>Purchase date</value>
+  </data>
+  <data name="Ngay_Mua_Khong_Duoc_O_Tuong_Lai" xml:space="preserve">
+    <value>Purchase date cannot be in the future</value>
+  </data>
+  <data name="Ngay_Mua_Khong_Duoc_O_Tuong_Lai_2" xml:space="preserve">
+    <value>Purchase date cannot be in the future.</value>
+  </data>
+  <data name="Ngay_Nhan" xml:space="preserve">
+    <value>Received date</value>
+  </data>
+  <data name="Ngay_Tao" xml:space="preserve">
+    <value>Created_at</value>
+  </data>
+  <data name="Ngay_Xuat" xml:space="preserve">
+    <value>Export date:</value>
+  </data>
+  <data name="Ngay_Xuat_P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>Exported on: {0:dd/MM/yyyy HH:mm:ss}   |   Prepared by: {1}</value>
+  </data>
+  <data name="Ngo_Ri" xml:space="preserve">
+    <value>Cilantro</value>
+  </data>
+  <data name="Ngung" xml:space="preserve">
+    <value> (Inactive)</value>
+  </data>
+  <data name="Ngung_2" xml:space="preserve">
+    <value>inactive</value>
+  </data>
+  <data name="Ngung_Ban" xml:space="preserve">
+    <value>Not for sale</value>
+  </data>
+  <data name="Ngung_Dung" xml:space="preserve">
+    <value> (inactive)</value>
+  </data>
+  <data name="Ngung_Dung_2" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Deactivated</value>
+  </data>
+  <data name="Ngung_Hoat_Dong_Khach_Hang_Nay_Lich_Su_Mua_Hang_Va_Diem_Van" xml:space="preserve">
+    <value>Deactivate this customer? Purchase history and points are kept.</value>
+  </data>
+  <data name="Ngung_Hop_Tac" xml:space="preserve">
+    <value>Partnership ended</value>
+  </data>
+  <data name="Ngung_Hop_Tac_Voi_Nha_Cung_Cap_Nay" xml:space="preserve">
+    <value>End the partnership with this supplier?
+
+</value>
+  </data>
+  <data name="Ngung_KH" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Ngung_Kinh_Doanh" xml:space="preserve">
+    <value> [Discontinued]</value>
+  </data>
+  <data name="Ngung_Kinh_Doanh_2" xml:space="preserve">
+    <value>Discontinued</value>
+  </data>
+  <data name="Ngung_Kinh_Doanh_San_Pham_Nay_Tren_Toan_He_Thong_Du_Lieu_Gia" xml:space="preserve">
+    <value>Discontinue this product across the whole system? Prices and past invoices are kept.</value>
+  </data>
+  <data name="Ngung_Mo_Ban" xml:space="preserve">
+    <value>Stop / Resume sales</value>
+  </data>
+  <data name="Ngung_Mo_Lai" xml:space="preserve">
+    <value>Stop / Resume</value>
+  </data>
+  <data name="Ngung_Su_Dung" xml:space="preserve">
+    <value>deactivate</value>
+  </data>
+  <data name="Ngung_Su_Dung_Nguyen_Lieu_Nay" xml:space="preserve">
+    <value>Stop using this ingredient?
+</value>
+  </data>
+  <data name="Nguoi_Gui" xml:space="preserve">
+    <value>Sender</value>
+  </data>
+  <data name="Nguoi_Kiem" xml:space="preserve">
+    <value>Counted by</value>
+  </data>
+  <data name="Nguoi_Lap" xml:space="preserve">
+    <value>Created by</value>
+  </data>
+  <data name="Nguoi_Lap_Bao_Cao" xml:space="preserve">
+    <value>Report prepared by:</value>
+  </data>
+  <data name="Nguoi_Nhan" xml:space="preserve">
+    <value>Receiver</value>
+  </data>
+  <data name="Nguoi_Thuc_Hien" xml:space="preserve">
+    <value>Performed by</value>
+  </data>
+  <data name="Nguon" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Nguon_2" xml:space="preserve">
+    <value>Source:</value>
+  </data>
+  <data name="Nguon_Don" xml:space="preserve">
+    <value>Order source:</value>
+  </data>
+  <data name="Nguyen_Lieu" xml:space="preserve">
+    <value>Ingredient</value>
+  </data>
+  <data name="Nguyen_Lieu_2" xml:space="preserve">
+    <value>Ingredient:</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc" xml:space="preserve">
+    <value>  🥣  Ingredients - recipes</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc_2" xml:space="preserve">
+    <value> Ingredients - recipes</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc_3" xml:space="preserve">
+    <value>Ingredients - recipes</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc_4" xml:space="preserve">
+    <value>Ingredients – recipes</value>
+  </data>
+  <data name="Nguyen_Lieu_Da_Co_Ton_Kho_Cong_Thuc_Hoac_Phieu_Nen_Khong_The" xml:space="preserve">
+    <value>The ingredient already has stock, recipes or slips, so its base unit cannot be changed </value>
+  </data>
+  <data name="Nguyen_Lieu_Da_Co_Trong_Cong_Thuc_Hay_Sua_Dinh_Luong_O_Bang" xml:space="preserve">
+    <value>The ingredient is already in the recipe; edit the quantity in the table below</value>
+  </data>
+  <data name="Nguyen_Lieu_Da_Co_Trong_Phieu_Hay_Sua_So_Luong_O_Bang_Ben_Du" xml:space="preserve">
+    <value>The ingredient is already in the slip; edit the quantity in the table below</value>
+  </data>
+  <data name="Nguyen_Lieu_Dung" xml:space="preserve">
+    <value>Ingredients used</value>
+  </data>
+  <data name="Nguyen_Lieu_Se_Khong_Con_Xuat_Hien_Khi_Lap_Phieu_Moi_Hoac_Th" xml:space="preserve">
+    <value>
+The ingredient will no longer appear when creating new slips or adding to recipes.</value>
+  </data>
+  <data name="Nha_Cung_Cap" xml:space="preserve">
+    <value>  🏢  Suppliers</value>
+  </data>
+  <data name="Nha_Cung_Cap_2" xml:space="preserve">
+    <value>Supplier</value>
+  </data>
+  <data name="Nha_Cung_Cap_3" xml:space="preserve">
+    <value>Supplier *</value>
+  </data>
+  <data name="Nha_Cung_Cap_Khong_Ton_Tai_Hoac_Da_Ngung_Hop_Tac" xml:space="preserve">
+    <value>The supplier does not exist or the partnership has ended.</value>
+  </data>
+  <data name="Nhan_Hang" xml:space="preserve">
+    <value>receive goods</value>
+  </data>
+  <data name="Nhan_Hang_Ngay_Cong_Kho_Luon" xml:space="preserve">
+    <value>Receive now (add to stock immediately)</value>
+  </data>
+  <data name="Nhan_Tu_P0_P1" xml:space="preserve">
+    <value>Received from {0} - {1}</value>
+  </data>
+  <data name="Nhan_Vien" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="Nhan_Vien_2" xml:space="preserve">
+    <value>Employee *</value>
+  </data>
+  <data name="Nhan_Vien_3" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="Nhan_Vien_4" xml:space="preserve">
+    <value>👥  Employees</value>
+  </data>
+  <data name="Nhan_Vien_Da_Co_Tai_Khoan" xml:space="preserve">
+    <value>The employee already has an account.</value>
+  </data>
+  <data name="Nhan_Vien_Da_Duoc_Xep_Ca_Nay_Trong_Ngay_Da_Chon" xml:space="preserve">
+    <value>The employee is already scheduled for this shift on the selected day.</value>
+  </data>
+  <data name="Nhan_Vien_Hoac_Ca_Lam_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid employee or shift.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Hoat_Dong_Hoac_Khong_Thuoc_Chi_Nhanh_Da_Chon" xml:space="preserve">
+    <value>The employee is inactive or does not belong to the selected branch.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid employee.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Thuoc_Chi_Nhanh_Da_Chon" xml:space="preserve">
+    <value>The employee does not belong to the selected branch.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Ton_Tai" xml:space="preserve">
+    <value>The employee does not exist.</value>
+  </data>
+  <data name="Nhap" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Nhap_De_Loc" xml:space="preserve">
+    <value>Type to filter...</value>
+  </data>
+  <data name="Nhap_Dup_Mot_Dong_De_Xem_Chung_Tu" xml:space="preserve">
+    <value>   •   Double-click a row to view the document</value>
+  </data>
+  <data name="Nhap_Dup_O_SL_Thuc_Te_De_Nhap_So_Duoc_Luu_Ngay" xml:space="preserve">
+    <value>   •   Double-click the "Actual qty" cell to enter; values are saved immediately</value>
+  </data>
+  <data name="Nhap_Ghi_Chu_Hoac_Bam_Chon_Nhanh_Ben_Duoi" xml:space="preserve">
+    <value>Enter a note or pick a quick option below</value>
+  </data>
+  <data name="Nhap_Hang" xml:space="preserve">
+    <value>Purchase</value>
+  </data>
+  <data name="Nhap_Ho_Ten" xml:space="preserve">
+    <value>Enter the full name.</value>
+  </data>
+  <data name="Nhap_Hoac_Chon_Ly_Do_Huy" xml:space="preserve">
+    <value>Enter or choose a write-off reason</value>
+  </data>
+  <data name="Nhap_Ma_Hoac_Bam_Goi_Y" xml:space="preserve">
+    <value>Enter a code or click 'Suggest'</value>
+  </data>
+  <data name="Nhap_Ma_Va_Ten_Chuong_Trinh" xml:space="preserve">
+    <value>Enter the promotion code and name.</value>
+  </data>
+  <data name="Nhap_P0" xml:space="preserve">
+    <value>Enter {0}.</value>
+  </data>
+  <data name="Nhap_So_Dien_Thoai" xml:space="preserve">
+    <value>Enter the phone number.</value>
+  </data>
+  <data name="Nhap_Ten_Danh_Muc" xml:space="preserve">
+    <value>Enter the category name.</value>
+  </data>
+  <data name="Nhap_Ten_Don_Vi" xml:space="preserve">
+    <value>Enter the unit name.</value>
+  </data>
+  <data name="Nhap_Ten_Nguyen_Lieu" xml:space="preserve">
+    <value>Enter the ingredient name</value>
+  </data>
+  <data name="Nhap_Ten_Nha_Cung_Cap" xml:space="preserve">
+    <value>Enter the supplier name</value>
+  </data>
+  <data name="Nhap_Ten_San_Pham" xml:space="preserve">
+    <value>Enter the product name.</value>
+  </data>
+  <data name="Nhap_Ten_Thiet_Bi" xml:space="preserve">
+    <value>Enter the equipment name</value>
+  </data>
+  <data name="Nhap_Xuat_Kho" xml:space="preserve">
+    <value>  📥  Stock in/out</value>
+  </data>
+  <data name="Nhap_Xuat_Kho_2" xml:space="preserve">
+    <value>Stock in / out</value>
+  </data>
+  <data name="Nhap_Xuat_Kho_3" xml:space="preserve">
+    <value>Stock in/out</value>
+  </data>
+  <data name="Nhap_Xuat_Kho_4" xml:space="preserve">
+    <value>Stock in/out</value>
+  </data>
+  <data name="Nhieu_Cay" xml:space="preserve">
+    <value>Extra spicy</value>
+  </data>
+  <data name="Nhieu_Da" xml:space="preserve">
+    <value>Extra ice</value>
+  </data>
+  <data name="Nhieu_Duong" xml:space="preserve">
+    <value>Extra sugar</value>
+  </data>
+  <data name="Nhom_Don_Vi" xml:space="preserve">
+    <value>Unit group</value>
+  </data>
+  <data name="Noi_That" xml:space="preserve">
+    <value>Furniture</value>
+  </data>
+  <data name="Nuong_Gion" xml:space="preserve">
+    <value>Extra crispy</value>
+  </data>
+  <data name="P0_Ca_Lam" xml:space="preserve">
+    <value>{0:N0} shifts</value>
+  </data>
+  <data name="P0_Can_Chu_Y_Bao_Tri_Hu_Hong" xml:space="preserve">
+    <value>   •   {0} need attention (maintenance / broken)</value>
+  </data>
+  <data name="P0_Can_Gui_P1_Kho_Chi_Con_P2_P3" xml:space="preserve">
+    <value>• {0}: need to send {1:#,##0.###}, only {2:#,##0.###} {3} in stock</value>
+  </data>
+  <data name="P0_Can_P1_Chi_Con_P2_P3" xml:space="preserve">
+    <value>• {0}: need {1:#,##0.###}, only {2:#,##0.###} {3} left</value>
+  </data>
+  <data name="P0_Can_P1_P2" xml:space="preserve">
+    <value>• {0}: need {1} {2}, </value>
+  </data>
+  <data name="P0_Chi_Gom_Chu_Khong_Dau_So_Va" xml:space="preserve">
+    <value>{0} may only contain unaccented letters, digits, '-' and '_'.</value>
+  </data>
+  <data name="P0_Chi_Nhanh" xml:space="preserve">
+    <value>{0:N0} branches</value>
+  </data>
+  <data name="P0_Chi_Nhanh_P1" xml:space="preserve">
+    <value>{0} branch '{1}'?</value>
+  </data>
+  <data name="P0_Chua_Duoc_Dung_Trong_Cong_Thuc_Mon_Nao" xml:space="preserve">
+    <value>"{0}" is not used in any recipe.</value>
+  </data>
+  <data name="P0_D_P1_P2" xml:space="preserve">
+    <value>{0:N0} đ  ({1:N0} × {2:N0})</value>
+  </data>
+  <data name="P0_Da_Het_Nguyen_Lieu_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>"{0}" is out of ingredients at this branch.</value>
+  </data>
+  <data name="P0_Dat_P1_Nhan_P2" xml:space="preserve">
+    <value>{0}  •  ordered {1}  •  received {2}
+</value>
+  </data>
+  <data name="P0_Don_Cho" xml:space="preserve">
+    <value>{0} held orders</value>
+  </data>
+  <data name="P0_Don_Hoan_Thanh_Doanh_Thu_P1_D_Khong_Tinh_Ship" xml:space="preserve">
+    <value>{0:N0} completed orders  •  Revenue {1} đ (excluding shipping)</value>
+  </data>
+  <data name="P0_Don_Nay_P1" xml:space="preserve">
+    <value>{0}  •  this order +{1:N0}</value>
+  </data>
+  <data name="P0_Dong" xml:space="preserve">
+    <value>{0:N0} rows</value>
+  </data>
+  <data name="P0_Dong_2" xml:space="preserve">
+    <value>{0} rows</value>
+  </data>
+  <data name="P0_Dong_P1_Thiet_Bi_Dang_Quan_Ly_Gia_Tri_Mua_P2_D" xml:space="preserve">
+    <value>{0} rows   •   {1:N0} pieces of equipment managed   •   Purchase value {2:N0} đ</value>
+  </data>
+  <data name="P0_Duoc_Dung_Trong_P1_Mon_P2_P3" xml:space="preserve">
+    <value>"{0}" is used in {1} items:
+
+{2}{3}</value>
+  </data>
+  <data name="P0_Hang_P1_P2_P3_Diem" xml:space="preserve">
+    <value>⭐ {0}  •  Tier {1}{2}  •  {3:N0} points</value>
+  </data>
+  <data name="P0_Hao_Hut_Van_Chuyen_P1" xml:space="preserve">
+    <value>{0}; transport loss {1:#,##0.###}</value>
+  </data>
+  <data name="P0_Kiem_Ke_Giam_P1_Nhung_Ton_Hien_Tai_Chi_Con_P2_P3" xml:space="preserve">
+    <value>• {0}: count decreased by {1:#,##0.###} but current stock is only {2:#,##0.###} {3}</value>
+  </data>
+  <data name="P0_Lich_Phan_Ca" xml:space="preserve">
+    <value>{0:N0} shift schedules</value>
+  </data>
+  <data name="P0_Mon" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="P0_Muc_Khac" xml:space="preserve">
+    <value>+ {0} more</value>
+  </data>
+  <data name="P0_Nguoi_Kiem_P1" xml:space="preserve">
+    <value>{0}  •  counted by: {1}</value>
+  </data>
+  <data name="P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>{0}  •  created by: {1}
+</value>
+  </data>
+  <data name="P0_Nguyen_Lieu" xml:space="preserve">
+    <value>{0} ingredients</value>
+  </data>
+  <data name="P0_Nguyen_Lieu_Nhap_Dup_O_Dinh_Luong_De_Sua" xml:space="preserve">
+    <value>{0} ingredients  •  double-click the "Quantity" cell to edit</value>
+  </data>
+  <data name="P0_Nguyen_Lieu_P1_Dong_Lech" xml:space="preserve">
+    <value>{0} ingredients   •   {1} rows with difference</value>
+  </data>
+  <data name="P0_Nguyen_Lieu_P1_Het_Hang_P2_Sap_Het" xml:space="preserve">
+    <value>{0} ingredients   •   {1} out of stock   •   {2} running low</value>
+  </data>
+  <data name="P0_Nha_Cung_Cap" xml:space="preserve">
+    <value>{0} suppliers</value>
+  </data>
+  <data name="P0_P1_D" xml:space="preserve">
+    <value>{0:0.0}% · {1} đ</value>
+  </data>
+  <data name="P0_P1_D_2" xml:space="preserve">
+    <value>{0}  {1}đ</value>
+  </data>
+  <data name="P0_P1_D_3" xml:space="preserve">
+    <value>🎁 {0} (−{1} đ)</value>
+  </data>
+  <data name="P0_P1_P2_Mon_P3" xml:space="preserve">
+    <value>#{0}   {1:HH:mm}   •   {2} items   •   {3}</value>
+  </data>
+  <data name="P0_P1_Ton_P2" xml:space="preserve">
+    <value>{0} ({1})  —  stock {2:#,##0.###}</value>
+  </data>
+  <data name="P0_Phai_Tu_P1_Den_P2_Ky_Tu" xml:space="preserve">
+    <value>{0} must be {1} to {2} characters.</value>
+  </data>
+  <data name="P0_Phieu_Nhap_Con_No_P1_D" xml:space="preserve">
+    <value>{0:N0} purchase slips
+Outstanding: {1:N0} đ</value>
+  </data>
+  <data name="P0_Phieu_P1_Cho_Duyet" xml:space="preserve">
+    <value>{0} slips   •   {1} pending approval</value>
+  </data>
+  <data name="P0_Phieu_P1_Chua_Hoan_Tat" xml:space="preserve">
+    <value>{0} slips   •   {1} not completed</value>
+  </data>
+  <data name="P0_Phieu_P1_Dang_Kiem" xml:space="preserve">
+    <value>{0} slips   •   {1} in counting</value>
+  </data>
+  <data name="P0_Phieu_Tong_Tien_P1_D_Con_No_P2_D" xml:space="preserve">
+    <value>{0} slips   •   Total {1:N0} đ   •   Outstanding {2:N0} đ</value>
+  </data>
+  <data name="P0_Tai_Khoan_P1" xml:space="preserve">
+    <value>{0} account '{1}'?</value>
+  </data>
+  <data name="P0_Toi_Da_P1_Ky_Tu" xml:space="preserve">
+    <value>{0} can be at most {1} characters.</value>
+  </data>
+  <data name="P0_Vai_Tro" xml:space="preserve">
+    <value>{0:N0} roles</value>
+  </data>
+  <data name="P_B_HOA_DON_BAN_HANG_DIEN_TU_B_Br_Span_Class_Muted_So" xml:space="preserve">
+    <value>&lt;p&gt;&lt;b&gt;ELECTRONIC SALES INVOICE&lt;/b&gt;&lt;br&gt;&lt;span class="muted"&gt;No. </value>
+  </data>
+  <data name="P_Class_Muted_Cam_On_Quy_Khach_P_Body_Html" xml:space="preserve">
+    <value>&lt;p class="muted"&gt;Thank you for your purchase!&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</value>
+  </data>
+  <data name="P_Class_Total_Tong_Thanh_Toan" xml:space="preserve">
+    <value>&lt;p class="total"&gt;Total payment: </value>
+  </data>
+  <data name="P_Khach_Hang" xml:space="preserve">
+    <value>&lt;p&gt;Customer: </value>
+  </data>
+  <data name="P_Tien_Hang" xml:space="preserve">
+    <value>&lt;p&gt;Subtotal: </value>
+  </data>
+  <data name="Pha_Che" xml:space="preserve">
+    <value>Drinks station</value>
+  </data>
+  <data name="Phai_Tra" xml:space="preserve">
+    <value>Amount due</value>
+  </data>
+  <data name="Phan_Ca" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="Phan_Quyen_Vai_Tro" xml:space="preserve">
+    <value>Role permissions</value>
+  </data>
+  <data name="Phi_Ship" xml:space="preserve">
+    <value>Shipping fee</value>
+  </data>
+  <data name="Phi_Ship_VND" xml:space="preserve">
+    <value>Shipping Fee (VND)</value>
+  </data>
+  <data name="Phien_Dang_Nhap_Chua_Co_Chi_Nhanh_Hop_Le" xml:space="preserve">
+    <value>The session has no valid branch.</value>
+  </data>
+  <data name="Phien_Dang_Nhap_Chua_Co_Nhan_Vien_Chi_Nhanh_Hop_Le_Hay_Dang" xml:space="preserve">
+    <value>The session has no valid employee / branch. Please sign in again before working with inventory.</value>
+  </data>
+  <data name="Phieu_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>The slip has no rows</value>
+  </data>
+  <data name="Phieu_Chua_Duoc_Gui_Hoac_Da_Duoc_Nhan_Roi" xml:space="preserve">
+    <value>The slip has not been sent or has already been received.</value>
+  </data>
+  <data name="Phieu_Da_Co_Thanh_Toan_Nen_Khong_The_Huy" xml:space="preserve">
+    <value>The slip already has payments and cannot be cancelled.</value>
+  </data>
+  <data name="Phieu_Da_Hoan_Thanh_Hoac_Da_Bi_Xoa_Nen_Khong_Sua_Duoc" xml:space="preserve">
+    <value>The slip is completed (or deleted) and cannot be edited.</value>
+  </data>
+  <data name="Phieu_Da_Huy" xml:space="preserve">
+    <value>✖  Slip cancelled</value>
+  </data>
+  <data name="Phieu_Dang_Lap_Do_Chua_Luu_Dong_Form_Va_Bo_Cac_Dong_Da_Nhap" xml:space="preserve">
+    <value>The slip being created has not been saved.
+Close the form and discard the entered rows?</value>
+  </data>
+  <data name="Phieu_Dieu_Chuyen_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>The transfer slip has no rows.</value>
+  </data>
+  <data name="Phieu_Dieu_Chuyen_DC_P0_P1" xml:space="preserve">
+    <value>Transfer slip DC{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Phieu_Huy_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>The write-off slip has no rows.</value>
+  </data>
+  <data name="Phieu_Huy_Hao_Hut_HH_P0_P1" xml:space="preserve">
+    <value>Write-off slip HH{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Phieu_Khong_Co_Dong_Chi_Tiet" xml:space="preserve">
+    <value>The slip has no detail rows.</value>
+  </data>
+  <data name="Phieu_Kiem_Kho_KK_P0_P1" xml:space="preserve">
+    <value>Stock count slip KK{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Phieu_Nay_Da_Duoc_Xu_Ly_Nen_Khong_The_Duyet_Lai" xml:space="preserve">
+    <value>This slip has already been processed and cannot be approved again.</value>
+  </data>
+  <data name="Phieu_Nay_Da_Duoc_Xu_Ly_Nen_Khong_The_Nhan_Hang_Lai" xml:space="preserve">
+    <value>This slip has already been processed and cannot be received again.</value>
+  </data>
+  <data name="Phieu_Nay_Da_Hoan_Thanh_Roi" xml:space="preserve">
+    <value>This slip is already completed.</value>
+  </data>
+  <data name="Phieu_Nay_Khong_Con_O_Trang_Thai_Cho_Gui" xml:space="preserve">
+    <value>This slip is no longer waiting to be sent.</value>
+  </data>
+  <data name="Phieu_Nhap_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>The purchase slip has no rows.</value>
+  </data>
+  <data name="Phieu_Nhap_PN_P0_P1" xml:space="preserve">
+    <value>Purchase slip PN{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Pho_Mai_Mozzarella" xml:space="preserve">
+    <value>Mozzarella cheese</value>
+  </data>
+  <data name="QL_Go_Vap" xml:space="preserve">
+    <value>Mgr Go Vap</value>
+  </data>
+  <data name="QL_Quan_1" xml:space="preserve">
+    <value>Mgr Dist. 1</value>
+  </data>
+  <data name="QL_Thu_Duc" xml:space="preserve">
+    <value>Mgr Thu Duc</value>
+  </data>
+  <data name="QUAN_TRI" xml:space="preserve">
+    <value>ADMINISTRATION</value>
+  </data>
+  <data name="QUAN_TRI_TOAN_HE_THONG" xml:space="preserve">
+    <value>SYSTEM-WIDE ADMINISTRATION</value>
+  </data>
+  <data name="Quan_Huyen_Tinh_TP_Vd_Quan_1_TP_HCM" xml:space="preserve">
+    <value>District, Province/City (e.g. District 1, HCMC)</value>
+  </data>
+  <data name="Quan_Ly" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="Quan_Ly_Ca_Lam" xml:space="preserve">
+    <value>Shift management</value>
+  </data>
+  <data name="Quan_Ly_Chi_Nhanh" xml:space="preserve">
+    <value>Branch management</value>
+  </data>
+  <data name="Quan_Ly_Kho" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="Quan_Ly_Tai_Khoan" xml:space="preserve">
+    <value>Account management</value>
+  </data>
+  <data name="Quan_Ly_Tai_Khoan_He_Thong" xml:space="preserve">
+    <value>System account management</value>
+  </data>
+  <data name="Quan_Ly_Thuc_Don" xml:space="preserve">
+    <value>Menu management</value>
+  </data>
+  <data name="Quan_Ly_Vai_Tro_Va_Phan_Quyen" xml:space="preserve">
+    <value>Role &amp; permission management</value>
+  </data>
+  <data name="Quan_Tri_2" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Quan_Tri_3" xml:space="preserve">
+    <value>⚙  Administration</value>
+  </data>
+  <data name="Quan_Tri_He_Thong" xml:space="preserve">
+    <value>System administration</value>
+  </data>
+  <data name="Quan_Tri_Vien" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Quay_Lai" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Quay_Thu_Ngan" xml:space="preserve">
+    <value>Cashier counter</value>
+  </data>
+  <data name="Quen_Mat_Khau" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Quen_Mat_Khau_Lien_He_Quan_Tri_Vien_De_Duoc_Dat_Lai" xml:space="preserve">
+    <value>Forgot password? Contact the administrator to reset it.</value>
+  </data>
+  <data name="Quyen_Chuc_Nang" xml:space="preserve">
+    <value>Function permissions</value>
+  </data>
+  <data name="Quyen_Han" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="Roi_Vai_Do_Vo" xml:space="preserve">
+    <value>Spilled, broken</value>
+  </data>
+  <data name="SAN_PHAM_BAN_CHAY_NHAT" xml:space="preserve">
+    <value>🥇 BEST-SELLING PRODUCT</value>
+  </data>
+  <data name="SDT" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="SL" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="SL_Gui" xml:space="preserve">
+    <value>Qty sent</value>
+  </data>
+  <data name="SL_He_Thong" xml:space="preserve">
+    <value>System qty</value>
+  </data>
+  <data name="SL_Thay_Doi" xml:space="preserve">
+    <value>Qty change</value>
+  </data>
+  <data name="SL_Thuc_Nhan" xml:space="preserve">
+    <value>Qty received</value>
+  </data>
+  <data name="SL_Thuc_Te" xml:space="preserve">
+    <value>Actual qty</value>
+  </data>
+  <data name="SO_LUONG_MON_BAN" xml:space="preserve">
+    <value>ITEMS SOLD</value>
+  </data>
+  <data name="SO_SANH_DOANH_THU_GIUA_CAC_CHI_NHANH" xml:space="preserve">
+    <value>REVENUE COMPARISON ACROSS BRANCHES</value>
+  </data>
+  <data name="SQL_Server_LocalDB_Chua_Khoi_Dong_Duoc_Thuong_Do_No_Vua_Tu_T" xml:space="preserve">
+    <value>SQL Server LocalDB could not start (usually because it shut itself down after being idle). </value>
+  </data>
+  <data name="STT" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="S_" xml:space="preserve">
+    <value>×</value>
+  </data>
+  <data name="S_01_Danh_Muc" xml:space="preserve">
+    <value>01   Categories</value>
+  </data>
+  <data name="S_02_San_Pham" xml:space="preserve">
+    <value>02   Products</value>
+  </data>
+  <data name="S_03_Don_Vi_Tinh" xml:space="preserve">
+    <value>03   Units</value>
+  </data>
+  <data name="S_04_Gia_Theo_Chi_Nhanh" xml:space="preserve">
+    <value>04   Branch prices</value>
+  </data>
+  <data name="S_0_Ca_Lam" xml:space="preserve">
+    <value>0 shifts</value>
+  </data>
+  <data name="S_0_Chi_Nhanh" xml:space="preserve">
+    <value>0 branches</value>
+  </data>
+  <data name="S_0_D" xml:space="preserve">
+    <value>#,##0 'đ'</value>
+  </data>
+  <data name="S_0_D_2" xml:space="preserve">
+    <value>0 đ</value>
+  </data>
+  <data name="S_0_Lich_Phan_Ca" xml:space="preserve">
+    <value>0 shift schedules</value>
+  </data>
+  <data name="S_0_Tai_Khoan" xml:space="preserve">
+    <value>0 accounts</value>
+  </data>
+  <data name="S_0_Vai_Tro" xml:space="preserve">
+    <value>0 roles</value>
+  </data>
+  <data name="S_0d" xml:space="preserve">
+    <value>0đ</value>
+  </data>
+  <data name="S_1_Chon_Loai_Bao_Cao" xml:space="preserve">
+    <value>1. Choose report type</value>
+  </data>
+  <data name="S_2_Pham_Vi_Du_Lieu" xml:space="preserve">
+    <value>2. Data scope</value>
+  </data>
+  <data name="S_30_Ngay" xml:space="preserve">
+    <value>⚡ 30 Days</value>
+  </data>
+  <data name="S_3_Dinh_Dang_Tep_Xuat" xml:space="preserve">
+    <value>3. Export file format</value>
+  </data>
+  <data name="S_7_Ngay_Gan_Nhat" xml:space="preserve">
+    <value>📅 Last 7 days</value>
+  </data>
+  <data name="San_Pham" xml:space="preserve">
+    <value> products</value>
+  </data>
+  <data name="San_Pham_2" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="San_Pham_Ban_Chay" xml:space="preserve">
+    <value>Best sellers</value>
+  </data>
+  <data name="San_Pham_Best_Seller" xml:space="preserve">
+    <value>🏆 Best Seller Products</value>
+  </data>
+  <data name="San_Pham_Dung" xml:space="preserve">
+    <value>Products using it</value>
+  </data>
+  <data name="San_Pham_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>The product no longer exists.</value>
+  </data>
+  <data name="San_Sang_Xuat_Bao_Cao" xml:space="preserve">
+    <value>Ready to export report...</value>
+  </data>
+  <data name="Sao_Chep_Anh" xml:space="preserve">
+    <value>📋 Copy Image</value>
+  </data>
+  <data name="Sap_Het" xml:space="preserve">
+    <value>▲ Running low</value>
+  </data>
+  <data name="Sap_Het_2" xml:space="preserve">
+    <value>⚠️ Running Low</value>
+  </data>
+  <data name="Sap_Het_Hang_Duoi_Dinh_Muc" xml:space="preserve">
+    <value>⚠️ Running low (below minimum)</value>
+  </data>
+  <data name="Se_Lam_Sai_Toan_Bo_So_Lieu_Cu" xml:space="preserve">
+    <value>(this would corrupt all existing data).</value>
+  </data>
+  <data name="So" xml:space="preserve">
+    <value>No.: </value>
+  </data>
+  <data name="SoTien_So_Tien" xml:space="preserve">
+    <value>SoTien — Amount</value>
+  </data>
+  <data name="So_Dien_Thoai" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="So_Dien_Thoai_2" xml:space="preserve">
+    <value>Phone number:</value>
+  </data>
+  <data name="So_Dien_Thoai_Chi_Gom_Chu_So_Co_The_Co_Khoang_Trang_Dau_Cham" xml:space="preserve">
+    <value>Phone number may only contain digits (spaces, dots and dashes allowed).</value>
+  </data>
+  <data name="So_Dien_Thoai_F3" xml:space="preserve">
+    <value>Phone number (F3)</value>
+  </data>
+  <data name="So_Dien_Thoai_Gom_8_15_Chu_So_Co_The_Bat_Dau_Bang" xml:space="preserve">
+    <value>Phone number has 8–15 digits (may start with +).</value>
+  </data>
+  <data name="So_Dien_Thoai_P0_Da_Thuoc_Ve_Khach_Hang_Khac" xml:space="preserve">
+    <value>Phone number {0} already belongs to another customer.</value>
+  </data>
+  <data name="So_Dien_Thoai_Phai_Bat_Dau_Bang_So_0" xml:space="preserve">
+    <value>Phone number must start with 0.</value>
+  </data>
+  <data name="So_Dien_Thoai_Phai_Co_7_20_Ky_Tu_Va_Chi_Chua_Chu_So_Khoang_T" xml:space="preserve">
+    <value>Phone number must be 7-20 characters and contain only digits, spaces, +, -, (, ).</value>
+  </data>
+  <data name="So_Dien_Thoai_Phai_Co_9_11_Chu_So" xml:space="preserve">
+    <value>Phone number must have 9–11 digits.</value>
+  </data>
+  <data name="So_Don_Hang" xml:space="preserve">
+    <value>Number of Orders</value>
+  </data>
+  <data name="So_Dong" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="So_Luong" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="So_Luong_2" xml:space="preserve">
+    <value>Quantity *</value>
+  </data>
+  <data name="So_Luong_3" xml:space="preserve">
+    <value>Quantity:</value>
+  </data>
+  <data name="So_Luong_Ban" xml:space="preserve">
+    <value>Qty Sold</value>
+  </data>
+  <data name="So_Luong_Ban_2" xml:space="preserve">
+    <value>Quantity sold</value>
+  </data>
+  <data name="So_Luong_Da_Ban" xml:space="preserve">
+    <value>Quantity Sold</value>
+  </data>
+  <data name="So_Luong_Gui" xml:space="preserve">
+    <value>Qty sent</value>
+  </data>
+  <data name="So_Luong_Gui_2" xml:space="preserve">
+    <value>Quantity sent:</value>
+  </data>
+  <data name="So_Luong_Gui_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Quantity sent must be greater than 0</value>
+  </data>
+  <data name="So_Luong_Gui_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Quantity sent must be greater than 0.</value>
+  </data>
+  <data name="So_Luong_Huy" xml:space="preserve">
+    <value>Write-off qty</value>
+  </data>
+  <data name="So_Luong_Huy_2" xml:space="preserve">
+    <value>Write-off quantity:</value>
+  </data>
+  <data name="So_Luong_Huy_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Write-off quantity must be greater than 0</value>
+  </data>
+  <data name="So_Luong_Huy_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Write-off quantity must be greater than 0.</value>
+  </data>
+  <data name="So_Luong_Nhan_Thuc_Te" xml:space="preserve">
+    <value>Actual quantity received</value>
+  </data>
+  <data name="So_Luong_Phai_La_So_Lon_Hon_0_Dung_Dau_Phay_Cho_Phan_Thap_Ph" xml:space="preserve">
+    <value>Quantity must be a number greater than 0 (use a comma for decimals, e.g. 2,5). Press Esc to undo.</value>
+  </data>
+  <data name="So_Luong_Phai_La_So_Nguyen_Tu_1_Den_999" xml:space="preserve">
+    <value>Quantity must be a whole number from 1 to 999.</value>
+  </data>
+  <data name="So_Luong_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Quantity must be greater than 0</value>
+  </data>
+  <data name="So_Luong_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Quantity must be greater than 0.</value>
+  </data>
+  <data name="So_Luong_Phai_Tu_1_Den_999" xml:space="preserve">
+    <value>Quantity must be from 1 to 999.</value>
+  </data>
+  <data name="So_Luong_Thuc_Nhan_Phai_La_So_Khong_Am_Dung_Dau_Phay_Cho_Pha" xml:space="preserve">
+    <value>Quantity received must be a non-negative number (use a comma for decimals). Press Esc to undo.</value>
+  </data>
+  <data name="So_Luong_Thuc_Nhan_Phai_Tu_0_Den_So_Luong_Da_Gui" xml:space="preserve">
+    <value>Quantity received must be between 0 and the quantity sent.</value>
+  </data>
+  <data name="So_Mon_Dung" xml:space="preserve">
+    <value>Items using it</value>
+  </data>
+  <data name="So_NL" xml:space="preserve">
+    <value>Ingr. count</value>
+  </data>
+  <data name="So_Nha_Duong_Phuong_Quan" xml:space="preserve">
+    <value>House number, street, ward / district</value>
+  </data>
+  <data name="So_Phieu" xml:space="preserve">
+    <value>Slip no.</value>
+  </data>
+  <data name="So_Phieu_Nhap" xml:space="preserve">
+    <value>Purchase slip no.</value>
+  </data>
+  <data name="So_Quyen" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="So_Sanh_Doanh_Thu_Theo_Chi_Nhanh_Bieu_Do_Cot" xml:space="preserve">
+    <value>🏪 Revenue comparison by branch (Bar chart)</value>
+  </data>
+  <data name="So_Thuc_Te_Khong_Duoc_Am" xml:space="preserve">
+    <value>Actual count cannot be negative.</value>
+  </data>
+  <data name="So_Thuc_Te_Phai_La_So_Khong_Am_Dung_Dau_Phay_Cho_Phan_Thap_P" xml:space="preserve">
+    <value>Actual count must be a non-negative number (use a comma for decimals, e.g. 2,5). Press Esc to undo.</value>
+  </data>
+  <data name="So_Tien_Khach_Dua_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid cash amount.</value>
+  </data>
+  <data name="So_Tien_Phai_Tu_0_Den_9_999_999_999_999_999_99" xml:space="preserve">
+    <value>Amount must be between 0 and 9,999,999,999,999,999.99.</value>
+  </data>
+  <data name="So_Tien_Thanh_Toan_Cho_Phieu_P0_Con_No_P1_D" xml:space="preserve">
+    <value>Payment amount for slip {0} (outstanding {1:N0} đ):</value>
+  </data>
+  <data name="So_Tien_Thanh_Toan_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Payment amount must be greater than 0.</value>
+  </data>
+  <data name="So_Tien_Tren_Don_Khong_Khop_Voi_Gia_Khuyen_Mai_Hoac_Diem_Hie" xml:space="preserve">
+    <value>The order amount does not match the current prices, promotions or points (they may have just changed). </value>
+  </data>
+  <data name="So_Tien_Vuot_Qua_Cong_No_Con_Lai_P0_D" xml:space="preserve">
+    <value>Amount exceeds the remaining payable ({0:N0} đ).</value>
+  </data>
+  <data name="Sot_Mayonnaise" xml:space="preserve">
+    <value>Mayonnaise</value>
+  </data>
+  <data name="Sua" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Sua_Ca_Da_Chon" xml:space="preserve">
+    <value>Edit selected shift</value>
+  </data>
+  <data name="Sua_Ca_Lam" xml:space="preserve">
+    <value>Edit shift</value>
+  </data>
+  <data name="Sua_Thong_Tin" xml:space="preserve">
+    <value>Edit info</value>
+  </data>
+  <data name="THANH_TOAN_F9" xml:space="preserve">
+    <value>💰 PAYMENT  (F9)</value>
+  </data>
+  <data name="TIEM_BANH_MI_NGON_QUAN_LY_BAN_HANG" xml:space="preserve">
+    <value>BANH MI NGON BAKERY - SALES MANAGEMENT</value>
+  </data>
+  <data name="TIEN_HANH_XUAT_FILE_BAO_CAO" xml:space="preserve">
+    <value>🚀 EXPORT REPORT FILE</value>
+  </data>
+  <data name="TIEU_HAO_BAN_HANG_2" xml:space="preserve">
+    <value>📉 SALES CONSUMPTION</value>
+  </data>
+  <data name="TOM_TAT_CHI_SO_QUAN_TRONG" xml:space="preserve">
+    <value>"--- KEY METRICS SUMMARY ---"</value>
+  </data>
+  <data name="TONG" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="TONG_CONG" xml:space="preserve">
+    <value>GRAND TOTAL</value>
+  </data>
+  <data name="TONG_DA_NHAP_KHO" xml:space="preserve">
+    <value>📥 TOTAL RECEIVED INTO STOCK</value>
+  </data>
+  <data name="TONG_DON_HANG" xml:space="preserve">
+    <value>TOTAL ORDERS</value>
+  </data>
+  <data name="TONG_DON_HOAN_THANH" xml:space="preserve">
+    <value>TOTAL COMPLETED ORDERS</value>
+  </data>
+  <data name="TONG_HOP_CHI_SO_QUAN_TRONG" xml:space="preserve">
+    <value>KEY METRICS SUMMARY</value>
+  </data>
+  <data name="TONG_MAT_HANG_NL_2" xml:space="preserve">
+    <value>📦 TOTAL INGREDIENT ITEMS</value>
+  </data>
+  <data name="TONG_SAN_PHAM_BAN_RA_2" xml:space="preserve">
+    <value>🥪 TOTAL PRODUCTS SOLD</value>
+  </data>
+  <data name="TONG_THANH_TOAN" xml:space="preserve">
+    <value>TOTAL PAYMENT</value>
+  </data>
+  <data name="TONG_THUC_THU" xml:space="preserve">
+    <value>TOTAL NET REVENUE</value>
+  </data>
+  <data name="TONG_TIEN_GIAM_GIA" xml:space="preserve">
+    <value>TOTAL DISCOUNT</value>
+  </data>
+  <data name="TOP_10_MON_BAN_CHAY_NHAT" xml:space="preserve">
+    <value>TOP 10 BEST-SELLING ITEMS</value>
+  </data>
+  <data name="TOP_10_SAN_PHAM_BAN_CHAY_NHAT_SO_LUONG_BAN" xml:space="preserve">
+    <value>TOP 10 BEST-SELLING PRODUCTS (QUANTITY SOLD)</value>
+  </data>
+  <data name="TOP_MON_BAN_CHAY_HOM_NAY" xml:space="preserve">
+    <value>TODAY'S BEST SELLERS</value>
+  </data>
+  <data name="TRUNG_BINH_DON" xml:space="preserve">
+    <value>AVERAGE / ORDER</value>
+  </data>
+  <data name="TRUY_CAP_NHANH" xml:space="preserve">
+    <value>QUICK ACCESS</value>
+  </data>
+  <data name="Table_Tr_Th_Mon_Th_Th_Class_R_SL_Th_Th_Class_R_Don_Gia_Th_Th" xml:space="preserve">
+    <value>&lt;table&gt;&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th class="r"&gt;Qty&lt;/th&gt;&lt;th class="r"&gt;Unit price&lt;/th&gt;&lt;th class="r"&gt;Amount&lt;/th&gt;&lt;/tr&gt;</value>
+  </data>
+  <data name="Tai_Ban" xml:space="preserve">
+    <value>Dine-in</value>
+  </data>
+  <data name="Tai_Ban_2" xml:space="preserve">
+    <value>🪑 Dine-in</value>
+  </data>
+  <data name="Tai_Du_Lieu_That_Bai" xml:space="preserve">
+    <value>Failed to load data.</value>
+  </data>
+  <data name="Tai_Khoan" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Tai_Khoan_Bi_Khoa" xml:space="preserve">
+    <value>Account locked</value>
+  </data>
+  <data name="Tai_Khoan_Dang_Bi_Tam_Khoa_Do_Dang_Nhap_Sai_Nhieu_Lan_Vui_Lo" xml:space="preserve">
+    <value>The account is temporarily locked due to too many failed sign-ins. Please try again later.</value>
+  </data>
+  <data name="Tai_Khoan_Hoac_Nhan_Vien_Da_Ngung_Hoat_Dong_Vui_Long_Lien_He" xml:space="preserve">
+    <value>The account or employee is inactive. Please contact the administrator.</value>
+  </data>
+  <data name="Tai_Khoan_Ket_Noi_Co_So_Du_Lieu_Khong_Du_Quyen_Hay_Bao_Quan" xml:space="preserve">
+    <value>The database connection account lacks permission. Please contact the administrator.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_In_Hoa_Don" xml:space="preserve">
+    <value>This account does not have permission to print invoices.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_P0" xml:space="preserve">
+    <value>This account lacks permission {0}.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_Thanh_Toan_Don_Hang" xml:space="preserve">
+    <value>This account does not have permission to pay orders.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_Thuc_Hien_Thao_Tac_Nay" xml:space="preserve">
+    <value>This account does not have permission to perform this action.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_Tra_Cuu_Hoa_Don" xml:space="preserve">
+    <value>This account does not have permission to look up invoices.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid account.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Ton_Tai" xml:space="preserve">
+    <value>The account does not exist.</value>
+  </data>
+  <data name="Tai_Khoan_Tam_Khoa" xml:space="preserve">
+    <value>Account temporarily locked</value>
+  </data>
+  <data name="Tai_Lai" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Tai_Lai_2" xml:space="preserve">
+    <value>⟳ Reload</value>
+  </data>
+  <data name="Tai_Lieu_HTML_In_An_PDF_Html_Html_Tat_Ca_Tep" xml:space="preserve">
+    <value>Printable HTML document / PDF (*.html)|*.html|All files (*.*)|*.*</value>
+  </data>
+  <data name="Tai_Quay" xml:space="preserve">
+    <value>At counter</value>
+  </data>
+  <data name="Tam" xml:space="preserve">
+    <value>paused</value>
+  </data>
+  <data name="Tang_P0_Giam_P1_P2" xml:space="preserve">
+    <value>   •   In +{0:#,##0.###}   •   Out {1:#,##0.###} {2}</value>
+  </data>
+  <data name="Tat_Ca" xml:space="preserve">
+    <value>(All)</value>
+  </data>
+  <data name="Tat_Ca_2" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh" xml:space="preserve">
+    <value>(All branches)</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh_2" xml:space="preserve">
+    <value>-- All branches --</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh_3" xml:space="preserve">
+    <value>All branches</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh_Chi_Xem" xml:space="preserve">
+    <value>All branches — view only</value>
+  </data>
+  <data name="Tat_Ca_Danh_Muc" xml:space="preserve">
+    <value>-- All categories --</value>
+  </data>
+  <data name="Tat_Ca_Loai" xml:space="preserve">
+    <value>(All types)</value>
+  </data>
+  <data name="Tat_Ca_Loai_2" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="Tat_Ca_Loai_Giao_Dich" xml:space="preserve">
+    <value>(All transaction types)</value>
+  </data>
+  <data name="Tat_Ca_Nguyen_Lieu" xml:space="preserve">
+    <value>(All ingredients)</value>
+  </data>
+  <data name="Tat_Ca_Nguyen_Lieu_2" xml:space="preserve">
+    <value>-- All ingredients --</value>
+  </data>
+  <data name="Tat_Ca_Nguyen_Lieu_Deu_Tren_Muc_Ton_Toi_Thieu" xml:space="preserve">
+    <value>All ingredients are above the minimum stock level.</value>
+  </data>
+  <data name="Tat_Ca_Tinh_Trang" xml:space="preserve">
+    <value>(All statuses)</value>
+  </data>
+  <data name="Tat_Ca_Trang_Thai" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="Tat_Chuong_Trinh_Khuyen_Mai_Nay_Thu_Ngan_Se_Khong_Ap_Dung_Du" xml:space="preserve">
+    <value>Disable this promotion? Cashiers will no longer be able to apply it.</value>
+  </data>
+  <data name="Tat_KM" xml:space="preserve">
+    <value>Disable promo</value>
+  </data>
+  <data name="Tat_Khuyen_Mai" xml:space="preserve">
+    <value>Disable promotion</value>
+  </data>
+  <data name="Ten" xml:space="preserve">
+    <value>Name *</value>
+  </data>
+  <data name="Ten_Ca" xml:space="preserve">
+    <value>Shift name *</value>
+  </data>
+  <data name="Ten_Ca_2" xml:space="preserve">
+    <value>shift name</value>
+  </data>
+  <data name="Ten_Ca_Phai_Co_Tu_1_Den_100_Ky_Tu" xml:space="preserve">
+    <value>Shift name must be 1 to 100 characters.</value>
+  </data>
+  <data name="Ten_Chi_Nhanh" xml:space="preserve">
+    <value>Branch name</value>
+  </data>
+  <data name="Ten_Chi_Nhanh_2" xml:space="preserve">
+    <value>Branch name *</value>
+  </data>
+  <data name="Ten_Chi_Nhanh_3" xml:space="preserve">
+    <value>branch name</value>
+  </data>
+  <data name="Ten_Chi_Nhanh_Phai_Co_Tu_1_Den_200_Ky_Tu" xml:space="preserve">
+    <value>Branch name must be 1 to 200 characters.</value>
+  </data>
+  <data name="Ten_Chuong_Trinh" xml:space="preserve">
+    <value>Promotion name</value>
+  </data>
+  <data name="Ten_Chuong_Trinh_2" xml:space="preserve">
+    <value>Promotion name:</value>
+  </data>
+  <data name="Ten_Chuong_Trinh_3" xml:space="preserve">
+    <value>promotion name</value>
+  </data>
+  <data name="Ten_Dang_Nhap" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Ten_Dang_Nhap_2" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Ten_Dang_Nhap_3" xml:space="preserve">
+    <value>Username *</value>
+  </data>
+  <data name="Ten_Dang_Nhap_4" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Da_Ton_Tai" xml:space="preserve">
+    <value>The username already exists.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Hoac_Mat_Khau_Khong_Chinh_Xac" xml:space="preserve">
+    <value>Incorrect username or password.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Hoac_Nhan_Vien_Da_Duoc_Gan_Voi_Mot_Tai_Khoan_K" xml:space="preserve">
+    <value>The username or employee is already linked to another account.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Khong_Duoc_Chua_Khoang_Trang" xml:space="preserve">
+    <value>Username cannot contain spaces.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Nhan_Vien_Hoac_Ma_NV" xml:space="preserve">
+    <value>Username, employee or employee code...</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Phai_Co_Tu_3_Den_50_Ky_Tu" xml:space="preserve">
+    <value>Username must be 3 to 50 characters.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Phai_Tu_3_Den_50_Ky_Tu" xml:space="preserve">
+    <value>Username must be 3 to 50 characters.</value>
+  </data>
+  <data name="Ten_Danh_Muc" xml:space="preserve">
+    <value>Category name</value>
+  </data>
+  <data name="Ten_Danh_Muc_2" xml:space="preserve">
+    <value>category name</value>
+  </data>
+  <data name="Ten_Don_Vi" xml:space="preserve">
+    <value>Unit name</value>
+  </data>
+  <data name="Ten_Don_Vi_2" xml:space="preserve">
+    <value>unit name</value>
+  </data>
+  <data name="Ten_Hoac_Ma_Chuong_Trinh" xml:space="preserve">
+    <value>Promotion name or code</value>
+  </data>
+  <data name="Ten_Mon" xml:space="preserve">
+    <value>Item Name</value>
+  </data>
+  <data name="Ten_Mon_2" xml:space="preserve">
+    <value>Item name</value>
+  </data>
+  <data name="Ten_Mon_3" xml:space="preserve">
+    <value>📝 Item name</value>
+  </data>
+  <data name="Ten_Mon_P0_Mon" xml:space="preserve">
+    <value>Item name  ({0} items)</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu" xml:space="preserve">
+    <value>Ingredient Name</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu_2" xml:space="preserve">
+    <value>Ingredient name...</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu_Khong_Duoc_De_Trong" xml:space="preserve">
+    <value>Ingredient name cannot be empty.</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu_Toi_Da_200_Ky_Tu" xml:space="preserve">
+    <value>Ingredient name can be at most 200 characters.</value>
+  </data>
+  <data name="Ten_Nha_Cung_Cap_Khong_Duoc_De_Trong" xml:space="preserve">
+    <value>Supplier name cannot be empty.</value>
+  </data>
+  <data name="Ten_San_Pham" xml:space="preserve">
+    <value>Product Name</value>
+  </data>
+  <data name="Ten_San_Pham_2" xml:space="preserve">
+    <value>product name</value>
+  </data>
+  <data name="Ten_Thiet_Bi" xml:space="preserve">
+    <value>Equipment name</value>
+  </data>
+  <data name="Ten_Thiet_Bi_2" xml:space="preserve">
+    <value>Equipment name *</value>
+  </data>
+  <data name="Ten_Thiet_Bi_Khong_Duoc_De_Trong" xml:space="preserve">
+    <value>Equipment name cannot be empty.</value>
+  </data>
+  <data name="Ten_Thiet_Bi_Toi_Da_200_Ky_Tu" xml:space="preserve">
+    <value>Equipment name can be at most 200 characters.</value>
+  </data>
+  <data name="Ten_Vai_Tro" xml:space="preserve">
+    <value>Role name</value>
+  </data>
+  <data name="Ten_Vai_Tro_2" xml:space="preserve">
+    <value>Role name *</value>
+  </data>
+  <data name="Ten_Vai_Tro_3" xml:space="preserve">
+    <value>role name</value>
+  </data>
+  <data name="Ten_Vai_Tro_Phai_Co_Tu_1_Den_100_Ky_Tu" xml:space="preserve">
+    <value>Role name must be 1 to 100 characters.</value>
+  </data>
+  <data name="Tep_Adobe_PDF_Pdf" xml:space="preserve">
+    <value>📕 Adobe PDF file (*.pdf)</value>
+  </data>
+  <data name="Tep_Adobe_PDF_Pdf_Pdf" xml:space="preserve">
+    <value>Adobe PDF file (*.pdf)|*.pdf</value>
+  </data>
+  <data name="Tep_CSV_Chuan_Csv_UTF_8" xml:space="preserve">
+    <value>📄 Standard CSV file (*.csv UTF-8)</value>
+  </data>
+  <data name="Tep_Excel_CSV_Csv_Csv_Tat_Ca_Tep" xml:space="preserve">
+    <value>Excel CSV file (*.csv)|*.csv|All files (*.*)|*.*</value>
+  </data>
+  <data name="Tep_Microsoft_Excel_Xlsx" xml:space="preserve">
+    <value>📊 Microsoft Excel file (*.xlsx)</value>
+  </data>
+  <data name="Tep_Microsoft_Excel_Xlsx_Xlsx" xml:space="preserve">
+    <value>Microsoft Excel file (*.xlsx)|*.xlsx</value>
+  </data>
+  <data name="Thang_Nay" xml:space="preserve">
+    <value>📅 This month</value>
+  </data>
+  <data name="Thang_Truoc" xml:space="preserve">
+    <value>📅 Last month</value>
+  </data>
+  <data name="Thanh_Cong" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Thanh_Pham" xml:space="preserve">
+    <value>Finished product</value>
+  </data>
+  <data name="Thanh_Tien" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Thanh_Tien_D" xml:space="preserve">
+    <value>Amount (đ)</value>
+  </data>
+  <data name="Thanh_Toan" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="Thanh_Toan_Cong_No" xml:space="preserve">
+    <value>Supplier payment</value>
+  </data>
+  <data name="Thanh_Toan_F9_2" xml:space="preserve">
+    <value>💵  Payment  (F9)</value>
+  </data>
+  <data name="Thanh_Toan_Thanh_Cong" xml:space="preserve">
+    <value>✅ Payment successful</value>
+  </data>
+  <data name="Thao_Tac" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Thao_Tac_2" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Thao_Tac_Vua_Roi_Chua_Hoan_Tat_Ban_Co_The_Tiep_Tuc_Lam_Viec" xml:space="preserve">
+    <value>
+
+The last action was not completed. You can keep working; details have been written to the error log.</value>
+  </data>
+  <data name="The" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="The_Khach_Hang_Da_Ngung_Su_Dung" xml:space="preserve">
+    <value>The customer card is no longer active.</value>
+  </data>
+  <data name="The_Khach_Hang_Nay_Da_Ngung_Su_Dung" xml:space="preserve">
+    <value>This customer card is no longer active.</value>
+  </data>
+  <data name="The_Tich" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Them" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Them_1_Phan" xml:space="preserve">
+    <value>➕  Add 1 serving</value>
+  </data>
+  <data name="Them_Ca" xml:space="preserve">
+    <value>Add shift</value>
+  </data>
+  <data name="Them_Ca_Lam" xml:space="preserve">
+    <value>Add shift</value>
+  </data>
+  <data name="Them_Chi_Nhanh" xml:space="preserve">
+    <value>Add branch</value>
+  </data>
+  <data name="Them_Chuong_Trinh_KM_Thanh_Cong" xml:space="preserve">
+    <value>Promotion added successfully!</value>
+  </data>
+  <data name="Them_Dong" xml:space="preserve">
+    <value>+ Add row</value>
+  </data>
+  <data name="Them_Khac" xml:space="preserve">
+    <value>Extras / other</value>
+  </data>
+  <data name="Them_Khach_Hang_Thanh_Cong" xml:space="preserve">
+    <value>Customer added successfully!</value>
+  </data>
+  <data name="Them_Luu_Gia" xml:space="preserve">
+    <value>＋  Add / save price</value>
+  </data>
+  <data name="Them_Moi" xml:space="preserve">
+    <value>+ Add new</value>
+  </data>
+  <data name="Them_Moi_2" xml:space="preserve">
+    <value>Add new</value>
+  </data>
+  <data name="Them_Moi_3" xml:space="preserve">
+    <value>＋  Add new</value>
+  </data>
+  <data name="Them_Mon" xml:space="preserve">
+    <value>＋  Add item</value>
+  </data>
+  <data name="Them_Ot" xml:space="preserve">
+    <value>Extra chili</value>
+  </data>
+  <data name="Them_P0_D" xml:space="preserve">
+    <value>Add  ·  {0}đ</value>
+  </data>
+  <data name="Them_Pate" xml:space="preserve">
+    <value>Extra pate</value>
+  </data>
+  <data name="Them_Tai_Khoan" xml:space="preserve">
+    <value>+ Add account</value>
+  </data>
+  <data name="Them_Tai_Khoan_2" xml:space="preserve">
+    <value>Add account</value>
+  </data>
+  <data name="Them_Vai_Tro" xml:space="preserve">
+    <value>Add role</value>
+  </data>
+  <data name="Thiet_Bi" xml:space="preserve">
+    <value>  ⚙️  Equipment</value>
+  </data>
+  <data name="Thiet_Bi_2" xml:space="preserve">
+    <value>Equipment</value>
+  </data>
+  <data name="Thiet_Bi_Se_Khong_Con_Tinh_Vao_So_Luong_Va_Gia_Tri_Tai_San" xml:space="preserve">
+    <value>The equipment will no longer count toward asset quantity and value. </value>
+  </data>
+  <data name="Thiet_Lap_Thong_So_Xuat_File" xml:space="preserve">
+    <value>Export settings</value>
+  </data>
+  <data name="Thieu" xml:space="preserve">
+    <value>Short </value>
+  </data>
+  <data name="Thieu_P0_D" xml:space="preserve">
+    <value>Short {0} đ</value>
+  </data>
+  <data name="Thieu_Thong_Tin" xml:space="preserve">
+    <value>Missing information</value>
+  </data>
+  <data name="Thoat_Chuong_Trinh" xml:space="preserve">
+    <value>Exit application</value>
+  </data>
+  <data name="Thoi_Diem_Xuat_P0" xml:space="preserve">
+    <value>"Exported at:","{0:dd/MM/yyyy HH:mm:ss}"</value>
+  </data>
+  <data name="Thoi_Gian" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Thoi_Gian_2" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Thoi_Gian_P0" xml:space="preserve">
+    <value>"Period:","{0}"</value>
+  </data>
+  <data name="Thoi_Gian_P0_Chi_Nhanh_P1" xml:space="preserve">
+    <value>Period: {0}   |   Branch: {1}</value>
+  </data>
+  <data name="Thoi_Gian_P0_P1" xml:space="preserve">
+    <value>Period: {0:dd/MM/yyyy} - {1:dd/MM/yyyy}</value>
+  </data>
+  <data name="Thong_Bao" xml:space="preserve">
+    <value>Notice</value>
+  </data>
+  <data name="Thong_Ke" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Thong_Tin_Chua_Day_Du" xml:space="preserve">
+    <value>Incomplete information</value>
+  </data>
+  <data name="Thong_Tin_Chuong_Trinh" xml:space="preserve">
+    <value>Promotion details</value>
+  </data>
+  <data name="Thong_Tin_Danh_Muc" xml:space="preserve">
+    <value>Category details</value>
+  </data>
+  <data name="Thong_Tin_Don_Vi" xml:space="preserve">
+    <value>Unit details</value>
+  </data>
+  <data name="Thong_Tin_Khach_Hang" xml:space="preserve">
+    <value>Customer details</value>
+  </data>
+  <data name="Thong_Tin_Nguyen_Lieu" xml:space="preserve">
+    <value>Ingredient details</value>
+  </data>
+  <data name="Thong_Tin_Nha_Cung_Cap" xml:space="preserve">
+    <value>Supplier details</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Dieu_Chuyen" xml:space="preserve">
+    <value>Transfer slip details</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Huy" xml:space="preserve">
+    <value>Write-off slip details</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>Stock count slip details</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Nhap" xml:space="preserve">
+    <value>Purchase slip details</value>
+  </data>
+  <data name="Thong_Tin_San_Pham" xml:space="preserve">
+    <value>Product details</value>
+  </data>
+  <data name="Thong_Tin_Tai_Khoan" xml:space="preserve">
+    <value>Account details</value>
+  </data>
+  <data name="Thong_Tin_Thiet_Bi" xml:space="preserve">
+    <value>Equipment details</value>
+  </data>
+  <data name="Thu_Ngan" xml:space="preserve">
+    <value> · Cashier </value>
+  </data>
+  <data name="Thu_Ngan_2" xml:space="preserve">
+    <value>Cashier</value>
+  </data>
+  <data name="Thu_Ngan_3" xml:space="preserve">
+    <value>Cashier</value>
+  </data>
+  <data name="Thu_Ngan_4" xml:space="preserve">
+    <value>Cashier: </value>
+  </data>
+  <data name="Thua" xml:space="preserve">
+    <value>Over </value>
+  </data>
+  <data name="Thua_0_D" xml:space="preserve">
+    <value>Change 0 đ</value>
+  </data>
+  <data name="Thuc_Dem" xml:space="preserve">
+    <value>Counted</value>
+  </data>
+  <data name="Thuc_Don" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Thuc_Don_Mon" xml:space="preserve">
+    <value>🥪  Menu (Items)</value>
+  </data>
+  <data name="Thuc_Thu_VND" xml:space="preserve">
+    <value>Net Received (VND)</value>
+  </data>
+  <data name="Tiem_Banh_Mi_He_Thong_Quan_Ly_Ban_Hang" xml:space="preserve">
+    <value>Banh Mi Shop — Sales Management System</value>
+  </data>
+  <data name="Tien" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Tien_Dau_Ca" xml:space="preserve">
+    <value>Opening cash *</value>
+  </data>
+  <data name="Tien_Hang_Tinh_Khuyen_Mai" xml:space="preserve">
+    <value>Promotion-eligible subtotal</value>
+  </data>
+  <data name="Tien_Hang_Tinh_Khuyen_Mai_Khong_Tinh_Combo_P0_D" xml:space="preserve">
+    <value>Promotion-eligible subtotal (excluding combos): {0} đ</value>
+  </data>
+  <data name="Tien_Hang_VND" xml:space="preserve">
+    <value>Subtotal (VND)</value>
+  </data>
+  <data name="Tien_Khach_Dua" xml:space="preserve">
+    <value>Cash received</value>
+  </data>
+  <data name="Tien_Mat" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="Tien_Thoi" xml:space="preserve">
+    <value> · Change </value>
+  </data>
+  <data name="Tien_Thoi_Lai_P0" xml:space="preserve">
+    <value>Change:  {0}</value>
+  </data>
+  <data name="Tien_Thua" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Tien_Thuc_Dem" xml:space="preserve">
+    <value>Counted cash *</value>
+  </data>
+  <data name="Tieu_Hao_Ban_Hang" xml:space="preserve">
+    <value>Sales Consumption</value>
+  </data>
+  <data name="Tim" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Tim_Kiem" xml:space="preserve">
+    <value>Search:</value>
+  </data>
+  <data name="Tim_Kiem_2" xml:space="preserve">
+    <value>🔍 Search</value>
+  </data>
+  <data name="Tim_Kiem_Theo_Ten_Tai_Khoan_Nhan_Vien" xml:space="preserve">
+    <value>Search by name, account, employee...</value>
+  </data>
+  <data name="Tim_Mon_SKU_Hoac_Ma_Chi_Nhanh" xml:space="preserve">
+    <value>Search item, SKU or branch code...</value>
+  </data>
+  <data name="Tim_Mon_Theo_Ten_Hoac_Ma" xml:space="preserve">
+    <value>Search items by name or code ...</value>
+  </data>
+  <data name="Tim_Nguyen_Lieu" xml:space="preserve">
+    <value>Search ingredients ...</value>
+  </data>
+  <data name="Tim_Nguyen_Lieu_2" xml:space="preserve">
+    <value>Search ingredients...</value>
+  </data>
+  <data name="Tim_SDT_Ten" xml:space="preserve">
+    <value>Search phone / name:</value>
+  </data>
+  <data name="Tim_Ten_Danh_Muc" xml:space="preserve">
+    <value>Search category name...</value>
+  </data>
+  <data name="Tim_Ten_Don_Vi" xml:space="preserve">
+    <value>Search unit name...</value>
+  </data>
+  <data name="Tim_Ten_Mon_Hoac_SKU" xml:space="preserve">
+    <value>Search item name or SKU...</value>
+  </data>
+  <data name="Tim_Theo_Nguyen_Lieu" xml:space="preserve">
+    <value>Search by ingredient ...</value>
+  </data>
+  <data name="Tim_Theo_So_Phieu_Chi_Nhanh_Hoac_Nguoi_Gui_Nhan" xml:space="preserve">
+    <value>Search by slip no., branch or sender/receiver...</value>
+  </data>
+  <data name="Tim_Theo_So_Phieu_Hoac_Nha_Cung_Cap" xml:space="preserve">
+    <value>Search by slip no. or supplier...</value>
+  </data>
+  <data name="Tim_Theo_So_Phieu_Nguoi_Lap_Hoac_Ly_Do" xml:space="preserve">
+    <value>Search by slip no., creator or reason...</value>
+  </data>
+  <data name="Tim_Theo_Ten_Hoac_Ma_Thiet_Bi" xml:space="preserve">
+    <value>Search by equipment name or code...</value>
+  </data>
+  <data name="Tim_Theo_Ten_SDT_Dia_Chi" xml:space="preserve">
+    <value>Search by name, phone, address,...</value>
+  </data>
+  <data name="Tinh_Trang" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="Tinh_Trang_2" xml:space="preserve">
+    <value>Condition *</value>
+  </data>
+  <data name="Tinh_Trang_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid condition.</value>
+  </data>
+  <data name="Tinh_Trang_Ton" xml:space="preserve">
+    <value>Stock status:</value>
+  </data>
+  <data name="Toi_Da_P0" xml:space="preserve">
+    <value> (max {0})</value>
+  </data>
+  <data name="Toi_Da_P0_Ky_Tu" xml:space="preserve">
+    <value>At most {0} characters.</value>
+  </data>
+  <data name="Ton_CN_Cua_Ban" xml:space="preserve">
+    <value>Stock (your branch)</value>
+  </data>
+  <data name="Ton_Cuoi_Ngay_Khong_Dung_Duoc_Nua" xml:space="preserve">
+    <value>End-of-day leftover, no longer usable</value>
+  </data>
+  <data name="Ton_Hien_Tai" xml:space="preserve">
+    <value>Current stock</value>
+  </data>
+  <data name="Ton_Kho" xml:space="preserve">
+    <value>Stock</value>
+  </data>
+  <data name="Ton_Kho_Gui" xml:space="preserve">
+    <value>Sending stock</value>
+  </data>
+  <data name="Ton_Kho_Gui_Hien_Tai" xml:space="preserve">
+    <value>Sending stock (current)</value>
+  </data>
+  <data name="Ton_Kho_Gui_P0_P1" xml:space="preserve">
+    <value>Sending stock: {0:#,##0.###} {1}</value>
+  </data>
+  <data name="Ton_Kho_Hien_Tai" xml:space="preserve">
+    <value>Current Stock</value>
+  </data>
+  <data name="Ton_Kho_Tieu_Hao" xml:space="preserve">
+    <value>📦 Inventory &amp; Consumption</value>
+  </data>
+  <data name="Ton_Kho_Va_Tieu_Hao" xml:space="preserve">
+    <value>Inventory and consumption</value>
+  </data>
+  <data name="Ton_P0_P1" xml:space="preserve">
+    <value>Stock: {0:#,##0.###} {1}</value>
+  </data>
+  <data name="Ton_Sau" xml:space="preserve">
+    <value>Stock after</value>
+  </data>
+  <data name="Ton_Tai_Chi_Nhanh_Cua_Ban_P0_P1" xml:space="preserve">
+    <value>Stock at your branch: {0:#,##0.###} {1}
+</value>
+  </data>
+  <data name="Ton_Toi_Thieu" xml:space="preserve">
+    <value>Minimum Stock</value>
+  </data>
+  <data name="Ton_Toi_Thieu_2" xml:space="preserve">
+    <value>Minimum stock</value>
+  </data>
+  <data name="Ton_Toi_Thieu_Phai_Lon_Hon_Hoac_Bang_0" xml:space="preserve">
+    <value>Minimum stock must be greater than or equal to 0.</value>
+  </data>
+  <data name="Tong_Da_Nhap" xml:space="preserve">
+    <value>Total Received</value>
+  </data>
+  <data name="Tong_Don_Hang_2" xml:space="preserve">
+    <value>Total Orders</value>
+  </data>
+  <data name="Tong_Don_Hoan_Thanh_2" xml:space="preserve">
+    <value>Total Completed Orders</value>
+  </data>
+  <data name="Tong_Dung_La_P0_D_Hay_Kiem_Tra_Lai_Don_Roi_Thanh_Toan" xml:space="preserve">
+    <value>The correct total is {0:N0} đ. Please check the order and pay again.</value>
+  </data>
+  <data name="Tong_Giam_Gia" xml:space="preserve">
+    <value>Total Discount</value>
+  </data>
+  <data name="Tong_Hop_Theo_Ngay" xml:space="preserve">
+    <value>📅 Daily summary</value>
+  </data>
+  <data name="Tong_Luong_Da_Nhap_Kho" xml:space="preserve">
+    <value>Total Quantity Received</value>
+  </data>
+  <data name="Tong_Luong_Tieu_Hao" xml:space="preserve">
+    <value>Total Consumption</value>
+  </data>
+  <data name="Tong_Luong_Tieu_Hao_Ban_Hang" xml:space="preserve">
+    <value>Total Sales Consumption</value>
+  </data>
+  <data name="Tong_Mat_Hang" xml:space="preserve">
+    <value>Total Items</value>
+  </data>
+  <data name="Tong_Mat_Hang_NL" xml:space="preserve">
+    <value>Total Ingredient Items</value>
+  </data>
+  <data name="Tong_Mon_Da_Ban" xml:space="preserve">
+    <value>Total Items Sold</value>
+  </data>
+  <data name="Tong_Quan" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Tong_Quan_2" xml:space="preserve">
+    <value>🏠  Overview</value>
+  </data>
+  <data name="Tong_Quan_Bao_Cao" xml:space="preserve">
+    <value>Report overview</value>
+  </data>
+  <data name="Tong_San_Pham_Ban_Ra" xml:space="preserve">
+    <value>Total Products Sold</value>
+  </data>
+  <data name="Tong_Thanh_Toan_P0_D" xml:space="preserve">
+    <value>Total payment: {0:N0} đ</value>
+  </data>
+  <data name="Tong_Thu_VND" xml:space="preserve">
+    <value>Total Revenue (VND)</value>
+  </data>
+  <data name="Tong_Thuc_Thu_2" xml:space="preserve">
+    <value>Total Net Revenue</value>
+  </data>
+  <data name="Tong_Tien" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Tong_Tien_Giam_Gia_2" xml:space="preserve">
+    <value>Total Discount Amount</value>
+  </data>
+  <data name="Tong_Tien_Hang" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="Tong_Tien_Hang_VND" xml:space="preserve">
+    <value>Total Subtotal (VND)</value>
+  </data>
+  <data name="Tong_Tien_P0" xml:space="preserve">
+    <value>Total:  {0}</value>
+  </data>
+  <data name="Tong_Tien_P0_D" xml:space="preserve">
+    <value>Total: {0:N0} đ</value>
+  </data>
+  <data name="Tong_Ton_Moi_Chi_Nhanh_P0_P1" xml:space="preserve">
+    <value>Total stock across all branches: {0:#,##0.###} {1}
+</value>
+  </data>
+  <data name="Top_10_Mon_Ban_Chay_Nhat_Bieu_Do_Ngang" xml:space="preserve">
+    <value>🏆 Top 10 best-selling items (Horizontal bar chart)</value>
+  </data>
+  <data name="Tr" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="Tra_Cuu" xml:space="preserve">
+    <value>🔍 Search</value>
+  </data>
+  <data name="Tra_Cuu_Don_Hang" xml:space="preserve">
+    <value>Order lookup</value>
+  </data>
+  <data name="Tra_Mot_Phan" xml:space="preserve">
+    <value>Partially paid</value>
+  </data>
+  <data name="Trang_Chu_P0" xml:space="preserve">
+    <value>Home  ›  {0}</value>
+  </data>
+  <data name="Trang_Chu_Quan_Ly_Tai_Khoan" xml:space="preserve">
+    <value>Home  ›  Account management</value>
+  </data>
+  <data name="Trang_Chu_Quan_Tri_He_Thong" xml:space="preserve">
+    <value>Home  ›  System administration</value>
+  </data>
+  <data name="Trang_Thai" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Trang_Thai_2" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Trang_Thai_3" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Trang_Thai_Ca_Lam_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid shift status.</value>
+  </data>
+  <data name="Trang_Thai_Canh_Bao" xml:space="preserve">
+    <value>Alert Status</value>
+  </data>
+  <data name="Trang_Thai_TT" xml:space="preserve">
+    <value>Payment Status</value>
+  </data>
+  <data name="Trong_Appsettings_Json_Chua_Dung_Hay_Bam_Dang_Nhap_Lai_Sau_V" xml:space="preserve">
+    <value>in appsettings.json is incorrect). Click Sign in again in a few seconds.</value>
+  </data>
+  <data name="Trong_Dua_Du" xml:space="preserve">
+    <value>Blank = exact amount</value>
+  </data>
+  <data name="Tu" xml:space="preserve">
+    <value>From:</value>
+  </data>
+  <data name="Tu_Choi" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Tu_Choi_Phieu_P0_Kho_Khong_Bi_Anh_Huong_Va_Phieu_Khong_The_D" xml:space="preserve">
+    <value>Reject slip {0}?
+
+Stock is not affected and the slip cannot be approved again.</value>
+  </data>
+  <data name="Tu_Dong" xml:space="preserve">
+    <value>(Automatic)</value>
+  </data>
+  <data name="Tu_Dong_Luc_Luu" xml:space="preserve">
+    <value>(Automatic: on save)</value>
+  </data>
+  <data name="Tu_Khoa_Tim_Kiem_Khong_Duoc_Vuot_Qua_100_Ky_Tu" xml:space="preserve">
+    <value>Search keyword cannot exceed 100 characters.</value>
+  </data>
+  <data name="Tu_Ngay" xml:space="preserve">
+    <value>From date</value>
+  </data>
+  <data name="Tu_Ngay_2" xml:space="preserve">
+    <value>From date:</value>
+  </data>
+  <data name="Tuong_Ca" xml:space="preserve">
+    <value>Ketchup</value>
+  </data>
+  <data name="Tuy_Chinh_Mon" xml:space="preserve">
+    <value>Customize item</value>
+  </data>
+  <data name="Tuy_Chon_Khoang_Ngay" xml:space="preserve">
+    <value>⚙️ Custom date range</value>
+  </data>
+  <data name="Ty" xml:space="preserve">
+    <value> B</value>
+  </data>
+  <data name="Ty_Trong" xml:space="preserve">
+    <value>Share (%)</value>
+  </data>
+  <data name="Ung_Dung_Se_Dong_Chi_Tiet_Da_Duoc_Ghi_Vao_Nhat_Ky_Loi" xml:space="preserve">
+    <value>
+
+The application will close. Details have been written to the error log.</value>
+  </data>
+  <data name="Va" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="Va_Chuoi_Ket_Noi_Trong_Appsettings_Json" xml:space="preserve">
+    <value>and the connection string in appsettings.json.</value>
+  </data>
+  <data name="Va_P0_Mon_Khac" xml:space="preserve">
+    <value>
+… and {0} more items</value>
+  </data>
+  <data name="Vai_Tro" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Vai_Tro_2" xml:space="preserve">
+    <value>Role *</value>
+  </data>
+  <data name="Vai_Tro_3" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Vai_Tro_Khong_Hop_Le" xml:space="preserve">
+    <value>Invalid role.</value>
+  </data>
+  <data name="Vai_Tro_Khong_Ton_Tai" xml:space="preserve">
+    <value>The role does not exist.</value>
+  </data>
+  <data name="Vai_Tro_Quyen" xml:space="preserve">
+    <value>Roles &amp; permissions</value>
+  </data>
+  <data name="Vai_Tro_Va_Quyen" xml:space="preserve">
+    <value>Roles and permissions</value>
+  </data>
+  <data name="Ve_Lai" xml:space="preserve">
+    <value>📊 Redraw</value>
+  </data>
+  <data name="Vi_Dien_Tu" xml:space="preserve">
+    <value>E-wallet</value>
+  </data>
+  <data name="Vi_Du_0901_234_567" xml:space="preserve">
+    <value>E.g.: 0901 234 567</value>
+  </data>
+  <data name="Vi_Du_Da_Co_Hoa_Don_Cong_Thuc_Hoac_Phieu_Kho_Tham_Chieu" xml:space="preserve">
+    <value>(e.g. referenced by invoices, recipes or stock slips). </value>
+  </data>
+  <data name="Vui_Long_Chon_Ca_Lam_Can_Doi_Trang_Thai" xml:space="preserve">
+    <value>Please select the shift to change status.</value>
+  </data>
+  <data name="Vui_Long_Chon_Ca_Lam_Can_Sua" xml:space="preserve">
+    <value>Please select the shift to edit.</value>
+  </data>
+  <data name="Vui_Long_Chon_Chi_Nhanh_Nhan_Vien_Va_Ca_Lam" xml:space="preserve">
+    <value>Please select a branch, employee and shift.</value>
+  </data>
+  <data name="Vui_Long_Chon_Chuong_Trinh_Can_Cap_Nhat" xml:space="preserve">
+    <value>Please select the promotion to update!</value>
+  </data>
+  <data name="Vui_Long_Chon_Chuong_Trinh_Can_Tat" xml:space="preserve">
+    <value>Please select the promotion to disable!</value>
+  </data>
+  <data name="Vui_Long_Chon_Khach_Can_Cap_Nhat" xml:space="preserve">
+    <value>Please select the customer to update!</value>
+  </data>
+  <data name="Vui_Long_Chon_Khach_Can_Ngung" xml:space="preserve">
+    <value>Please select the customer to deactivate!</value>
+  </data>
+  <data name="Vui_Long_Chon_Lich_Can_Huy" xml:space="preserve">
+    <value>Please select the schedule to cancel.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Ca_Lam" xml:space="preserve">
+    <value>Please select a shift.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Chi_Nhanh" xml:space="preserve">
+    <value>Please select a branch.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Tai_Khoan_Trong_Danh_Sach" xml:space="preserve">
+    <value>Please select an account in the list.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Vai_Tro" xml:space="preserve">
+    <value>Please select a role.</value>
+  </data>
+  <data name="Vui_Long_Chon_Nhan_Vien_Va_Vai_Tro" xml:space="preserve">
+    <value>Please select an employee and a role.</value>
+  </data>
+  <data name="Vui_Long_Nhap_Mat_Khau" xml:space="preserve">
+    <value>Please enter the password.</value>
+  </data>
+  <data name="Vui_Long_Nhap_So_Dien_Thoai_Khach_Hang" xml:space="preserve">
+    <value>Please enter the customer's phone number.</value>
+  </data>
+  <data name="Vui_Long_Nhap_Ten_Dang_Nhap" xml:space="preserve">
+    <value>Please enter the username.</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Chi_Con_P0_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Exceeds stock (only {0:#,##0.###} left). Press Esc to undo.</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Chi_Con_P0_P1" xml:space="preserve">
+    <value>Exceeds stock (only {0:#,##0.###} {1} left)</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Gui_Chi_Con_P0_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Exceeds sending stock (only {0:#,##0.###} left). Press Esc to undo.</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Gui_Chi_Con_P0_P1" xml:space="preserve">
+    <value>Exceeds sending stock (only {0:#,##0.###} {1} left)</value>
+  </data>
+  <data name="XU_HUONG_DOANH_THU_THEO_NGAY_DUONG" xml:space="preserve">
+    <value>DAILY REVENUE TREND (LINE)</value>
+  </data>
+  <data name="Xa_Lach" xml:space="preserve">
+    <value>Lettuce</value>
+  </data>
+  <data name="Xac_Nhan" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Xac_Nhan_2" xml:space="preserve">
+    <value>Confirm *</value>
+  </data>
+  <data name="Xac_Nhan_Da_Nhan_Du_Hang_Cua_Phieu_P0" xml:space="preserve">
+    <value>Confirm that all goods of slip {0} have been received?</value>
+  </data>
+  <data name="Xac_Nhan_Da_Nhan_Du_Hang_Cua_Phieu_P0_Kho_Se_Duoc_Cong_Ngay" xml:space="preserve">
+    <value>Confirm that all goods of slip {0} have been received?
+
+Stock will be credited immediately and this cannot be undone.</value>
+  </data>
+  <data name="Xac_Nhan_Nhan_Hang" xml:space="preserve">
+    <value>Confirm receipt</value>
+  </data>
+  <data name="Xem_Mon_Dang_Dung" xml:space="preserve">
+    <value>View items using it</value>
+  </data>
+  <data name="Xem_Truoc_Ban_In_In_Print_Preview" xml:space="preserve">
+    <value>🖨️ Print Preview &amp; Print</value>
+  </data>
+  <data name="Xem_Truoc_Ban_In_P0" xml:space="preserve">
+    <value>Print Preview — {0}</value>
+  </data>
+  <data name="Xem_Truoc_Bao_Cao" xml:space="preserve">
+    <value>Report preview</value>
+  </data>
+  <data name="Xem_Truoc_Du_Lieu_Preview" xml:space="preserve">
+    <value>🔍 Data Preview</value>
+  </data>
+  <data name="Xem_Truoc_Hoa_Don_P0" xml:space="preserve">
+    <value>Invoice preview {0}</value>
+  </data>
+  <data name="Xep_Theo" xml:space="preserve">
+    <value>Sort by:</value>
+  </data>
+  <data name="Xin_Chao" xml:space="preserve">
+    <value>Hello!</value>
+  </data>
+  <data name="Xin_Chao_Admin_Quan_Ly" xml:space="preserve">
+    <value>Hello: Admin (Manager)</value>
+  </data>
+  <data name="Xin_Chao_P0" xml:space="preserve">
+    <value>Hello, {0}!</value>
+  </data>
+  <data name="Xoa_DH" xml:space="preserve">
+    <value>Delete order</value>
+  </data>
+  <data name="Xoa_Don" xml:space="preserve">
+    <value>Delete order</value>
+  </data>
+  <data name="Xoa_Don_Vi" xml:space="preserve">
+    <value>Delete unit</value>
+  </data>
+  <data name="Xoa_Don_Vi_Da_Chon_Viec_Nay_Khong_Hoan_Tac_Duoc" xml:space="preserve">
+    <value>Delete the selected unit? This cannot be undone.</value>
+  </data>
+  <data name="Xoa_Dong" xml:space="preserve">
+    <value>Delete row</value>
+  </data>
+  <data name="Xoa_Mon_Khoi_Don" xml:space="preserve">
+    <value>🗑  Remove item from order</value>
+  </data>
+  <data name="Xoa_P0_Don" xml:space="preserve">
+    <value>Delete {0} orders</value>
+  </data>
+  <data name="Xoa_P0_Don_Dang_Cho" xml:space="preserve">
+    <value>Delete {0} held orders?</value>
+  </data>
+  <data name="Xoa_Phieu" xml:space="preserve">
+    <value>Delete slip</value>
+  </data>
+  <data name="Xoa_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>delete stock count slips</value>
+  </data>
+  <data name="Xoa_Phieu_Kiem_Kho_P0_So_Da_Nhap_Se_Mat_Kho_Khong_Bi_Anh_Huo" xml:space="preserve">
+    <value>Delete stock count slip {0}?
+
+Entered counts will be lost. Stock is not affected.</value>
+  </data>
+  <data name="Xoa_Tat_Ca_Don_Cho" xml:space="preserve">
+    <value>Delete all held orders</value>
+  </data>
+  <data name="Xoa_Toan_Bo_Mon_Trong_Don_Dang_Order" xml:space="preserve">
+    <value>Remove all items from the current order?</value>
+  </data>
+  <data name="Xu_Huong_Doanh_Thu_Theo_Ngay_Bieu_Do_Duong" xml:space="preserve">
+    <value>📉 Daily revenue trend (Line chart)</value>
+  </data>
+  <data name="Xuat_CSV" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Xuat_Excel" xml:space="preserve">
+    <value>📊 Export Excel</value>
+  </data>
+  <data name="Xuat_File_Bao_Cao" xml:space="preserve">
+    <value>Export report file</value>
+  </data>
+  <data name="Xuat_File_Bao_Cao_2" xml:space="preserve">
+    <value>📑 Export Report File</value>
+  </data>
+  <data name="Xuat_File_CSV_Thanh_Cong" xml:space="preserve">
+    <value>CSV file exported successfully!</value>
+  </data>
+  <data name="Xuat_File_Excel_Thanh_Cong" xml:space="preserve">
+    <value>Excel file exported successfully!</value>
+  </data>
+  <data name="Xuat_File_HTML_Thanh_Cong" xml:space="preserve">
+    <value>HTML file exported successfully!</value>
+  </data>
+  <data name="Xuat_File_PDF_Thanh_Cong" xml:space="preserve">
+    <value>PDF file exported successfully!</value>
+  </data>
+  <data name="Xuat_File_Thanh_Cong" xml:space="preserve">
+    <value>File exported successfully</value>
+  </data>
+  <data name="Xuat_File_Thanh_Cong_Duong_Dan_P0_Ban_Co_Muon_Mo_File_Nay_Ng" xml:space="preserve">
+    <value>File exported successfully!
+Path:
+{0}
+
+Do you want to open this file now?</value>
+  </data>
+  <data name="Xuat_Hien_Khi_Lap_Phieu_Nhap_Moi" xml:space="preserve">
+    <value>appear when creating new purchase slips.</value>
+  </data>
+  <data name="Xuat_Hoa_Don_Dien_Tu" xml:space="preserve">
+    <value>Issue e-invoice</value>
+  </data>
+  <data name="Xuat_PDF" xml:space="preserve">
+    <value>📕 Export PDF</value>
+  </data>
+  <data name="Yeu_Cau" xml:space="preserve">
+    <value>Requests</value>
+  </data>
+</root>

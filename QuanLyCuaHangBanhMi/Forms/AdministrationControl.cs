@@ -38,7 +38,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             TabPage page = schedule ? tabShiftSchedule : accounts ? tabAccounts :
                 roles ? tabRoles : branches ? tabBranches : tabShifts;
             if (!tabAdministration.TabPages.Contains(page))
-                throw new UnauthorizedAccessException("Bạn không có quyền truy cập chức năng này.");
+                throw new UnauthorizedAccessException(L.T("Bạn không có quyền truy cập chức năng này."));
             _tabLoaded = false;
             tabAdministration.SelectedTab = page;
             // TabControl chưa tạo handle (khu quản trị còn ẩn) thì không phát SelectedIndexChanged,

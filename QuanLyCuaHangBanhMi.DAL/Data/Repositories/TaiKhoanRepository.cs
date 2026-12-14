@@ -128,7 +128,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             }
             catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
             {
-                throw new InvalidOperationException("Tên đăng nhập hoặc nhân viên đã được gắn với một tài khoản khác.", ex);
+                throw new InvalidOperationException(L.T("Tên đăng nhập hoặc nhân viên đã được gắn với một tài khoản khác."), ex);
             }
             return taiKhoan.MaTaiKhoan; // EF tự gán khóa IDENTITY sau khi lưu.
         }

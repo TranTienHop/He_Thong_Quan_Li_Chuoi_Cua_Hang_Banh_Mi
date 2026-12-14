@@ -27,13 +27,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu hóa đơn để in: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải dữ liệu hóa đơn để in: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (header.Rows.Count == 0)
             {
-                MessageBox.Show("Không tìm thấy hóa đơn cần in.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(L.T("Không tìm thấy hóa đơn cần in."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -56,7 +56,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 using var preview = new PrintPreviewDialog
                 {
                     Document = doc,
-                    Text = $"Xem trước hóa đơn {h["MaDonLocal"]}",
+                    Text = L.F("Xem trước hóa đơn {0}", h["MaDonLocal"]),
                     ShowIcon = false,
                     StartPosition = FormStartPosition.CenterParent,
                     Size = new Size(560, 780)
@@ -66,7 +66,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không mở được bản in (máy chưa cài máy in?): " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi in", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không mở được bản in (máy chưa cài máy in?): ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi in"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -111,26 +111,26 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             Center(h["TenChiNhanh"].ToString()!.ToUpper(), fTitle);
             if (!h.IsNull("DiaChi")) Center(h["DiaChi"].ToString()!, fSmall);
-            if (!h.IsNull("SdtChiNhanh")) Center("ĐT: " + h["SdtChiNhanh"], fSmall);
+            if (!h.IsNull("SdtChiNhanh")) Center(L.T("ĐT: ") + h["SdtChiNhanh"], fSmall);
             y += 4;
-            Center("HÓA ĐƠN BÁN HÀNG", fTotal);
-            if (h.Field<string>("TrangThaiDon") == "DaHuy") Center("(ĐÃ HỦY)", fBold);
+            Center(L.T("HÓA ĐƠN BÁN HÀNG"), fTotal);
+            if (h.Field<string>("TrangThaiDon") == "DaHuy") Center(L.T("(ĐÃ HỦY)"), fBold);
             y += 2;
-            Row("Số: " + h["MaDonLocal"], Convert.ToDateTime(h["NgayTao"]).ToString("dd/MM/yyyy HH:mm"), fNormal);
-            Row("Thu ngân: " + h["ThuNgan"], FormOrder.OrderTypeText(h.Field<string>("LoaiDon") ?? ""), fNormal);
+            Row(L.T("Số: ") + h["MaDonLocal"], Convert.ToDateTime(h["NgayTao"]).ToString("dd/MM/yyyy HH:mm"), fNormal);
+            Row(L.T("Thu ngân: ") + h["ThuNgan"], FormOrder.OrderTypeText(h.Field<string>("LoaiDon") ?? ""), fNormal);
             if (h.Field<string>("NguonDon") != "POS")
-                Row("Nguồn đơn:", FormOrder.SourceText(h.Field<string>("NguonDon") ?? ""), fNormal);
+                Row(L.T("Nguồn đơn:"), FormOrder.SourceText(h.Field<string>("NguonDon") ?? ""), fNormal);
             if (!h.IsNull("TenKhach"))
-                Row("Khách: " + h["TenKhach"], h["SdtKhach"].ToString() ?? "", fNormal);
+                Row(L.T("Khách: ") + h["TenKhach"], h["SdtKhach"].ToString() ?? "", fNormal);
             if (!h.IsNull("DiaChiGiao"))
             {
-                var size = g.MeasureString("Giao đến: " + h["DiaChiGiao"], fNormal, (int)width);
-                g.DrawString("Giao đến: " + h["DiaChiGiao"], fNormal, Brushes.Black, new RectangleF(left, y, width, size.Height));
+                var size = g.MeasureString(L.T("Giao đến: ") + h["DiaChiGiao"], fNormal, (int)width);
+                g.DrawString(L.T("Giao đến: ") + h["DiaChiGiao"], fNormal, Brushes.Black, new RectangleF(left, y, width, size.Height));
                 y += size.Height;
             }
             Line();
 
-            Row("Món", "Thành tiền", fBold);
+            Row(L.T("Món"), L.T("Thành tiền"), fBold);
             Line();
             foreach (DataRow r in lines.Rows)
             {
@@ -149,32 +149,32 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             Line();
 
-            Row("Tổng tiền hàng", Money(Convert.ToDecimal(h["TongTienHang"])), fNormal);
+            Row(L.T("Tổng tiền hàng"), Money(Convert.ToDecimal(h["TongTienHang"])), fNormal);
             decimal tienGiam = Convert.ToDecimal(h["TienGiam"]);
             if (tienGiam > 0)
             {
-                Row("Giảm giá", "-" + Money(tienGiam), fNormal);
+                Row(L.T("Giảm giá"), "-" + Money(tienGiam), fNormal);
                 if (!h.IsNull("TenKhuyenMai")) Row("   KM: " + h["TenKhuyenMai"], "", fItalic);
-                if (Convert.ToInt32(h["DiemTru"]) > 0) Row($"   Đổi {Convert.ToInt32(h["DiemTru"]):N0} điểm", "", fItalic);
+                if (Convert.ToInt32(h["DiemTru"]) > 0) Row(L.F("   Đổi {0:N0} điểm", Convert.ToInt32(h["DiemTru"])), "", fItalic);
             }
             decimal phiShip = Convert.ToDecimal(h["PhiShip"]);
-            if (phiShip > 0) Row("Phí ship", Money(phiShip), fNormal);
+            if (phiShip > 0) Row(L.T("Phí ship"), Money(phiShip), fNormal);
             y += 2;
-            Row("TỔNG THANH TOÁN", Money(Convert.ToDecimal(h["TongThanhToan"])) + " đ", fTotal);
+            Row(L.T("TỔNG THANH TOÁN"), Money(Convert.ToDecimal(h["TongThanhToan"])) + " đ", fTotal);
             y += 2;
 
             foreach (DataRow p in payments.Rows)
                 Row(QuanLyCuaHangBanhMi.Domain.ThanhToan.TenHinhThuc(p.Field<string>("HinhThuc") ?? ""), Money(Convert.ToDecimal(p["SoTien"])), fNormal);
             if (tienKhachDua.HasValue && tienKhachDua.Value > 0)
             {
-                Row("Khách đưa", Money(tienKhachDua.Value), fNormal);
-                Row("Tiền thừa", Money(tienThoi ?? 0), fNormal);
+                Row(L.T("Khách đưa"), Money(tienKhachDua.Value), fNormal);
+                Row(L.T("Tiền thừa"), Money(tienThoi ?? 0), fNormal);
             }
             if (!h.IsNull("TenKhach"))
-                Row("Điểm tích lũy", $"+{Convert.ToInt32(h["DiemCong"]):N0} / -{Convert.ToInt32(h["DiemTru"]):N0}", fNormal);
+                Row(L.T("Điểm tích lũy"), $"+{Convert.ToInt32(h["DiemCong"]):N0} / -{Convert.ToInt32(h["DiemTru"]):N0}", fNormal);
 
             Line();
-            Center("Cảm ơn quý khách! Hẹn gặp lại ♥", fItalic);
+            Center(L.T("Cảm ơn quý khách! Hẹn gặp lại ♥"), fItalic);
         }
     }
 }

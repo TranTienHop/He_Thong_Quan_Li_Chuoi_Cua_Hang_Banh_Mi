@@ -61,10 +61,10 @@ namespace QuanLyCuaHangBanhMi.Domain
         /// <summary>Tên hiển thị của mọi mã hình thức (kể cả mã cũ trong hóa đơn đã lưu).</summary>
         public static string TenHinhThuc(string code) => code switch
         {
-            "TienMat" => "Tiền mặt",
-            "ChuyenKhoan" => "Chuyển khoản",
-            "The" => "Thẻ",
-            "Vi" => "Ví điện tử",
+            "TienMat" => L.T("Tiền mặt"),
+            "ChuyenKhoan" => L.T("Chuyển khoản"),
+            "The" => L.T("Thẻ"),
+            "Vi" => L.T("Ví điện tử"),
             "MomoQR" => "Momo-QR",
             "NowFoody" => "Now/Foody",
             "TikTokShop" => "TikTokShop",
@@ -86,7 +86,7 @@ namespace QuanLyCuaHangBanhMi.Domain
         public override decimal TienThoi => Math.Max(0, TienKhachDua - SoTien);
 
         public override string? KiemTra() => TienKhachDua < SoTien
-            ? $"Khách đưa chưa đủ tiền. Còn thiếu {Tien(SoTien - TienKhachDua)}."
+            ? L.F("Khách đưa chưa đủ tiền. Còn thiếu {0}.", Tien(SoTien - TienKhachDua))
             : null;
     }
 

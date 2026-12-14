@@ -10,10 +10,10 @@ namespace QuanLyCuaHangBanhMi.Forms
     /// </summary>
     public sealed partial class FormGhiChuMon : Form
     {
-        private static readonly string[] QuickNotes =
+        private static string[] QuickNotes => new string[]
         {
-            "Không cay", "Ít cay", "Nhiều cay", "Không hành", "Không rau", "Thêm pate",
-            "Nướng giòn", "Ít đá", "Không đá", "Ít ngọt", "Đá riêng"
+            L.T("Không cay"), L.T("Ít cay"), L.T("Nhiều cay"), L.T("Không hành"), L.T("Không rau"), L.T("Thêm pate"),
+            L.T("Nướng giòn"), L.T("Ít đá"), L.T("Không đá"), L.T("Ít ngọt"), L.T("Đá riêng")
         };
 
         public string NoteText => txtNote.Text.Trim();
@@ -21,6 +21,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         public FormGhiChuMon(string tenMon, string? currentNote)
         {
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             lblTitle.Text = "📝 " + tenMon;
             txtNote.Text = currentNote ?? "";
 

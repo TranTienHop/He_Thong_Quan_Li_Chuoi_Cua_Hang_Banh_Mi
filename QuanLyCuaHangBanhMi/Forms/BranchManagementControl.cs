@@ -42,29 +42,29 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgvBranches.DataSource = branches;
                 HideColumn("MaChiNhanh");
                 HideColumn("LoaiChiNhanh");
-                SetHeader("MaCode", "Mã CN");
-                SetHeader("TenChiNhanh", "Tên chi nhánh");
-                SetHeader("TenLoai", "Loại");
+                SetHeader("MaCode", L.T("Mã CN"));
+                SetHeader("TenChiNhanh", L.T("Tên chi nhánh"));
+                SetHeader("TenLoai", L.T("Loại"));
                 if (dgvBranches.Columns["TenLoai"] is DataGridViewColumn loai)
                     loai.DisplayIndex = dgvBranches.Columns["TenChiNhanh"]!.DisplayIndex + 1;
                 SetHeader("DiaChi", "Địa chỉ");
-                SetHeader("SoDienThoai", "Điện thoại");
-                SetHeader("DangHoatDong", "Hoạt động");
-                SetHeader("SoNhanVien", "Nhân viên");
-                SetHeader("SoCaDangMo", "Ca đang mở");
+                SetHeader("SoDienThoai", L.T("Điện thoại"));
+                SetHeader("DangHoatDong", L.T("Hoạt động"));
+                SetHeader("SoNhanVien", L.T("Nhân viên"));
+                SetHeader("SoCaDangMo", L.T("Ca đang mở"));
                 FormatGrid();
-                lblRecordCount.Text = $"{branches.Count:N0} chi nhánh";
+                lblRecordCount.Text = L.F("{0:N0} chi nhánh", branches.Count);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được danh sách chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Không tải được danh sách chi nhánh: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private async void AddBranch()
         {
-            using Form dialog = CreateBranchDialog("Thêm chi nhánh", true, null,
+            using Form dialog = CreateBranchDialog(L.T("Thêm chi nhánh"), true, null,
                 out TextBox txtCode, out TextBox txtName, out ComboBox cboBranchType,
                 out TextBox txtAddress, out TextBox txtPhone, out CheckBox chkActive);
             KiemTraChiNhanh(dialog, txtCode, txtName, txtAddress, txtPhone);
@@ -85,7 +85,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thêm chi nhánh",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể thêm chi nhánh"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -93,7 +93,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private async void EditSelectedBranch()
         {
             if (!TryGetSelected(out ChiNhanhDong row)) return;
-            using Form dialog = CreateBranchDialog("Cập nhật chi nhánh", false, row,
+            using Form dialog = CreateBranchDialog(L.T("Cập nhật chi nhánh"), false, row,
                 out _, out TextBox txtName, out ComboBox cboBranchType,
                 out TextBox txtAddress, out TextBox txtPhone, out _);
             KiemTraChiNhanh(dialog, null, txtName, txtAddress, txtPhone);
@@ -113,7 +113,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể cập nhật chi nhánh",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể cập nhật chi nhánh"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -124,8 +124,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             int branchId = row.MaChiNhanh;
             string name = row.TenChiNhanh;
             bool active = row.DangHoatDong;
-            string action = active ? "khóa" : "mở khóa";
-            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), $"{char.ToUpper(action[0]) + action[1..]} chi nhánh '{name}'?",
+            string action = active ? L.T("khóa") : L.T("mở khóa");
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), L.F("{0} chi nhánh '{1}'?", char.ToUpper(action[0]) + action[1..], name),
                     char.ToUpper(action[0]) + action[1..], destructive: active))
                 return;
 
@@ -136,7 +136,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thay đổi trạng thái",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể thay đổi trạng thái"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -144,9 +144,9 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static void KiemTraChiNhanh(Form dialog, TextBox? txtCode, TextBox txtName, TextBox txtAddress, TextBox txtPhone)
         {
             var kt = new UI.BoKiemTraNhap();
-            if (txtCode != null) kt.Them(txtCode, () => KiemTraDuLieu.Ma(txtCode.Text, "mã chi nhánh", 2, 20));
-            kt.Them(txtName, () => KiemTraDuLieu.BatBuoc(txtName.Text, "tên chi nhánh", 200))
-              .Them(txtAddress, () => KiemTraDuLieu.KhongBatBuoc(txtAddress.Text, "địa chỉ", 255))
+            if (txtCode != null) kt.Them(txtCode, () => KiemTraDuLieu.Ma(txtCode.Text, L.T("mã chi nhánh"), 2, 20));
+            kt.Them(txtName, () => KiemTraDuLieu.BatBuoc(txtName.Text, L.T("tên chi nhánh"), 200))
+              .Them(txtAddress, () => KiemTraDuLieu.KhongBatBuoc(txtAddress.Text, L.T("địa chỉ"), 255))
               .Them(txtPhone, () => KiemTraDuLieu.SoDienThoai(txtPhone.Text, batBuoc: false))
               .ChanDongKhiSai(dialog);
         }
@@ -159,7 +159,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return true;
             }
             row = null!;
-            MessageBox.Show("Vui lòng chọn một chi nhánh.", "Thông báo",
+            MessageBox.Show(L.T("Vui lòng chọn một chi nhánh."), L.T("Thông báo"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return false;
         }
@@ -189,16 +189,16 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtAddress = new TextBox { Dock = DockStyle.Fill, MaxLength = 255, Multiline = true, Text = row?.DiaChi ?? "" };
             txtPhone = new TextBox { Dock = DockStyle.Fill, MaxLength = 20, Text = row?.SoDienThoai ?? "" };
             chkActive = new CheckBox { Text = "Đang hoạt động", AutoSize = true, Checked = row == null || row.DangHoatDong, Enabled = allowCode };
-            AddRow(layout, 0, "Mã chi nhánh *", txtCode, 45);
-            AddRow(layout, 1, "Tên chi nhánh *", txtName, 45);
-            AddRow(layout, 2, "Loại *", cboBranchType, 45);
+            AddRow(layout, 0, L.T("Mã chi nhánh *"), txtCode, 45);
+            AddRow(layout, 1, L.T("Tên chi nhánh *"), txtName, 45);
+            AddRow(layout, 2, L.T("Loại *"), cboBranchType, 45);
             AddRow(layout, 3, "Địa chỉ", txtAddress, 85);
-            AddRow(layout, 4, "Điện thoại", txtPhone, 45);
-            AddRow(layout, 5, "Trạng thái", chkActive, 45);
+            AddRow(layout, 4, L.T("Điện thoại"), txtPhone, 45);
+            AddRow(layout, 5, L.T("Trạng thái"), chkActive, 45);
 
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
-            var save = new Button { Text = "Lưu", DialogResult = DialogResult.OK, Width = 95, Height = 34 };
-            var cancel = new Button { Text = "Hủy", DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
+            var save = new Button { Text = L.T("Lưu"), DialogResult = DialogResult.OK, Width = 95, Height = 34 };
+            var cancel = new Button { Text = L.T("Hủy"), DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
             buttons.Controls.Add(save);
             buttons.Controls.Add(cancel);
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));

@@ -7,7 +7,8 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
     {
         public ChungTuDialog(string tieuDe, DataTable dong)
         {
-            Text = "Chứng từ gốc";
+            Load += (_, _) => Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
+            Text = L.T("Chứng từ gốc");
             Size = new Size(820, 520);
             MinimumSize = new Size(600, 360);
             StartPosition = FormStartPosition.CenterParent;
@@ -38,7 +39,7 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
                 if (c.ValueType == typeof(decimal) || c.ValueType == typeof(int))
                     c.AsNumber("#,##0.###");
 
-            var btn = new Button { Text = "Đóng", Width = 110, DialogResult = DialogResult.Cancel };
+            var btn = new Button { Text = L.T("Đóng"), Width = 110, DialogResult = DialogResult.Cancel };
             btn.StyleSecondary();
             var flow = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
             flow.Controls.Add(btn);

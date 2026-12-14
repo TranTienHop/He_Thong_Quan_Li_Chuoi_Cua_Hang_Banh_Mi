@@ -35,13 +35,13 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             ten = (ten ?? "").Trim();
             if (ten.Length == 0)
-                throw new InvalidOperationException("Tên nguyên liệu không được để trống.");
+                throw new InvalidOperationException(L.T("Tên nguyên liệu không được để trống."));
             if (ten.Length > 200)
-                throw new InvalidOperationException("Tên nguyên liệu tối đa 200 ký tự.");
+                throw new InvalidOperationException(L.T("Tên nguyên liệu tối đa 200 ký tự."));
             if (tonToiThieu < 0)
-                throw new InvalidOperationException("Tồn tối thiểu phải lớn hơn hoặc bằng 0.");
+                throw new InvalidOperationException(L.T("Tồn tối thiểu phải lớn hơn hoặc bằng 0."));
             if (await Repo.TrungTenAsync(ten, ma ?? 0))
-                throw new InvalidOperationException($"Đã có nguyên liệu tên \"{ten}\".");
+                throw new InvalidOperationException(L.F("Đã có nguyên liệu tên \"{0}\".", ten));
 
             return await Repo.LuuAsync(ma, ten, maDonVi, tonToiThieu, hoatDong);
         }
@@ -61,9 +61,9 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             var list = dong.ToList();
             if (list.GroupBy(x => x.MaNguyenLieu).Any(g => g.Count() > 1))
-                throw new InvalidOperationException("Một nguyên liệu chỉ được xuất hiện một lần trong công thức.");
+                throw new InvalidOperationException(L.T("Một nguyên liệu chỉ được xuất hiện một lần trong công thức."));
             if (list.Any(x => x.SoLuong <= 0))
-                throw new InvalidOperationException("Định lượng phải lớn hơn 0.");
+                throw new InvalidOperationException(L.T("Định lượng phải lớn hơn 0."));
             return Repo.LuuCongThucAsync(maSanPham, list);
         }
     }

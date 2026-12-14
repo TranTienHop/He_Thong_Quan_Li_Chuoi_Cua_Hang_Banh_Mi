@@ -29,21 +29,21 @@ namespace QuanLyCuaHangBanhMi.UI
                 return ex.Message;
 
             if (ex is System.Drawing.Printing.InvalidPrinterException)
-                return "Máy tính chưa cài máy in hoặc máy in đang tắt. Hãy kiểm tra máy in rồi thử lại.";
+                return L.T("Máy tính chưa cài máy in hoặc máy in đang tắt. Hãy kiểm tra máy in rồi thử lại.");
 
             if (ex is IOException or UnauthorizedAccessException)
             {
                 Log(ex);
-                return "Không ghi được file. Có thể file đang mở trong chương trình khác (Excel, trình đọc PDF) " +
-                       "hoặc thư mục không cho phép ghi. Hãy đóng file hoặc chọn thư mục khác.";
+                return L.T("Không ghi được file. Có thể file đang mở trong chương trình khác (Excel, trình đọc PDF) ") +
+                       L.T("hoặc thư mục không cho phép ghi. Hãy đóng file hoặc chọn thư mục khác.");
             }
 
             if (IsVietnamese(ex.Message))
                 return ex.Message;
 
             Log(ex);
-            return "Đã xảy ra lỗi ngoài dự kiến. Hãy thử lại; nếu vẫn lỗi, báo quản trị viên " +
-                   "(chi tiết kỹ thuật đã được ghi vào nhật ký).";
+            return L.T("Đã xảy ra lỗi ngoài dự kiến. Hãy thử lại; nếu vẫn lỗi, báo quản trị viên ") +
+                   L.T("(chi tiết kỹ thuật đã được ghi vào nhật ký).");
         }
 
         public static void Show(IWin32Window? owner, string title, Exception ex)
@@ -56,28 +56,28 @@ namespace QuanLyCuaHangBanhMi.UI
             switch (sql.Number)
             {
                 case 547:
-                    return "Không thực hiện được vì dữ liệu này đang được dùng ở nơi khác " +
-                           "(ví dụ: đã có hoá đơn, công thức hoặc phiếu kho tham chiếu). " +
-                           "Hãy chuyển sang trạng thái ngừng hoạt động thay vì xoá.";
+                    return L.T("Không thực hiện được vì dữ liệu này đang được dùng ở nơi khác ") +
+                           L.T("(ví dụ: đã có hoá đơn, công thức hoặc phiếu kho tham chiếu). ") +
+                           L.T("Hãy chuyển sang trạng thái ngừng hoạt động thay vì xoá.");
                 case 2627:
                 case 2601:
-                    return "Đã có bản ghi trùng mã hoặc tên. Hãy dùng giá trị khác.";
+                    return L.T("Đã có bản ghi trùng mã hoặc tên. Hãy dùng giá trị khác.");
                 case 8152:
                 case 2628:
-                    return "Có ô nhập quá dài so với giới hạn cho phép. Hãy rút ngắn nội dung.";
+                    return L.T("Có ô nhập quá dài so với giới hạn cho phép. Hãy rút ngắn nội dung.");
                 case 515:
-                    return "Còn thiếu thông tin bắt buộc. Hãy điền đủ các ô cần thiết.";
+                    return L.T("Còn thiếu thông tin bắt buộc. Hãy điền đủ các ô cần thiết.");
                 case 1205:
-                    return "Dữ liệu đang được người khác cập nhật cùng lúc. Hãy thử lại sau vài giây.";
+                    return L.T("Dữ liệu đang được người khác cập nhật cùng lúc. Hãy thử lại sau vài giây.");
                 case -2:
-                    return "Cơ sở dữ liệu phản hồi quá lâu. Hãy thử lại; nếu lặp lại, báo quản trị viên.";
+                    return L.T("Cơ sở dữ liệu phản hồi quá lâu. Hãy thử lại; nếu lặp lại, báo quản trị viên.");
                 case 229:
                 case 230:
-                    return "Tài khoản kết nối cơ sở dữ liệu không đủ quyền. Hãy báo quản trị viên.";
+                    return L.T("Tài khoản kết nối cơ sở dữ liệu không đủ quyền. Hãy báo quản trị viên.");
                 case 50:
                     Log(original);
-                    return "SQL Server LocalDB chưa khởi động được (thường do nó vừa tự tắt sau một lúc không dùng). " +
-                           "Hãy thử lại sau vài giây.";
+                    return L.T("SQL Server LocalDB chưa khởi động được (thường do nó vừa tự tắt sau một lúc không dùng). ") +
+                           L.T("Hãy thử lại sau vài giây.");
                 case 4060:
                 case 18456:
                 case 53:
@@ -89,8 +89,8 @@ namespace QuanLyCuaHangBanhMi.UI
                 case 10061:
                 case 11001:
                     Log(original);
-                    return "Không kết nối được cơ sở dữ liệu. Hãy kiểm tra SQL Server đang chạy " +
-                           "và chuỗi kết nối trong appsettings.json.";
+                    return L.T("Không kết nối được cơ sở dữ liệu. Hãy kiểm tra SQL Server đang chạy ") +
+                           L.T("và chuỗi kết nối trong appsettings.json.");
             }
 
             // THROW 50000+ trong stored procedure là thông báo nghiệp vụ đã viết sẵn.
@@ -98,8 +98,8 @@ namespace QuanLyCuaHangBanhMi.UI
                 return sql.Message;
 
             Log(original);
-            return "Cơ sở dữ liệu từ chối thao tác này. Hãy kiểm tra lại dữ liệu nhập; " +
-                   "nếu vẫn lỗi, báo quản trị viên (chi tiết đã ghi vào nhật ký).";
+            return L.T("Cơ sở dữ liệu từ chối thao tác này. Hãy kiểm tra lại dữ liệu nhập; ") +
+                   L.T("nếu vẫn lỗi, báo quản trị viên (chi tiết đã ghi vào nhật ký).");
         }
 
         private static SqlException? FindSqlException(Exception? ex)

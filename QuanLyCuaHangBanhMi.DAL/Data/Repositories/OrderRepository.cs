@@ -115,7 +115,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                     });
                     if (Convert.ToInt32(valid) == 0)
                         throw new InvalidOperationException(
-                            "Chương trình khuyến mãi đã hết hạn hoặc bị tắt. Vui lòng chọn lại.");
+                            L.T("Chương trình khuyến mãi đã hết hạn hoặc bị tắt. Vui lòng chọn lại."));
                 }
 
                 int maHoaDon = Convert.ToInt32(DatabaseHelper.ExecuteScalar(conn, tran, @"
@@ -226,7 +226,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 new[] { DatabaseHelper.Param("@MaHoaDon", SqlDbType.Int, maHoaDon) });
             if (missingRecipe is string tenMon)
                 throw new InvalidOperationException(
-                    $"Món \"{tenMon}\" bắt buộc có công thức nhưng chưa khai báo, không thể trừ kho.");
+                    L.F("Món \"{0}\" bắt buộc có công thức nhưng chưa khai báo, không thể trừ kho.", tenMon));
 
             var shortages = DatabaseHelper.ExecuteQuery(conn, tran, @"
                 DECLARE @Can TABLE (MaNguyenLieu INT PRIMARY KEY, SoLuong DECIMAL(18,3) NOT NULL);
@@ -278,14 +278,14 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
 
             if (shortages.Rows.Count > 0)
             {
-                var sb = new StringBuilder("Không đủ nguyên liệu tại chi nhánh để làm đơn này:\n\n");
+                var sb = new StringBuilder(L.T("Không đủ nguyên liệu tại chi nhánh để làm đơn này:\n\n"));
                 foreach (DataRow r in shortages.Rows)
                 {
                     sb.AppendLine(
-                        $"• {r["TenNguyenLieu"]}: cần {Convert.ToDecimal(r["CanDung"]).ToString("#,##0.###", numberFormat)} {r["TenDonVi"]}, "
-                        + $"còn {Convert.ToDecimal(r["TonHienTai"]).ToString("#,##0.###", numberFormat)} {r["TenDonVi"]}");
+                        L.F("• {0}: cần {1} {2}, ", r["TenNguyenLieu"], Convert.ToDecimal(r["CanDung"]).ToString("#,##0.###", numberFormat), r["TenDonVi"])
+                        + L.F("còn {0} {1}", Convert.ToDecimal(r["TonHienTai"]).ToString("#,##0.###", numberFormat), r["TenDonVi"]));
                 }
-                sb.Append("\nHóa đơn chưa được lưu. Vui lòng bớt món hoặc báo quản lý nhập thêm hàng.");
+                sb.Append(L.T("\nHóa đơn chưa được lưu. Vui lòng bớt món hoặc báo quản lý nhập thêm hàng."));
                 throw new InvalidOperationException(sb.ToString());
             }
         }
@@ -298,12 +298,12 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 "SELECT DiemHienTai FROM dbo.KhachHang WITH (UPDLOCK) WHERE MaKhachHang = @MaKhachHang AND DangHoatDong = 1",
                 new[] { DatabaseHelper.Param("@MaKhachHang", SqlDbType.Int, maKhachHang) });
             if (current == null || current == DBNull.Value)
-                throw new InvalidOperationException("Thẻ khách hàng đã ngưng sử dụng.");
+                throw new InvalidOperationException(L.T("Thẻ khách hàng đã ngưng sử dụng."));
 
             int diem = Convert.ToInt32(current);
             if (diemTru > diem)
                 throw new InvalidOperationException(
-                    $"Khách chỉ còn {diem:N0} điểm, không đủ để đổi {diemTru:N0} điểm.");
+                    L.F("Khách chỉ còn {0:N0} điểm, không đủ để đổi {1:N0} điểm.", diem, diemTru));
 
             void InsertPointTransaction(int soDiem, string lyDo)
             {

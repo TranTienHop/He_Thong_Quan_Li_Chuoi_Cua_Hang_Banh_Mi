@@ -8,7 +8,7 @@ namespace QuanLyCuaHangBanhMi.Controls
 {
     public class DividerLabel : Control
     {
-        private string _text = "hoặc";
+        private string _text = L.T("hoặc");
         private Color _lineColor = Color.FromArgb(229, 231, 235);
         private Color _textColor = Color.FromArgb(156, 163, 175);
 

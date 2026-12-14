@@ -17,7 +17,7 @@ namespace QuanLyCuaHangBanhMi.Services
             EnsureCanManageBranches();
             string normalizedKeyword = (keyword ?? string.Empty).Trim();
             if (normalizedKeyword.Length > 100)
-                throw new ArgumentException("Từ khóa tìm kiếm không được vượt quá 100 ký tự.", nameof(keyword));
+                throw new ArgumentException(L.T("Từ khóa tìm kiếm không được vượt quá 100 ký tự."), nameof(keyword));
             if (type.HasValue)
                 ValidateType(type.Value, nameof(type));
 
@@ -36,7 +36,7 @@ namespace QuanLyCuaHangBanhMi.Services
             string? phone = NormalizePhone(model.Phone);
 
             if (await Repo.TrungMaAsync(code))
-                throw new InvalidOperationException("Mã chi nhánh đã tồn tại.");
+                throw new InvalidOperationException(L.T("Mã chi nhánh đã tồn tại."));
 
             return await Repo.ThemAsync(code, name, model.Type, address, phone, model.IsActive);
         }
@@ -53,7 +53,7 @@ namespace QuanLyCuaHangBanhMi.Services
             string? phone = NormalizePhone(model.Phone);
 
             if (!await Repo.SuaAsync(model.BranchId, name, model.Type, address, phone))
-                throw new InvalidOperationException("Chi nhánh không tồn tại.");
+                throw new InvalidOperationException(L.T("Chi nhánh không tồn tại."));
         }
 
         public static async Task<bool> DoiTrangThaiAsync(int branchId)
@@ -65,35 +65,35 @@ namespace QuanLyCuaHangBanhMi.Services
             return result.Outcome switch
             {
                 BranchToggleOutcome.Success => result.NewStatus,
-                BranchToggleOutcome.NotFound => throw new InvalidOperationException("Chi nhánh không tồn tại."),
+                BranchToggleOutcome.NotFound => throw new InvalidOperationException(L.T("Chi nhánh không tồn tại.")),
                 BranchToggleOutcome.CurrentBranch => throw new InvalidOperationException(
-                    "Không thể khóa chi nhánh của tài khoản đang đăng nhập."),
+                    L.T("Không thể khóa chi nhánh của tài khoản đang đăng nhập.")),
                 BranchToggleOutcome.OpenShift => throw new InvalidOperationException(
-                    "Không thể khóa chi nhánh khi vẫn còn ca đang mở."),
-                _ => throw new InvalidOperationException("Không thể thay đổi trạng thái chi nhánh.")
+                    L.T("Không thể khóa chi nhánh khi vẫn còn ca đang mở.")),
+                _ => throw new InvalidOperationException(L.T("Không thể thay đổi trạng thái chi nhánh."))
             };
         }
 
         private static void EnsureCanManageBranches()
         {
             if (!UserSession.HasPermission("SYS_BRANCH"))
-                throw new UnauthorizedAccessException("Bạn không có quyền quản lý chi nhánh.");
+                throw new UnauthorizedAccessException(L.T("Bạn không có quyền quản lý chi nhánh."));
         }
 
         private static void ValidateBranchId(int branchId)
         {
             if (branchId <= 0)
-                throw new ArgumentException("Chi nhánh không hợp lệ.", nameof(branchId));
+                throw new ArgumentException(L.T("Chi nhánh không hợp lệ."), nameof(branchId));
         }
 
         private static string NormalizeCode(string code)
         {
             string normalized = (code ?? string.Empty).Trim().ToUpperInvariant();
             if (normalized.Length < 2 || normalized.Length > 20)
-                throw new ArgumentException("Mã chi nhánh phải có từ 2 đến 20 ký tự.", nameof(code));
+                throw new ArgumentException(L.T("Mã chi nhánh phải có từ 2 đến 20 ký tự."), nameof(code));
             if (!BranchCodePattern().IsMatch(normalized))
                 throw new ArgumentException(
-                    "Mã chi nhánh chỉ được chứa chữ cái không dấu, chữ số, gạch ngang và gạch dưới.", nameof(code));
+                    L.T("Mã chi nhánh chỉ được chứa chữ cái không dấu, chữ số, gạch ngang và gạch dưới."), nameof(code));
             return normalized;
         }
 
@@ -101,14 +101,14 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             string normalized = (name ?? string.Empty).Trim();
             if (normalized.Length == 0 || normalized.Length > 200)
-                throw new ArgumentException("Tên chi nhánh phải có từ 1 đến 200 ký tự.", nameof(name));
+                throw new ArgumentException(L.T("Tên chi nhánh phải có từ 1 đến 200 ký tự."), nameof(name));
             return normalized;
         }
 
         private static void ValidateType(byte type, string parameterName)
         {
             if (type is not 1 and not 2)
-                throw new ArgumentException("Loại chi nhánh chỉ nhận 1 (cửa hàng) hoặc 2 (lò/kho tổng).", parameterName);
+                throw new ArgumentException(L.T("Loại chi nhánh chỉ nhận 1 (cửa hàng) hoặc 2 (lò/kho tổng)."), parameterName);
         }
 
         private static string? NormalizeAddress(string? address)
@@ -117,7 +117,7 @@ namespace QuanLyCuaHangBanhMi.Services
             if (string.IsNullOrEmpty(normalized))
                 return null;
             if (normalized.Length > 255)
-                throw new ArgumentException("Địa chỉ không được vượt quá 255 ký tự.", nameof(address));
+                throw new ArgumentException(L.T("Địa chỉ không được vượt quá 255 ký tự."), nameof(address));
             return normalized;
         }
 
@@ -128,7 +128,7 @@ namespace QuanLyCuaHangBanhMi.Services
                 return null;
             if (normalized.Length > 20 || !PhonePattern().IsMatch(normalized))
                 throw new ArgumentException(
-                    "Số điện thoại phải có 7-20 ký tự và chỉ chứa chữ số, khoảng trắng, +, -, (, ).", nameof(phone));
+                    L.T("Số điện thoại phải có 7-20 ký tự và chỉ chứa chữ số, khoảng trắng, +, -, (, )."), nameof(phone));
             return normalized;
         }
 

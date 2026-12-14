@@ -71,7 +71,7 @@ namespace QuanLyCuaHangBanhMi.Domain
         public virtual string FormatTonKho(CultureInfo culture)
         {
             if (!CoTheBan.HasValue) return "";
-            return HetHang ? "Hết hàng" : "Còn " + CoTheBan.Value.ToString("N0", culture);
+            return HetHang ? L.T("Hết hàng") : L.T("Còn ") + CoTheBan.Value.ToString("N0", culture);
         }
 
         protected static string BoDau(string input)
@@ -125,7 +125,7 @@ namespace QuanLyCuaHangBanhMi.Domain
             IReadOnlyList<(string TenNguyenLieu, decimal SoLuong)> congThuc)
         {
             var nhom = DanhMucTuyChon.BanhMi(congThuc).ToList();
-            nhom.AddRange(DanhMucTuyChon.DoUong("Mức đá (nước)", "Mức đường (nước)"));
+            nhom.AddRange(DanhMucTuyChon.DoUong(L.T("Mức đá (nước)"), L.T("Mức đường (nước)")));
             return nhom;
         }
     }

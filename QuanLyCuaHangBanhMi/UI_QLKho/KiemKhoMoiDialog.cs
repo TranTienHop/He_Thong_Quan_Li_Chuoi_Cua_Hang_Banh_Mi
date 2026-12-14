@@ -15,14 +15,15 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
         private readonly CheckedListBox _lst = new()
         { Dock = DockStyle.Fill, CheckOnClick = true, IntegralHeight = false };
         private readonly TextBox _txtGhiChu = new()
-        { Dock = DockStyle.Fill, MaxLength = 255, PlaceholderText = "Ghi chú đợt kiểm (không bắt buộc)" };
+        { Dock = DockStyle.Fill, MaxLength = 255, PlaceholderText = L.T("Ghi chú đợt kiểm (không bắt buộc)") };
 
         public string? GhiChu => string.IsNullOrWhiteSpace(_txtGhiChu.Text) ? null : _txtGhiChu.Text.Trim();
         public List<int> DaChon { get; } = new();
 
         public KiemKhoMoiDialog(DataTable nguyenLieu, string tenChiNhanh)
         {
-            Text = "Bắt đầu kiểm kho";
+            Load += (_, _) => Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
+            Text = L.T("Bắt đầu kiểm kho");
             Size = new Size(580, 660);
             MinimumSize = new Size(480, 480);
             StartPosition = FormStartPosition.CenterParent;
@@ -36,22 +37,22 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
                 _lst.Items.Add(new Muc
                 {
                     Ma = Convert.ToInt32(r["MaNguyenLieu"]),
-                    Text = $"{r["TenNguyenLieu"]} ({r["TenDonVi"]})  —  tồn {Convert.ToDecimal(r["SoLuongTon"]):#,##0.###}"
+                    Text = L.F("{0} ({1})  —  tồn {2:#,##0.###}", r["TenNguyenLieu"], r["TenDonVi"], Convert.ToDecimal(r["SoLuongTon"]))
                 }, true);                                           // mặc định chọn tất cả
 
             var lbl = new Label
             {
-                Text = $"Chọn các nguyên liệu cần kiểm tại {tenChiNhanh}.\n" +
-                       "Mặc định kiểm tất cả; bỏ chọn những thứ không kiểm lần này (ví dụ: chỉ kiểm hàng giá trị cao).",
+                Text = L.F("Chọn các nguyên liệu cần kiểm tại {0}.\n", tenChiNhanh) +
+                       L.T("Mặc định kiểm tất cả; bỏ chọn những thứ không kiểm lần này (ví dụ: chỉ kiểm hàng giá trị cao)."),
                 Dock = DockStyle.Fill,
                 ForeColor = Theme.Text,
                 TextAlign = ContentAlignment.MiddleLeft
             };
 
-            var btnTatCa = new Button { Text = "Chọn tất cả", Width = 120 };
-            var btnBo = new Button { Text = "Bỏ chọn tất cả", Width = 140 };
-            var btnOk = new Button { Text = "Bắt đầu kiểm", Width = 140 };
-            var btnHuy = new Button { Text = "Hủy", Width = 90, DialogResult = DialogResult.Cancel };
+            var btnTatCa = new Button { Text = L.T("Chọn tất cả"), Width = 120 };
+            var btnBo = new Button { Text = L.T("Bỏ chọn tất cả"), Width = 140 };
+            var btnOk = new Button { Text = L.T("Bắt đầu kiểm"), Width = 140 };
+            var btnHuy = new Button { Text = L.T("Hủy"), Width = 90, DialogResult = DialogResult.Cancel };
             btnTatCa.StyleSecondary(); btnBo.StyleSecondary(); btnHuy.StyleSecondary(); btnOk.StylePrimary();
 
             btnTatCa.Click += (_, _) => DatTatCa(true);
@@ -62,7 +63,7 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
                 foreach (Muc m in _lst.CheckedItems) DaChon.Add(m.Ma);
                 if (DaChon.Count == 0)
                 {
-                    Msg.Bao("Hãy chọn ít nhất một nguyên liệu để kiểm.");
+                    Msg.Bao(L.T("Hãy chọn ít nhất một nguyên liệu để kiểm."));
                     return;                                         // không đóng hộp thoại
                 }
                 DialogResult = DialogResult.OK;

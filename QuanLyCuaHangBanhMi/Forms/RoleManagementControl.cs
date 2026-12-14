@@ -40,8 +40,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được dữ liệu vai trò: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Không tải được dữ liệu vai trò: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -58,8 +58,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             try { await LoadRolesAsync(); }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được danh sách vai trò: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Không tải được danh sách vai trò: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -70,13 +70,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             _loadingSelection = true;
             dgvRoles.DataSource = roles;
             HideColumn("MaVaiTro");
-            SetHeader("MaCode", "Mã vai trò");
-            SetHeader("TenVaiTro", "Tên vai trò");
-            SetHeader("MoTa", "Mô tả");
-            SetHeader("SoQuyen", "Số quyền");
-            SetHeader("SoTaiKhoan", "Tài khoản");
+            SetHeader("MaCode", L.T("Mã vai trò"));
+            SetHeader("TenVaiTro", L.T("Tên vai trò"));
+            SetHeader("MoTa", L.T("Mô tả"));
+            SetHeader("SoQuyen", L.T("Số quyền"));
+            SetHeader("SoTaiKhoan", L.T("Tài khoản"));
             FormatGrid();
-            lblRecordCount.Text = $"{roles.Count:N0} vai trò";
+            lblRecordCount.Text = L.F("{0:N0} vai trò", roles.Count);
             RestoreSelection(selectedId);
             _loadingSelection = false;
             LoadSelectedPermissions();
@@ -91,7 +91,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             clbPermissions.Items.Clear();
             if (!TryGetSelectedRole(out int roleId, out string code, out string name, out _))
             {
-                lblSelectedRole.Text = "Chọn vai trò để xem quyền";
+                lblSelectedRole.Text = L.T("Chọn vai trò để xem quyền");
                 btnSavePermissions.Enabled = false;
                 return;
             }
@@ -107,14 +107,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được phân quyền: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Không tải được phân quyền: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private async void AddRole()
         {
-            using Form dialog = CreateRoleDialog("Thêm vai trò", true, null, null, null,
+            using Form dialog = CreateRoleDialog(L.T("Thêm vai trò"), true, null, null, null,
                 Array.Empty<int>(), out TextBox txtCode, out TextBox txtName,
                 out TextBox txtDescription, out CheckedListBox permissions);
             KiemTraVaiTro(dialog, txtCode, txtName, txtDescription);
@@ -133,7 +133,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thêm vai trò",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể thêm vai trò"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -152,12 +152,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không tải được phân quyền",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không tải được phân quyền"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            using Form dialog = CreateRoleDialog("Cập nhật vai trò", false, code, name, description,
+            using Form dialog = CreateRoleDialog(L.T("Cập nhật vai trò"), false, code, name, description,
                 assigned, out _, out TextBox txtName, out TextBox txtDescription, out CheckedListBox permissions);
             KiemTraVaiTro(dialog, null, txtName, txtDescription);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
@@ -175,7 +175,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể cập nhật vai trò",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể cập nhật vai trò"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -196,13 +196,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                     Description = description,
                     PermissionIds = GetCheckedPermissionIds(clbPermissions)
                 });
-                MessageBox.Show("Đã lưu phân quyền.", "Thành công",
+                MessageBox.Show(L.T("Đã lưu phân quyền."), L.T("Thành công"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 await LoadRolesAsync();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể lưu phân quyền",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể lưu phân quyền"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -225,16 +225,16 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             var kt = new UI.BoKiemTraNhap();
             if (txtCode != null)
-                kt.Them(txtCode, () => KiemTraDuLieu.Ma(txtCode.Text, "mã vai trò", 2, 30)
-                    ?? (txtCode.Text.Contains('-') ? "Mã vai trò chỉ gồm chữ không dấu, số và dấu gạch dưới." : null));
-            kt.Them(txtName, () => KiemTraDuLieu.BatBuoc(txtName.Text, "tên vai trò", 100))
-              .Them(txtDescription, () => KiemTraDuLieu.KhongBatBuoc(txtDescription.Text, "mô tả", 255))
+                kt.Them(txtCode, () => KiemTraDuLieu.Ma(txtCode.Text, L.T("mã vai trò"), 2, 30)
+                    ?? (txtCode.Text.Contains('-') ? L.T("Mã vai trò chỉ gồm chữ không dấu, số và dấu gạch dưới.") : null));
+            kt.Them(txtName, () => KiemTraDuLieu.BatBuoc(txtName.Text, L.T("tên vai trò"), 100))
+              .Them(txtDescription, () => KiemTraDuLieu.KhongBatBuoc(txtDescription.Text, L.T("mô tả"), 255))
               .ChanDongKhiSai(dialog);
         }
 
         private void ShowRoleSelectionRequired()
         {
-            lblSelectedRole.Text = "Vui lòng chọn một vai trò.";
+            lblSelectedRole.Text = L.T("Vui lòng chọn một vai trò.");
             dgvRoles.Focus();
         }
 
@@ -296,14 +296,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             foreach (RoleMenuOption option in _menuOptions)
                 permissions.Items.Add(option, assigned.Contains(option.Id));
 
-            AddDialogControl(layout, 0, "Mã vai trò *", txtCode);
-            AddDialogControl(layout, 1, "Tên vai trò *", txtName);
-            AddDialogControl(layout, 2, "Mô tả", txtDescription);
-            AddDialogControl(layout, 3, "Quyền chức năng", permissions);
+            AddDialogControl(layout, 0, L.T("Mã vai trò *"), txtCode);
+            AddDialogControl(layout, 1, L.T("Tên vai trò *"), txtName);
+            AddDialogControl(layout, 2, L.T("Mô tả"), txtDescription);
+            AddDialogControl(layout, 3, L.T("Quyền chức năng"), permissions);
 
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
-            var save = new Button { Text = "Lưu", DialogResult = DialogResult.OK, Width = 95, Height = 34 };
-            var cancel = new Button { Text = "Hủy", DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
+            var save = new Button { Text = L.T("Lưu"), DialogResult = DialogResult.OK, Width = 95, Height = 34 };
+            var cancel = new Button { Text = L.T("Hủy"), DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
             buttons.Controls.Add(save);
             buttons.Controls.Add(cancel);
             layout.Controls.Add(buttons, 0, 4);
@@ -344,7 +344,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private sealed record RoleMenuOption(int Id, string Code, string Name, string Group)
         {
-            public override string ToString() => $"{(string.IsNullOrWhiteSpace(Group) ? "Khác" : Group)} · {Name} ({Code})";
+            public override string ToString() => $"{(string.IsNullOrWhiteSpace(Group) ? L.T("Khác") : Group)} · {Name} ({Code})";
         }
     }
 }

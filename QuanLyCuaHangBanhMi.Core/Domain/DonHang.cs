@@ -50,7 +50,7 @@ namespace QuanLyCuaHangBanhMi.Domain
             set
             {
                 if (value < 1 || value > 999)
-                    throw new ArgumentOutOfRangeException(nameof(value), "Số lượng phải từ 1 đến 999.");
+                    throw new ArgumentOutOfRangeException(nameof(value), L.T("Số lượng phải từ 1 đến 999."));
                 if (_soLuong == value) return;
                 _soLuong = value;
                 Notify();
@@ -139,8 +139,8 @@ namespace QuanLyCuaHangBanhMi.Domain
         {
             if (!coTheBan.HasValue || SoLuongCua(mon.MaSanPham) + soLuongThem <= coTheBan.Value) return null;
             return coTheBan.Value <= 0
-                ? $"\"{mon.TenSanPham}\" đã hết nguyên liệu tại chi nhánh."
-                : $"Chi nhánh chỉ còn đủ nguyên liệu cho {coTheBan.Value:N0} phần \"{mon.TenSanPham}\".";
+                ? L.F("\"{0}\" đã hết nguyên liệu tại chi nhánh.", mon.TenSanPham)
+                : L.F("Chi nhánh chỉ còn đủ nguyên liệu cho {0:N0} phần \"{1}\".", coTheBan.Value, mon.TenSanPham);
         }
 
         /// <summary>Thêm món: gộp vào dòng cùng món + cùng giá + cùng ghi chú, nếu không thì tạo dòng mới.</summary>

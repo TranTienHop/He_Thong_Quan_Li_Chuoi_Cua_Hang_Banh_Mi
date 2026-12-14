@@ -10,7 +10,7 @@ namespace QuanLyCuaHangBanhMi.Services
         private static void KiemTraQuyen(int? gioiHanCN, int chiNhanhPhaiLa, string viec)
         {
             if (gioiHanCN != null && gioiHanCN != chiNhanhPhaiLa)
-                throw new InvalidOperationException($"Bạn chỉ được {viec} cho chi nhánh của mình.");
+                throw new InvalidOperationException(L.F("Bạn chỉ được {0} cho chi nhánh của mình.", viec));
         }
 
         // =====================================================================
@@ -31,12 +31,12 @@ namespace QuanLyCuaHangBanhMi.Services
         /// <summary>Bắt đầu một đợt kiểm: chụp tồn hiện tại của các nguyên liệu đã chọn. Trả về mã phiếu.</summary>
         public static int TaoPhieu(int maCN, int maNhanVien, string? ghiChu, IEnumerable<int> maNguyenLieu, int? gioiHanCN)
         {
-            KiemTraQuyen(gioiHanCN, maCN, "lập phiếu kiểm kho");
+            KiemTraQuyen(gioiHanCN, maCN, L.T("lập phiếu kiểm kho"));
             var ids = maNguyenLieu.Distinct().ToList();
             if (ids.Count == 0)
-                throw new InvalidOperationException("Hãy chọn ít nhất một nguyên liệu để kiểm.");
+                throw new InvalidOperationException(L.T("Hãy chọn ít nhất một nguyên liệu để kiểm."));
             if (!string.IsNullOrWhiteSpace(ghiChu) && ghiChu.Trim().Length > 255)
-                throw new InvalidOperationException("Ghi chú tối đa 255 ký tự.");
+                throw new InvalidOperationException(L.T("Ghi chú tối đa 255 ký tự."));
 
             using var conn = Db_QLKho.Open();
             using var tran = conn.BeginTransaction();
@@ -47,7 +47,7 @@ namespace QuanLyCuaHangBanhMi.Services
                     WHERE MaChiNhanh = @cn AND TrangThai = N'DangKiem'", Db_QLKho.P("@cn", maCN)));
                 if (dangMo > 0)
                     throw new InvalidOperationException(
-                        "Chi nhánh đang có một phiếu kiểm kho chưa hoàn thành. Hãy hoàn thành hoặc xóa phiếu đó trước.");
+                        L.T("Chi nhánh đang có một phiếu kiểm kho chưa hoàn thành. Hãy hoàn thành hoặc xóa phiếu đó trước."));
 
                 int ma = Convert.ToInt32(Db_QLKho.Scalar(conn, tran, @"
                     INSERT dbo.Phieu_KiemKho (MaChiNhanh, NgayKiem, NguoiKiem, GhiChu)
@@ -66,7 +66,7 @@ namespace QuanLyCuaHangBanhMi.Services
                     WHERE nl.MaNguyenLieu IN ({string.Join(",", ids)})",
                     Db_QLKho.P("@p", ma), Db_QLKho.P("@cn", maCN));
                 if (n == 0)
-                    throw new InvalidOperationException("Không có nguyên liệu hợp lệ để kiểm.");
+                    throw new InvalidOperationException(L.T("Không có nguyên liệu hợp lệ để kiểm."));
 
                 tran.Commit();
                 return ma;
@@ -85,7 +85,7 @@ namespace QuanLyCuaHangBanhMi.Services
         public static void CapNhatThucTe(int maChiTiet, decimal thucTe)
         {
             if (thucTe < 0)
-                throw new InvalidOperationException("Số thực tế không được âm.");
+                throw new InvalidOperationException(L.T("Số thực tế không được âm."));
 
             int n = Db_QLKho.Exec(@"
                 UPDATE ct SET SoLuongThucTe = @t
@@ -94,7 +94,7 @@ namespace QuanLyCuaHangBanhMi.Services
                 WHERE ct.MaChiTiet = @c AND p.TrangThai = N'DangKiem'",
                 Db_QLKho.P("@t", thucTe), Db_QLKho.P("@c", maChiTiet));
             if (n == 0)
-                throw new InvalidOperationException("Phiếu đã hoàn thành (hoặc đã bị xóa) nên không sửa được.");
+                throw new InvalidOperationException(L.T("Phiếu đã hoàn thành (hoặc đã bị xóa) nên không sửa được."));
         }
 
         // =====================================================================
@@ -112,11 +112,11 @@ namespace QuanLyCuaHangBanhMi.Services
                     SELECT MaChiNhanh, TrangThai FROM dbo.Phieu_KiemKho WITH (UPDLOCK, ROWLOCK)
                     WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu kiểm kho.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu kiểm kho."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "DangKiem")
-                    throw new InvalidOperationException("Phiếu này đã hoàn thành rồi.");
+                    throw new InvalidOperationException(L.T("Phiếu này đã hoàn thành rồi."));
                 int maCN = Convert.ToInt32(h.Rows[0]["MaChiNhanh"]);
-                KiemTraQuyen(gioiHanCN, maCN, "hoàn thành phiếu kiểm kho");
+                KiemTraQuyen(gioiHanCN, maCN, L.T("hoàn thành phiếu kiểm kho"));
 
                 var ct = Db_QLKho.Query(conn, tran, @"
                     SELECT ct.MaNguyenLieu, nl.TenNguyenLieu, d.TenDonVi,
@@ -137,15 +137,15 @@ namespace QuanLyCuaHangBanhMi.Services
                 {
                     decimal lech = Convert.ToDecimal(r["ChenhLech"]), ton = Convert.ToDecimal(r["Ton"]);
                     if (lech < 0 && -lech > ton)
-                        thieu.AppendLine($"• {r["TenNguyenLieu"]}: kiểm kê giảm {-lech:#,##0.###} nhưng tồn hiện tại chỉ còn {ton:#,##0.###} {r["TenDonVi"]}");
+                        thieu.AppendLine(L.F("• {0}: kiểm kê giảm {1:#,##0.###} nhưng tồn hiện tại chỉ còn {2:#,##0.###} {3}", r["TenNguyenLieu"], -lech, ton, r["TenDonVi"]));
                 }
                 if (thieu.Length > 0)
                     throw new InvalidOperationException(
-                        "Không thể điều chỉnh vì tồn hiện tại thấp hơn mức giảm theo kiểm kê " +
-                        "(hàng đã xuất, hủy hoặc chuyển đi sau lúc bắt đầu kiểm). Phiếu vẫn giữ trạng thái Đang kiểm:\n\n" +
-                        thieu + "\nHãy đếm lại các dòng này, hoặc xóa phiếu và kiểm lại.");
+                        L.T("Không thể điều chỉnh vì tồn hiện tại thấp hơn mức giảm theo kiểm kê ") +
+                        L.T("(hàng đã xuất, hủy hoặc chuyển đi sau lúc bắt đầu kiểm). Phiếu vẫn giữ trạng thái Đang kiểm:\n\n") +
+                        thieu + L.T("\nHãy đếm lại các dòng này, hoặc xóa phiếu và kiểm lại."));
 
-                string ghiChu = $"Điều chỉnh theo phiếu kiểm kho KK{maPhieu:D5}";
+                string ghiChu = L.F("Điều chỉnh theo phiếu kiểm kho KK{0:D5}", maPhieu);
                 foreach (DataRow r in ct.Rows)
                     SoKhoService.BienDong(conn, tran, maCN, Convert.ToInt32(r["MaNguyenLieu"]),
                         Convert.ToDecimal(r["ChenhLech"]), "KIEM_KE", "KIEM_KHO", maPhieu, maNhanVien, ghiChu);
@@ -174,10 +174,10 @@ namespace QuanLyCuaHangBanhMi.Services
                     SELECT MaChiNhanh, TrangThai FROM dbo.Phieu_KiemKho WITH (UPDLOCK, ROWLOCK)
                     WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu kiểm kho.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu kiểm kho."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "DangKiem")
-                    throw new InvalidOperationException("Chỉ xóa được phiếu đang kiểm; phiếu đã hoàn thành được giữ lại làm chứng từ.");
-                KiemTraQuyen(gioiHanCN, Convert.ToInt32(h.Rows[0]["MaChiNhanh"]), "xóa phiếu kiểm kho");
+                    throw new InvalidOperationException(L.T("Chỉ xóa được phiếu đang kiểm; phiếu đã hoàn thành được giữ lại làm chứng từ."));
+                KiemTraQuyen(gioiHanCN, Convert.ToInt32(h.Rows[0]["MaChiNhanh"]), L.T("xóa phiếu kiểm kho"));
 
                 Db_QLKho.Exec(conn, tran, "DELETE dbo.ChiTiet_KiemKho WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 Db_QLKho.Exec(conn, tran, "DELETE dbo.Phieu_KiemKho WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));

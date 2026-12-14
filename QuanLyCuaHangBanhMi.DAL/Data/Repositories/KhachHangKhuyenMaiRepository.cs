@@ -50,7 +50,7 @@ public sealed class EfKhachHangRepository : IKhachHangRepository
         await using var db = AppDb.Create();
         KhachHang kh = m.CustomerId == 0
             ? db.KhachHangs.Add(new KhachHang()).Entity
-            : await db.KhachHangs.FindAsync(m.CustomerId) ?? throw new InvalidOperationException("Khách hàng không còn tồn tại.");
+            : await db.KhachHangs.FindAsync(m.CustomerId) ?? throw new InvalidOperationException(L.T("Khách hàng không còn tồn tại."));
         kh.MaHang = m.MaHang;
         kh.HoTen = m.HoTen;
         kh.SoDienThoai = m.SoDienThoai;
@@ -101,7 +101,7 @@ public sealed class EfKhuyenMaiRepository : IKhuyenMaiRepository
             .ToListAsync();
 
         return khuyenMai.Select(km => new KhuyenMaiDong(
-                km.MaKhuyenMai, km.MaCode, km.TenKhuyenMai, km.LoaiGiam == "PhanTram" ? "%" : "Tiền",
+                km.MaKhuyenMai, km.MaCode, km.TenKhuyenMai, km.LoaiGiam == "PhanTram" ? "%" : L.T("Tiền"),
                 km.GiaTriGiam, km.GiamToiDa, km.DonToiThieu, km.MaChiNhanhNavigation?.TenChiNhanh ?? "Tất cả",
                 km.NgayBatDau, km.NgayKetThuc, km.DangHoatDong, km.LoaiGiam, km.MaChiNhanh))
             .ToList();
@@ -118,7 +118,7 @@ public sealed class EfKhuyenMaiRepository : IKhuyenMaiRepository
         await using var db = AppDb.Create();
         KhuyenMai km = m.PromoId == 0
             ? db.KhuyenMais.Add(new KhuyenMai()).Entity
-            : await db.KhuyenMais.FindAsync(m.PromoId) ?? throw new InvalidOperationException("Chương trình khuyến mãi không còn tồn tại.");
+            : await db.KhuyenMais.FindAsync(m.PromoId) ?? throw new InvalidOperationException(L.T("Chương trình khuyến mãi không còn tồn tại."));
         km.MaCode = m.Code;
         km.TenKhuyenMai = m.Name;
         km.LoaiGiam = m.LoaiGiam;

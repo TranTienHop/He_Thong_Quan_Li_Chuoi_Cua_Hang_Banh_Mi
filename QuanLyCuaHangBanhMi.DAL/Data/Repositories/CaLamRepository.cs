@@ -72,19 +72,19 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             TrongTransactionAsync(async db =>
             {
                 ChiNhanh cn = await db.ChiNhanhs.FindAsync(maChiNhanh)
-                    ?? throw new InvalidOperationException("Chi nhánh không tồn tại.");
+                    ?? throw new InvalidOperationException(L.T("Chi nhánh không tồn tại."));
                 if (!cn.DangHoatDong)
-                    throw new InvalidOperationException("Không thể mở ca tại chi nhánh đã ngừng hoạt động.");
+                    throw new InvalidOperationException(L.T("Không thể mở ca tại chi nhánh đã ngừng hoạt động."));
 
                 NhanVien nv = await db.NhanViens.FindAsync(maNhanVien)
-                    ?? throw new InvalidOperationException("Nhân viên không tồn tại.");
+                    ?? throw new InvalidOperationException(L.T("Nhân viên không tồn tại."));
                 if (!nv.DangHoatDong)
-                    throw new InvalidOperationException("Không thể mở ca cho nhân viên đã ngừng hoạt động.");
+                    throw new InvalidOperationException(L.T("Không thể mở ca cho nhân viên đã ngừng hoạt động."));
                 if (nv.MaChiNhanh != maChiNhanh)
-                    throw new InvalidOperationException("Nhân viên không thuộc chi nhánh đã chọn.");
+                    throw new InvalidOperationException(L.T("Nhân viên không thuộc chi nhánh đã chọn."));
 
                 if (await db.NhatKyCaLams.AnyAsync(ca => ca.MaChiNhanh == maChiNhanh && ca.TrangThai == "DangMo"))
-                    throw new InvalidOperationException("Chi nhánh đã có một ca đang mở.");
+                    throw new InvalidOperationException(L.T("Chi nhánh đã có một ca đang mở."));
 
                 var ca = new NhatKyCaLam
                 {
@@ -101,7 +101,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             {
                 NhatKyCaLam ca = await LayCaAsync(db, maCa, chiGioiHan);
                 if (ca.TrangThai != "DangMo")
-                    throw new InvalidOperationException("Chỉ ca đang mở mới có thể đóng.");
+                    throw new InvalidOperationException(L.T("Chỉ ca đang mở mới có thể đóng."));
 
                 // Tiền mặt hệ thống = tiền đầu ca + các khoản thanh toán tiền mặt của hóa đơn thuộc ca.
                 decimal tienMat = await db.ThanhToanHoaDons
@@ -123,7 +123,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             {
                 NhatKyCaLam ca = await LayCaAsync(db, maCa, chiGioiHan);
                 if (ca.TrangThai != "DaDong")
-                    throw new InvalidOperationException("Chỉ ca đã đóng mới có thể duyệt.");
+                    throw new InvalidOperationException(L.T("Chỉ ca đã đóng mới có thể duyệt."));
                 ca.TrangThai = "DaDuyet";
                 await db.SaveChangesAsync();
                 return 0;
@@ -132,9 +132,9 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         private static async Task<NhatKyCaLam> LayCaAsync(BanhMiDbContext db, int maCa, int? chiGioiHan)
         {
             NhatKyCaLam ca = await db.NhatKyCaLams.FindAsync(maCa)
-                ?? throw new InvalidOperationException("Ca làm không tồn tại.");
+                ?? throw new InvalidOperationException(L.T("Ca làm không tồn tại."));
             if (chiGioiHan.HasValue && ca.MaChiNhanh != chiGioiHan.Value)
-                throw new UnauthorizedAccessException("Bạn chỉ được quản lý ca tại chi nhánh hiện tại.");
+                throw new UnauthorizedAccessException(L.T("Bạn chỉ được quản lý ca tại chi nhánh hiện tại."));
             return ca;
         }
 

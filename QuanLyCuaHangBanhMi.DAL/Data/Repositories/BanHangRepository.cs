@@ -20,7 +20,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             using var db = AppDb.Create();
             var ch = db.CauHinhBanHangs.AsNoTracking().FirstOrDefault(c => c.MaCauHinh == 1)
                 ?? throw new InvalidOperationException(
-                    "Chưa có quy định bán hàng (bảng CauHinh_BanHang). Hãy khởi động lại ứng dụng để cập nhật cơ sở dữ liệu.");
+                    L.T("Chưa có quy định bán hàng (bảng CauHinh_BanHang). Hãy khởi động lại ứng dụng để cập nhật cơ sở dữ liệu."));
             return new QuyDinhBanHang(ch.TienTichMotDiem, ch.TienMotDiemDoi, ch.PhiShipNoiBoMacDinh);
         }
 

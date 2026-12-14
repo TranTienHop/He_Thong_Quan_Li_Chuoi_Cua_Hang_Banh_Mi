@@ -64,12 +64,12 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 dgv.HideCols("MaNCC", "DangHoatDong");
                 dgv.Heads(
-                    ("TenNCC", "Nhà cung cấp"),
-                    ("SoDienThoai", "Điện thoại"),
+                    ("TenNCC", L.T("Nhà cung cấp")),
+                    ("SoDienThoai", L.T("Điện thoại")),
                     ("DiaChi", "Địa chỉ"),
-                    ("SoPhieu", "Số phiếu nhập"),
-                    ("ConNo", "Còn nợ (đ)"),
-                    ("TrangThai", "Trạng thái"));
+                    ("SoPhieu", L.T("Số phiếu nhập")),
+                    ("ConNo", L.T("Còn nợ (đ)")),
+                    ("TrangThai", L.T("Trạng thái")));
                 dgv.Columns["TenNCC"]!.FillWeight = 200;
                 dgv.Columns["SoDienThoai"]!.FillWeight = 100;
                 dgv.Columns["DiaChi"]!.FillWeight = 170;
@@ -80,7 +80,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgv.Columns["ConNo"]!.AsNumber("N0");
 
                 lblTongKet.ForeColor = Theme.Muted;
-                lblTongKet.Text = $"{dt.Count} nhà cung cấp";
+                lblTongKet.Text = L.F("{0} nhà cung cấp", dt.Count);
             }
             catch (Exception ex)
             {
@@ -125,7 +125,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtDiaChi.Text = c["DiaChi"].Value?.ToString() ?? "";
             chkHoatDong.Checked = _daLuuHoatDong;
             lblThongKe.Text =
-                $"{Convert.ToInt32(c["SoPhieu"].Value):N0} phiếu nhập\nCòn nợ: {Convert.ToDecimal(c["ConNo"].Value):N0} đ";
+                L.F("{0:N0} phiếu nhập\nCòn nợ: {1:N0} đ", Convert.ToInt32(c["SoPhieu"].Value), Convert.ToDecimal(c["ConNo"].Value));
         }
 
         private void XoaTrang()
@@ -133,7 +133,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _ma = null;
             _daLuuHoatDong = true;
             Err.Clear();
-            txtMa.Text = "(Tự động)";
+            txtMa.Text = L.T("(Tự động)");
             txtTen.Clear();
             txtSDT.Clear();
             txtDiaChi.Clear();
@@ -160,7 +160,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             string ten = txtTen.Text.Trim();
             if (ten.Length == 0)
             {
-                Err.SetError(txtTen, "Nhập tên nhà cung cấp");
+                Err.SetError(txtTen, L.T("Nhập tên nhà cung cấp"));
                 txtTen.Focus();
                 return;
             }
@@ -175,9 +175,9 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             // Đang chuyển từ "hợp tác" sang "ngừng": hỏi lại vì đây là thao tác ảnh hưởng đến việc lập phiếu
             if (_ma != null && _daLuuHoatDong && !chkHoatDong.Checked &&
-                !Msg.Hoi("Ngừng hợp tác với nhà cung cấp này?\n\n" +
-                         "Các phiếu nhập cũ vẫn được giữ nguyên, nhưng nhà cung cấp sẽ không còn " +
-                         "xuất hiện khi lập phiếu nhập mới."))
+                !Msg.Hoi(L.T("Ngừng hợp tác với nhà cung cấp này?\n\n") +
+                         L.T("Các phiếu nhập cũ vẫn được giữ nguyên, nhưng nhà cung cấp sẽ không còn ") +
+                         L.T("xuất hiện khi lập phiếu nhập mới.")))
                 return;
 
             try
@@ -185,7 +185,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 int ma = await NccService.LuuAsync(_ma, ten, txtSDT.Text, txtDiaChi.Text, chkHoatDong.Checked);
                 NapDanhSach(ma);
                 lblTongKet.ForeColor = Theme.Success;
-                lblTongKet.Text = $"Đã lưu \"{ten}\" lúc {DateTime.Now:HH:mm:ss}.";
+                lblTongKet.Text = L.F("Đã lưu \"{0}\" lúc {1:HH:mm:ss}.", ten, DateTime.Now);
             }
             catch (Exception ex)
             {

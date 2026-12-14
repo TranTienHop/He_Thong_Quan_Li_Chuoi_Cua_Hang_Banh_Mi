@@ -9,10 +9,10 @@ namespace QuanLyCuaHangBanhMi.Forms
     {
         private const int GioiHan = 2000;                        // số dòng tối đa hiển thị mỗi lần
 
-        private static readonly (string Code, string Text)[] Loai =
+        private static (string Code, string Text)[] Loai => new (string Code, string Text)[]
         {
-            ("NHAP", "Nhập hàng"), ("XUAT_BAN", "Bán hàng"), ("CHUYEN_DI", "Chuyển đi"),
-            ("CHUYEN_DEN", "Chuyển đến"), ("HUY", "Hủy hao hụt"), ("KIEM_KE", "Kiểm kê")
+            ("NHAP", L.T("Nhập hàng")), ("XUAT_BAN", L.T("Bán hàng")), ("CHUYEN_DI", L.T("Chuyển đi")),
+            ("CHUYEN_DEN", L.T("Chuyển đến")), ("HUY", L.T("Hủy hao hụt")), ("KIEM_KE", L.T("Kiểm kê"))
         };
 
         private readonly ErrorProvider _err = new() { BlinkStyle = ErrorBlinkStyle.NeverBlink };
@@ -41,7 +41,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             var loai = new DataTable();
             loai.Columns.Add("Code", typeof(string));
             loai.Columns.Add("Text", typeof(string));
-            loai.Rows.Add("", "(Tất cả loại giao dịch)");
+            loai.Rows.Add("", L.T("(Tất cả loại giao dịch)"));
             foreach (var (code, text) in Loai) loai.Rows.Add(code, text);
             cboLoai.BindList(loai, "Text", "Code");
 
@@ -63,7 +63,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             int? giu = cboNL.SelectedValue as int?;              // giữ lựa chọn nguyên liệu đang có
             _dangNap = true;
             cboNL.BindList(
-                LookupService.NguyenLieuTatCa().ThemTatCa("TenNguyenLieu", "MaNguyenLieu", -1, "(Tất cả nguyên liệu)"),
+                LookupService.NguyenLieuTatCa().ThemTatCa("TenNguyenLieu", "MaNguyenLieu", -1, L.T("(Tất cả nguyên liệu)")),
                 "TenNguyenLieu", "MaNguyenLieu");
             cboNL.SelectedValue = giu ?? -1;
             _dangNap = false;
@@ -81,7 +81,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _err.Clear();
             if (dtpTu.Value.Date > dtpDen.Value.Date)
             {
-                _err.SetError(dtpTu, "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc");
+                _err.SetError(dtpTu, L.T("Ngày bắt đầu phải trước hoặc bằng ngày kết thúc"));
                 return;
             }
 
@@ -98,14 +98,14 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgv.DataSource = dt;
                 dgv.HideCols("LoaiThamChieu", "MaThamChieu");
                 dgv.Heads(
-                    ("NgayTao", "Thời gian"),
-                    ("LoaiGiaoDich", "Loại giao dịch"),
-                    ("TenNguyenLieu", "Nguyên liệu"),
+                    ("NgayTao", L.T("Thời gian")),
+                    ("LoaiGiaoDich", L.T("Loại giao dịch")),
+                    ("TenNguyenLieu", L.T("Nguyên liệu")),
                     ("TenDonVi", "ĐVT"),
-                    ("SoLuongThayDoi", "SL thay đổi"),
-                    ("TonSau", "Tồn sau"),
-                    ("NguoiThucHien", "Người thực hiện"),
-                    ("ChungTu", "Chứng từ"),
+                    ("SoLuongThayDoi", L.T("SL thay đổi")),
+                    ("TonSau", L.T("Tồn sau")),
+                    ("NguoiThucHien", L.T("Người thực hiện")),
+                    ("ChungTu", L.T("Chứng từ")),
                     ("GhiChu", "Ghi chú"));
                 dgv.Columns["NgayTao"]!.FillWeight = 110;
                 dgv.Columns["LoaiGiaoDich"]!.FillWeight = 95;
@@ -138,13 +138,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (catBot)
             {
                 lblTongKet.ForeColor = Theme.Warning;
-                lblTongKet.Text = $"Hiển thị {GioiHan:N0} dòng mới nhất, còn nhiều dòng nữa. " +
-                                  "Hãy thu hẹp khoảng ngày hoặc lọc theo loại / nguyên liệu.";
+                lblTongKet.Text = L.F("Hiển thị {0:N0} dòng mới nhất, còn nhiều dòng nữa. ", GioiHan) +
+                                  L.T("Hãy thu hẹp khoảng ngày hoặc lọc theo loại / nguyên liệu.");
                 return;
             }
 
             lblTongKet.ForeColor = Theme.Muted;
-            string tk = $"{dt.Rows.Count:N0} dòng";
+            string tk = L.F("{0:N0} dòng", dt.Rows.Count);
 
             // Chỉ cộng dồn khi lọc đúng một nguyên liệu (cộng khác đơn vị không có nghĩa)
             if (nl != null && dt.Rows.Count > 0)
@@ -152,9 +152,9 @@ namespace QuanLyCuaHangBanhMi.Forms
                 decimal tang = dt.AsEnumerable().Select(r => Convert.ToDecimal(r["SoLuongThayDoi"])).Where(x => x > 0).Sum();
                 decimal giam = dt.AsEnumerable().Select(r => Convert.ToDecimal(r["SoLuongThayDoi"])).Where(x => x < 0).Sum();
                 string dv = Convert.ToString(dt.Rows[0]["TenDonVi"]) ?? "";
-                tk += $"   •   Tăng +{tang:#,##0.###}   •   Giảm {giam:#,##0.###} {dv}";
+                tk += L.F("   •   Tăng +{0:#,##0.###}   •   Giảm {1:#,##0.###} {2}", tang, giam, dv);
             }
-            lblTongKet.Text = tk + "   •   Nhấp đúp một dòng để xem chứng từ";
+            lblTongKet.Text = tk + L.T("   •   Nhấp đúp một dòng để xem chứng từ");
         }
 
         private void Dgv_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
@@ -184,7 +184,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             string? loai = Convert.ToString(c["LoaiThamChieu"].Value);
             if (string.IsNullOrEmpty(loai) || c["MaThamChieu"].Value == DBNull.Value)
             {
-                Msg.Bao("Dòng này không gắn với chứng từ nào.");
+                Msg.Bao(L.T("Dòng này không gắn với chứng từ nào."));
                 return;
             }
 
@@ -193,7 +193,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 var ct = ChungTuService.Xem(loai, Convert.ToInt32(c["MaThamChieu"].Value));
                 if (ct == null)
                 {
-                    Msg.Bao("Không tìm thấy chứng từ (có thể đã bị xóa).");
+                    Msg.Bao(L.T("Không tìm thấy chứng từ (có thể đã bị xóa)."));
                     return;
                 }
                 using var dlg = new ChungTuDialog(ct.Value.TieuDe, ct.Value.Dong);
@@ -209,7 +209,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (dgv.Rows.Count == 0)
             {
-                Msg.Bao("Không có dữ liệu để xuất.");
+                Msg.Bao(L.T("Không có dữ liệu để xuất."));
                 return;
             }
 
@@ -223,7 +223,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 dgv.ExportCsv(sfd.FileName);
-                Msg.Bao($"Đã xuất {dgv.Rows.Count:N0} dòng.");
+                Msg.Bao(L.F("Đã xuất {0:N0} dòng.", dgv.Rows.Count));
             }
             catch (Exception ex)
             {

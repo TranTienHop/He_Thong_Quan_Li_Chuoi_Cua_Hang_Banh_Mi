@@ -42,8 +42,8 @@ namespace QuanLyCuaHangBanhMi
                 Exception goc = chuanBi.Exception!.GetBaseException();
                 Diagnostics.ApplicationLogger.Error("Chuẩn bị cơ sở dữ liệu thất bại", goc);
                 throw new InvalidOperationException(
-                    "Chưa kết nối được cơ sở dữ liệu (SQL Server LocalDB chưa khởi động xong hoặc chuỗi kết nối " +
-                    "trong appsettings.json chưa đúng). Hãy bấm Đăng nhập lại sau vài giây.",
+                    L.T("Chưa kết nối được cơ sở dữ liệu (SQL Server LocalDB chưa khởi động xong hoặc chuỗi kết nối ") +
+                    L.T("trong appsettings.json chưa đúng). Hãy bấm Đăng nhập lại sau vài giây."),
                     goc);
             }
         }
@@ -60,7 +60,7 @@ namespace QuanLyCuaHangBanhMi
         {
             var form = new Form
             {
-                Text = "Bánh Mì Ngon",
+                Text = L.T("Bánh Mì Ngon"),
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 StartPosition = FormStartPosition.CenterScreen,
                 ControlBox = false,
@@ -73,7 +73,7 @@ namespace QuanLyCuaHangBanhMi
             {
                 // SQL Server LocalDB tự tắt sau vài phút không dùng; lần mở kế tiếp phải khởi động lại vài giây.
                 // Máy mới chưa có database thì lần đầu còn phải tạo bảng và nạp dữ liệu mẫu.
-                Text = "Đang chuẩn bị cơ sở dữ liệu…\nLần đầu trên máy mới có thể mất khoảng một phút.",
+                Text = L.T("Đang chuẩn bị cơ sở dữ liệu…\nLần đầu trên máy mới có thể mất khoảng một phút."),
                 Dock = DockStyle.Fill,
                 TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
                 Font = UI.AppTheme.Body

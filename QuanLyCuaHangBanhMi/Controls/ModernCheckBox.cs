@@ -9,7 +9,7 @@ namespace QuanLyCuaHangBanhMi.Controls
     public class ModernCheckBox : Control
     {
         private bool _checked = true;
-        private string _text = "Ghi nhớ tài khoản";
+        private string _text = L.T("Ghi nhớ tài khoản");
         private Color _boxCheckedColor = Color.FromArgb(37, 99, 235); // Blue
         private Color _boxBorderColor = Color.FromArgb(209, 213, 219);
         private Color _textColor = Color.FromArgb(55, 65, 81);

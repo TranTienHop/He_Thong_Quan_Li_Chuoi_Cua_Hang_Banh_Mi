@@ -74,21 +74,21 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void KhoiTaoKiemTraNhap()
         {
             _ktDanhMuc = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
-                .Them(txtMenuCategoryName, () => KiemTraDuLieu.BatBuoc(txtMenuCategoryName.Text, "tên danh mục", 100));
+                .Them(txtMenuCategoryName, () => KiemTraDuLieu.BatBuoc(txtMenuCategoryName.Text, L.T("tên danh mục"), 100));
             _ktSanPham = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
-                .Them(txtMenuProductName, () => KiemTraDuLieu.BatBuoc(txtMenuProductName.Text, "tên sản phẩm", 200))
+                .Them(txtMenuProductName, () => KiemTraDuLieu.BatBuoc(txtMenuProductName.Text, L.T("tên sản phẩm"), 200))
                 .Them(txtMenuProductSku, () => string.IsNullOrWhiteSpace(txtMenuProductSku.Text)
-                    ? null : KiemTraDuLieu.Ma(txtMenuProductSku.Text, "mã SKU", 2, 50))
-                .Them(cboMenuProductCategory, () => ReadBoundComboInteger(cboMenuProductCategory, "Ma", 0) > 0 ? null : "Chọn danh mục.")
-                .Them(cboMenuProductUnit, () => ReadBoundComboInteger(cboMenuProductUnit, "Ma", 0) > 0 ? null : "Chọn đơn vị bán.")
-                .Them(cboMenuProductType, () => string.IsNullOrEmpty(ReadBoundComboText(cboMenuProductType, "Ma")) ? "Chọn loại sản phẩm." : null);
+                    ? null : KiemTraDuLieu.Ma(txtMenuProductSku.Text, L.T("mã SKU"), 2, 50))
+                .Them(cboMenuProductCategory, () => ReadBoundComboInteger(cboMenuProductCategory, "Ma", 0) > 0 ? null : L.T("Chọn danh mục."))
+                .Them(cboMenuProductUnit, () => ReadBoundComboInteger(cboMenuProductUnit, "Ma", 0) > 0 ? null : L.T("Chọn đơn vị bán."))
+                .Them(cboMenuProductType, () => string.IsNullOrEmpty(ReadBoundComboText(cboMenuProductType, "Ma")) ? L.T("Chọn loại sản phẩm.") : null);
             _ktDonVi = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
-                .Them(txtMenuUnitName, () => KiemTraDuLieu.BatBuoc(txtMenuUnitName.Text, "tên đơn vị", 50))
-                .Them(cboMenuUnitType, () => cboMenuUnitType.SelectedItem == null ? "Chọn loại đơn vị: khối lượng, thể tích hoặc đếm." : null);
+                .Them(txtMenuUnitName, () => KiemTraDuLieu.BatBuoc(txtMenuUnitName.Text, L.T("tên đơn vị"), 50))
+                .Them(cboMenuUnitType, () => cboMenuUnitType.SelectedItem == null ? L.T("Chọn loại đơn vị: khối lượng, thể tích hoặc đếm.") : null);
             _ktGia = new QuanLyCuaHangBanhMi.UI.BoKiemTraNhap()
-                .Them(cboMenuPriceProduct, () => ReadBoundComboInteger(cboMenuPriceProduct, "Ma", 0) > 0 ? null : "Chọn sản phẩm cần thiết lập giá.")
+                .Them(cboMenuPriceProduct, () => ReadBoundComboInteger(cboMenuPriceProduct, "Ma", 0) > 0 ? null : L.T("Chọn sản phẩm cần thiết lập giá."))
                 .Them(cboMenuPriceBranch, () => !UserSession.IsAdmin || ReadBoundComboInteger(cboMenuPriceBranch, "Ma", -1) > 0
-                    ? null : "Chọn một chi nhánh cụ thể để thêm giá.");
+                    ? null : L.T("Chọn một chi nhánh cụ thể để thêm giá."));
             Disposed += (_, _) => { _ktDanhMuc.Dispose(); _ktSanPham.Dispose(); _ktDonVi.Dispose(); _ktGia.Dispose(); };
         }
 
@@ -158,7 +158,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (UserSession.HasPermission(permission))
                 return true;
 
-            MessageBox.Show("Tài khoản không có quyền thực hiện thao tác này.", "Không đủ quyền",
+            MessageBox.Show(L.T("Tài khoản không có quyền thực hiện thao tác này."), L.T("Không đủ quyền"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
         }
@@ -219,7 +219,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 Name = "TrangThai",
                 DataPropertyName = "TrangThai",
-                HeaderText = "Trạng thái",
+                HeaderText = L.T("Trạng thái"),
                 FillWeight = fillWeight,
                 MinimumWidth = 90,
                 ReadOnly = true,
@@ -248,7 +248,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureMenuGrid(dgvMenuCategories);
             dgvMenuCategories.Columns.Add(new DataGridViewTextBoxColumn { Name = "MaDanhMuc", DataPropertyName = "MaDanhMuc", Visible = false });
             dgvMenuCategories.Columns.Add(new DataGridViewTextBoxColumn { Name = "DangHoatDong", DataPropertyName = "DangHoatDong", Visible = false });
-            AddMenuTextColumn(dgvMenuCategories, "TenDanhMuc", "Tên danh mục", 72);
+            AddMenuTextColumn(dgvMenuCategories, "TenDanhMuc", L.T("Tên danh mục"), 72);
             AddMenuStatusColumn(dgvMenuCategories, 28);
 
             txtMenuCategorySearch.MaxLength = 100;
@@ -269,10 +269,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvMenuProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "DangHoatDong", DataPropertyName = "DangHoatDong", Visible = false });
             dgvMenuProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "LoaiSanPham", DataPropertyName = "LoaiSanPham", Visible = false });
             AddMenuTextColumn(dgvMenuProducts, "MaSKU", "SKU", 28);
-            AddMenuTextColumn(dgvMenuProducts, "TenSanPham", "Tên món", 78);
-            AddMenuTextColumn(dgvMenuProducts, "TenDanhMuc", "Danh mục", 55);
+            AddMenuTextColumn(dgvMenuProducts, "TenSanPham", L.T("Tên món"), 78);
+            AddMenuTextColumn(dgvMenuProducts, "TenDanhMuc", L.T("Danh mục"), 55);
             AddMenuTextColumn(dgvMenuProducts, "TenDonVi", "ĐVT", 22);
-            AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", "Loại", 40);
+            AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", L.T("Loại"), 40);
             AddMenuStatusColumn(dgvMenuProducts, 31);
 
             txtMenuProductSearch.MaxLength = 200;
@@ -289,10 +289,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureMenuGrid(dgvMenuUnits);
             dgvMenuUnits.Columns.Add(new DataGridViewTextBoxColumn { Name = "MaDonVi", DataPropertyName = "MaDonVi", Visible = false });
             dgvMenuUnits.Columns.Add(new DataGridViewTextBoxColumn { Name = "LoaiDonVi", DataPropertyName = "LoaiDonVi", Visible = false });
-            AddMenuTextColumn(dgvMenuUnits, "TenDonVi", "Tên đơn vị", 70);
-            AddMenuTextColumn(dgvMenuUnits, "LoaiDonViHienThi", "Nhóm đơn vị", 45);
-            AddMenuTextColumn(dgvMenuUnits, "SoSanPham", "Sản phẩm dùng", 35);
-            AddMenuTextColumn(dgvMenuUnits, "SoNguyenLieu", "Nguyên liệu dùng", 40);
+            AddMenuTextColumn(dgvMenuUnits, "TenDonVi", L.T("Tên đơn vị"), 70);
+            AddMenuTextColumn(dgvMenuUnits, "LoaiDonViHienThi", L.T("Nhóm đơn vị"), 45);
+            AddMenuTextColumn(dgvMenuUnits, "SoSanPham", L.T("Sản phẩm dùng"), 35);
+            AddMenuTextColumn(dgvMenuUnits, "SoNguyenLieu", L.T("Nguyên liệu dùng"), 40);
 
             txtMenuUnitSearch.MaxLength = 50;
             cboMenuUnitType.Items.AddRange(new object[] { "KhoiLuong", "TheTich", "Dem" });
@@ -309,15 +309,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvMenuPrices.Columns.Add(new DataGridViewTextBoxColumn { Name = "MaChiNhanh", DataPropertyName = "MaChiNhanh", Visible = false });
             dgvMenuPrices.Columns.Add(new DataGridViewTextBoxColumn { Name = "MaSanPham", DataPropertyName = "MaSanPham", Visible = false });
             dgvMenuPrices.Columns.Add(new DataGridViewCheckBoxColumn { Name = "ConBan", DataPropertyName = "ConBan", Visible = false });
-            AddMenuTextColumn(dgvMenuPrices, "MaCodeChiNhanh", "Mã CN", 25);
-            AddMenuTextColumn(dgvMenuPrices, "TenChiNhanh", "Chi nhánh", 48);
+            AddMenuTextColumn(dgvMenuPrices, "MaCodeChiNhanh", L.T("Mã CN"), 25);
+            AddMenuTextColumn(dgvMenuPrices, "TenChiNhanh", L.T("Chi nhánh"), 48);
             AddMenuTextColumn(dgvMenuPrices, "MaSKU", "SKU", 27);
-            AddMenuTextColumn(dgvMenuPrices, "TenSanPham", "Tên món", 80);
+            AddMenuTextColumn(dgvMenuPrices, "TenSanPham", L.T("Tên món"), 80);
             AddMenuTextColumn(dgvMenuPrices, "TenDonVi", "ĐVT", 20);
-            AddMenuTextColumn(dgvMenuPrices, "GiaBan", "Giá bán", 42);
+            AddMenuTextColumn(dgvMenuPrices, "GiaBan", L.T("Giá bán"), 42);
             dgvMenuPrices.Columns["GiaBan"]!.DefaultCellStyle = new DataGridViewCellStyle
             {
-                Format = "#,##0 'đ'",
+                Format = L.T("#,##0 'đ'"),
                 FormatProvider = _vnCulture,
                 Alignment = DataGridViewContentAlignment.MiddleRight,
                 Padding = new Padding(4, 0, 8, 0)
@@ -385,7 +385,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             catch (Exception ex)
             {
                 _loadingMenuBranchOptions = false;
-                MessageBox.Show("Lỗi tải danh sách chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải danh sách chi nhánh: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -393,11 +393,11 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (lblMenuBranchBadge == null) return;
             if (UserSession.IsAdmin)
-                lblMenuBranchBadge.Text = "QUẢN TRỊ TOÀN HỆ THỐNG";
+                lblMenuBranchBadge.Text = L.T("QUẢN TRỊ TOÀN HỆ THỐNG");
             else if (cboMenuPriceBranch.SelectedItem is LuaChon branch)
-                lblMenuBranchBadge.Text = $"CHI NHÁNH {branch.TenHienThi}";
+                lblMenuBranchBadge.Text = L.F("CHI NHÁNH {0}", branch.TenHienThi);
             else
-                lblMenuBranchBadge.Text = "CHI NHÁNH CỦA TÀI KHOẢN";
+                lblMenuBranchBadge.Text = L.T("CHI NHÁNH CỦA TÀI KHOẢN");
         }
 
         private async void LoadMenuCategoryPage()
@@ -408,7 +408,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh mục món: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải danh mục món: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -420,13 +420,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải đơn vị tính: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải đơn vị tính: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private static readonly (string Ma, string Ten)[] LoaiSanPham =
+        private static (string Ma, string Ten)[] LoaiSanPham => new (string Ma, string Ten)[]
         {
-            ("ThanhPham", "Thành phẩm"), ("KhongTruKho", "Không trừ kho"), ("Combo", "Combo")
+            ("ThanhPham", L.T("Thành phẩm")), ("KhongTruKho", L.T("Không trừ kho")), ("Combo", "Combo")
         };
 
         private async void LoadMenuProductLookups()
@@ -451,7 +451,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh mục hoặc đơn vị cho sản phẩm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải danh mục hoặc đơn vị cho sản phẩm: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -463,7 +463,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách sản phẩm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải danh sách sản phẩm: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -477,7 +477,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải sản phẩm để thiết lập giá: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải sản phẩm để thiết lập giá: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -495,7 +495,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải bảng giá chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải bảng giá chi nhánh: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -560,7 +560,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuCategory)) return;
             if (!isNew && _selectedMenuCategoryId == 0)
             {
-                MessageBox.Show("Hãy chọn danh mục cần cập nhật trong danh sách.", "Chưa chọn danh mục", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn danh mục cần cập nhật trong danh sách."), L.T("Chưa chọn danh mục"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -568,14 +568,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 await _menu.LuuDanhMucAsync(isNew ? 0 : _selectedMenuCategoryId, txtMenuCategoryName.Text, chkMenuCategoryActive.Checked);
-                MessageBox.Show(isNew ? "Đã thêm danh mục món." : "Đã cập nhật danh mục món.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(isNew ? L.T("Đã thêm danh mục món.") : L.T("Đã cập nhật danh mục món."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuCategoryPage();
                 LoadMenuProductLookups();
                 ResetMenuCategoryForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không lưu được danh mục món: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không lưu được danh mục món: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Chưa lưu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtMenuCategoryName.Focus();
             }
         }
@@ -585,7 +585,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuCategory)) return;
             if (_selectedMenuCategoryId == 0)
             {
-                MessageBox.Show("Hãy chọn danh mục cần thay đổi trạng thái.", "Chưa chọn danh mục", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn danh mục cần thay đổi trạng thái."), L.T("Chưa chọn danh mục"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             try
@@ -597,7 +597,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thay đổi trạng thái danh mục: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi thay đổi trạng thái danh mục: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -643,7 +643,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuProduct)) return;
             if (!isNew && _selectedMenuProductId == 0)
             {
-                MessageBox.Show("Hãy chọn sản phẩm cần cập nhật trong danh sách.", "Chưa chọn sản phẩm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn sản phẩm cần cập nhật trong danh sách."), L.T("Chưa chọn sản phẩm"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -660,7 +660,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 await _menu.LuuSanPhamAsync(sanPham);
-                MessageBox.Show(isNew ? "Đã thêm sản phẩm vào thực đơn." : "Đã cập nhật sản phẩm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(isNew ? L.T("Đã thêm sản phẩm vào thực đơn.") : L.T("Đã cập nhật sản phẩm."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuProductPage();
                 LoadMenuPriceProductLookup();
                 ResetMenuProductForm();
@@ -669,7 +669,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 string loi = QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
                 if (loi.Contains("SKU", StringComparison.OrdinalIgnoreCase)) _ktSanPham.BaoLoi(txtMenuProductSku, loi);
-                MessageBox.Show("Không lưu được sản phẩm: " + loi, "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không lưu được sản phẩm: ") + loi, L.T("Chưa lưu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -678,10 +678,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuProduct)) return;
             if (_selectedMenuProductId == 0)
             {
-                MessageBox.Show("Hãy chọn sản phẩm cần ngừng kinh doanh.", "Chưa chọn sản phẩm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn sản phẩm cần ngừng kinh doanh."), L.T("Chưa chọn sản phẩm"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Ngừng kinh doanh sản phẩm này trên toàn hệ thống? Dữ liệu giá và hóa đơn cũ vẫn được giữ.", "Ngừng kinh doanh", destructive: true))
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), L.T("Ngừng kinh doanh sản phẩm này trên toàn hệ thống? Dữ liệu giá và hóa đơn cũ vẫn được giữ."), L.T("Ngừng kinh doanh"), destructive: true))
                 return;
             try
             {
@@ -692,7 +692,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi ngừng kinh doanh sản phẩm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi ngừng kinh doanh sản phẩm: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -718,21 +718,21 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuUnit)) return;
             if (!isNew && _selectedMenuUnitId == 0)
             {
-                MessageBox.Show("Hãy chọn đơn vị cần cập nhật trong danh sách.", "Chưa chọn đơn vị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn đơn vị cần cập nhật trong danh sách."), L.T("Chưa chọn đơn vị"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (!_ktDonVi.HopLe()) return;
             try
             {
                 await _menu.LuuDonViAsync(isNew ? 0 : _selectedMenuUnitId, txtMenuUnitName.Text, Convert.ToString(cboMenuUnitType.SelectedItem));
-                MessageBox.Show(isNew ? "Đã thêm đơn vị tính." : "Đã cập nhật đơn vị tính.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(isNew ? L.T("Đã thêm đơn vị tính.") : L.T("Đã cập nhật đơn vị tính."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuUnitPage();
                 LoadMenuProductLookups();
                 ResetMenuUnitForm();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không lưu được đơn vị tính: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không lưu được đơn vị tính: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Chưa lưu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -741,10 +741,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuUnit)) return;
             if (_selectedMenuUnitId == 0)
             {
-                MessageBox.Show("Hãy chọn đơn vị cần xóa.", "Chưa chọn đơn vị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn đơn vị cần xóa."), L.T("Chưa chọn đơn vị"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Xóa đơn vị đã chọn? Việc này không hoàn tác được.", "Xóa đơn vị", destructive: true))
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), L.T("Xóa đơn vị đã chọn? Việc này không hoàn tác được."), L.T("Xóa đơn vị"), destructive: true))
                 return;
             try
             {
@@ -752,11 +752,11 @@ namespace QuanLyCuaHangBanhMi.Forms
                 LoadMenuUnitPage();
                 LoadMenuProductLookups();
                 ResetMenuUnitForm();
-                MessageBox.Show("Đã xóa đơn vị tính.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(L.T("Đã xóa đơn vị tính."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể xóa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể xóa"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -825,7 +825,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuPrice)) return;
             if (updateSelected && (_selectedMenuPriceProductId == 0 || _selectedMenuPriceBranchId == 0))
             {
-                MessageBox.Show("Chọn một dòng giá trong danh sách trước khi cập nhật.", "Chưa chọn giá", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Chọn một dòng giá trong danh sách trước khi cập nhật."), L.T("Chưa chọn giá"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (!updateSelected && !_ktGia.HopLe()) return;
@@ -840,7 +840,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 bool saved = await _menu.LuuGiaAsync(branchId, productId, numMenuPrice.Value, chkMenuPriceAvailable.Checked, updateSelected);
                 if (!saved)
                 {
-                    MessageBox.Show("Dòng giá đã bị xóa hoặc thay đổi. Hãy tải lại danh sách rồi thử lại.", "Không tìm thấy giá", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(L.T("Dòng giá đã bị xóa hoặc thay đổi. Hãy tải lại danh sách rồi thử lại."), L.T("Không tìm thấy giá"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     LoadMenuPricePage();
                     return;
                 }
@@ -849,11 +849,11 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _selectedMenuPriceAvailable = chkMenuPriceAvailable.Checked;
                 await LoadMenuPricePageAsync();
                 SelectMenuPriceRow(branchId, productId);
-                MessageBox.Show("Đã lưu giá bán cho chi nhánh.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(L.T("Đã lưu giá bán cho chi nhánh."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không lưu được giá bán: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không lưu được giá bán: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Chưa lưu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -862,7 +862,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!DemandMenuPermission(PermissionCodes.MenuPrice)) return;
             if (_selectedMenuPriceProductId == 0 || _selectedMenuPriceBranchId == 0)
             {
-                MessageBox.Show("Hãy chọn dòng giá bán cần thay đổi trạng thái.", "Chưa chọn giá", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Hãy chọn dòng giá bán cần thay đổi trạng thái."), L.T("Chưa chọn giá"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             try
@@ -874,7 +874,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không đổi được trạng thái bán: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Chưa lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không đổi được trạng thái bán: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Chưa lưu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

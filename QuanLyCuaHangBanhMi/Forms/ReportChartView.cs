@@ -25,7 +25,7 @@ namespace QuanLyCuaHangBanhMi.Forms
     {
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string Title { get; set; } = "Biểu Đồ Thống Kê";
+        public string Title { get; set; } = L.T("Biểu Đồ Thống Kê");
 
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -94,7 +94,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 using var noDataFont = new Font("Segoe UI", 12F, FontStyle.Italic);
                 using var noDataBrush = new SolidBrush(Color.Gray);
-                string noDataText = "Không có dữ liệu trong khoảng thời gian đã chọn";
+                string noDataText = L.T("Không có dữ liệu trong khoảng thời gian đã chọn");
                 var sz = g.MeasureString(noDataText, noDataFont);
                 g.DrawString(noDataText, noDataFont, noDataBrush,
                     bounds.X + (bounds.Width - sz.Width) / 2,
@@ -456,7 +456,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             using (var midValFont = new Font("Segoe UI", coChu + 2F, FontStyle.Bold))
             using (var midBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text))
             {
-                string topL = holeDiameter < 90 ? "TỔNG" : "TỔNG CỘNG";
+                string topL = holeDiameter < 90 ? L.T("TỔNG") : L.T("TỔNG CỘNG");
                 var tSz = g.MeasureString(topL, midFont);
                 g.DrawString(topL, midFont, midBrush, holeRect.X + (holeDiameter - tSz.Width) / 2, holeRect.Y + holeDiameter / 2 - 18);
 
@@ -489,12 +489,12 @@ namespace QuanLyCuaHangBanhMi.Forms
                     g.FillRectangle(b, legendRect.Left, y + 4, 12, 12);
 
                 g.DrawString(pt.Label, legFont, legBrush, new RectangleF(legendRect.Left + 20, y, textWidth, 18), catChu);
-                g.DrawString($"{pct:0.0}% · {FormatCompact(pt.Value)} đ", legPctFont, legMuted,
+                g.DrawString(L.F("{0:0.0}% · {1} đ", pct, FormatCompact(pt.Value)), legPctFont, legMuted,
                     new RectangleF(legendRect.Left + 20, y + 17, textWidth, 17), catChu);
             }
             if (conNua)
             {
-                g.DrawString($"+ {DataPoints.Count - maxItems} mục khác", legFont, legMuted,
+                g.DrawString(L.F("+ {0} mục khác", DataPoints.Count - maxItems), legFont, legMuted,
                     new RectangleF(legendRect.Left + 20, legendRect.Top + maxItems * itemH, textWidth, 18), catChu);
             }
         }
@@ -532,9 +532,9 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static string FormatCompact(decimal val)
         {
             if (val >= 1_000_000_000)
-                return (val / 1_000_000_000m).ToString("0.#") + " tỷ";
+                return (val / 1_000_000_000m).ToString("0.#") + L.T(" tỷ");
             if (val >= 1_000_000)
-                return (val / 1_000_000m).ToString("0.#") + " tr";
+                return (val / 1_000_000m).ToString("0.#") + L.T(" tr");
             if (val >= 1_000)
                 return (val / 1_000m).ToString("0.#") + "k";
             return val.ToString("N0");

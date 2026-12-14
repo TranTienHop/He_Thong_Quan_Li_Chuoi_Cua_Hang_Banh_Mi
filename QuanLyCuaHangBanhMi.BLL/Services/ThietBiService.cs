@@ -13,15 +13,15 @@ namespace QuanLyCuaHangBanhMi.Services
         private static readonly EfThietBiRepository Repo = new();
 
         // Mã và nhãn hiển thị, khớp với các ràng buộc CHECK của bảng ThietBi
-        public static readonly (string Code, string Text)[] Loai =
+        public static (string Code, string Text)[] Loai => new (string Code, string Text)[]
         {
-            ("BepNuong", "Bếp nướng"), ("BaoQuan", "Bảo quản lạnh"), ("PhaChe", "Pha chế"),
-            ("QuayThuNgan", "Quầy thu ngân"), ("NoiThat", "Nội thất")
+            ("BepNuong", L.T("Bếp nướng")), ("BaoQuan", L.T("Bảo quản lạnh")), ("PhaChe", L.T("Pha chế")),
+            ("QuayThuNgan", L.T("Quầy thu ngân")), ("NoiThat", L.T("Nội thất"))
         };
 
-        public static readonly (string Code, string Text)[] TinhTrang =
+        public static (string Code, string Text)[] TinhTrang => new (string Code, string Text)[]
         {
-            ("DangDung", "Đang dùng"), ("BaoTri", "Bảo trì"), ("HuHong", "Hư hỏng"), ("ThanhLy", "Đã thanh lý")
+            ("DangDung", "Đang dùng"), ("BaoTri", L.T("Bảo trì")), ("HuHong", L.T("Hư hỏng")), ("ThanhLy", L.T("Đã thanh lý"))
         };
 
         /// <summary>Dựng DataTable (Code, Text) cho ComboBox. tatCa != null thì thêm dòng đầu có Code rỗng.</summary>
@@ -41,7 +41,7 @@ namespace QuanLyCuaHangBanhMi.Services
         private static void KiemTraQuyen(int? gioiHanCN, int chiNhanhPhaiLa)
         {
             if (gioiHanCN != null && gioiHanCN != chiNhanhPhaiLa)
-                throw new InvalidOperationException("Bạn chỉ được quản lý thiết bị của chi nhánh mình.");
+                throw new InvalidOperationException(L.T("Bạn chỉ được quản lý thiết bị của chi nhánh mình."));
         }
 
         // =====================================================================
@@ -78,21 +78,21 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             string ten = (t.Ten ?? "").Trim();
             if (ten.Length == 0)
-                throw new InvalidOperationException("Tên thiết bị không được để trống.");
+                throw new InvalidOperationException(L.T("Tên thiết bị không được để trống."));
             if (ten.Length > 200)
-                throw new InvalidOperationException("Tên thiết bị tối đa 200 ký tự.");
+                throw new InvalidOperationException(L.T("Tên thiết bị tối đa 200 ký tự."));
             if (!Loai.Any(x => x.Code == t.Loai))
-                throw new InvalidOperationException("Loại thiết bị không hợp lệ.");
+                throw new InvalidOperationException(L.T("Loại thiết bị không hợp lệ."));
             if (!TinhTrang.Any(x => x.Code == t.TinhTrang))
-                throw new InvalidOperationException("Tình trạng không hợp lệ.");
+                throw new InvalidOperationException(L.T("Tình trạng không hợp lệ."));
             if (t.SoLuong <= 0)
-                throw new InvalidOperationException("Số lượng phải lớn hơn 0.");
+                throw new InvalidOperationException(L.T("Số lượng phải lớn hơn 0."));
             if (t.DonGia != null && t.DonGia < 0)
-                throw new InvalidOperationException("Đơn giá mua không được âm.");
+                throw new InvalidOperationException(L.T("Đơn giá mua không được âm."));
             if (t.NgayMua != null && t.NgayMua.Value.Date > DateTime.Today)
-                throw new InvalidOperationException("Ngày mua không được ở tương lai.");
+                throw new InvalidOperationException(L.T("Ngày mua không được ở tương lai."));
             if (!string.IsNullOrWhiteSpace(t.GhiChu) && t.GhiChu.Trim().Length > 255)
-                throw new InvalidOperationException("Ghi chú tối đa 255 ký tự.");
+                throw new InvalidOperationException(L.T("Ghi chú tối đa 255 ký tự."));
 
             string? gc = string.IsNullOrWhiteSpace(t.GhiChu) ? null : t.GhiChu.Trim();
             var nm = t.NgayMua?.Date;
@@ -102,13 +102,13 @@ namespace QuanLyCuaHangBanhMi.Services
             {
                 if (!Regex.IsMatch(ma, @"^[A-Z0-9][A-Z0-9\-]{2,19}$"))
                     throw new InvalidOperationException(
-                        "Mã thiết bị gồm chữ, số và dấu gạch ngang, dài 3 đến 20 ký tự, không có khoảng trắng (ví dụ TB-CN01-16).");
+                        L.T("Mã thiết bị gồm chữ, số và dấu gạch ngang, dài 3 đến 20 ký tự, không có khoảng trắng (ví dụ TB-CN01-16)."));
                 KiemTraQuyen(gioiHanCN, t.MaChiNhanh);
             }
             else
             {
                 int cnCu = await Repo.ChiNhanhCuaAsync(t.Ma.Value)
-                    ?? throw new InvalidOperationException("Không tìm thấy thiết bị (có thể đã bị xóa).");
+                    ?? throw new InvalidOperationException(L.T("Không tìm thấy thiết bị (có thể đã bị xóa)."));
                 KiemTraQuyen(gioiHanCN, cnCu);
             }
 

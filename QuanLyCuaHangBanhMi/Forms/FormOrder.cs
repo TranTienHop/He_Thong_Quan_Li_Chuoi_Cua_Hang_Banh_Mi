@@ -50,9 +50,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             Color.FromArgb(100, 116, 139), Color.FromArgb(202, 138, 4), Color.FromArgb(8, 145, 178)
         };
 
-        private static readonly (string Code, string Text)[] OrderSources =
+        private static (string Code, string Text)[] OrderSources => new (string Code, string Text)[]
         {
-            ("POS", "Tại quầy"), ("Grab", "GrabFood"), ("ShopeeFood", "ShopeeFood")
+            ("POS", L.T("Tại quầy")), ("Grab", "GrabFood"), ("ShopeeFood", "ShopeeFood")
         };
 
         private readonly CultureInfo _vnCulture = new CultureInfo("vi-VN");
@@ -132,6 +132,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         public FormOrder()
         {
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             QuanLyCuaHangBanhMi.UI.AppTheme.ApplyAppIcon(this);
             GanThanhTieuDe();
             SetupOrderScreen();
@@ -187,7 +188,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 UseMnemonic = false
             };
             void CapNhatTieuDe() =>
-                lblTieuDe.Text = string.IsNullOrWhiteSpace(_tenChiNhanh) ? "BÁNH MÌ NGON" : $"BÁNH MÌ NGON  ·  {_tenChiNhanh}";
+                lblTieuDe.Text = string.IsNullOrWhiteSpace(_tenChiNhanh) ? L.T("BÁNH MÌ NGON") : L.F("BÁNH MÌ NGON  ·  {0}", _tenChiNhanh);
             CapNhatTieuDe();
             TextChanged += (_, _) => CapNhatTieuDe();
             tlpHeader.Controls.Add(lblTieuDe, 2, 0);
@@ -312,7 +313,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         internal static string SourceText(string code) => code switch
         {
-            "POS" => "Tại quầy",
+            "POS" => L.T("Tại quầy"),
             "Grab" => "GrabFood",
             "ShopeeFood" => "ShopeeFood",
             _ => code
@@ -320,9 +321,9 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         internal static string OrderTypeText(string code) => code switch
         {
-            "TaiQuay" => "Tại bàn",
-            "MangDi" => "Mang về",
-            "GiaoHang" => "Giao hàng",
+            "TaiQuay" => L.T("Tại bàn"),
+            "MangDi" => L.T("Mang về"),
+            "GiaoHang" => L.T("Giao hàng"),
             _ => code
         };
 
@@ -414,7 +415,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 int no = i;
                 var btn = new Button
                 {
-                    Text = $"Bàn {no}",
+                    Text = L.F("Bàn {0}", no),
                     Tag = no,
                     Size = new Size(S(56), S(30)),
                     Margin = new Padding(1, 1, 1, 1),
@@ -535,7 +536,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             chkEInvoice = new CheckBox
             {
-                Text = "Xuất Hóa đơn điện tử",
+                Text = L.T("Xuất Hóa đơn điện tử"),
                 AutoSize = true,
                 Dock = DockStyle.Left,
                 Font = new Font("Segoe UI", 8.5F),
@@ -569,11 +570,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtCustomerMoney.Margin = new Padding(0, 1, 0, 1);
             txtChangeBox = MakeMoneyBox(readOnly: true);
 
-            AddBillRow(tlpRight, 0, "Thành tiền", txtSubtotalBox);
-            AddBillRow(tlpRight, 1, "Giảm giá / KM", txtDiscountBox);
-            AddBillRow(tlpRight, 2, "Phải trả", txtPayableBox);
-            AddBillRow(tlpRight, 3, "Tiền khách đưa", txtCustomerMoney);
-            AddBillRow(tlpRight, 4, "Tiền thừa", txtChangeBox);
+            AddBillRow(tlpRight, 0, L.T("Thành tiền"), txtSubtotalBox);
+            AddBillRow(tlpRight, 1, L.T("Giảm giá / KM"), txtDiscountBox);
+            AddBillRow(tlpRight, 2, L.T("Phải trả"), txtPayableBox);
+            AddBillRow(tlpRight, 3, L.T("Tiền khách đưa"), txtCustomerMoney);
+            AddBillRow(tlpRight, 4, L.T("Tiền thừa"), txtChangeBox);
 
             // Overlay mã GD khi không phải tiền mặt
             txtPaymentRef.Parent?.Controls.Remove(txtPaymentRef);
@@ -612,11 +613,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             _payRadios.Clear();
             string[][] payGrid =
             {
-                new[] { "TienMat", "Tiền mặt" },
+                new[] { "TienMat", L.T("Tiền mặt") },
                 new[] { "ShopeePay", "ShopeePay" },
                 new[] { "NowFoody", "Now/Foody" },
                 new[] { "beFood", "beFood" },
-                new[] { "The", "Thẻ" },
+                new[] { "The", L.T("Thẻ") },
                 new[] { "VNPay", "VNPay" },
                 new[] { "Grab", "Grab" },
                 new[] { "GoFood", "GoFood" },
@@ -652,7 +653,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnPromo.Parent?.Controls.Remove(btnPromo);
             StyleYellowAction(btnPromo, yellowBtn, yellowBtnHover);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnPromo, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
-            btnPromo.Text = "🎁  Khuyến mại  (F4)";
+            btnPromo.Text = L.T("🎁  Khuyến mại  (F4)");
             btnPromo.Dock = DockStyle.Fill;
             btnPromo.Margin = new Padding(0, S(4), 0, S(4));
             tlpOrder.Controls.Add(btnPromo, 0, 4);
@@ -672,16 +673,16 @@ namespace QuanLyCuaHangBanhMi.Forms
             // Thứ bậc nút (Refactoring UI): chỉ "Thanh toán" là nút chính; Xóa/Cất là nút phụ.
             StyleYellowAction(btnClearOrder, yellowBtn, yellowBtnHover);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnClearOrder, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Danger);
-            btnClearOrder.Text = "Xóa đơn";
+            btnClearOrder.Text = L.T("Xóa đơn");
             btnClearOrder.Margin = new Padding(0, 2, 2, 2);
 
             StyleYellowAction(btnParkOrder, yellowBtn, yellowBtnHover);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnParkOrder, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
-            btnParkOrder.Text = "Cất  (F8)";
+            btnParkOrder.Text = L.T("Cất  (F8)");
             btnParkOrder.Margin = new Padding(0, 2, 2, 2);
 
             StyleYellowAction(btnCheckout, yellowBtn, yellowBtnHover);
-            btnCheckout.Text = "💵  Thanh toán  (F9)";
+            btnCheckout.Text = L.T("💵  Thanh toán  (F9)");
             btnCheckout.ForeColor = Color.White;
             btnCheckout.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             btnCheckout.Margin = new Padding(2, 2, 0, 2);
@@ -904,7 +905,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static bool DemandPermission(string permission)
         {
             if (UserSession.HasPermission(permission)) return true;
-            MessageBox.Show("Tài khoản không có quyền thực hiện thao tác này.", "Không đủ quyền",
+            MessageBox.Show(L.T("Tài khoản không có quyền thực hiện thao tác này."), L.T("Không đủ quyền"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
         }
@@ -916,19 +917,19 @@ namespace QuanLyCuaHangBanhMi.Forms
                 var branch = _orderService.GetBranchByEmployee(UserSession.EmployeeID);
                 if (branch == null)
                 {
-                    MessageBox.Show("Không xác định được chi nhánh của nhân viên đang đăng nhập.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(L.T("Không xác định được chi nhánh của nhân viên đang đăng nhập."), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
                 _maChiNhanh = branch.MaChiNhanh;
                 _maCodeChiNhanh = branch.MaCode;
                 _tenChiNhanh = branch.TenChiNhanh;
-                Text = $"Bánh Mì Ngon — Order bán hàng — {_tenChiNhanh}";
+                Text = L.F("Bánh Mì Ngon — Order bán hàng — {0}", _tenChiNhanh);
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải thông tin chi nhánh: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải thông tin chi nhánh: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -941,7 +942,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                _shiftText = "Không đọc được ca làm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
+                _shiftText = L.T("Không đọc được ca làm: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex);
             }
         }
 
@@ -955,7 +956,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             catch (Exception ex)
             {
                 _promoTable = new DataTable();
-                MessageBox.Show("Lỗi tải khuyến mãi / quy định bán hàng: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải khuyến mãi / quy định bán hàng: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -984,7 +985,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải thực đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải thực đơn: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1114,7 +1115,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 flpProducts.Controls.Add(new Label
                 {
-                    Text = _productTable.Rows.Count == 0 ? "Chi nhánh chưa có món nào đang bán." : "Danh mục này chưa có món.",
+                    Text = _productTable.Rows.Count == 0 ? L.T("Chi nhánh chưa có món nào đang bán.") : L.T("Danh mục này chưa có món."),
                     AutoSize = true,
                     Margin = new Padding(S(10)),
                     Font = new Font("Segoe UI", 10F, FontStyle.Italic),
@@ -1201,8 +1202,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             if (canMake.HasValue && canMake.Value <= 0)
             {
-                MessageBox.Show($"\"{tenSanPham}\" đã hết nguyên liệu tại chi nhánh.",
-                    "Không đủ nguyên liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.F("\"{0}\" đã hết nguyên liệu tại chi nhánh.", tenSanPham),
+                    L.T("Không đủ nguyên liệu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -1211,8 +1212,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 : 99;
             if (remain <= 0)
             {
-                MessageBox.Show($"Chi nhánh chỉ còn đủ nguyên liệu cho {canMake:N0} phần \"{tenSanPham}\".",
-                    "Không đủ nguyên liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.F("Chi nhánh chỉ còn đủ nguyên liệu cho {0:N0} phần \"{1}\".", canMake, tenSanPham),
+                    L.T("Không đủ nguyên liệu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -1279,7 +1280,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             string? loiTonKho = _donHang.KiemTraTonKho(mon, quantity, mon.CoTheBan);
             if (loiTonKho != null)
             {
-                MessageBox.Show(loiTonKho, "Không đủ nguyên liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(loiTonKho, L.T("Không đủ nguyên liệu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -1310,7 +1311,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 string? loi = _donHang.KiemTraTonKho(dong.Mon, delta, dong.CoTheBan);
                 if (loi != null)
                 {
-                    MessageBox.Show(loi, "Không đủ nguyên liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(loi, L.T("Không đủ nguyên liệu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }
@@ -1351,11 +1352,11 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void ShowCartRowMenu(ChiTietDonHang row, int rowIndex)
         {
             mnuCartRow.Items.Clear();
-            mnuCartRow.Items.Add("📝  Ghi chú món...", null, (s, e) => EditNote(row));
-            mnuCartRow.Items.Add("➕  Thêm 1 phần", null, (s, e) => ChangeQuantity(row, 1));
-            mnuCartRow.Items.Add("➖  Bớt 1 phần", null, (s, e) => ChangeQuantity(row, -1));
+            mnuCartRow.Items.Add(L.T("📝  Ghi chú món..."), null, (s, e) => EditNote(row));
+            mnuCartRow.Items.Add(L.T("➕  Thêm 1 phần"), null, (s, e) => ChangeQuantity(row, 1));
+            mnuCartRow.Items.Add(L.T("➖  Bớt 1 phần"), null, (s, e) => ChangeQuantity(row, -1));
             mnuCartRow.Items.Add(new ToolStripSeparator());
-            var removeItem = new ToolStripMenuItem("🗑  Xóa món khỏi đơn", null, (s, e) => RemoveCartRow(row)) { ForeColor = Danger };
+            var removeItem = new ToolStripMenuItem(L.T("🗑  Xóa món khỏi đơn"), null, (s, e) => RemoveCartRow(row)) { ForeColor = Danger };
             mnuCartRow.Items.Add(removeItem);
 
             Rectangle rect = dgvCart.GetCellDisplayRectangle(dgvCart.Columns["colMore"]!.Index, rowIndex, false);
@@ -1420,7 +1421,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (dgvCart.Columns[e.ColumnIndex].Name != "colQty" || !dgvCart.IsCurrentCellInEditMode) return;
             if (!int.TryParse(e.FormattedValue?.ToString(), out int qty) || qty < 1 || qty > 999)
             {
-                MessageBox.Show("Số lượng phải là số nguyên từ 1 đến 999.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Số lượng phải là số nguyên từ 1 đến 999."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 dgvCart.CancelEdit();
             }
         }
@@ -1437,8 +1438,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     int allowed = (int)Math.Max(1, row.SoLuong - (total - max));
                     row.SoLuong = allowed;
-                    MessageBox.Show($"Chi nhánh chỉ còn đủ nguyên liệu cho {max:N0} phần \"{row.TenSanPham}\". Đã chỉnh số lượng về {allowed}.",
-                        "Không đủ nguyên liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(L.F("Chi nhánh chỉ còn đủ nguyên liệu cho {0:N0} phần \"{1}\". Đã chỉnh số lượng về {2}.", max, row.TenSanPham, allowed),
+                        L.T("Không đủ nguyên liệu"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             BeginInvoke(new Action(Recalculate));
@@ -1474,7 +1475,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             Rectangle rect = dgvCart.ClientRectangle;
             rect.Y += dgvCart.ColumnHeadersHeight;
             rect.Height -= dgvCart.ColumnHeadersHeight;
-            TextRenderer.DrawText(e.Graphics, "🛒  Chưa có món nào trong đơn\nBấm vào món ở thực đơn bên trái để thêm",
+            TextRenderer.DrawText(e.Graphics, L.T("🛒  Chưa có món nào trong đơn\nBấm vào món ở thực đơn bên trái để thêm"),
                 _emptyCartFont, rect, TextMuted,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
         }
@@ -1515,7 +1516,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (phone.Length == 0)
             {
                 if (!silent)
-                    MessageBox.Show("Vui lòng nhập số điện thoại khách hàng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(L.T("Vui lòng nhập số điện thoại khách hàng."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtCustomerPhone.Focus();
                 return;
             }
@@ -1528,21 +1529,21 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     SetCustomer(null);
                     if (!silent)
-                        MessageBox.Show($"Không tìm thấy khách hàng thân thiết có SĐT {phone}.\nĐơn sẽ được tính là khách lẻ.",
-                            "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(L.F("Không tìm thấy khách hàng thân thiết có SĐT {0}.\nĐơn sẽ được tính là khách lẻ.", phone),
+                            L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 if (!dt.Rows[0].Field<bool>("DangHoatDong"))
                 {
                     SetCustomer(null);
-                    MessageBox.Show("Thẻ khách hàng này đã ngưng sử dụng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(L.T("Thẻ khách hàng này đã ngưng sử dụng."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 SetCustomer(dt.Rows[0]);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tra cứu khách hàng: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tra cứu khách hàng: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1551,7 +1552,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (customer == null)
             {
                 _donHang.GanKhachHang(null);
-                _customerInfoText = "Khách lẻ — nhập SĐT để tích điểm";
+                _customerInfoText = L.T("Khách lẻ — nhập SĐT để tích điểm");
                 lblCustomerInfo.ForeColor = TextMuted;
             }
             else
@@ -1622,7 +1623,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                     _ => "Momo"
                 };
                 SetPaymentMethod(appPay);
-                txtPaymentRef.PlaceholderText = "Mã đơn trên " + SourceText(SelectedSourceCode);
+                txtPaymentRef.PlaceholderText = L.T("Mã đơn trên ") + SourceText(SelectedSourceCode);
             }
             else
             {
@@ -1631,7 +1632,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 if (_orderType == "GiaoHang") SetOrderType("MangDi");
                 else SetOrderType(_orderType);
                 SetPaymentMethod("TienMat");
-                txtPaymentRef.PlaceholderText = "Mã giao dịch / 4 số cuối thẻ (nếu có)";
+                txtPaymentRef.PlaceholderText = L.T("Mã giao dịch / 4 số cuối thẻ (nếu có)");
             }
         }
 
@@ -1651,7 +1652,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
 
             bool cash = hinhThuc.CanNhapTienKhachDua;
-            lblMoneyCaption.Text = cash ? "Khách đưa" : "Mã GD";
+            lblMoneyCaption.Text = cash ? L.T("Khách đưa") : L.T("Mã GD");
             txtCustomerMoney.Visible = cash;
             txtPaymentRef.Visible = !cash;
             lblChange.Visible = cash;
@@ -1700,8 +1701,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 numRedeemPoints.Maximum = maxPoints;          // ô nhập không cho vượt số điểm được đổi
                 string promoNote = kq.TrangThaiKhuyenMai switch
                 {
-                    TrangThaiKhuyenMai.ChiApDungTaiQuay => "chỉ áp dụng đơn tại quầy",
-                    TrangThaiKhuyenMai.ChuaDuDonToiThieu => $"cần đơn từ {Money(promo!.Field<decimal>("DonToiThieu"))}",
+                    TrangThaiKhuyenMai.ChiApDungTaiQuay => L.T("chỉ áp dụng đơn tại quầy"),
+                    TrangThaiKhuyenMai.ChuaDuDonToiThieu => L.F("cần đơn từ {0}", Money(promo!.Field<decimal>("DonToiThieu"))),
                     _ => ""
                 };
 
@@ -1720,14 +1721,14 @@ namespace QuanLyCuaHangBanhMi.Forms
                 // ----- Hiển thị -----
                 decimal tongGiam = _tienGiamKhuyenMai + _tienGiamHang + _tienDoiDiem;
                 lblSubtotal.Text = Money(_tienHang);
-                lblDiscount.Text = tongGiam > 0 ? "-" + Money(tongGiam) : "0 đ";
+                lblDiscount.Text = tongGiam > 0 ? "-" + Money(tongGiam) : L.T("0 đ");
                 var kinds = new List<string>();
                 var details = new List<string>();
-                if (_tienGiamKhuyenMai > 0) { kinds.Add("KM"); details.Add("Khuyến mãi: -" + Money(_tienGiamKhuyenMai)); }
-                if (_tienGiamHang > 0) { kinds.Add("hạng"); details.Add($"Hạng thành viên {_phanTramGiamHang:0.##}%: -" + Money(_tienGiamHang)); }
-                if (_tienDoiDiem > 0) { kinds.Add("điểm"); details.Add($"Đổi {_diemTru:N0} điểm: -" + Money(_tienDoiDiem)); }
-                lblDiscountCaption.Text = kinds.Count > 0 ? $"Giảm ({string.Join(", ", kinds)})" : "Giảm giá";
-                string discountTip = details.Count > 0 ? string.Join(Environment.NewLine, details) : "Chưa có giảm giá";
+                if (_tienGiamKhuyenMai > 0) { kinds.Add("KM"); details.Add(L.T("Khuyến mãi: -") + Money(_tienGiamKhuyenMai)); }
+                if (_tienGiamHang > 0) { kinds.Add("hạng"); details.Add(L.F("Hạng thành viên {0:0.##}%: -", _phanTramGiamHang) + Money(_tienGiamHang)); }
+                if (_tienDoiDiem > 0) { kinds.Add(L.T("điểm")); details.Add(L.F("Đổi {0:N0} điểm: -", _diemTru) + Money(_tienDoiDiem)); }
+                lblDiscountCaption.Text = kinds.Count > 0 ? L.F("Giảm ({0})", string.Join(", ", kinds)) : L.T("Giảm giá");
+                string discountTip = details.Count > 0 ? string.Join(Environment.NewLine, details) : L.T("Chưa có giảm giá");
                 ttpOrder.SetToolTip(lblDiscountCaption, discountTip);
                 ttpOrder.SetToolTip(lblDiscount, discountTip);
                 lblShip.Text = Money(_phiShip);
@@ -1737,7 +1738,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 if (promo == null)
                 {
-                    btnPromo.Text = _promoTable.Rows.Count == 0 ? "🎁  Không có khuyến mại" : "🎁  Khuyến mại  (F4)";
+                    btnPromo.Text = _promoTable.Rows.Count == 0 ? L.T("🎁  Không có khuyến mại") : L.T("🎁  Khuyến mại  (F4)");
                     btnPromo.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.PrimaryDarker;
                 }
                 else if (_tienGiamKhuyenMai > 0)
@@ -1747,21 +1748,21 @@ namespace QuanLyCuaHangBanhMi.Forms
                 }
                 else
                 {
-                    btnPromo.Text = $"🎁  ⚠ {promo["TenKhuyenMai"]} — {(promoNote.Length > 0 ? promoNote : "chưa đủ điều kiện")}  (F4)";
+                    btnPromo.Text = $"🎁  ⚠ {promo["TenKhuyenMai"]} — {(promoNote.Length > 0 ? promoNote : L.T("chưa đủ điều kiện"))}  (F4)";
                     btnPromo.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Warning;
                 }
-                ttpOrder.SetToolTip(btnPromo, (promo == null ? "Chọn khuyến mãi" : promo["TenKhuyenMai"]?.ToString()) + "  —  F4");
+                ttpOrder.SetToolTip(btnPromo, (promo == null ? L.T("Chọn khuyến mãi") : promo["TenKhuyenMai"]?.ToString()) + "  —  F4");
 
                 lblRedeemHint.Text = _maKhachHang.HasValue ? $"/{maxPoints:N0}" : "";
                 ttpOrder.SetToolTip(numRedeemPoints, _maKhachHang.HasValue
-                    ? $"Đổi tối đa {maxPoints:N0} điểm cho đơn này (1 điểm = {Money(_quyDinh.TienMotDiemDoi)})"
-                    : "Cần khách thành viên để đổi điểm");
+                    ? L.F("Đổi tối đa {0:N0} điểm cho đơn này (1 điểm = {1})", maxPoints, Money(_quyDinh.TienMotDiemDoi))
+                    : L.T("Cần khách thành viên để đổi điểm"));
                 lblCustomerInfo.Text = _maKhachHang.HasValue && _diemCong > 0
-                    ? $"{_customerInfoText}  •  đơn này +{_diemCong:N0}"
+                    ? L.F("{0}  •  đơn này +{1:N0}", _customerInfoText, _diemCong)
                     : _customerInfoText;
                 ttpOrder.SetToolTip(lblCustomerInfo, lblCustomerInfo.Text);
 
-                dgvCart.Columns["colName"]!.HeaderText = soMon > 0 ? $"Tên món  ({soMon} món)" : "Tên món";
+                dgvCart.Columns["colName"]!.HeaderText = soMon > 0 ? L.F("Tên món  ({0} món)", soMon) : L.T("Tên món");
                 bool hasItems = !_donHang.Trong;
                 btnCheckout.Enabled = hasItems && UserSession.HasPermission(PermissionCodes.PosPayment);
                 btnClearOrder.Enabled = hasItems;
@@ -1799,7 +1800,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     var btn = new Button
                     {
-                        Text = amount == _tongThanhToan ? "Đủ tiền" : (amount / 1000m).ToString("N0", _vnCulture) + "k",
+                        Text = amount == _tongThanhToan ? L.T("Đủ tiền") : (amount / 1000m).ToString("N0", _vnCulture) + "k",
                         AutoSize = true,
                         AutoSizeMode = AutoSizeMode.GrowAndShrink,
                         FlatStyle = FlatStyle.Flat,
@@ -1835,21 +1836,21 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             if (string.IsNullOrWhiteSpace(txtCustomerMoney.Text))
             {
-                lblChange.Text = "Thừa 0 đ";
+                lblChange.Text = L.T("Thừa 0 đ");
                 lblChange.ForeColor = TextMuted;
                 if (txtChangeBox != null) { txtChangeBox.Text = "0"; txtChangeBox.ForeColor = TextMuted; }
                 return;
             }
             if (!TryParseMoney(txtCustomerMoney.Text, out decimal given))
             {
-                lblChange.Text = "Không hợp lệ";
+                lblChange.Text = L.T("Không hợp lệ");
                 lblChange.ForeColor = Danger;
                 if (txtChangeBox != null) { txtChangeBox.Text = "?"; txtChangeBox.ForeColor = Danger; }
                 return;
             }
 
             decimal change = given - _tongThanhToan;
-            lblChange.Text = change >= 0 ? "Thừa " + Money(change) : "Thiếu " + Money(-change);
+            lblChange.Text = change >= 0 ? L.T("Thừa ") + Money(change) : L.T("Thiếu ") + Money(-change);
             lblChange.ForeColor = change >= 0 ? Success : Danger;
             if (txtChangeBox != null)
             {
@@ -1885,7 +1886,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void ClearOrderWithConfirm()
         {
             if (_donHang.Trong) return;
-            if (QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, "Xóa toàn bộ món trong đơn đang order?", "Xóa đơn", destructive: true, cancelText: "Giữ lại"))
+            if (QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, L.T("Xóa toàn bộ món trong đơn đang order?"), L.T("Xóa đơn"), destructive: true, cancelText: L.T("Giữ lại")))
                 ResetOrder();
         }
 
@@ -1895,7 +1896,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (_donHang.Trong)
             {
                 if (showMessage)
-                    MessageBox.Show("Đơn đang trống, không có gì để cất.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(L.T("Đơn đang trống, không có gì để cất."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -1919,7 +1920,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void UpdateParkedButton()
         {
-            btnOrders.Text = _parkedOrders.Count > 0 ? $"Đơn hàng ({_parkedOrders.Count})" : "Đơn hàng";
+            btnOrders.Text = _parkedOrders.Count > 0 ? L.F("Đơn hàng ({0})", _parkedOrders.Count) : L.T("Đơn hàng");
             // Có đơn chờ: nút đảo màu (nền trắng, chữ magenta đậm) để nổi trên thanh tiêu đề magenta,
             // thay cho màu xanh dương riêng trước đây — vẫn trong bộ màu thương hiệu.
             bool coDonCho = _parkedOrders.Count > 0;
@@ -2000,7 +2001,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void OpenAdminModule(string navKey)
         {
-            if (!ConfirmDiscardPendingOrders("Chuyển sang quản lý")) return;
+            if (!ConfirmDiscardPendingOrders(L.T("Chuyển sang quản lý"))) return;
             RequestedNavKey = navKey;
             _skipCloseConfirm = true;
             Close();
@@ -2010,10 +2011,10 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             mnuOrders.Items.Clear();
 
-            var parked = new ToolStripMenuItem($"Đơn chờ ({_parkedOrders.Count})");
+            var parked = new ToolStripMenuItem(L.F("Đơn chờ ({0})", _parkedOrders.Count));
             if (_parkedOrders.Count == 0)
             {
-                parked.DropDownItems.Add(new ToolStripMenuItem("Chưa có đơn nào đang chờ") { Enabled = false });
+                parked.DropDownItems.Add(new ToolStripMenuItem(L.T("Chưa có đơn nào đang chờ")) { Enabled = false });
             }
             else
             {
@@ -2021,18 +2022,18 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     ParkedOrder p = _parkedOrders[i];
                     int qty = p.Items.TongSoMon;
-                    string text = $"#{i + 1}   {p.Time:HH:mm}   •   {qty} món   •   {Money(p.Total)}";
+                    string text = L.F("#{0}   {1:HH:mm}   •   {2} món   •   {3}", i + 1, p.Time, qty, Money(p.Total));
                     if (p.CustomerName.Length > 0) text += "   •   " + p.CustomerName;
                     if (p.OrderType == "GiaoHang") text += "   •   Giao · " + SourceText(p.Source);
-                    else if (p.OrderType == "TaiQuay" && p.TableNo.HasValue) text += $"   •   Bàn {p.TableNo}";
-                    else if (p.OrderType == "MangDi") text += "   •   Mang về";
+                    else if (p.OrderType == "TaiQuay" && p.TableNo.HasValue) text += L.F("   •   Bàn {0}", p.TableNo);
+                    else if (p.OrderType == "MangDi") text += L.T("   •   Mang về");
                     parked.DropDownItems.Add(text, null, (s, e) => RestoreParkedOrder(p));
                 }
                 parked.DropDownItems.Add(new ToolStripSeparator());
-                var clearAll = new ToolStripMenuItem("Xóa tất cả đơn chờ") { ForeColor = Danger };
+                var clearAll = new ToolStripMenuItem(L.T("Xóa tất cả đơn chờ")) { ForeColor = Danger };
                 clearAll.Click += (s, e) =>
                 {
-                    if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, $"Xóa {_parkedOrders.Count} đơn đang chờ?", $"Xóa {_parkedOrders.Count} đơn", destructive: true, cancelText: "Giữ lại")) return;
+                    if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, L.F("Xóa {0} đơn đang chờ?", _parkedOrders.Count), L.F("Xóa {0} đơn", _parkedOrders.Count), destructive: true, cancelText: L.T("Giữ lại"))) return;
                     _parkedOrders.Clear();
                     UpdateParkedButton();
                 };
@@ -2040,7 +2041,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             mnuOrders.Items.Add(parked);
             if (UserSession.HasPermission(PermissionCodes.PosSearch))
-                mnuOrders.Items.Add("Đơn trong ngày", null, (s, e) => OpenTodayOrders());
+                mnuOrders.Items.Add(L.T("Đơn trong ngày"), null, (s, e) => OpenTodayOrders());
             mnuOrders.Show(btnOrders, new Point(0, btnOrders.Height));
         }
 
@@ -2053,7 +2054,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (_shiftText.Length > 0)
                 mnuSettings.Items.Add(new ToolStripMenuItem(_shiftText) { Enabled = false });
             mnuSettings.Items.Add(new ToolStripSeparator());
-            var logout = new ToolStripMenuItem("Đăng xuất") { ForeColor = Danger };
+            var logout = new ToolStripMenuItem(L.T("Đăng xuất")) { ForeColor = Danger };
             logout.Click += (s, e) => Logout();
             mnuSettings.Items.Add(logout);
             mnuSettings.Show(btnSettings, new Point(0, btnSettings.Height));
@@ -2065,8 +2066,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (!_donHang.Trong)
             {
-                if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, "Đơn đang order sẽ được cất vào danh sách chờ để mở đơn đã chọn.",
-                        "Cất và mở đơn", "Mở đơn chờ")) return;
+                if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, L.T("Đơn đang order sẽ được cất vào danh sách chờ để mở đơn đã chọn."),
+                        L.T("Cất và mở đơn"), L.T("Mở đơn chờ"))) return;
                 ParkCurrentOrder(false);
             }
 
@@ -2106,7 +2107,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             string? loiNhanVien = NhanVienBanHang.HienTai().KiemTraLapDon(_donHang);
             if (loiNhanVien != null)
             {
-                MessageBox.Show(loiNhanVien, "Chưa thể thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(loiNhanVien, L.T("Chưa thể thanh toán"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -2116,14 +2117,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 if (!_tableNo.HasValue)
                 {
-                    MessageBox.Show("Chọn bàn (1–4) cho đơn tại bàn vỉa hè.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(L.T("Chọn bàn (1–4) cho đơn tại bàn vỉa hè."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                diaChi = $"Bàn {_tableNo}";
+                diaChi = L.F("Bàn {0}", _tableNo);
             }
             if (loaiDon == "GiaoHang" && diaChi.Length == 0)
             {
-                MessageBox.Show("Đơn giao hàng cần nhập địa chỉ giao.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Đơn giao hàng cần nhập địa chỉ giao."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtAddress.Focus();
                 return;
             }
@@ -2133,7 +2134,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (HinhThucDangChon.CanNhapTienKhachDua && !string.IsNullOrWhiteSpace(txtCustomerMoney.Text)
                 && !TryParseMoney(txtCustomerMoney.Text, out tienKhachDua))
             {
-                MessageBox.Show("Số tiền khách đưa không hợp lệ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Số tiền khách đưa không hợp lệ."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtCustomerMoney.Focus();
                 return;
             }
@@ -2141,7 +2142,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             string? loiThanhToan = thanhToan.KiemTra();
             if (loiThanhToan != null)
             {
-                MessageBox.Show(loiThanhToan, "Chưa thể thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(loiThanhToan, L.T("Chưa thể thanh toán"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 if (thanhToan.CanNhapTienKhachDua) txtCustomerMoney.Focus();
                 return;
             }
@@ -2180,25 +2181,25 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (InvalidOperationException ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể thanh toán"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 LoadProducts();
                 return;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu hóa đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi lưu hóa đơn: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             var done = new StringBuilder();
-            done.AppendLine($"Đã thanh toán đơn {maDon}");
+            done.AppendLine(L.F("Đã thanh toán đơn {0}", maDon));
             done.AppendLine();
-            done.AppendLine($"Tổng tiền:  {Money(_tongThanhToan)}");
+            done.AppendLine(L.F("Tổng tiền:  {0}", Money(_tongThanhToan)));
             if (thanhToan is TienMat tienMat)
-                done.AppendLine($"Tiền thối lại:  {Money(tienMat.TienThoi)}");
+                done.AppendLine(L.F("Tiền thối lại:  {0}", Money(tienMat.TienThoi)));
             if (_maKhachHang.HasValue)
-                done.AppendLine($"Điểm tích lũy:  +{_diemCong:N0}" + (_diemTru > 0 ? $"  /  -{_diemTru:N0}" : ""));
-            MessageBox.Show(done.ToString(), "✅ Thanh toán thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                done.AppendLine(L.F("Điểm tích lũy:  +{0:N0}", _diemCong) + (_diemTru > 0 ? $"  /  -{_diemTru:N0}" : ""));
+            MessageBox.Show(done.ToString(), L.T("✅ Thanh toán thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             // Xuất hóa đơn qua interface IXuatHoaDon: POS không cần biết đó là in giấy hay file điện tử.
             var cachXuat = new List<IXuatHoaDon>();
@@ -2231,15 +2232,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (_donHang.Trong && _parkedOrders.Count == 0) return true;
 
             var parts = new List<string>();
-            if (!_donHang.Trong) parts.Add("đơn đang order");
-            if (_parkedOrders.Count > 0) parts.Add($"{_parkedOrders.Count} đơn chờ");
-            return QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, $"Còn {string.Join(" và ", parts)} chưa thanh toán sẽ bị mất.",
-                action, destructive: true, cancelText: "Quay lại");
+            if (!_donHang.Trong) parts.Add(L.T("đơn đang order"));
+            if (_parkedOrders.Count > 0) parts.Add(L.F("{0} đơn chờ", _parkedOrders.Count));
+            return QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(this, L.F("Còn {0} chưa thanh toán sẽ bị mất.", string.Join(L.T(" và "), parts)),
+                action, destructive: true, cancelText: L.T("Quay lại"));
         }
 
         private void Logout()
         {
-            if (!ConfirmDiscardPendingOrders("Đăng xuất")) return;
+            if (!ConfirmDiscardPendingOrders(L.T("Đăng xuất"))) return;
             IsLoggedOut = true;
             _skipCloseConfirm = true;
             Close();
@@ -2248,7 +2249,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void FormOrder_FormClosing(object? sender, FormClosingEventArgs e)
         {
             if (_skipCloseConfirm || e.CloseReason != CloseReason.UserClosing) return;
-            if (!ConfirmDiscardPendingOrders("Thoát chương trình"))
+            if (!ConfirmDiscardPendingOrders(L.T("Thoát chương trình")))
                 e.Cancel = true;
         }
 

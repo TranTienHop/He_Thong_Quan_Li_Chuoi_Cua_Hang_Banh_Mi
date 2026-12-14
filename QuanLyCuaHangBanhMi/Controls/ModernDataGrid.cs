@@ -162,7 +162,8 @@ namespace QuanLyCuaHangBanhMi.Controls
 
                     // Tính kích thước pill
                     using var font = new Font("Segoe UI", 8.75f, FontStyle.Bold);
-                    var txtSize = TextRenderer.MeasureText(val, font);
+                    string shown = L.T(val);   // chữ hiển thị theo ngôn ngữ đang chọn
+                    var txtSize = TextRenderer.MeasureText(shown, font);
                     int pillWidth = Math.Max(txtSize.Width + 20, 95);
                     int pillHeight = 24;
                     int pillX = e.CellBounds.X + (e.CellBounds.Width - pillWidth) / 2;
@@ -183,7 +184,7 @@ namespace QuanLyCuaHangBanhMi.Controls
                         LineAlignment = StringAlignment.Center
                     };
                     using var textBrush = new SolidBrush(fg);
-                    g.DrawString(val, font, textBrush, pillRect, sf);
+                    g.DrawString(shown, font, textBrush, pillRect, sf);
                 }
 
                 DrawCellBorders(e.Graphics, e.CellBounds);

@@ -30,7 +30,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 Width = 980,
                 Height = 720,
                 StartPosition = FormStartPosition.CenterParent,
-                Text = $"Xem Trước Bản In — {title}"
+                Text = L.F("Xem Trước Bản In — {0}", title)
             };
 
             // Tối ưu phóng to 100% khi mở
@@ -67,7 +67,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi khi gửi lệnh in: " + ex.Message, "Lỗi in ấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(L.T("Lỗi khi gửi lệnh in: ") + ex.Message, L.T("Lỗi in ấn"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -156,8 +156,8 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                     g.DrawString(title.ToUpperInvariant(), fontTitle, brushTitle, bounds.Left, currentY);
                     currentY += 26;
 
-                    string info1 = $"Thời gian: {period}   |   Chi nhánh: {branchName}";
-                    string info2 = $"Ngày in: {DateTime.Now:dd/MM/yyyy HH:mm:ss}   |   Người lập: {(string.IsNullOrEmpty(UserSession.FullName) ? "Quản trị viên" : UserSession.FullName)}";
+                    string info1 = L.F("Thời gian: {0}   |   Chi nhánh: {1}", period, branchName);
+                    string info2 = L.F("Ngày in: {0:dd/MM/yyyy HH:mm:ss}   |   Người lập: {1}", DateTime.Now, (string.IsNullOrEmpty(UserSession.FullName) ? L.T("Quản trị viên") : UserSession.FullName));
                     g.DrawString(info1, fontSub, brushText, bounds.Left, currentY);
                     currentY += 15;
                     g.DrawString(info2, fontSub, brushText, bounds.Left, currentY);
@@ -171,7 +171,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                         g.FillRectangle(brushKpiBg, bounds.Left, kpiBoxY, bounds.Width, kpiBoxHeight);
                         g.DrawRectangle(penGrid, bounds.Left, kpiBoxY, bounds.Width, kpiBoxHeight);
 
-                        g.DrawString("CHỈ SỐ BÁO CÁO:", fontHeader, brushTitle, bounds.Left + 10, kpiBoxY + 3);
+                        g.DrawString(L.T("CHỈ SỐ BÁO CÁO:"), fontHeader, brushTitle, bounds.Left + 10, kpiBoxY + 3);
 
                         int kIdx = 0;
                         float kpiColW = bounds.Width / 2.0F;
@@ -182,7 +182,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                             float kX = bounds.Left + 10 + (col * kpiColW);
                             float kY = kpiBoxY + 20 + (row * 15);
 
-                            g.DrawString($"• {kvp.Key}: {kvp.Value}", fontCellBold, brushText, kX, kY);
+                            g.DrawString($"• {L.T(kvp.Key)}: {kvp.Value}", fontCellBold, brushText, kX, kY);
                             kIdx++;
                         }
 
@@ -207,7 +207,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 for (int c = 0; c < colCount; c++)
                 {
                     var rect = new RectangleF(curX, currentY, colWidths[c], headerH);
-                    g.DrawString(dataTable.Columns[c].ColumnName, fontHeader, brushHeaderWhite, rect, centerFormat);
+                    g.DrawString(L.T(dataTable.Columns[c].ColumnName), fontHeader, brushHeaderWhite, rect, centerFormat);
                     curX += colWidths[c];
                     if (c < colCount - 1)
                         g.DrawLine(penGrid, curX, currentY, curX, currentY + headerH);
@@ -279,7 +279,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                         }
 
                         var cellRect = new RectangleF(curX + 4, currentY, colWidths[c] - 8, rowH);
-                        g.DrawString(text, fontCell, brushText, cellRect, fmt);
+                        g.DrawString(L.T(text), fontCell, brushText, cellRect, fmt);
 
                         curX += colWidths[c];
                         if (c < colCount - 1)
@@ -302,7 +302,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
         {
             using var brushFooter = new SolidBrush(Color.FromArgb(127, 140, 141));
             g.DrawLine(penGrid, bounds.Left, bounds.Bottom - 18, bounds.Right, bounds.Bottom - 18);
-            g.DrawString("Tiệm Bánh Mì — Hệ Thống Quản Lý Bán Hàng", fontFooter, brushFooter, bounds.Left, bounds.Bottom - 14);
+            g.DrawString(L.T("Tiệm Bánh Mì — Hệ Thống Quản Lý Bán Hàng"), fontFooter, brushFooter, bounds.Left, bounds.Bottom - 14);
 
             string pageText = $"Trang {pageNumber}";
             using var rightFmt = new StringFormat { Alignment = StringAlignment.Far };

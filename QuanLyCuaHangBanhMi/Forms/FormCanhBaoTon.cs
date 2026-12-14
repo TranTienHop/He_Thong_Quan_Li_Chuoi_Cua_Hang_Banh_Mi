@@ -51,13 +51,13 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 dgvTon.HideCols("MaNguyenLieu");
                 dgvTon.Heads(
-                    ("TenNguyenLieu", "Nguyên liệu"),
-                    ("TenDonVi", "Đơn vị"),
-                    ("SoLuongTon", "Tồn kho"),
-                    ("TonToiThieu", "Tồn tối thiểu"),
-                    ("CanBoSung", "Cần bổ sung"),
-                    ("NgayCapNhat", "Cập nhật lúc"),
-                    ("TrangThai", "Trạng thái"));
+                    ("TenNguyenLieu", L.T("Nguyên liệu")),
+                    ("TenDonVi", L.T("Đơn vị")),
+                    ("SoLuongTon", L.T("Tồn kho")),
+                    ("TonToiThieu", L.T("Tồn tối thiểu")),
+                    ("CanBoSung", L.T("Cần bổ sung")),
+                    ("NgayCapNhat", L.T("Cập nhật lúc")),
+                    ("TrangThai", L.T("Trạng thái")));
 
                 dgvTon.Columns["SoLuongTon"]!.AsNumber("#,##0.###");
                 dgvTon.Columns["TonToiThieu"]!.AsNumber("#,##0.###");
@@ -68,8 +68,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 int sap = dt.AsEnumerable().Count(r => (string)r["TrangThai"] == "SapHet");
 
                 lblTongKet.Text = dt.Rows.Count == 0 && chkChiSapHet.Checked
-                    ? "Tất cả nguyên liệu đều trên mức tồn tối thiểu."
-                    : $"{dt.Rows.Count} nguyên liệu   •   {het} hết hàng   •   {sap} sắp hết";
+                    ? L.T("Tất cả nguyên liệu đều trên mức tồn tối thiểu.")
+                    : L.F("{0} nguyên liệu   •   {1} hết hàng   •   {2} sắp hết", dt.Rows.Count, het, sap);
             }
             catch (Exception ex)
             {

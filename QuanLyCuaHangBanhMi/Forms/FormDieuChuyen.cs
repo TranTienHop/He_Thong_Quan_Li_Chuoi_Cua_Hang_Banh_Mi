@@ -50,8 +50,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             KeyPreview = true;
 
             txtSoPhieu.ReadOnly = txtNgay.ReadOnly = txtNguoi.ReadOnly = true;
-            txtSoPhieu.Text = "(Tự động)";
-            txtNgay.Text = "(Tự động: lúc lưu)";
+            txtSoPhieu.Text = L.T("(Tự động)");
+            txtNgay.Text = L.T("(Tự động: lúc lưu)");
             cboKhoGui.DropDownStyle = ComboBoxStyle.DropDownList;
             cboKhoNhan.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLocTT.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -95,7 +95,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             KeyDown += Form_KeyDown;
             FormClosing += (_, e) =>
             {
-                if (_ct.Rows.Count > 0 && !Msg.Hoi("Phiếu đang lập dở chưa lưu.\nĐóng form và bỏ các dòng đã nhập?"))
+                if (_ct.Rows.Count > 0 && !Msg.Hoi(L.T("Phiếu đang lập dở chưa lưu.\nĐóng form và bỏ các dòng đã nhập?")))
                     e.Cancel = true;
             };
         }
@@ -143,7 +143,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (_dangNap) return;
 
             if (_ct.Rows.Count > 0 &&
-                !Msg.Hoi("Đổi kho gửi sẽ xóa các dòng đã nhập (tồn của mỗi kho khác nhau).\nTiếp tục?"))
+                !Msg.Hoi(L.T("Đổi kho gửi sẽ xóa các dòng đã nhập (tồn của mỗi kho khác nhau).\nTiếp tục?")))
             {
                 _dangNap = true;
                 cboKhoGui.SelectedValue = _khoGuiCu;
@@ -171,10 +171,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvCT.DataSource = _ct;
             dgvCT.HideCols("MaNguyenLieu");
             dgvCT.Heads(
-                ("TenNguyenLieu", "Nguyên liệu"),
+                ("TenNguyenLieu", L.T("Nguyên liệu")),
                 ("TenDonVi", "ĐVT"),
-                ("SoLuongGui", "Số lượng gửi"),
-                ("TonKhoGui", "Tồn kho gửi"));
+                ("SoLuongGui", L.T("Số lượng gửi")),
+                ("TonKhoGui", L.T("Tồn kho gửi")));
             dgvCT.Columns["TenNguyenLieu"]!.FillWeight = 240;
             dgvCT.Columns["TenDonVi"]!.FillWeight = 60;
             dgvCT.Columns["SoLuongGui"]!.FillWeight = 110;
@@ -211,7 +211,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             string dv = Convert.ToString(r["TenDonVi"]) ?? "";
             lblDV.Text = dv;
-            lblTon.Text = $"Tồn kho gửi: {Convert.ToDecimal(r["SoLuongTon"]):#,##0.###} {dv}";
+            lblTon.Text = L.F("Tồn kho gửi: {0:#,##0.###} {1}", Convert.ToDecimal(r["SoLuongTon"]), dv);
         }
 
         private void ThemDong()
@@ -220,7 +220,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             if (cboNL.SelectedItem is not DataRowView nl || cboNL.SelectedValue is not int maNL)
             {
-                Err.SetError(cboNL, "Chọn nguyên liệu trong danh sách");
+                Err.SetError(cboNL, L.T("Chọn nguyên liệu trong danh sách"));
                 cboNL.Focus();
                 return;
             }
@@ -229,19 +229,19 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             if (numSL.Value <= 0)
             {
-                Err.SetError(numSL, "Số lượng gửi phải lớn hơn 0");
+                Err.SetError(numSL, L.T("Số lượng gửi phải lớn hơn 0"));
                 numSL.Focus();
                 return;
             }
             if (numSL.Value > ton)
             {
-                Err.SetError(numSL, $"Vượt quá tồn kho gửi (chỉ còn {ton:#,##0.###} {dv})");
+                Err.SetError(numSL, L.F("Vượt quá tồn kho gửi (chỉ còn {0:#,##0.###} {1})", ton, dv));
                 numSL.Focus();
                 return;
             }
             if (_ct.AsEnumerable().Any(r => Convert.ToInt32(r["MaNguyenLieu"]) == maNL))
             {
-                Err.SetError(cboNL, "Nguyên liệu đã có trong phiếu, hãy sửa số lượng ở bảng bên dưới");
+                Err.SetError(cboNL, L.T("Nguyên liệu đã có trong phiếu, hãy sửa số lượng ở bảng bên dưới"));
                 return;
             }
 
@@ -265,7 +265,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             CapNhatTong();
         }
 
-        private void CapNhatTong() => lblTong.Text = $"{_ct.Rows.Count} dòng";
+        private void CapNhatTong() => lblTong.Text = L.F("{0} dòng", _ct.Rows.Count);
 
         private void LamMoi()
         {
@@ -294,7 +294,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 e.Cancel = true;
                 dgvCT.Rows[e.RowIndex].ErrorText =
-                    "Số lượng phải là số lớn hơn 0 (dùng dấu phẩy cho phần thập phân, ví dụ 2,5). Nhấn Esc để hoàn lại.";
+                    L.T("Số lượng phải là số lớn hơn 0 (dùng dấu phẩy cho phần thập phân, ví dụ 2,5). Nhấn Esc để hoàn lại.");
                 return;
             }
 
@@ -302,7 +302,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 e.Cancel = true;
                 dgvCT.Rows[e.RowIndex].ErrorText =
-                    $"Vượt quá tồn kho gửi (chỉ còn {Convert.ToDecimal(row["TonKhoGui"]):#,##0.###}). Nhấn Esc để hoàn lại.";
+                    L.F("Vượt quá tồn kho gửi (chỉ còn {0:#,##0.###}). Nhấn Esc để hoàn lại.", Convert.ToDecimal(row["TonKhoGui"]));
             }
         }
 
@@ -312,14 +312,14 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             if (cboKhoNhan.SelectedValue is not int khoNhan)
             {
-                Err.SetError(cboKhoNhan, "Chọn kho nhận");
+                Err.SetError(cboKhoNhan, L.T("Chọn kho nhận"));
                 cboKhoNhan.Focus();
                 return;
             }
             if (!dgvCT.EndEdit()) return;                    // ô đang sửa chưa hợp lệ thì dừng
             if (_ct.Rows.Count == 0)
             {
-                Err.SetError(btnLuu, "Phiếu chưa có dòng nào");
+                Err.SetError(btnLuu, L.T("Phiếu chưa có dòng nào"));
                 return;
             }
 
@@ -340,18 +340,18 @@ namespace QuanLyCuaHangBanhMi.Forms
                 try
                 {
                     DieuChuyenService.GuiHang(ma, Session.MaNhanVien, GioiHanCN);
-                    Msg.Bao($"Đã lập phiếu {so} và gửi hàng. Kho gửi đã bị trừ.");
+                    Msg.Bao(L.F("Đã lập phiếu {0} và gửi hàng. Kho gửi đã bị trừ.", so));
                 }
                 catch (Exception ex)
                 {
                     // Phiếu đã lưu nhưng chưa trừ kho: nói rõ để người dùng không lập trùng
                     Msg.Loi(new InvalidOperationException(
-                        $"Đã lưu phiếu {so} (Chờ gửi) nhưng chưa gửi được:\n{QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex)}"));
+                        L.F("Đã lưu phiếu {0} (Chờ gửi) nhưng chưa gửi được:\n{1}", so, QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex))));
                 }
             }
             else
             {
-                Msg.Bao($"Đã lưu phiếu {so} (chờ gửi).\nKho chưa bị trừ cho tới khi bấm 'Gửi hàng' trong tab Danh sách phiếu.");
+                Msg.Bao(L.F("Đã lưu phiếu {0} (chờ gửi).\nKho chưa bị trừ cho tới khi bấm 'Gửi hàng' trong tab Danh sách phiếu.", so));
             }
 
             LamMoi();
@@ -377,14 +377,14 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 dgvPhieu.HideCols("MaPhieu", "MaKhoGui", "MaKhoNhan", "GhiChu");
                 dgvPhieu.Heads(
-                    ("SoPhieu", "Số phiếu"),
-                    ("KhoGui", "Kho gửi"),
-                    ("KhoNhan", "Kho nhận"),
-                    ("NgayGui", "Ngày gửi"),
-                    ("NgayNhan", "Ngày nhận"),
-                    ("TrangThai", "Trạng thái"),
-                    ("NguoiGui", "Người gửi"),
-                    ("NguoiNhan", "Người nhận"));
+                    ("SoPhieu", L.T("Số phiếu")),
+                    ("KhoGui", L.T("Kho gửi")),
+                    ("KhoNhan", L.T("Kho nhận")),
+                    ("NgayGui", L.T("Ngày gửi")),
+                    ("NgayNhan", L.T("Ngày nhận")),
+                    ("TrangThai", L.T("Trạng thái")),
+                    ("NguoiGui", L.T("Người gửi")),
+                    ("NguoiNhan", L.T("Người nhận")));
                 dgvPhieu.Columns["SoPhieu"]!.FillWeight = 75;
                 dgvPhieu.Columns["KhoGui"]!.FillWeight = 170;
                 dgvPhieu.Columns["KhoNhan"]!.FillWeight = 170;
@@ -398,7 +398,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 int cho = dt.AsEnumerable().Count(r => Convert.ToString(r["TrangThai"]) is "ChoGui" or "DangChuyen");
                 lblTongPhieu.ForeColor = cho > 0 ? Theme.Warning : Theme.Muted;
-                lblTongPhieu.Text = $"{dt.Rows.Count} phiếu   •   {cho} chưa hoàn tất";
+                lblTongPhieu.Text = L.F("{0} phiếu   •   {1} chưa hoàn tất", dt.Rows.Count, cho);
 
                 if (chonMa != null)
                 {
@@ -427,10 +427,10 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private static string TienTrinh(string tt) => tt switch
         {
-            "ChoGui" => "●  Chờ gửi     →     ○  Đang chuyển     →     ○  Đã nhận",
-            "DangChuyen" => "✔  Chờ gửi     →     ●  Đang chuyển     →     ○  Đã nhận",
-            "DaNhan" => "✔  Chờ gửi     →     ✔  Đang chuyển     →     ●  Đã nhận",
-            "DaHuy" => "✖  Phiếu đã hủy",
+            "ChoGui" => L.T("●  Chờ gửi     →     ○  Đang chuyển     →     ○  Đã nhận"),
+            "DangChuyen" => L.T("✔  Chờ gửi     →     ●  Đang chuyển     →     ○  Đã nhận"),
+            "DaNhan" => L.T("✔  Chờ gửi     →     ✔  Đang chuyển     →     ●  Đã nhận"),
+            "DaHuy" => L.T("✖  Phiếu đã hủy"),
             _ => ""
         };
 
@@ -447,7 +447,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _tt = "";
                 _ctPhieu = null;
                 dgvCTPhieu.DataSource = null;
-                lblChiTiet.Text = "Chi tiết phiếu";
+                lblChiTiet.Text = L.T("Chi tiết phiếu");
                 CapNhatNut();
                 return;
             }
@@ -466,12 +466,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvCTPhieu.DataSource = _ctPhieu;
             dgvCTPhieu.HideCols("MaChiTiet");
             dgvCTPhieu.Heads(
-                ("TenNguyenLieu", "Nguyên liệu"),
+                ("TenNguyenLieu", L.T("Nguyên liệu")),
                 ("TenDonVi", "ĐVT"),
-                ("SoLuongGui", "SL gửi"),
-                ("SoLuongNhanThucTe", "SL thực nhận"),
-                ("HaoHut", "Hao hụt"),
-                ("TonKhoGui", "Tồn kho gửi (hiện tại)"));
+                ("SoLuongGui", L.T("SL gửi")),
+                ("SoLuongNhanThucTe", L.T("SL thực nhận")),
+                ("HaoHut", L.T("Hao hụt")),
+                ("TonKhoGui", L.T("Tồn kho gửi (hiện tại)")));
             dgvCTPhieu.Columns["SoLuongGui"]!.AsNumber("#,##0.###");
             // Cột sửa được không dùng dấu phân cách hàng nghìn để ô sửa hiện đúng số
             dgvCTPhieu.Columns["SoLuongNhanThucTe"]!.AsNumber("0.###");
@@ -488,7 +488,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             string ghiChu = Convert.ToString(c["GhiChu"].Value) ?? "";
             lblChiTiet.Text = $"{Convert.ToString(c["SoPhieu"].Value)}:  {Convert.ToString(c["KhoGui"].Value)}  →  {Convert.ToString(c["KhoNhan"].Value)}" +
-                              (ghiChu.Length > 0 ? $"   •   Ghi chú: {ghiChu}" : "") +
+                              (ghiChu.Length > 0 ? L.F("   •   Ghi chú: {0}", ghiChu) : "") +
                               $"\n{TienTrinh(_tt)}";
 
             CapNhatNut();
@@ -516,7 +516,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 e.Cancel = true;
                 dgvCTPhieu.Rows[e.RowIndex].ErrorText =
-                    "Số lượng thực nhận phải là số không âm (dùng dấu phẩy cho phần thập phân). Nhấn Esc để hoàn lại.";
+                    L.T("Số lượng thực nhận phải là số không âm (dùng dấu phẩy cho phần thập phân). Nhấn Esc để hoàn lại.");
                 return;
             }
 
@@ -524,7 +524,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 e.Cancel = true;
                 dgvCTPhieu.Rows[e.RowIndex].ErrorText =
-                    $"Không được nhận nhiều hơn số đã gửi ({Convert.ToDecimal(row["SoLuongGui"]):#,##0.###}). Nhấn Esc để hoàn lại.";
+                    L.F("Không được nhận nhiều hơn số đã gửi ({0:#,##0.###}). Nhấn Esc để hoàn lại.", Convert.ToDecimal(row["SoLuongGui"]));
             }
         }
 
@@ -560,7 +560,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (_maPhieu == null) return;
             int ma = _maPhieu.Value;
-            if (!Msg.Hoi($"Gửi hàng phiếu {SoPhieu(ma)}?\n\nKho gửi sẽ bị trừ ngay và không thể hoàn tác.")) return;
+            if (!Msg.Hoi(L.F("Gửi hàng phiếu {0}?\n\nKho gửi sẽ bị trừ ngay và không thể hoàn tác.", SoPhieu(ma)))) return;
 
             try
             {
@@ -589,9 +589,9 @@ namespace QuanLyCuaHangBanhMi.Forms
                     Convert.ToDecimal(r["SoLuongNhanThucTe"]) < Convert.ToDecimal(r["SoLuongGui"]));
 
                 string cauHoi = hao
-                    ? $"Có dòng nhận ÍT HƠN số đã gửi (hao hụt vận chuyển).\nXác nhận nhận hàng phiếu {SoPhieu(ma)} theo số thực nhận?"
-                    : $"Xác nhận đã nhận đủ hàng của phiếu {SoPhieu(ma)}?";
-                if (!Msg.Hoi(cauHoi + "\n\nKho nhận sẽ được cộng ngay và không thể hoàn tác.")) return;
+                    ? L.F("Có dòng nhận ÍT HƠN số đã gửi (hao hụt vận chuyển).\nXác nhận nhận hàng phiếu {0} theo số thực nhận?", SoPhieu(ma))
+                    : L.F("Xác nhận đã nhận đủ hàng của phiếu {0}?", SoPhieu(ma));
+                if (!Msg.Hoi(cauHoi + L.T("\n\nKho nhận sẽ được cộng ngay và không thể hoàn tác."))) return;
 
                 DieuChuyenService.NhanHang(ma, Session.MaNhanVien, thucNhan, GioiHanCN);
                 NapDanhSach(ma);
@@ -608,7 +608,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (_maPhieu == null) return;
             int ma = _maPhieu.Value;
-            if (!Msg.Hoi($"Hủy phiếu {SoPhieu(ma)}?\n\nPhiếu chưa gửi nên kho không bị ảnh hưởng.")) return;
+            if (!Msg.Hoi(L.F("Hủy phiếu {0}?\n\nPhiếu chưa gửi nên kho không bị ảnh hưởng.", SoPhieu(ma)))) return;
 
             try
             {

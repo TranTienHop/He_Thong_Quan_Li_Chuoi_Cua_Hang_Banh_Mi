@@ -1,0 +1,4984 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Tiếng Việt (ngôn ngữ mặc định). Giá trị phải GIỐNG HỆT chuỗi tiếng Việt trong code, vì L.T("...") tra bản dịch theo giá trị này.
+    Thêm chuỗi mới: thêm một mục data ở đây và một mục cùng name trong Strings.en.resx.
+  -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="An_Toan" xml:space="preserve">
+    <value>An Toàn</value>
+  </data>
+  <data name="An_Toan_2" xml:space="preserve">
+    <value>An toàn</value>
+  </data>
+  <data name="Ap_Dung" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="Ap_Dung_2" xml:space="preserve">
+    <value>✔ Áp dụng</value>
+  </data>
+  <data name="BANH_MI_CAY_SIGNATURE_69_000d" xml:space="preserve">
+    <value>BÁNH MÌ CẦY SIGNATURE  69.000đ</value>
+  </data>
+  <data name="BANH_MI_NGON" xml:space="preserve">
+    <value>BÁNH MÌ NGON</value>
+  </data>
+  <data name="BANH_MI_NGON_P0" xml:space="preserve">
+    <value>BÁNH MÌ NGON  ·  {0}</value>
+  </data>
+  <data name="BAN_HANG_2" xml:space="preserve">
+    <value>🛒  BÁN HÀNG</value>
+  </data>
+  <data name="BIEU_DO_DOANH_THU_THEO_NGAY_COT" xml:space="preserve">
+    <value>BIỂU ĐỒ DOANH THU THEO NGÀY (CỘT)</value>
+  </data>
+  <data name="Ban_Can_Dang_Nhap_De_Xem_Ho_So_Ca_Nhan" xml:space="preserve">
+    <value>Bạn cần đăng nhập để xem hồ sơ cá nhân.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_P0_Cho_Chi_Nhanh_Cua_Minh" xml:space="preserve">
+    <value>Bạn chỉ được {0} cho chi nhánh của mình.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Quan_Ly_Ca_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>Bạn chỉ được quản lý ca tại chi nhánh hiện tại.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Quan_Ly_Lich_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>Bạn chỉ được quản lý lịch tại chi nhánh hiện tại.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Quan_Ly_Thiet_Bi_Cua_Chi_Nhanh_Minh" xml:space="preserve">
+    <value>Bạn chỉ được quản lý thiết bị của chi nhánh mình.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Thay_Doi_Gia_Tai_Chi_Nhanh_Duoc_Phan_Cong" xml:space="preserve">
+    <value>Bạn chỉ được thay đổi giá tại chi nhánh được phân công.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Xem_Bao_Cao_Cua_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>Bạn chỉ được xem báo cáo của chi nhánh hiện tại.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Xem_Ca_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>Bạn chỉ được xem ca tại chi nhánh hiện tại.</value>
+  </data>
+  <data name="Ban_Chi_Duoc_Xem_Lich_Tai_Chi_Nhanh_Hien_Tai" xml:space="preserve">
+    <value>Bạn chỉ được xem lịch tại chi nhánh hiện tại.</value>
+  </data>
+  <data name="Ban_Co_The_Nhan_Hang_Lai_Trong_Tab_Danh_Sach_Phieu" xml:space="preserve">
+    <value>Bạn có thể nhận hàng lại trong tab Danh sách phiếu.</value>
+  </data>
+  <data name="Ban_Hang" xml:space="preserve">
+    <value>Bán hàng</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Ca_Lam" xml:space="preserve">
+    <value>Bạn không có quyền quản lý ca làm.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Chi_Nhanh" xml:space="preserve">
+    <value>Bạn không có quyền quản lý chi nhánh.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Lich_Phan_Ca" xml:space="preserve">
+    <value>Bạn không có quyền quản lý lịch phân ca.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Tai_Khoan" xml:space="preserve">
+    <value>Bạn không có quyền quản lý tài khoản.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Quan_Ly_Vai_Tro" xml:space="preserve">
+    <value>Bạn không có quyền quản lý vai trò.</value>
+  </data>
+  <data name="Ban_Khong_Co_Quyen_Truy_Cap_Chuc_Nang_Nay" xml:space="preserve">
+    <value>Bạn không có quyền truy cập chức năng này.</value>
+  </data>
+  <data name="Ban_P0" xml:space="preserve">
+    <value>   •   Bàn {0}</value>
+  </data>
+  <data name="Ban_P0_2" xml:space="preserve">
+    <value>Bàn {0}</value>
+  </data>
+  <data name="Banh_Mi_Ngon_2" xml:space="preserve">
+    <value>Bánh Mì Ngon</value>
+  </data>
+  <data name="Banh_Mi_Ngon_Order_Ban_Hang" xml:space="preserve">
+    <value>Bánh Mì Ngon — Order bán hàng</value>
+  </data>
+  <data name="Banh_Mi_Ngon_Order_Ban_Hang_P0" xml:space="preserve">
+    <value>Bánh Mì Ngon — Order bán hàng — {0}</value>
+  </data>
+  <data name="Bao_Cao" xml:space="preserve">
+    <value>Báo Cáo</value>
+  </data>
+  <data name="Bao_Cao_2" xml:space="preserve">
+    <value>Báo cáo</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu" xml:space="preserve">
+    <value>Báo cáo Doanh thu</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_2" xml:space="preserve">
+    <value>💰 Báo Cáo Doanh Thu</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_3" xml:space="preserve">
+    <value>📊  Báo Cáo Doanh Thu</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_Ban_Hang" xml:space="preserve">
+    <value>Báo Cáo Doanh Thu Bán Hàng</value>
+  </data>
+  <data name="Bao_Cao_Doanh_Thu_Ban_Hang_2" xml:space="preserve">
+    <value>💰 Báo cáo Doanh thu bán hàng</value>
+  </data>
+  <data name="Bao_Cao_HTML_Html" xml:space="preserve">
+    <value>🌐 Báo cáo HTML (*.html)</value>
+  </data>
+  <data name="Bao_Cao_P0_P1" xml:space="preserve">
+    <value>Báo cáo {0} - {1}</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Ban_Chay_Best_Seller" xml:space="preserve">
+    <value>Báo Cáo Sản Phẩm Bán Chạy (Best Seller)</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Best_Seller" xml:space="preserve">
+    <value>Báo Cáo Sản Phẩm Best Seller</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Best_Seller_2" xml:space="preserve">
+    <value>Báo cáo Sản phẩm Best Seller</value>
+  </data>
+  <data name="Bao_Cao_San_Pham_Best_Seller_3" xml:space="preserve">
+    <value>🏆 Báo cáo Sản phẩm Best Seller</value>
+  </data>
+  <data name="Bao_Cao_Thong_Ke" xml:space="preserve">
+    <value>Báo cáo thống kê</value>
+  </data>
+  <data name="Bao_Cao_Ton_Kho_Tieu_Hao" xml:space="preserve">
+    <value>Báo cáo Tồn kho &amp; Tiêu hao</value>
+  </data>
+  <data name="Bao_Cao_Ton_Kho_Tieu_Hao_Nguyen_Lieu" xml:space="preserve">
+    <value>Báo Cáo Tồn Kho &amp; Tiêu Hao Nguyên Liệu</value>
+  </data>
+  <data name="Bao_Cao_Ton_Kho_Tieu_Hao_Nguyen_Lieu_2" xml:space="preserve">
+    <value>📦 Báo cáo Tồn kho &amp; Tiêu hao nguyên liệu</value>
+  </data>
+  <data name="Bao_Cao_Tong_Quan_Dashboard_Doanh_Thu" xml:space="preserve">
+    <value>Báo Cáo Tổng Quan Dashboard Doanh Thu</value>
+  </data>
+  <data name="Bao_Quan_Lanh" xml:space="preserve">
+    <value>Bảo quản lạnh</value>
+  </data>
+  <data name="Bao_Tri" xml:space="preserve">
+    <value>Bảo trì</value>
+  </data>
+  <data name="Bat_Buoc_Co_Cong_Thuc" xml:space="preserve">
+    <value>Bắt buộc có công thức</value>
+  </data>
+  <data name="Bat_Dau" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="Bat_Dau_Kiem" xml:space="preserve">
+    <value>Bắt đầu kiểm</value>
+  </data>
+  <data name="Bat_Dau_Kiem_Kho" xml:space="preserve">
+    <value>+ Bắt đầu kiểm kho</value>
+  </data>
+  <data name="Bat_Dau_Kiem_Kho_2" xml:space="preserve">
+    <value>Bắt đầu kiểm kho</value>
+  </data>
+  <data name="Bat_Dau_Luc" xml:space="preserve">
+    <value>Bắt đầu lúc</value>
+  </data>
+  <data name="Bep_Nuong" xml:space="preserve">
+    <value>Bếp nướng</value>
+  </data>
+  <data name="Bieu_Do_Phan_Tich" xml:space="preserve">
+    <value>Biểu đồ phân tích</value>
+  </data>
+  <data name="Bieu_Do_Phan_Tich_2" xml:space="preserve">
+    <value>📊 Biểu Đồ Phân Tích</value>
+  </data>
+  <data name="Bieu_Do_Thong_Ke" xml:space="preserve">
+    <value>Biểu Đồ Thống Kê</value>
+  </data>
+  <data name="Bo_Chon_Tat_Ca" xml:space="preserve">
+    <value>Bỏ chọn tất cả</value>
+  </data>
+  <data name="Bo_Khuyen_Mai" xml:space="preserve">
+    <value>Bỏ khuyến mãi</value>
+  </data>
+  <data name="Bo_Khuyen_Mai_2" xml:space="preserve">
+    <value>✖ Bỏ khuyến mãi</value>
+  </data>
+  <data name="Bo_Moi_Thay_Doi_Chua_Luu_Va_Nap_Lai_Cong_Thuc_Tu_Co_So_Du_Li" xml:space="preserve">
+    <value>Bỏ mọi thay đổi chưa lưu và nạp lại công thức từ cơ sở dữ liệu?</value>
+  </data>
+  <data name="Bo_Sap_Qua_Bo" xml:space="preserve">
+    <value>Bơ sáp (quả bơ)</value>
+  </data>
+  <data name="Bo_Thanh_Phan" xml:space="preserve">
+    <value>Bỏ thành phần</value>
+  </data>
+  <data name="Bot_1_Phan" xml:space="preserve">
+    <value>➖  Bớt 1 phần</value>
+  </data>
+  <data name="Br_Giam_Gia" xml:space="preserve">
+    <value>&lt;br&gt;Giảm giá: </value>
+  </data>
+  <data name="Br_Phi_Ship" xml:space="preserve">
+    <value>&lt;br&gt;Phí ship: </value>
+  </data>
+  <data name="Button_Class_No_Print_Onclick_Window_Print_Style_Margin_Top" xml:space="preserve">
+    <value>                &lt;button class="no-print" onclick="window.print()" style="margin-top: 8px; padding: 6px 14px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;"&gt;🖨️ In Báo Cáo / Lưu PDF&lt;/button&gt;</value>
+  </data>
+  <data name="CANH_BAO_SAP_HET_2" xml:space="preserve">
+    <value>⚠️ CẢNH BÁO SẮP HẾT</value>
+  </data>
+  <data name="CHI_NHANH_CUA_TAI_KHOAN" xml:space="preserve">
+    <value>CHI NHÁNH CỦA TÀI KHOẢN</value>
+  </data>
+  <data name="CHI_NHANH_P0_3" xml:space="preserve">
+    <value>CHI NHÁNH {0}</value>
+  </data>
+  <data name="CHI_SO_BAO_CAO" xml:space="preserve">
+    <value>CHỈ SỐ BÁO CÁO:</value>
+  </data>
+  <data name="CO_CAU_DOANH_THU_THEO_DANH_MUC" xml:space="preserve">
+    <value>CƠ CẤU DOANH THU THEO DANH MỤC</value>
+  </data>
+  <data name="CO_CAU_DOANH_THU_THEO_DANH_MUC_SAN_PHAM" xml:space="preserve">
+    <value>CƠ CẤU DOANH THU THEO DANH MỤC SẢN PHẨM</value>
+  </data>
+  <data name="CSDL_Hien_Tai_Khong_Co_Schema_QuanLyBanhMi_Thieu_Dbo_HoaDon" xml:space="preserve">
+    <value>CSDL hiện tại không có schema QuanLyBanhMi (thiếu dbo.HoaDon).</value>
+  </data>
+  <data name="Ca" xml:space="preserve">
+    <value>Ca</value>
+  </data>
+  <data name="Ca_Dang_Mo" xml:space="preserve">
+    <value>Ca đang mở</value>
+  </data>
+  <data name="Ca_Lam" xml:space="preserve">
+    <value>Ca làm</value>
+  </data>
+  <data name="Ca_Lam_Khong_Hop_Le" xml:space="preserve">
+    <value>Ca làm không hợp lệ.</value>
+  </data>
+  <data name="Ca_Lam_Khong_Ton_Tai" xml:space="preserve">
+    <value>Ca làm không tồn tại.</value>
+  </data>
+  <data name="Ca_Lam_Khong_Ton_Tai_Hoac_Da_Ngung_Su_Dung" xml:space="preserve">
+    <value>Ca làm không tồn tại hoặc đã ngừng sử dụng.</value>
+  </data>
+  <data name="Ca_P0_Mo_Luc_P1" xml:space="preserve">
+    <value>Ca #{0} mở lúc {1:HH:mm}</value>
+  </data>
+  <data name="Cac_Phieu_Nhap_Cu_Van_Duoc_Giu_Nguyen_Nhung_Nha_Cung_Cap_Se" xml:space="preserve">
+    <value>Các phiếu nhập cũ vẫn được giữ nguyên, nhưng nhà cung cấp sẽ không còn </value>
+  </data>
+  <data name="Cam_On_Quy_Khach_Hen_Gap_Lai" xml:space="preserve">
+    <value>Cảm ơn quý khách! Hẹn gặp lại ♥</value>
+  </data>
+  <data name="Can_Bo_Sung" xml:space="preserve">
+    <value>Cần bổ sung</value>
+  </data>
+  <data name="Can_Don_Tu_P0" xml:space="preserve">
+    <value>cần đơn từ {0}</value>
+  </data>
+  <data name="Can_Khach_Thanh_Vien_De_Doi_Diem" xml:space="preserve">
+    <value>Cần khách thành viên để đổi điểm</value>
+  </data>
+  <data name="Can_Quyen_Xem_Bao_Cao_Doanh_Thu" xml:space="preserve">
+    <value>Cần quyền xem báo cáo doanh thu</value>
+  </data>
+  <data name="Can_Quyen_Xem_Bao_Cao_Mon_Ban_Chay" xml:space="preserve">
+    <value>Cần quyền xem báo cáo món bán chạy.</value>
+  </data>
+  <data name="Canh_Bao_Sap_Het" xml:space="preserve">
+    <value>Cảnh Báo Sắp Hết</value>
+  </data>
+  <data name="Canh_Bao_Ton" xml:space="preserve">
+    <value>Cảnh báo tồn</value>
+  </data>
+  <data name="Canh_Bao_Ton_Thap" xml:space="preserve">
+    <value>  ⚠️  Cảnh báo tồn thấp</value>
+  </data>
+  <data name="Canh_Bao_Ton_Thap_2" xml:space="preserve">
+    <value>Cảnh báo tồn thấp</value>
+  </data>
+  <data name="Cap_Nhat" xml:space="preserve">
+    <value>Cập nhật</value>
+  </data>
+  <data name="Cap_Nhat_Chi_Nhanh" xml:space="preserve">
+    <value>Cập nhật chi nhánh</value>
+  </data>
+  <data name="Cap_Nhat_Chuong_Trinh_KM_Thanh_Cong" xml:space="preserve">
+    <value>Cập nhật chương trình KM thành công!</value>
+  </data>
+  <data name="Cap_Nhat_Gia" xml:space="preserve">
+    <value>Cập nhật giá</value>
+  </data>
+  <data name="Cap_Nhat_Khach_Hang_Thanh_Cong" xml:space="preserve">
+    <value>Cập nhật khách hàng thành công!</value>
+  </data>
+  <data name="Cap_Nhat_Luc" xml:space="preserve">
+    <value>Cập nhật lúc</value>
+  </data>
+  <data name="Cap_Nhat_Vai_Tro" xml:space="preserve">
+    <value>Cập nhật vai trò</value>
+  </data>
+  <data name="Cat" xml:space="preserve">
+    <value>Cất</value>
+  </data>
+  <data name="Cat_F8" xml:space="preserve">
+    <value>Cất  (F8)</value>
+  </data>
+  <data name="Cat_Va_Mo_Don" xml:space="preserve">
+    <value>Cất và mở đơn</value>
+  </data>
+  <data name="Cay_Vua" xml:space="preserve">
+    <value>Cay vừa</value>
+  </data>
+  <data name="Cha_Bong" xml:space="preserve">
+    <value>Chà bông</value>
+  </data>
+  <data name="Chenh_Lech" xml:space="preserve">
+    <value>Chênh lệch</value>
+  </data>
+  <data name="Chi_Ap_Dung_Don_Tai_Quay" xml:space="preserve">
+    <value>chỉ áp dụng đơn tại quầy</value>
+  </data>
+  <data name="Chi_Ca_Da_Dong_Moi_Co_The_Duyet" xml:space="preserve">
+    <value>Chỉ ca đã đóng mới có thể duyệt.</value>
+  </data>
+  <data name="Chi_Ca_Dang_Mo_Moi_Co_The_Dong" xml:space="preserve">
+    <value>Chỉ ca đang mở mới có thể đóng.</value>
+  </data>
+  <data name="Chi_Co_The_Phan_Cong_Ca_Dang_Hoat_Dong" xml:space="preserve">
+    <value>Chỉ có thể phân công ca đang hoạt động.</value>
+  </data>
+  <data name="Chi_Hien_Dong_Lech" xml:space="preserve">
+    <value>Chỉ hiện dòng lệch</value>
+  </data>
+  <data name="Chi_Hien_Hang_Sap_Het" xml:space="preserve">
+    <value>Chỉ hiện hàng sắp hết</value>
+  </data>
+  <data name="Chi_Huy_Duoc_Phieu_Dang_Cho_Gui_Hang_Da_Gui_Thi_Khong_Huy_Du" xml:space="preserve">
+    <value>Chỉ hủy được phiếu đang chờ gửi (hàng đã gửi thì không hủy được).</value>
+  </data>
+  <data name="Chi_Huy_Duoc_Phieu_Dang_Cho_Nhap_Hang" xml:space="preserve">
+    <value>Chỉ hủy được phiếu đang chờ nhập hàng.</value>
+  </data>
+  <data name="Chi_Lich_Dang_O_Trang_Thai_Da_Xep_Moi_Duoc_Huy" xml:space="preserve">
+    <value>Chỉ lịch đang ở trạng thái Đã xếp mới được hủy.</value>
+  </data>
+  <data name="Chi_Mon_Thanh_Pham_Moi_Co_Cong_Thuc_Combo_Tru_Kho_Qua_Cong_T" xml:space="preserve">
+    <value>Chỉ món thành phẩm mới có công thức (combo trừ kho qua công thức của các món thành phần).</value>
+  </data>
+  <data name="Chi_Nhanh" xml:space="preserve">
+    <value>Chi Nhánh</value>
+  </data>
+  <data name="Chi_Nhanh_2" xml:space="preserve">
+    <value>Chi nhánh</value>
+  </data>
+  <data name="Chi_Nhanh_3" xml:space="preserve">
+    <value>Chi nhánh *</value>
+  </data>
+  <data name="Chi_Nhanh_4" xml:space="preserve">
+    <value>Chi nhánh:</value>
+  </data>
+  <data name="Chi_Nhanh_5" xml:space="preserve">
+    <value>Chi nhánh: </value>
+  </data>
+  <data name="Chi_Nhanh_6" xml:space="preserve">
+    <value>Chi_nhánh</value>
+  </data>
+  <data name="Chi_Nhanh_Ap_Dung" xml:space="preserve">
+    <value>Chi nhánh áp dụng:</value>
+  </data>
+  <data name="Chi_Nhanh_Chi_Con_Du_Nguyen_Lieu_Cho_P0_Phan_P1" xml:space="preserve">
+    <value>Chi nhánh chỉ còn đủ nguyên liệu cho {0:N0} phần "{1}".</value>
+  </data>
+  <data name="Chi_Nhanh_Chi_Con_Du_Nguyen_Lieu_Cho_P0_Phan_P1_Da_Chinh_So" xml:space="preserve">
+    <value>Chi nhánh chỉ còn đủ nguyên liệu cho {0:N0} phần "{1}". Đã chỉnh số lượng về {2}.</value>
+  </data>
+  <data name="Chi_Nhanh_Chua_Co_Mon_Nao_Dang_Ban" xml:space="preserve">
+    <value>Chi nhánh chưa có món nào đang bán.</value>
+  </data>
+  <data name="Chi_Nhanh_Chua_Co_Ton_Cua_Nguyen_Lieu_Nay" xml:space="preserve">
+    <value>Chi nhánh chưa có tồn của nguyên liệu này.</value>
+  </data>
+  <data name="Chi_Nhanh_Da_Co_Mot_Ca_Dang_Mo" xml:space="preserve">
+    <value>Chi nhánh đã có một ca đang mở.</value>
+  </data>
+  <data name="Chi_Nhanh_Dang_Co_Mot_Phieu_Kiem_Kho_Chua_Hoan_Thanh_Hay_Hoa" xml:space="preserve">
+    <value>Chi nhánh đang có một phiếu kiểm kho chưa hoàn thành. Hãy hoàn thành hoặc xóa phiếu đó trước.</value>
+  </data>
+  <data name="Chi_Nhanh_Khong_Hop_Le" xml:space="preserve">
+    <value>Chi nhánh không hợp lệ.</value>
+  </data>
+  <data name="Chi_Nhanh_Khong_Ton_Tai" xml:space="preserve">
+    <value>Chi nhánh không tồn tại.</value>
+  </data>
+  <data name="Chi_Nhanh_Khong_Ton_Tai_Hoac_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Chi nhánh không tồn tại hoặc đã ngừng hoạt động.</value>
+  </data>
+  <data name="Chi_Nhanh_P0" xml:space="preserve">
+    <value> | Chi nhánh: {0}</value>
+  </data>
+  <data name="Chi_Nhanh_P0_2" xml:space="preserve">
+    <value>"Chi nhánh:","{0}"</value>
+  </data>
+  <data name="Chi_Phieu_Can_Toi_Xu_Ly" xml:space="preserve">
+    <value>Chỉ phiếu cần tôi xử lý</value>
+  </data>
+  <data name="Chi_Phieu_Con_No" xml:space="preserve">
+    <value>Chỉ phiếu còn nợ</value>
+  </data>
+  <data name="Chi_Thanh_Toan_Cong_No_Cho_Phieu_Da_Nhap_Hang" xml:space="preserve">
+    <value>Chỉ thanh toán công nợ cho phiếu đã nhập hàng.</value>
+  </data>
+  <data name="Chi_Tiet_Don_Dang_Chon" xml:space="preserve">
+    <value>Chi tiết đơn đang chọn</value>
+  </data>
+  <data name="Chi_Tiet_Ky_Thuat_Da_Duoc_Ghi_Vao_Nhat_Ky" xml:space="preserve">
+    <value>(chi tiết kỹ thuật đã được ghi vào nhật ký).</value>
+  </data>
+  <data name="Chi_Tiet_Phieu" xml:space="preserve">
+    <value>Chi tiết phiếu</value>
+  </data>
+  <data name="Chi_Tiet_Phieu_P0_Nguoi_Lap" xml:space="preserve">
+    <value>Chi tiết phiếu {0}  •  Người lập: </value>
+  </data>
+  <data name="Chi_Tiet_Phieu_P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>Chi tiết phiếu {0}  •  Người lập: {1}</value>
+  </data>
+  <data name="Chi_Tiet_Tung_Hoa_Don" xml:space="preserve">
+    <value>🧾 Chi tiết từng hóa đơn</value>
+  </data>
+  <data name="Chi_Tu_Choi_Duoc_Phieu_Dang_O_Trang_Thai_Nhap" xml:space="preserve">
+    <value>Chỉ từ chối được phiếu đang ở trạng thái Nháp.</value>
+  </data>
+  <data name="Chi_Xoa_Duoc_Phieu_Dang_Kiem_Phieu_Da_Hoan_Thanh_Duoc_Giu_La" xml:space="preserve">
+    <value>Chỉ xóa được phiếu đang kiểm; phiếu đã hoàn thành được giữ lại làm chứng từ.</value>
+  </data>
+  <data name="Cho_Duyet" xml:space="preserve">
+    <value>Chờ duyệt</value>
+  </data>
+  <data name="Cho_Gui" xml:space="preserve">
+    <value>Chờ gửi</value>
+  </data>
+  <data name="Cho_Gui_Dang_Chuyen_Da_Nhan" xml:space="preserve">
+    <value>●  Chờ gửi     →     ○  Đang chuyển     →     ○  Đã nhận</value>
+  </data>
+  <data name="Cho_Gui_Dang_Chuyen_Da_Nhan_2" xml:space="preserve">
+    <value>✔  Chờ gửi     →     ●  Đang chuyển     →     ○  Đã nhận</value>
+  </data>
+  <data name="Cho_Gui_Dang_Chuyen_Da_Nhan_3" xml:space="preserve">
+    <value>✔  Chờ gửi     →     ✔  Đang chuyển     →     ●  Đã nhận</value>
+  </data>
+  <data name="Cho_Nhap" xml:space="preserve">
+    <value>Chờ nhập</value>
+  </data>
+  <data name="Cho_Phep_Dang_Nhap" xml:space="preserve">
+    <value>Cho phép đăng nhập</value>
+  </data>
+  <data name="Chon_Ban_1_4_Cho_Don_Tai_Ban_Via_He" xml:space="preserve">
+    <value>Chọn bàn (1–4) cho đơn tại bàn vỉa hè.</value>
+  </data>
+  <data name="Chon_Cac_Nguyen_Lieu_Can_Kiem_Tai_P0" xml:space="preserve">
+    <value>Chọn các nguyên liệu cần kiểm tại {0}.
+</value>
+  </data>
+  <data name="Chon_Chi_Nhanh" xml:space="preserve">
+    <value>Chọn chi nhánh</value>
+  </data>
+  <data name="Chon_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Chọn chương trình khuyến mãi</value>
+  </data>
+  <data name="Chon_Danh_Muc" xml:space="preserve">
+    <value>Chọn danh mục.</value>
+  </data>
+  <data name="Chon_Danh_Muc_Va_Don_Vi_Ban" xml:space="preserve">
+    <value>Chọn danh mục và đơn vị bán.</value>
+  </data>
+  <data name="Chon_Don_Vi_Ban" xml:space="preserve">
+    <value>Chọn đơn vị bán.</value>
+  </data>
+  <data name="Chon_Don_Vi_Goc" xml:space="preserve">
+    <value>Chọn đơn vị gốc</value>
+  </data>
+  <data name="Chon_Hang_Thanh_Vien" xml:space="preserve">
+    <value>Chọn hạng thành viên.</value>
+  </data>
+  <data name="Chon_Kho_Nhan" xml:space="preserve">
+    <value>Chọn kho nhận</value>
+  </data>
+  <data name="Chon_Khuyen_Mai" xml:space="preserve">
+    <value>Chọn khuyến mãi</value>
+  </data>
+  <data name="Chon_Loai_Don_Vi_Khoi_Luong_The_Tich_Hoac_Dem" xml:space="preserve">
+    <value>Chọn loại đơn vị: khối lượng, thể tích hoặc đếm.</value>
+  </data>
+  <data name="Chon_Loai_San_Pham" xml:space="preserve">
+    <value>Chọn loại sản phẩm.</value>
+  </data>
+  <data name="Chon_Loai_Thiet_Bi" xml:space="preserve">
+    <value>Chọn loại thiết bị</value>
+  </data>
+  <data name="Chon_Mot_Chi_Nhanh_Cu_The_De_Them_Gia" xml:space="preserve">
+    <value>Chọn một chi nhánh cụ thể để thêm giá.</value>
+  </data>
+  <data name="Chon_Mot_Chi_Nhanh_Cu_The_Truoc_Khi_Luu_Gia" xml:space="preserve">
+    <value>Chọn một chi nhánh cụ thể trước khi lưu giá.</value>
+  </data>
+  <data name="Chon_Mot_Chuc_Nang_O_Thanh_Dieu_Huong_De_Bat_Dau" xml:space="preserve">
+    <value>Chọn một chức năng ở thanh điều hướng để bắt đầu.</value>
+  </data>
+  <data name="Chon_Mot_Don_O_Bang_Tren_De_Xem_Chi_Tiet_Mon" xml:space="preserve">
+    <value>Chọn một đơn ở bảng trên để xem chi tiết món.</value>
+  </data>
+  <data name="Chon_Mot_Dong_Gia_Trong_Danh_Sach_Truoc_Khi_Cap_Nhat" xml:space="preserve">
+    <value>Chọn một dòng giá trong danh sách trước khi cập nhật.</value>
+  </data>
+  <data name="Chon_Nguyen_Lieu_Trong_Danh_Sach" xml:space="preserve">
+    <value>Chọn nguyên liệu trong danh sách</value>
+  </data>
+  <data name="Chon_Nha_Cung_Cap" xml:space="preserve">
+    <value>Chọn nhà cung cấp</value>
+  </data>
+  <data name="Chon_Nhan_Vien" xml:space="preserve">
+    <value>Chọn nhân viên.</value>
+  </data>
+  <data name="Chon_San_Pham_Can_Thiet_Lap_Gia" xml:space="preserve">
+    <value>Chọn sản phẩm cần thiết lập giá.</value>
+  </data>
+  <data name="Chon_Tat_Ca" xml:space="preserve">
+    <value>Chọn tất cả</value>
+  </data>
+  <data name="Chon_Tinh_Trang" xml:space="preserve">
+    <value>Chọn tình trạng</value>
+  </data>
+  <data name="Chon_Vai_Tro" xml:space="preserve">
+    <value>Chọn vai trò.</value>
+  </data>
+  <data name="Chon_Vai_Tro_De_Xem_Quyen" xml:space="preserve">
+    <value>Chọn vai trò để xem quyền</value>
+  </data>
+  <data name="Chua_Chon_Danh_Muc" xml:space="preserve">
+    <value>Chưa chọn danh mục</value>
+  </data>
+  <data name="Chua_Chon_Don_Vi" xml:space="preserve">
+    <value>Chưa chọn đơn vị</value>
+  </data>
+  <data name="Chua_Chon_Gia" xml:space="preserve">
+    <value>Chưa chọn giá</value>
+  </data>
+  <data name="Chua_Chon_Mon" xml:space="preserve">
+    <value>Chưa chọn món</value>
+  </data>
+  <data name="Chua_Chon_San_Pham" xml:space="preserve">
+    <value>Chưa chọn sản phẩm</value>
+  </data>
+  <data name="Chua_Co_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Chưa có chương trình khuyến mãi.</value>
+  </data>
+  <data name="Chua_Co_Chuong_Trinh_Khuyen_Mai_Nhap_Thong_Tin_Ben_Phai_Roi" xml:space="preserve">
+    <value>Chưa có chương trình khuyến mãi. Nhập thông tin bên phải rồi bấm "Thêm mới".</value>
+  </data>
+  <data name="Chua_Co_Danh_Muc_Ca_Lam_Hay_Tao_Ca_Truoc_Khi_Phan_Cong" xml:space="preserve">
+    <value>Chưa có danh mục ca làm; hãy tạo ca trước khi phân công.</value>
+  </data>
+  <data name="Chua_Co_Don_Nao_Dang_Cho" xml:space="preserve">
+    <value>Chưa có đơn nào đang chờ</value>
+  </data>
+  <data name="Chua_Co_Du_Lieu" xml:space="preserve">
+    <value>Chưa có dữ liệu</value>
+  </data>
+  <data name="Chua_Co_Giam_Gia" xml:space="preserve">
+    <value>Chưa có giảm giá</value>
+  </data>
+  <data name="Chua_Co_Khach_Hang_Thanh_Vien_Nhap_Thong_Tin_Ben_Phai_Roi_Ba" xml:space="preserve">
+    <value>Chưa có khách hàng thành viên. Nhập thông tin bên phải rồi bấm "Thêm mới".</value>
+  </data>
+  <data name="Chua_Co_Lich_Phan_Ca_Trong_Khoang_Ngay_Nay_Chon_Nhan_Vien_Ca" xml:space="preserve">
+    <value>Chưa có lịch phân ca trong khoảng ngày này. Chọn nhân viên, ca và ngày làm rồi bấm "Phân ca".</value>
+  </data>
+  <data name="Chua_Co_Mon_Nao_Trong_Don_Bam_Vao_Mon_O_Thuc_Don_Ben_Trai_De" xml:space="preserve">
+    <value>🛒  Chưa có món nào trong đơn
+Bấm vào món ở thực đơn bên trái để thêm</value>
+  </data>
+  <data name="Chua_Co_Quy_Dinh_Ban_Hang_Bang_CauHinh_BanHang_Hay_Khoi_Dong" xml:space="preserve">
+    <value>Chưa có quy định bán hàng (bảng CauHinh_BanHang). Hãy khởi động lại ứng dụng để cập nhật cơ sở dữ liệu.</value>
+  </data>
+  <data name="Chua_Du_Dieu_Kien" xml:space="preserve">
+    <value>chưa đủ điều kiện</value>
+  </data>
+  <data name="Chua_Ket_Noi_Duoc_Co_So_Du_Lieu_SQL_Server_LocalDB_Chua_Khoi" xml:space="preserve">
+    <value>Chưa kết nối được cơ sở dữ liệu (SQL Server LocalDB chưa khởi động xong hoặc chuỗi kết nối </value>
+  </data>
+  <data name="Chua_Luu" xml:space="preserve">
+    <value>Chưa lưu</value>
+  </data>
+  <data name="Chua_Luu_Khach_Hang" xml:space="preserve">
+    <value>Chưa lưu khách hàng</value>
+  </data>
+  <data name="Chua_Luu_Khuyen_Mai" xml:space="preserve">
+    <value>Chưa lưu khuyến mãi</value>
+  </data>
+  <data name="Chua_Mo_Ca" xml:space="preserve">
+    <value>Chưa mở ca</value>
+  </data>
+  <data name="Chua_Nhap_Don_Gia" xml:space="preserve">
+    <value>— (chưa nhập đơn giá)</value>
+  </data>
+  <data name="Chua_Thanh_Toan" xml:space="preserve">
+    <value>Chưa thanh toán</value>
+  </data>
+  <data name="Chua_The_Thanh_Toan" xml:space="preserve">
+    <value>Chưa thể thanh toán</value>
+  </data>
+  <data name="Chuc_Vu" xml:space="preserve">
+    <value>Chức Vụ</value>
+  </data>
+  <data name="Chung_Tu" xml:space="preserve">
+    <value>Chứng từ</value>
+  </data>
+  <data name="Chung_Tu_Goc" xml:space="preserve">
+    <value>Chứng từ gốc</value>
+  </data>
+  <data name="Chuong_Trinh_KM" xml:space="preserve">
+    <value>🎁  Chương Trình KM</value>
+  </data>
+  <data name="Chuong_Trinh_Khuyen_Mai_Da_Het_Han_Hoac_Bi_Tat_Vui_Long_Chon" xml:space="preserve">
+    <value>Chương trình khuyến mãi đã hết hạn hoặc bị tắt. Vui lòng chọn lại.</value>
+  </data>
+  <data name="Chuong_Trinh_Khuyen_Mai_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Chương trình khuyến mãi không còn tồn tại.</value>
+  </data>
+  <data name="Chuyen_Den" xml:space="preserve">
+    <value>Chuyển đến</value>
+  </data>
+  <data name="Chuyen_Di" xml:space="preserve">
+    <value>Chuyển đi</value>
+  </data>
+  <data name="Chuyen_Khoan" xml:space="preserve">
+    <value>Chuyển khoản</value>
+  </data>
+  <data name="Chuyen_Sang_P0_P1" xml:space="preserve">
+    <value>Chuyển sang {0} - {1}</value>
+  </data>
+  <data name="Chuyen_Sang_Quan_Ly" xml:space="preserve">
+    <value>Chuyển sang quản lý</value>
+  </data>
+  <data name="Chuyen_Thiet_Bi_Nay_Sang_Da_Thanh_Ly" xml:space="preserve">
+    <value>Chuyển thiết bị này sang "Đã thanh lý"?
+
+</value>
+  </data>
+  <data name="Co_Cau_Doanh_Thu_Theo_Danh_Muc_Bieu_Do_Donut" xml:space="preserve">
+    <value>🥧 Cơ cấu doanh thu theo Danh mục (Biểu đồ Donut)</value>
+  </data>
+  <data name="Co_Dong_Chua_Chon_Nguyen_Lieu" xml:space="preserve">
+    <value>Có dòng chưa chọn nguyên liệu.</value>
+  </data>
+  <data name="Co_Dong_Don_Gia_Bang_0_Van_Luu_Phieu" xml:space="preserve">
+    <value>Có dòng đơn giá bằng 0. Vẫn lưu phiếu?</value>
+  </data>
+  <data name="Co_Dong_Nhan_IT_HON_So_Da_Gui_Hao_Hut_Van_Chuyen_Xac_Nhan_Nh" xml:space="preserve">
+    <value>Có dòng nhận ÍT HƠN số đã gửi (hao hụt vận chuyển).
+Xác nhận nhận hàng phiếu {0} theo số thực nhận?</value>
+  </data>
+  <data name="Co_Loi_Xay_Ra" xml:space="preserve">
+    <value>Có lỗi xảy ra</value>
+  </data>
+  <data name="Co_Nguyen_Lieu_Da_Ngung_Su_Dung_Hoac_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Có nguyên liệu đã ngừng sử dụng hoặc không còn tồn tại.</value>
+  </data>
+  <data name="Co_Nguyen_Lieu_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Có nguyên liệu không còn tồn tại.</value>
+  </data>
+  <data name="Co_O_Nhap_Qua_Dai_So_Voi_Gioi_Han_Cho_Phep_Hay_Rut_Ngan_Noi" xml:space="preserve">
+    <value>Có ô nhập quá dài so với giới hạn cho phép. Hãy rút ngắn nội dung.</value>
+  </data>
+  <data name="Co_P0_Dong_Chenh_Lech_Ton_Kho_Se_Duoc_Dieu_Chinh_Theo_Muc_Ch" xml:space="preserve">
+    <value>Có {0} dòng chênh lệch. Tồn kho sẽ được điều chỉnh theo mức chênh lệch.</value>
+  </data>
+  <data name="Co_So_Du_Lieu_Phan_Hoi_Qua_Lau_Hay_Thu_Lai_Neu_Lap_Lai_Bao_Q" xml:space="preserve">
+    <value>Cơ sở dữ liệu phản hồi quá lâu. Hãy thử lại; nếu lặp lại, báo quản trị viên.</value>
+  </data>
+  <data name="Co_So_Du_Lieu_Tu_Choi_Thao_Tac_Nay_Hay_Kiem_Tra_Lai_Du_Lieu" xml:space="preserve">
+    <value>Cơ sở dữ liệu từ chối thao tác này. Hãy kiểm tra lại dữ liệu nhập; </value>
+  </data>
+  <data name="Co_Thay_Doi_Chua_Luu_P0_Nguyen_Lieu" xml:space="preserve">
+    <value>● Có thay đổi chưa lưu ({0} nguyên liệu)</value>
+  </data>
+  <data name="Con" xml:space="preserve">
+    <value>Còn </value>
+  </data>
+  <data name="Con_Hang" xml:space="preserve">
+    <value>✔ Còn hàng</value>
+  </data>
+  <data name="Con_No" xml:space="preserve">
+    <value>Còn nợ</value>
+  </data>
+  <data name="Con_No_D" xml:space="preserve">
+    <value>Còn nợ (đ)</value>
+  </data>
+  <data name="Con_O_Nhap_Chua_Hop_Le_Re_Chuot_Vao_Bieu_Tuong_Canh_Bao_De_X" xml:space="preserve">
+    <value>Còn ô nhập chưa hợp lệ — rê chuột vào biểu tượng cảnh báo để xem chi tiết.</value>
+  </data>
+  <data name="Con_P0_Chua_Thanh_Toan_Se_Bi_Mat" xml:space="preserve">
+    <value>Còn {0} chưa thanh toán sẽ bị mất.</value>
+  </data>
+  <data name="Con_P0_P1" xml:space="preserve">
+    <value>còn {0} {1}</value>
+  </data>
+  <data name="Con_Thieu_Thong_Tin_Bat_Buoc_Hay_Dien_Du_Cac_O_Can_Thiet" xml:space="preserve">
+    <value>Còn thiếu thông tin bắt buộc. Hãy điền đủ các ô cần thiết.</value>
+  </data>
+  <data name="Cong_No" xml:space="preserve">
+    <value>Công nợ</value>
+  </data>
+  <data name="Cong_Thuc_Dang_Sua_Chua_Duoc_Luu_Dong_Form_Va_Bo_Cac_Thay_Do" xml:space="preserve">
+    <value>Công thức đang sửa chưa được lưu.
+Đóng form và bỏ các thay đổi?</value>
+  </data>
+  <data name="Cong_Thuc_Mon" xml:space="preserve">
+    <value>Công thức món</value>
+  </data>
+  <data name="Cong_Thuc_Mon_P0_Dang_Sua_Chua_Luu_Bo_Cac_Thay_Doi_Nay" xml:space="preserve">
+    <value>Công thức món "{0}" đang sửa chưa lưu.
+Bỏ các thay đổi này?</value>
+  </data>
+  <data name="Cong_Thuc_P0" xml:space="preserve">
+    <value>Công thức: {0}</value>
+  </data>
+  <data name="Cot_Ton_Hien_Tai_Mau_Cam_Dieu_Chinh_Van_Tinh_Theo_Chenh_Lech" xml:space="preserve">
+    <value>(cột "Tồn hiện tại" màu cam). Điều chỉnh vẫn tính theo chênh lệch, không ghi đè bằng số thực tế.</value>
+  </data>
+  <data name="Cua_Hang" xml:space="preserve">
+    <value>Cửa hàng</value>
+  </data>
+  <data name="D" xml:space="preserve">
+    <value> đ</value>
+  </data>
+  <data name="DA_HUY" xml:space="preserve">
+    <value>(ĐÃ HỦY)</value>
+  </data>
+  <data name="DOANH_THU_CAO_NHAT_2" xml:space="preserve">
+    <value>💎 DOANH THU CAO NHẤT</value>
+  </data>
+  <data name="DOANH_THU_HOM_NAY" xml:space="preserve">
+    <value>DOANH THU HÔM NAY</value>
+  </data>
+  <data name="DOANH_THU_THEO_CHI_NHANH" xml:space="preserve">
+    <value>DOANH THU THEO CHI NHÁNH</value>
+  </data>
+  <data name="DOANH_THU_THEO_DANH_MUC" xml:space="preserve">
+    <value>DOANH THU THEO DANH MỤC</value>
+  </data>
+  <data name="DOANH_THU_THEO_NGAY" xml:space="preserve">
+    <value>DOANH THU THEO NGÀY</value>
+  </data>
+  <data name="DON_HOAN_THANH" xml:space="preserve">
+    <value>ĐƠN HOÀN THÀNH</value>
+  </data>
+  <data name="DT" xml:space="preserve">
+    <value>ĐT: </value>
+  </data>
+  <data name="DVT" xml:space="preserve">
+    <value>ĐVT</value>
+  </data>
+  <data name="D_2" xml:space="preserve">
+    <value>đ</value>
+  </data>
+  <data name="D_Don" xml:space="preserve">
+    <value> đ/đơn</value>
+  </data>
+  <data name="Da_Cap_Nhat_Danh_Muc_Mon" xml:space="preserve">
+    <value>Đã cập nhật danh mục món.</value>
+  </data>
+  <data name="Da_Cap_Nhat_Don_Vi_Tinh" xml:space="preserve">
+    <value>Đã cập nhật đơn vị tính.</value>
+  </data>
+  <data name="Da_Cap_Nhat_San_Pham" xml:space="preserve">
+    <value>Đã cập nhật sản phẩm.</value>
+  </data>
+  <data name="Da_Co_Ban_Ghi_Trung_Ma_Hoac_Ten_Hay_Dung_Gia_Tri_Khac" xml:space="preserve">
+    <value>Đã có bản ghi trùng mã hoặc tên. Hãy dùng giá trị khác.</value>
+  </data>
+  <data name="Da_Co_Nguyen_Lieu_Ten_P0" xml:space="preserve">
+    <value>Đã có nguyên liệu tên "{0}".</value>
+  </data>
+  <data name="Da_Co_Nha_Cung_Cap_Ten_P0" xml:space="preserve">
+    <value>Đã có nhà cung cấp tên "{0}".</value>
+  </data>
+  <data name="Da_Dat_Lai_Mat_Khau_Cho_Tai_Khoan_P0" xml:space="preserve">
+    <value>Đã đặt lại mật khẩu cho tài khoản '{0}'.</value>
+  </data>
+  <data name="Da_Dong" xml:space="preserve">
+    <value>Đã đóng</value>
+  </data>
+  <data name="Da_Duyet" xml:space="preserve">
+    <value>Đã duyệt</value>
+  </data>
+  <data name="Da_Hoan_Thanh_Phieu_P0_Da_Dieu_Chinh_Ton_Kho_Cho_P1_Nguyen_L" xml:space="preserve">
+    <value>Đã hoàn thành phiếu {0}. Đã điều chỉnh tồn kho cho {1} nguyên liệu.</value>
+  </data>
+  <data name="Da_Hoan_Thanh_Phieu_P0_Khong_Co_Chenh_Lech_Nen_Kho_Khong_Doi" xml:space="preserve">
+    <value>Đã hoàn thành phiếu {0}. Không có chênh lệch nên kho không đổi.</value>
+  </data>
+  <data name="Da_Huy_2" xml:space="preserve">
+    <value>Đã hủy</value>
+  </data>
+  <data name="Da_Khoa" xml:space="preserve">
+    <value>Đã khóa</value>
+  </data>
+  <data name="Da_Lap_Phieu_P0_Va_Gui_Hang_Kho_Gui_Da_Bi_Tru" xml:space="preserve">
+    <value>Đã lập phiếu {0} và gửi hàng. Kho gửi đã bị trừ.</value>
+  </data>
+  <data name="Da_Lap_Phieu_P0_Va_Nhan_Hang_Kho_Da_Duoc_Cong" xml:space="preserve">
+    <value>Đã lập phiếu {0} và nhận hàng. Kho đã được cộng.</value>
+  </data>
+  <data name="Da_Lap_Va_Duyet_Phieu_P0_Kho_Da_Bi_Tru" xml:space="preserve">
+    <value>Đã lập và duyệt phiếu {0}. Kho đã bị trừ.</value>
+  </data>
+  <data name="Da_Luu_Cong_Thuc_P0_Luc_P1" xml:space="preserve">
+    <value>Đã lưu công thức "{0}" lúc {1:HH:mm:ss}.</value>
+  </data>
+  <data name="Da_Luu_Gia_Ban_Cho_Chi_Nhanh" xml:space="preserve">
+    <value>Đã lưu giá bán cho chi nhánh.</value>
+  </data>
+  <data name="Da_Luu_Luc_P0" xml:space="preserve">
+    <value>Đã lưu lúc {0:HH:mm:ss}.</value>
+  </data>
+  <data name="Da_Luu_P0_Luc_P1" xml:space="preserve">
+    <value>Đã lưu "{0}" lúc {1:HH:mm:ss}.</value>
+  </data>
+  <data name="Da_Luu_Phan_Quyen" xml:space="preserve">
+    <value>Đã lưu phân quyền.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Cho_Gui_Kho_Chua_Bi_Tru_Cho_Toi_Khi_Bam_Gui" xml:space="preserve">
+    <value>Đã lưu phiếu {0} (chờ gửi).
+Kho chưa bị trừ cho tới khi bấm 'Gửi hàng' trong tab Danh sách phiếu.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Cho_Gui_Nhung_Chua_Gui_Duoc_P1" xml:space="preserve">
+    <value>Đã lưu phiếu {0} (Chờ gửi) nhưng chưa gửi được:
+{1}</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Cho_Nhap_Khi_Hang_Ve_Toi_Kho_Vao_Danh_Sach_P" xml:space="preserve">
+    <value>Đã lưu phiếu {0} (chờ nhập).
+Khi hàng về tới kho, vào 'Danh sách phiếu' để xác nhận nhận hàng.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Nhap_Kho_Chi_Bi_Tru_Khi_Quan_Ly_Duyet_Phieu" xml:space="preserve">
+    <value>Đã lưu phiếu {0} (Nháp).
+Kho chỉ bị trừ khi quản lý duyệt phiếu trong tab 'Danh sách phiếu'.</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Nhap_Nhung_Chua_Duyet_Duoc_P1" xml:space="preserve">
+    <value>Đã lưu phiếu {0} (Nháp) nhưng chưa duyệt được:
+{1}</value>
+  </data>
+  <data name="Da_Luu_Phieu_P0_Nhung_Chua_Nhan_Hang_Duoc_P1" xml:space="preserve">
+    <value>Đã lưu phiếu {0} nhưng chưa nhận hàng được:
+{1}
+
+</value>
+  </data>
+  <data name="Da_Ngung_Khach_Hang" xml:space="preserve">
+    <value>Đã ngưng khách hàng!</value>
+  </data>
+  <data name="Da_Nhan" xml:space="preserve">
+    <value>Đã nhận</value>
+  </data>
+  <data name="Da_Nhap" xml:space="preserve">
+    <value>Đã nhập</value>
+  </data>
+  <data name="Da_Phan_Cong_Ca_Lam" xml:space="preserve">
+    <value>Đã phân công ca làm.</value>
+  </data>
+  <data name="Da_Rieng" xml:space="preserve">
+    <value>Đá riêng</value>
+  </data>
+  <data name="Da_Sao_Chep_Anh_Bieu_Do_Vao_Clipboard_Ban_Co_The_Dan_Ctrl_V" xml:space="preserve">
+    <value>Đã sao chép ảnh biểu đồ vào Clipboard! Bạn có thể dán (Ctrl+V) vào Word, Excel, Zalo...</value>
+  </data>
+  <data name="Da_Tai_P0_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Đã tải {0:N0} chương trình khuyến mãi.</value>
+  </data>
+  <data name="Da_Tai_P0_Khach_Hang" xml:space="preserve">
+    <value>Đã tải {0:N0} khách hàng.</value>
+  </data>
+  <data name="Da_Tao_Phieu_P0_P1_Nguyen_Lieu" xml:space="preserve">
+    <value>Đã tạo phiếu {0} ({1} nguyên liệu).
+
+</value>
+  </data>
+  <data name="Da_Tao_Tai_Khoan_Thanh_Cong" xml:space="preserve">
+    <value>Đã tạo tài khoản thành công.</value>
+  </data>
+  <data name="Da_Tat_Chuong_Trinh_KM" xml:space="preserve">
+    <value>Đã tắt chương trình KM!</value>
+  </data>
+  <data name="Da_Thanh_Ly" xml:space="preserve">
+    <value>Đã thanh lý</value>
+  </data>
+  <data name="Da_Thanh_Toan" xml:space="preserve">
+    <value>Đã thanh toán</value>
+  </data>
+  <data name="Da_Thanh_Toan_Don_P0" xml:space="preserve">
+    <value>Đã thanh toán đơn {0}</value>
+  </data>
+  <data name="Da_Them_Danh_Muc_Mon" xml:space="preserve">
+    <value>Đã thêm danh mục món.</value>
+  </data>
+  <data name="Da_Them_Don_Vi_Tinh" xml:space="preserve">
+    <value>Đã thêm đơn vị tính.</value>
+  </data>
+  <data name="Da_Them_San_Pham_Vao_Thuc_Don" xml:space="preserve">
+    <value>Đã thêm sản phẩm vào thực đơn.</value>
+  </data>
+  <data name="Da_Xay_Ra_Loi_Ngoai_Du_Kien_Hay_Thu_Lai_Neu_Van_Loi_Bao_Quan" xml:space="preserve">
+    <value>Đã xảy ra lỗi ngoài dự kiến. Hãy thử lại; nếu vẫn lỗi, báo quản trị viên </value>
+  </data>
+  <data name="Da_Xep" xml:space="preserve">
+    <value>Đã xếp</value>
+  </data>
+  <data name="Da_Xoa_Don_Vi_Tinh" xml:space="preserve">
+    <value>Đã xóa đơn vị tính.</value>
+  </data>
+  <data name="Da_Xuat_P0_Dong" xml:space="preserve">
+    <value>Đã xuất {0:N0} dòng.</value>
+  </data>
+  <data name="Dang_Ban" xml:space="preserve">
+    <value>Đang bán</value>
+  </data>
+  <data name="Dang_Ban_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>Đang bán tại chi nhánh</value>
+  </data>
+  <data name="Dang_Chuan_Bi_Co_So_Du_Lieu_Lan_Dau_Tren_May_Moi_Co_The_Mat" xml:space="preserve">
+    <value>Đang chuẩn bị cơ sở dữ liệu…
+Lần đầu trên máy mới có thể mất khoảng một phút.</value>
+  </data>
+  <data name="Dang_Chuan_Bi_Du_Lieu_Bao_Cao" xml:space="preserve">
+    <value>Đang chuẩn bị dữ liệu báo cáo...</value>
+  </data>
+  <data name="Dang_Chuan_Bi_Du_Lieu_Xuat_Excel" xml:space="preserve">
+    <value>Đang chuẩn bị dữ liệu xuất Excel...</value>
+  </data>
+  <data name="Dang_Chuyen" xml:space="preserve">
+    <value>Đang chuyển</value>
+  </data>
+  <data name="Dang_Con_Ton_Tong_P0_O_Cac_Chi_Nhanh_Nen_Xu_Ly_Het_Ton_Truoc" xml:space="preserve">
+    <value>
+• Đang còn tồn tổng {0:#,##0.###} ở các chi nhánh (nên xử lý hết tồn trước).</value>
+  </data>
+  <data name="Dang_Dinh_Dang_Cac_Chi_So_KPI" xml:space="preserve">
+    <value>Đang định dạng các chỉ số KPI...</value>
+  </data>
+  <data name="Dang_Dung" xml:space="preserve">
+    <value>Đang dùng</value>
+  </data>
+  <data name="Dang_Ghi_Du_Lieu_Bao_Cao_Vao_Excel" xml:space="preserve">
+    <value>Đang ghi dữ liệu báo cáo vào Excel...</value>
+  </data>
+  <data name="Dang_Hien_Thi_Xem_Truoc_P0_P1_Dong_Du_Lieu" xml:space="preserve">
+    <value>Đang hiển thị xem trước {0} ({1} dòng dữ liệu).</value>
+  </data>
+  <data name="Dang_Hoan_Thien_Danh_So_Trang" xml:space="preserve">
+    <value>Đang hoàn thiện đánh số trang...</value>
+  </data>
+  <data name="Dang_Hoat_Dong" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="Dang_Hop_Tac" xml:space="preserve">
+    <value>Đang hợp tác</value>
+  </data>
+  <data name="Dang_Kiem" xml:space="preserve">
+    <value>Đang kiểm</value>
+  </data>
+  <data name="Dang_Kinh_Doanh" xml:space="preserve">
+    <value>Đang kinh doanh</value>
+  </data>
+  <data name="Dang_Luu_Tep_Excel_Vao_Dia" xml:space="preserve">
+    <value>Đang lưu tệp Excel vào đĩa...</value>
+  </data>
+  <data name="Dang_Luu_Tep_PDF_Vao_Dia" xml:space="preserve">
+    <value>Đang lưu tệp PDF vào đĩa...</value>
+  </data>
+  <data name="Dang_Mo" xml:space="preserve">
+    <value>Đang mở</value>
+  </data>
+  <data name="Dang_Nam_Trong_Cong_Thuc_Cua_P0_Mon_Dang_Ban_Cong_Thuc_Giu_N" xml:space="preserve">
+    <value>• Đang nằm trong công thức của {0} món đang bán (công thức giữ nguyên).</value>
+  </data>
+  <data name="Dang_Nhap" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Dang_Nhap_Banh_Mi_Ngon" xml:space="preserve">
+    <value>Đăng nhập – Bánh Mì Ngon</value>
+  </data>
+  <data name="Dang_Nhap_Cuoi" xml:space="preserve">
+    <value>Đăng nhập cuối</value>
+  </data>
+  <data name="Dang_Nhap_That_Bai" xml:space="preserve">
+    <value>Đăng nhập thất bại</value>
+  </data>
+  <data name="Dang_Su_Dung" xml:space="preserve">
+    <value>Đang sử dụng</value>
+  </data>
+  <data name="Dang_Tai_Pham_Vi_Chi_Nhanh" xml:space="preserve">
+    <value>Đang tải phạm vi chi nhánh...</value>
+  </data>
+  <data name="Dang_Tu_Dong_Can_Chinh_Kich_Thuoc_Cot" xml:space="preserve">
+    <value>Đang tự động căn chỉnh kích thước cột...</value>
+  </data>
+  <data name="Dang_Ve_Bang_Chi_So_Tong_Quan" xml:space="preserve">
+    <value>Đang vẽ bảng chỉ số tổng quan...</value>
+  </data>
+  <data name="Dang_Ve_Du_Lieu_Cac_Dong" xml:space="preserve">
+    <value>Đang vẽ dữ liệu các dòng...</value>
+  </data>
+  <data name="Dang_Xac_Thuc" xml:space="preserve">
+    <value>Đang xác thực...</value>
+  </data>
+  <data name="Dang_Xuat" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="Dang_Xuat_Khoi_He_Thong" xml:space="preserve">
+    <value>Đăng xuất khỏi hệ thống?</value>
+  </data>
+  <data name="Danh_Muc" xml:space="preserve">
+    <value>Danh Mục</value>
+  </data>
+  <data name="Danh_Muc_2" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Danh_Muc_3" xml:space="preserve">
+    <value>Danh mục:</value>
+  </data>
+  <data name="Danh_Muc_Ca" xml:space="preserve">
+    <value>Danh mục ca:</value>
+  </data>
+  <data name="Danh_Muc_Dang_Hoat_Dong" xml:space="preserve">
+    <value>Danh mục đang hoạt động</value>
+  </data>
+  <data name="Danh_Muc_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Danh mục không còn tồn tại.</value>
+  </data>
+  <data name="Danh_Muc_Mon" xml:space="preserve">
+    <value>Danh mục món</value>
+  </data>
+  <data name="Danh_Muc_Mon_An_Don_Vi_Tinh_Va_Gia_Ban_Theo_Tung_Chi_Nhanh" xml:space="preserve">
+    <value>Danh mục, món ăn, đơn vị tính và giá bán theo từng chi nhánh</value>
+  </data>
+  <data name="Danh_Muc_Nay_Chua_Co_Mon" xml:space="preserve">
+    <value>Danh mục này chưa có món.</value>
+  </data>
+  <data name="Danh_Muc_Nguyen_Lieu" xml:space="preserve">
+    <value>Danh mục nguyên liệu</value>
+  </data>
+  <data name="Danh_Sach_Chuong_Trinh_Khuyen_Mai" xml:space="preserve">
+    <value>Danh sách chương trình khuyến mãi</value>
+  </data>
+  <data name="Danh_Sach_Khach_Hang_Than_Thiet" xml:space="preserve">
+    <value>Danh sách khách hàng thân thiết</value>
+  </data>
+  <data name="Danh_Sach_Phieu" xml:space="preserve">
+    <value>Danh sách phiếu</value>
+  </data>
+  <data name="Danh_Sach_Quyen_Chua_Menu_Khong_Ton_Tai" xml:space="preserve">
+    <value>Danh sách quyền chứa menu không tồn tại.</value>
+  </data>
+  <data name="Danh_Sach_Quyen_Khong_Hop_Le" xml:space="preserve">
+    <value>Danh sách quyền không hợp lệ.</value>
+  </data>
+  <data name="Dashboard_Tong_Quan" xml:space="preserve">
+    <value>📈 Dashboard Tổng Quan</value>
+  </data>
+  <data name="Dat_Lai_Mat_Khau" xml:space="preserve">
+    <value>Đặt lại mật khẩu</value>
+  </data>
+  <data name="Dau_Ca" xml:space="preserve">
+    <value>Đầu ca</value>
+  </data>
+  <data name="Dem" xml:space="preserve">
+    <value>Đếm</value>
+  </data>
+  <data name="Den" xml:space="preserve">
+    <value>Đến:</value>
+  </data>
+  <data name="Den_Ngay" xml:space="preserve">
+    <value>Đến ngày</value>
+  </data>
+  <data name="Den_Ngay_2" xml:space="preserve">
+    <value>Đến ngày:</value>
+  </data>
+  <data name="Den_Ngay_Co_Hoa_Don_Gan_Nhat" xml:space="preserve">
+    <value> (đến ngày có hóa đơn gần nhất)</value>
+  </data>
+  <data name="Dia_Chi" xml:space="preserve">
+    <value>Địa chỉ</value>
+  </data>
+  <data name="Dia_Chi_2" xml:space="preserve">
+    <value>Địa chỉ </value>
+  </data>
+  <data name="Dia_Chi_3" xml:space="preserve">
+    <value>địa chỉ</value>
+  </data>
+  <data name="Dia_Chi_Giao" xml:space="preserve">
+    <value>📍 Địa chỉ giao</value>
+  </data>
+  <data name="Dia_Chi_Khong_Duoc_Vuot_Qua_255_Ky_Tu" xml:space="preserve">
+    <value>Địa chỉ không được vượt quá 255 ký tự.</value>
+  </data>
+  <data name="Diem" xml:space="preserve">
+    <value>điểm</value>
+  </data>
+  <data name="Diem_2" xml:space="preserve">
+    <value>⭐ Điểm</value>
+  </data>
+  <data name="Diem_Hien_Tai" xml:space="preserve">
+    <value>Điểm hiện tại:</value>
+  </data>
+  <data name="Diem_Khong_Duoc_Am" xml:space="preserve">
+    <value>Điểm không được âm.</value>
+  </data>
+  <data name="Diem_Tich_Luy" xml:space="preserve">
+    <value>Điểm tích lũy</value>
+  </data>
+  <data name="Diem_Tich_Luy_P0" xml:space="preserve">
+    <value>Điểm tích lũy:  +{0:N0}</value>
+  </data>
+  <data name="Dien_Thoai" xml:space="preserve">
+    <value>Điện thoại</value>
+  </data>
+  <data name="Dieu_Chinh_Theo_Phieu_Kiem_Kho_KK_P0" xml:space="preserve">
+    <value>Điều chỉnh theo phiếu kiểm kho KK{0:D5}</value>
+  </data>
+  <data name="Dieu_Chuyen_Kho" xml:space="preserve">
+    <value>  🔄  Điều chuyển kho</value>
+  </data>
+  <data name="Dieu_Chuyen_Kho_2" xml:space="preserve">
+    <value>Điều chuyển kho</value>
+  </data>
+  <data name="Dieu_Kien" xml:space="preserve">
+    <value>Điều kiện</value>
+  </data>
+  <data name="Dinh_Luong_1_Phan" xml:space="preserve">
+    <value>Định lượng / 1 phần</value>
+  </data>
+  <data name="Dinh_Luong_Phai_La_So_Lon_Hon_0_Dung_Dau_Phay_Cho_Phan_Thap" xml:space="preserve">
+    <value>Định lượng phải là số lớn hơn 0 (dùng dấu phẩy cho phần thập phân, ví dụ 0,5). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="Dinh_Luong_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Định lượng phải lớn hơn 0</value>
+  </data>
+  <data name="Dinh_Luong_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Định lượng phải lớn hơn 0.</value>
+  </data>
+  <data name="Div_Class_Meta_Info_Khoang_Thoi_Gian_B_P0_B_Chi_Nhanh_B_P1_B" xml:space="preserve">
+    <value>                &lt;div class="meta-info"&gt;Khoảng thời gian: &lt;b&gt;{0}&lt;/b&gt; | Chi nhánh: &lt;b&gt;{1}&lt;/b&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Meta_Info_Ngay_Lap_P0_Div" xml:space="preserve">
+    <value>                &lt;div class="meta-info"&gt;Ngày lập: {0:dd/MM/yyyy HH:mm}&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Muted_Khach_Dua" xml:space="preserve">
+    <value>&lt;div class="muted"&gt;Khách đưa </value>
+  </data>
+  <data name="Div_Class_Shop_Name_TIEM_BANH_MI_NGON_Div" xml:space="preserve">
+    <value>                &lt;div class="shop-name"&gt;🥪 TIỆM BÁNH MÌ NGON&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Sig_Box_Div_Class_Sig_Title_Giam_Doc_Chu_Quan_Div" xml:space="preserve">
+    <value>            &lt;div class="sig-box"&gt;&lt;div class="sig-title"&gt;Giám Đốc / Chủ Quán&lt;/div&gt;&lt;div&gt;(Ký và đóng dấu)&lt;/div&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Sig_Box_Div_Class_Sig_Title_Ke_Toan_Truong_Div_Div" xml:space="preserve">
+    <value>            &lt;div class="sig-box"&gt;&lt;div class="sig-title"&gt;Kế Toán Trưởng&lt;/div&gt;&lt;div&gt;(Ký và ghi rõ họ tên)&lt;/div&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Div_Class_Sig_Box_Div_Class_Sig_Title_Nguoi_Lap_Bieu_Div_Div" xml:space="preserve">
+    <value>            &lt;div class="sig-box"&gt;&lt;div class="sig-title"&gt;Người Lập Biểu&lt;/div&gt;&lt;div&gt;(Ký và ghi rõ họ tên)&lt;/div&gt;&lt;/div&gt;</value>
+  </data>
+  <data name="Do_Cay" xml:space="preserve">
+    <value>Độ cay</value>
+  </data>
+  <data name="Do_Chua_Ca_Rot_Cu_Cai" xml:space="preserve">
+    <value>Đồ chua (cà rốt, củ cải)</value>
+  </data>
+  <data name="Doanh_Thu" xml:space="preserve">
+    <value>Doanh thu</value>
+  </data>
+  <data name="Doanh_Thu_Cao_Nhat" xml:space="preserve">
+    <value>Doanh Thu Cao Nhất</value>
+  </data>
+  <data name="Doanh_Thu_Theo_Ngay_Bieu_Do_Cot" xml:space="preserve">
+    <value>📈 Doanh thu theo ngày (Biểu đồ cột)</value>
+  </data>
+  <data name="Doanh_Thu_Thuc_VND" xml:space="preserve">
+    <value>Doanh Thu Thực (VNĐ)</value>
+  </data>
+  <data name="Doanh_Thu_VND" xml:space="preserve">
+    <value>Doanh Thu (VNĐ)</value>
+  </data>
+  <data name="Doctype_Html_Html_Lang_Vi_Head_Meta_Charset_Utf_8_Title_Hoa" xml:space="preserve">
+    <value>&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Hóa đơn </value>
+  </data>
+  <data name="Doi_Kho_Gui_Se_Xoa_Cac_Dong_Da_Nhap_Ton_Cua_Moi_Kho_Khac_Nha" xml:space="preserve">
+    <value>Đổi kho gửi sẽ xóa các dòng đã nhập (tồn của mỗi kho khác nhau).
+Tiếp tục?</value>
+  </data>
+  <data name="Doi_Ngon_Ngu_Giao_Dien" xml:space="preserve">
+    <value>Đổi ngôn ngữ giao diện</value>
+  </data>
+  <data name="Doi_P0_Diem" xml:space="preserve">
+    <value>   Đổi {0:N0} điểm</value>
+  </data>
+  <data name="Doi_P0_Diem_2" xml:space="preserve">
+    <value>Đổi {0:N0} điểm: -</value>
+  </data>
+  <data name="Doi_Toi_Da_P0_Diem_Cho_Don_Nay_1_Diem_P1" xml:space="preserve">
+    <value>Đổi tối đa {0:N0} điểm cho đơn này (1 điểm = {1})</value>
+  </data>
+  <data name="Don" xml:space="preserve">
+    <value> đơn</value>
+  </data>
+  <data name="Don_Cho_P0" xml:space="preserve">
+    <value>Đơn chờ ({0})</value>
+  </data>
+  <data name="Don_Chua_Co_Mon_Nao" xml:space="preserve">
+    <value>Đơn chưa có món nào.</value>
+  </data>
+  <data name="Don_Dang_Order" xml:space="preserve">
+    <value>đơn đang order</value>
+  </data>
+  <data name="Don_Dang_Order_Se_Duoc_Cat_Vao_Danh_Sach_Cho_De_Mo_Don_Da_Ch" xml:space="preserve">
+    <value>Đơn đang order sẽ được cất vào danh sách chờ để mở đơn đã chọn.</value>
+  </data>
+  <data name="Don_Dang_Trong_Khong_Co_Gi_De_Cat" xml:space="preserve">
+    <value>Đơn đang trống, không có gì để cất.</value>
+  </data>
+  <data name="Don_Gia" xml:space="preserve">
+    <value>Đơn giá</value>
+  </data>
+  <data name="Don_Gia_D" xml:space="preserve">
+    <value>Đơn giá (đ)</value>
+  </data>
+  <data name="Don_Gia_D_Don_Vi" xml:space="preserve">
+    <value>Đơn giá (đ/đơn vị):</value>
+  </data>
+  <data name="Don_Gia_Khong_Duoc_Am" xml:space="preserve">
+    <value>Đơn giá không được âm.</value>
+  </data>
+  <data name="Don_Gia_Mua" xml:space="preserve">
+    <value>Đơn giá mua</value>
+  </data>
+  <data name="Don_Gia_Mua_D" xml:space="preserve">
+    <value>Đơn giá mua (đ)</value>
+  </data>
+  <data name="Don_Gia_Mua_Khong_Duoc_Am" xml:space="preserve">
+    <value>Đơn giá mua không được âm.</value>
+  </data>
+  <data name="Don_Gia_Phai_La_So_Khong_Am_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Đơn giá phải là số không âm. Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="Don_Giao_Hang_Can_Nhap_Dia_Chi_Giao" xml:space="preserve">
+    <value>Đơn giao hàng cần nhập địa chỉ giao.</value>
+  </data>
+  <data name="Don_Hang" xml:space="preserve">
+    <value>Đơn hàng</value>
+  </data>
+  <data name="Don_Hang_Chua_Du_Dieu_Kien_Ap_Dung_Chuong_Trinh_Nay" xml:space="preserve">
+    <value>Đơn hàng chưa đủ điều kiện áp dụng chương trình này.</value>
+  </data>
+  <data name="Don_Hang_Dang_Trong_Hay_Chon_Mon" xml:space="preserve">
+    <value>Đơn hàng đang trống. Hãy chọn món.</value>
+  </data>
+  <data name="Don_Hang_P0" xml:space="preserve">
+    <value>Đơn hàng ({0})</value>
+  </data>
+  <data name="Don_Hang_Trong_Ngay" xml:space="preserve">
+    <value>Đơn hàng trong ngày</value>
+  </data>
+  <data name="Don_Hang_Trong_Ngay_2" xml:space="preserve">
+    <value>Đơn hàng trong ngày — </value>
+  </data>
+  <data name="Don_Toi_Thieu_D" xml:space="preserve">
+    <value>Đơn tối thiểu (đ):</value>
+  </data>
+  <data name="Don_Toi_Thieu_Khong_Duoc_Am" xml:space="preserve">
+    <value>Đơn tối thiểu không được âm.</value>
+  </data>
+  <data name="Don_Trong_Ngay" xml:space="preserve">
+    <value>Đơn trong ngày</value>
+  </data>
+  <data name="Don_Tu" xml:space="preserve">
+    <value>Đơn từ</value>
+  </data>
+  <data name="Don_Vi" xml:space="preserve">
+    <value>Đơn vị</value>
+  </data>
+  <data name="Don_Vi_Ban" xml:space="preserve">
+    <value>Đơn vị bán</value>
+  </data>
+  <data name="Don_Vi_Goc" xml:space="preserve">
+    <value> (đơn vị gốc)</value>
+  </data>
+  <data name="Don_Vi_Goc_2" xml:space="preserve">
+    <value>Đơn vị gốc *</value>
+  </data>
+  <data name="Don_Vi_Goc_Da_Khoa_Da_Co_Du_Lieu_Phat_Sinh" xml:space="preserve">
+    <value>
+Đơn vị gốc đã khóa (đã có dữ liệu phát sinh).</value>
+  </data>
+  <data name="Don_Vi_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Đơn vị không còn tồn tại.</value>
+  </data>
+  <data name="Don_Vi_Tinh" xml:space="preserve">
+    <value>Đơn vị tính</value>
+  </data>
+  <data name="Dong" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Dong_Ca" xml:space="preserve">
+    <value>Đóng ca</value>
+  </data>
+  <data name="Dong_Ca_Lam" xml:space="preserve">
+    <value>Đóng ca làm</value>
+  </data>
+  <data name="Dong_Gia_Da_Bi_Xoa_Hoac_Thay_Doi_Hay_Tai_Lai_Danh_Sach_Roi_T" xml:space="preserve">
+    <value>Dòng giá đã bị xóa hoặc thay đổi. Hãy tải lại danh sách rồi thử lại.</value>
+  </data>
+  <data name="Dong_Lech" xml:space="preserve">
+    <value>Dòng lệch</value>
+  </data>
+  <data name="Dong_Nay_Khong_Gan_Voi_Chung_Tu_Nao" xml:space="preserve">
+    <value>Dòng này không gắn với chứng từ nào.</value>
+  </data>
+  <data name="Dong_Van_Duoc_Giu_Lai_De_Tra_Cuu" xml:space="preserve">
+    <value>Dòng vẫn được giữ lại để tra cứu.</value>
+  </data>
+  <data name="Dong_Y" xml:space="preserve">
+    <value>Đồng ý</value>
+  </data>
+  <data name="Du_Dieu_Kien" xml:space="preserve">
+    <value>✔ Đủ điều kiện</value>
+  </data>
+  <data name="Du_Lieu_Dang_Duoc_Nguoi_Khac_Cap_Nhat_Cung_Luc_Hay_Thu_Lai_S" xml:space="preserve">
+    <value>Dữ liệu đang được người khác cập nhật cùng lúc. Hãy thử lại sau vài giây.</value>
+  </data>
+  <data name="Du_Lieu_Mau_Thang_9_2026" xml:space="preserve">
+    <value>⚡ Dữ liệu mẫu (Tháng 9/2026)</value>
+  </data>
+  <data name="Du_Tien" xml:space="preserve">
+    <value>Đủ tiền</value>
+  </data>
+  <data name="Dua_Leo" xml:space="preserve">
+    <value>Dưa leo</value>
+  </data>
+  <data name="Dung_Tai_Khoan_Do_Quan_Tri_Vien_Cap" xml:space="preserve">
+    <value>Dùng tài khoản do quản trị viên cấp</value>
+  </data>
+  <data name="Dung_Trong_P0_Mon" xml:space="preserve">
+    <value>Dùng trong {0} món</value>
+  </data>
+  <data name="Duoc_Giam" xml:space="preserve">
+    <value>Được giảm</value>
+  </data>
+  <data name="Duyet_Ca" xml:space="preserve">
+    <value>Duyệt ca</value>
+  </data>
+  <data name="Duyet_Ca_Da_Chon_Sau_Khi_Duyet_So_Lieu_Ca_Se_Duoc_Chot" xml:space="preserve">
+    <value>Duyệt ca đã chọn? Sau khi duyệt, số liệu ca sẽ được chốt.</value>
+  </data>
+  <data name="Duyet_Ngay_Tru_Kho_Luon" xml:space="preserve">
+    <value>Duyệt ngay (trừ kho luôn)</value>
+  </data>
+  <data name="Duyet_Phieu" xml:space="preserve">
+    <value>Duyệt phiếu</value>
+  </data>
+  <data name="Duyet_Phieu_P0_Kho_Se_Bi_Tru_Ngay_Va_Khong_The_Hoan_Tac" xml:space="preserve">
+    <value>Duyệt phiếu {0}?
+
+Kho sẽ bị trừ ngay và không thể hoàn tác.</value>
+  </data>
+  <data name="Email_Khong_Dung_Dinh_Dang_Vi_Du_Ten_Gmail_Com" xml:space="preserve">
+    <value>Email không đúng định dạng (ví dụ ten@gmail.com).</value>
+  </data>
+  <data name="Email_Toi_Da_P0_Ky_Tu" xml:space="preserve">
+    <value>Email tối đa {0} ký tự.</value>
+  </data>
+  <data name="GIAM_GIA" xml:space="preserve">
+    <value>GIẢM GIÁ</value>
+  </data>
+  <data name="GIA_TRI_DON_TRUNG_BINH_AOV" xml:space="preserve">
+    <value>GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)</value>
+  </data>
+  <data name="Ghi_Chu" xml:space="preserve">
+    <value>Ghi chú</value>
+  </data>
+  <data name="Ghi_Chu_2" xml:space="preserve">
+    <value>ghi chú</value>
+  </data>
+  <data name="Ghi_Chu_Cua_Moi_Dong_Toi_Da_255_Ky_Tu" xml:space="preserve">
+    <value>Ghi chú của mỗi dòng tối đa 255 ký tự.</value>
+  </data>
+  <data name="Ghi_Chu_Dong" xml:space="preserve">
+    <value>Ghi chú dòng:</value>
+  </data>
+  <data name="Ghi_Chu_Dot_Kiem_Khong_Bat_Buoc" xml:space="preserve">
+    <value>Ghi chú đợt kiểm (không bắt buộc)</value>
+  </data>
+  <data name="Ghi_Chu_Khong_Duoc_Vuot_Qua_255_Ky_Tu" xml:space="preserve">
+    <value>Ghi chú không được vượt quá 255 ký tự.</value>
+  </data>
+  <data name="Ghi_Chu_Mon" xml:space="preserve">
+    <value>Ghi chú món</value>
+  </data>
+  <data name="Ghi_Chu_Mon_2" xml:space="preserve">
+    <value>📝  Ghi chú món...</value>
+  </data>
+  <data name="Ghi_Chu_P0" xml:space="preserve">
+    <value>
+Ghi chú: {0}</value>
+  </data>
+  <data name="Ghi_Chu_P0_2" xml:space="preserve">
+    <value>   •   Ghi chú: {0}</value>
+  </data>
+  <data name="Ghi_Chu_P0_3" xml:space="preserve">
+    <value>  •  Ghi chú: {0}</value>
+  </data>
+  <data name="Ghi_Chu_The_Nhan" xml:space="preserve">
+    <value>Ghi chú / thẻ nhận:</value>
+  </data>
+  <data name="Ghi_Chu_Toi_Da_255_Ky_Tu" xml:space="preserve">
+    <value>Ghi chú tối đa 255 ký tự.</value>
+  </data>
+  <data name="Ghi_Chu_Tuy_Chon" xml:space="preserve">
+    <value>Ghi chú (tùy chọn)</value>
+  </data>
+  <data name="Ghi_Nho_Tai_Khoan" xml:space="preserve">
+    <value>Ghi nhớ tài khoản</value>
+  </data>
+  <data name="Gia_Ban" xml:space="preserve">
+    <value>Giá bán</value>
+  </data>
+  <data name="Gia_Ban_Chi_Nhanh" xml:space="preserve">
+    <value>Giá bán chi nhánh</value>
+  </data>
+  <data name="Gia_Ban_Khong_Duoc_Am" xml:space="preserve">
+    <value>Giá bán không được âm.</value>
+  </data>
+  <data name="Gia_Ban_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>Giá bán tại chi nhánh</value>
+  </data>
+  <data name="Gia_Ban_VND" xml:space="preserve">
+    <value>Giá bán (VNĐ)</value>
+  </data>
+  <data name="Gia_Duoc_Luu_Rieng_Cho_Tung_Chi_Nhanh_Chon_Mot_Chi_Nhanh_De" xml:space="preserve">
+    <value>Giá được lưu riêng cho từng chi nhánh. Chọn một chi nhánh để thêm hoặc cập nhật giá.</value>
+  </data>
+  <data name="Gia_Mon_P0_Da_Thay_Doi_P1_D_Hay_Tai_Lai_Thuc_Don_Roi_Thanh_T" xml:space="preserve">
+    <value>Giá món "{0}" đã thay đổi ({1:N0} đ). Hãy tải lại thực đơn rồi thanh toán.</value>
+  </data>
+  <data name="Gia_Nhap_Gan_Nhat_P0_D" xml:space="preserve">
+    <value>  •  Giá nhập gần nhất: {0:N0} đ</value>
+  </data>
+  <data name="Gia_Theo_Chi_Nhanh" xml:space="preserve">
+    <value>Giá theo chi nhánh</value>
+  </data>
+  <data name="Gia_Tri" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="Gia_Tri_Don_Trung_Binh" xml:space="preserve">
+    <value>Giá Trị Đơn Trung Bình</value>
+  </data>
+  <data name="Gia_Tri_Giam" xml:space="preserve">
+    <value>Giá trị giảm:</value>
+  </data>
+  <data name="Gia_Tri_Giam_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Giá trị giảm phải lớn hơn 0.</value>
+  </data>
+  <data name="Giam" xml:space="preserve">
+    <value>Giảm</value>
+  </data>
+  <data name="Giam_Gia_2" xml:space="preserve">
+    <value>Giảm giá</value>
+  </data>
+  <data name="Giam_Gia_KM" xml:space="preserve">
+    <value>Giảm giá / KM</value>
+  </data>
+  <data name="Giam_Gia_VND" xml:space="preserve">
+    <value>Giảm Giá (VNĐ)</value>
+  </data>
+  <data name="Giam_P0" xml:space="preserve">
+    <value> (giảm {0:0.##}%)</value>
+  </data>
+  <data name="Giam_P0_2" xml:space="preserve">
+    <value>Giảm ({0})</value>
+  </data>
+  <data name="Giam_Theo_Phan_Tram_Toi_Da_100" xml:space="preserve">
+    <value>Giảm theo phần trăm tối đa 100%.</value>
+  </data>
+  <data name="Giam_Toi_Da_Chi" xml:space="preserve">
+    <value>Giảm tối đa (chỉ %):</value>
+  </data>
+  <data name="Giao" xml:space="preserve">
+    <value>🛵 Giao</value>
+  </data>
+  <data name="Giao_Den" xml:space="preserve">
+    <value>Giao đến: </value>
+  </data>
+  <data name="Giao_Dich" xml:space="preserve">
+    <value>Giao dịch</value>
+  </data>
+  <data name="Giao_Hang" xml:space="preserve">
+    <value>Giao hàng</value>
+  </data>
+  <data name="Gio" xml:space="preserve">
+    <value>Giờ</value>
+  </data>
+  <data name="Gio_Bat_Dau" xml:space="preserve">
+    <value>Giờ bắt đầu *</value>
+  </data>
+  <data name="Gio_Bat_Dau_Va_Ket_Thuc_Khong_Duoc_Trung_Nhau" xml:space="preserve">
+    <value>Giờ bắt đầu và kết thúc không được trùng nhau.</value>
+  </data>
+  <data name="Gio_Dong" xml:space="preserve">
+    <value>Giờ đóng</value>
+  </data>
+  <data name="Gio_Ket_Thuc" xml:space="preserve">
+    <value>Giờ kết thúc *</value>
+  </data>
+  <data name="Gio_Ket_Thuc_Khong_Duoc_Trung_Gio_Bat_Dau" xml:space="preserve">
+    <value>Giờ kết thúc không được trùng giờ bắt đầu.</value>
+  </data>
+  <data name="Gio_Mo" xml:space="preserve">
+    <value>Giờ mở</value>
+  </data>
+  <data name="Giu_Lai" xml:space="preserve">
+    <value>Giữ lại</value>
+  </data>
+  <data name="Goi_Y" xml:space="preserve">
+    <value>Gợi ý</value>
+  </data>
+  <data name="Gui_Hang" xml:space="preserve">
+    <value>Gửi hàng</value>
+  </data>
+  <data name="Gui_Hang_2" xml:space="preserve">
+    <value>gửi hàng</value>
+  </data>
+  <data name="Gui_Hang_Ngay" xml:space="preserve">
+    <value>Gửi hàng ngay</value>
+  </data>
+  <data name="Gui_Hang_Phieu_P0_Kho_Gui_Se_Bi_Tru_Ngay_Va_Khong_The_Hoan_T" xml:space="preserve">
+    <value>Gửi hàng phiếu {0}?
+
+Kho gửi sẽ bị trừ ngay và không thể hoàn tác.</value>
+  </data>
+  <data name="Gui_P0_Nhan_P1" xml:space="preserve">
+    <value>Gửi {0}  •  nhận {1}</value>
+  </data>
+  <data name="HOA_DON_BAN_HANG" xml:space="preserve">
+    <value>HÓA ĐƠN BÁN HÀNG</value>
+  </data>
+  <data name="Han_Dung" xml:space="preserve">
+    <value>Hạn dùng</value>
+  </data>
+  <data name="Hang" xml:space="preserve">
+    <value>Hạng</value>
+  </data>
+  <data name="Hang_2" xml:space="preserve">
+    <value>hạng</value>
+  </data>
+  <data name="Hang_Da_Xuat_Huy_Hoac_Chuyen_Di_Sau_Luc_Bat_Dau_Kiem_Phieu_V" xml:space="preserve">
+    <value>(hàng đã xuất, hủy hoặc chuyển đi sau lúc bắt đầu kiểm). Phiếu vẫn giữ trạng thái Đang kiểm:
+
+</value>
+  </data>
+  <data name="Hang_Thanh_Vien" xml:space="preserve">
+    <value>Hạng thành viên:</value>
+  </data>
+  <data name="Hang_Thanh_Vien_P0" xml:space="preserve">
+    <value>Hạng thành viên {0:0.##}%: -</value>
+  </data>
+  <data name="Hanh_Tay" xml:space="preserve">
+    <value>Hành tây</value>
+  </data>
+  <data name="Hao_Hut" xml:space="preserve">
+    <value>Hao hụt</value>
+  </data>
+  <data name="Hao_Hut_Khi_Che_Bien" xml:space="preserve">
+    <value>Hao hụt khi chế biến</value>
+  </data>
+  <data name="Hay_Chon_Danh_Muc_Can_Cap_Nhat_Trong_Danh_Sach" xml:space="preserve">
+    <value>Hãy chọn danh mục cần cập nhật trong danh sách.</value>
+  </data>
+  <data name="Hay_Chon_Danh_Muc_Can_Thay_Doi_Trang_Thai" xml:space="preserve">
+    <value>Hãy chọn danh mục cần thay đổi trạng thái.</value>
+  </data>
+  <data name="Hay_Chon_Don_Vi_Can_Cap_Nhat_Trong_Danh_Sach" xml:space="preserve">
+    <value>Hãy chọn đơn vị cần cập nhật trong danh sách.</value>
+  </data>
+  <data name="Hay_Chon_Don_Vi_Can_Xoa" xml:space="preserve">
+    <value>Hãy chọn đơn vị cần xóa.</value>
+  </data>
+  <data name="Hay_Chon_Dong_Gia_Ban_Can_Thay_Doi_Trang_Thai" xml:space="preserve">
+    <value>Hãy chọn dòng giá bán cần thay đổi trạng thái.</value>
+  </data>
+  <data name="Hay_Chon_It_Nhat_Mot_Nguyen_Lieu_De_Kiem" xml:space="preserve">
+    <value>Hãy chọn ít nhất một nguyên liệu để kiểm.</value>
+  </data>
+  <data name="Hay_Chon_Mot_Mon_O_Danh_Sach_Ben_Trai" xml:space="preserve">
+    <value>Hãy chọn một món ở danh sách bên trái.</value>
+  </data>
+  <data name="Hay_Chon_San_Pham_Can_Cap_Nhat_Trong_Danh_Sach" xml:space="preserve">
+    <value>Hãy chọn sản phẩm cần cập nhật trong danh sách.</value>
+  </data>
+  <data name="Hay_Chon_San_Pham_Can_Ngung_Kinh_Doanh" xml:space="preserve">
+    <value>Hãy chọn sản phẩm cần ngừng kinh doanh.</value>
+  </data>
+  <data name="Hay_Chuyen_Sang_Trang_Thai_Ngung_Hoat_Dong_Thay_Vi_Xoa" xml:space="preserve">
+    <value>Hãy chuyển sang trạng thái ngừng hoạt động thay vì xoá.</value>
+  </data>
+  <data name="Hay_Dem_Hang_Va_Nhap_So_Thuc_Te_Vao_Cot_SL_Thuc_Te_Nhap_Dup" xml:space="preserve">
+    <value>Hãy đếm hàng và nhập số thực tế vào cột "SL thực tế" (nhấp đúp ô). Số đã nhập được lưu ngay.</value>
+  </data>
+  <data name="Hay_Dem_Lai_Cac_Dong_Nay_Hoac_Xoa_Phieu_Va_Kiem_Lai" xml:space="preserve">
+    <value>
+Hãy đếm lại các dòng này, hoặc xóa phiếu và kiểm lại.</value>
+  </data>
+  <data name="Hay_Nhap_Ly_Do_Huy" xml:space="preserve">
+    <value>Hãy nhập lý do hủy.</value>
+  </data>
+  <data name="Hay_Thu_Hep_Khoang_Ngay_Hoac_Loc_Theo_Loai_Nguyen_Lieu" xml:space="preserve">
+    <value>Hãy thu hẹp khoảng ngày hoặc lọc theo loại / nguyên liệu.</value>
+  </data>
+  <data name="Hay_Thu_Lai_Sau_Vai_Giay" xml:space="preserve">
+    <value>Hãy thử lại sau vài giây.</value>
+  </data>
+  <data name="He_Thong" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Ban_Hang_Quan_Banh_Mi" xml:space="preserve">
+    <value>Hệ Thống Quản Lý &amp; Bán Hàng Quán Bánh Mì</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Ban_Hang_Va_Dieu_Hanh_Cua_Hang_Banh_Mi" xml:space="preserve">
+    <value>Hệ thống quản lý bán hàng
+và điều hành cửa hàng bánh mì</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Banh_Mi" xml:space="preserve">
+    <value>Hệ Thống Quản Lý Bánh Mì</value>
+  </data>
+  <data name="He_Thong_Quan_Ly_Cua_Hang" xml:space="preserve">
+    <value>Hệ thống quản lý cửa hàng</value>
+  </data>
+  <data name="Het_Han_Su_Dung" xml:space="preserve">
+    <value>Hết hạn sử dụng</value>
+  </data>
+  <data name="Het_Hang" xml:space="preserve">
+    <value>Hết hàng</value>
+  </data>
+  <data name="Het_Hang_2" xml:space="preserve">
+    <value>● Hết hàng</value>
+  </data>
+  <data name="Hien_Chi_Nhanh_Khong_Co_Chuong_Trinh_Khuyen_Mai_Nao_Dang_Cha" xml:space="preserve">
+    <value>Hiện chi nhánh không có chương trình khuyến mãi nào đang chạy.</value>
+  </data>
+  <data name="Hien_Thi" xml:space="preserve">
+    <value>Hiển thị:</value>
+  </data>
+  <data name="Hien_Thi_0_0_Trong_0_Ban_Ghi" xml:space="preserve">
+    <value>Hiển thị 0-0 trong 0 bản ghi</value>
+  </data>
+  <data name="Hien_Thi_1_P0_Trong_P1_Ban_Ghi" xml:space="preserve">
+    <value>Hiển thị 1-{0} trong {1} bản ghi</value>
+  </data>
+  <data name="Hien_Thi_P0_Dong_Moi_Nhat_Con_Nhieu_Dong_Nua" xml:space="preserve">
+    <value>Hiển thị {0:N0} dòng mới nhất, còn nhiều dòng nữa. </value>
+  </data>
+  <data name="Hinh_Anh_PNG_Png_Png_Tat_Ca_Tep" xml:space="preserve">
+    <value>Hình ảnh PNG (*.png)|*.png|Tất cả tệp (*.*)|*.*</value>
+  </data>
+  <data name="Ho_So_Ca_Nhan" xml:space="preserve">
+    <value>Hồ sơ cá nhân</value>
+  </data>
+  <data name="Ho_So_Ca_Nhan_Xem_Va_Sua_Thong_Tin_Cua_Ban" xml:space="preserve">
+    <value>Hồ sơ cá nhân — xem và sửa thông tin của bạn</value>
+  </data>
+  <data name="Ho_Ten" xml:space="preserve">
+    <value>Họ tên *</value>
+  </data>
+  <data name="Ho_Ten_2" xml:space="preserve">
+    <value>Họ tên:</value>
+  </data>
+  <data name="Ho_Ten_Chi_Gom_Chu_Cai_Va_Khoang_Trang" xml:space="preserve">
+    <value>Họ tên chỉ gồm chữ cái và khoảng trắng.</value>
+  </data>
+  <data name="Ho_Ten_Phai_Tu_2_Den_150_Ky_Tu" xml:space="preserve">
+    <value>Họ tên phải từ 2 đến 150 ký tự.</value>
+  </data>
+  <data name="Ho_Va_Ten" xml:space="preserve">
+    <value>Họ và Tên</value>
+  </data>
+  <data name="Hoa_Don_Chua_Duoc_Luu_Vui_Long_Bot_Mon_Hoac_Bao_Quan_Ly_Nhap" xml:space="preserve">
+    <value>
+Hóa đơn chưa được lưu. Vui lòng bớt món hoặc báo quản lý nhập thêm hàng.</value>
+  </data>
+  <data name="Hoa_Don_Dien_Tu" xml:space="preserve">
+    <value>Hóa đơn điện tử</value>
+  </data>
+  <data name="Hoa_Don_Giay" xml:space="preserve">
+    <value>Hóa đơn giấy</value>
+  </data>
+  <data name="Hoa_Don_P0_P1" xml:space="preserve">
+    <value>Hóa đơn {0}  •  {1}
+</value>
+  </data>
+  <data name="Hoac" xml:space="preserve">
+    <value>hoặc</value>
+  </data>
+  <data name="Hoac_Chon_Vai_Tro" xml:space="preserve">
+    <value>hoặc chọn vai trò</value>
+  </data>
+  <data name="Hoac_Thu_Muc_Khong_Cho_Phep_Ghi_Hay_Dong_File_Hoac_Chon_Thu" xml:space="preserve">
+    <value>hoặc thư mục không cho phép ghi. Hãy đóng file hoặc chọn thư mục khác.</value>
+  </data>
+  <data name="Hoan_Thanh" xml:space="preserve">
+    <value>Hoàn thành</value>
+  </data>
+  <data name="Hoan_Thanh_Dieu_Chinh_Kho" xml:space="preserve">
+    <value>Hoàn thành - điều chỉnh kho</value>
+  </data>
+  <data name="Hoan_Thanh_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>hoàn thành phiếu kiểm kho</value>
+  </data>
+  <data name="Hoan_Thanh_Phieu_P0_Viec_Nay_Khong_The_Hoan_Tac_Va_Phieu_Se" xml:space="preserve">
+    <value>
+Hoàn thành phiếu {0}? Việc này không thể hoàn tác và phiếu sẽ bị khóa.</value>
+  </data>
+  <data name="Hoat_Dong" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Hom_Nay" xml:space="preserve">
+    <value>📅 Hôm nay</value>
+  </data>
+  <data name="Hom_Nay_Chua_Co_Don_Hang_Nao_Mon_Ban_Chay_Se_Hien_O_Day_Sau" xml:space="preserve">
+    <value>Hôm nay chưa có đơn hàng nào. Món bán chạy sẽ hiện ở đây sau đơn đầu tiên.</value>
+  </data>
+  <data name="Hu_Hong" xml:space="preserve">
+    <value>Hư hỏng</value>
+  </data>
+  <data name="Hu_Hong_Heo_Dap" xml:space="preserve">
+    <value>Hư hỏng, héo, dập</value>
+  </data>
+  <data name="Huy" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Huy_Hao_Hut" xml:space="preserve">
+    <value>Hủy hao hụt</value>
+  </data>
+  <data name="Huy_Lich" xml:space="preserve">
+    <value>Hủy lịch</value>
+  </data>
+  <data name="Huy_Lich_Da_Chon" xml:space="preserve">
+    <value>Hủy lịch đã chọn</value>
+  </data>
+  <data name="Huy_Lich_Phan_Ca_Da_Chon" xml:space="preserve">
+    <value>Hủy lịch phân ca đã chọn?</value>
+  </data>
+  <data name="Huy_Phieu" xml:space="preserve">
+    <value>Hủy phiếu</value>
+  </data>
+  <data name="Huy_Phieu_2" xml:space="preserve">
+    <value>hủy phiếu</value>
+  </data>
+  <data name="Huy_Phieu_P0_Phieu_Chua_Gui_Nen_Kho_Khong_Bi_Anh_Huong" xml:space="preserve">
+    <value>Hủy phiếu {0}?
+
+Phiếu chưa gửi nên kho không bị ảnh hưởng.</value>
+  </data>
+  <data name="Huy_Phieu_P0_Phieu_Chua_Nhap_Hang_Nen_Kho_Khong_Bi_Anh_Huong" xml:space="preserve">
+    <value>Hủy phiếu {0}?
+
+Phiếu chưa nhập hàng nên kho không bị ảnh hưởng.</value>
+  </data>
+  <data name="Huy_Thay_Doi" xml:space="preserve">
+    <value>Hủy thay đổi</value>
+  </data>
+  <data name="In_Bill" xml:space="preserve">
+    <value>🖨 In bill</value>
+  </data>
+  <data name="In_Lai_Hoa_Don" xml:space="preserve">
+    <value>🖨 In lại hóa đơn</value>
+  </data>
+  <data name="It_Cay" xml:space="preserve">
+    <value>Ít cay</value>
+  </data>
+  <data name="It_Da" xml:space="preserve">
+    <value>Ít đá</value>
+  </data>
+  <data name="It_Duong" xml:space="preserve">
+    <value>Ít đường</value>
+  </data>
+  <data name="It_Ngot" xml:space="preserve">
+    <value>Ít ngọt</value>
+  </data>
+  <data name="KHACH_PHAI_TRA" xml:space="preserve">
+    <value>KHÁCH PHẢI TRẢ</value>
+  </data>
+  <data name="Kenh_Ban" xml:space="preserve">
+    <value>Kênh Bán</value>
+  </data>
+  <data name="Ket_Thuc" xml:space="preserve">
+    <value>Kết thúc</value>
+  </data>
+  <data name="Khac" xml:space="preserve">
+    <value>Khác</value>
+  </data>
+  <data name="Khach" xml:space="preserve">
+    <value>Khách: </value>
+  </data>
+  <data name="Khach_Chi_Con_P0_Diem_Khong_Du_De_Doi_P1_Diem" xml:space="preserve">
+    <value>Khách chỉ còn {0:N0} điểm, không đủ để đổi {1:N0} điểm.</value>
+  </data>
+  <data name="Khach_Chi_Doi_Duoc_Toi_Da_P0_Diem_Cho_Don_Nay" xml:space="preserve">
+    <value>Khách chỉ đổi được tối đa {0:N0} điểm cho đơn này.</value>
+  </data>
+  <data name="Khach_Dua" xml:space="preserve">
+    <value>Khách đưa</value>
+  </data>
+  <data name="Khach_Dua_Chua_Du_Tien_Con_Thieu_P0" xml:space="preserve">
+    <value>Khách đưa chưa đủ tiền. Còn thiếu {0}.</value>
+  </data>
+  <data name="Khach_Hang" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="Khach_Hang_2" xml:space="preserve">
+    <value>👤  Khách Hàng</value>
+  </data>
+  <data name="Khach_Hang_3" xml:space="preserve">
+    <value>👤 Khách hàng</value>
+  </data>
+  <data name="Khach_Hang_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Khách hàng không còn tồn tại.</value>
+  </data>
+  <data name="Khach_Hang_Khong_Ton_Tai_Hoac_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Khách hàng không tồn tại hoặc đã ngưng hoạt động.</value>
+  </data>
+  <data name="Khach_Le_Nhap_SDT_De_Tich_Diem" xml:space="preserve">
+    <value>Khách lẻ — nhập SĐT để tích điểm</value>
+  </data>
+  <data name="Kho" xml:space="preserve">
+    <value>Kho</value>
+  </data>
+  <data name="Kho_Gui" xml:space="preserve">
+    <value>Kho gửi</value>
+  </data>
+  <data name="Kho_Gui_2" xml:space="preserve">
+    <value>Kho gửi *</value>
+  </data>
+  <data name="Kho_Gui_Hoac_Kho_Nhan_Khong_Ton_Tai_Hoac_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Kho gửi hoặc kho nhận không tồn tại hoặc đã ngừng hoạt động.</value>
+  </data>
+  <data name="Kho_Gui_Khong_Du_Ton_De_Gui_Hang_Phieu_Van_Giu_Trang_Thai_Ch" xml:space="preserve">
+    <value>Kho gửi không đủ tồn để gửi hàng, phiếu vẫn giữ trạng thái Chờ gửi:
+
+</value>
+  </data>
+  <data name="Kho_Gui_Va_Kho_Nhan_Phai_Khac_Nhau" xml:space="preserve">
+    <value>Kho gửi và kho nhận phải khác nhau.</value>
+  </data>
+  <data name="Kho_Nguyen_Lieu" xml:space="preserve">
+    <value>🥬  Kho Nguyên Liệu</value>
+  </data>
+  <data name="Kho_Nguyen_Lieu_2" xml:space="preserve">
+    <value>🥬  Kho Nguyên Liệu  ▴</value>
+  </data>
+  <data name="Kho_Nguyen_Lieu_3" xml:space="preserve">
+    <value>🥬  Kho Nguyên Liệu  ▾</value>
+  </data>
+  <data name="Kho_Nhan" xml:space="preserve">
+    <value>Kho nhận</value>
+  </data>
+  <data name="Kho_Nhan_2" xml:space="preserve">
+    <value>Kho nhận *</value>
+  </data>
+  <data name="Kho_Nhan_Se_Duoc_Cong_Ngay_Va_Khong_The_Hoan_Tac" xml:space="preserve">
+    <value>
+
+Kho nhận sẽ được cộng ngay và không thể hoàn tác.</value>
+  </data>
+  <data name="Khoa" xml:space="preserve">
+    <value>Khóa</value>
+  </data>
+  <data name="Khoa_2" xml:space="preserve">
+    <value>khóa</value>
+  </data>
+  <data name="Khoa_Mo" xml:space="preserve">
+    <value>Khóa / Mở</value>
+  </data>
+  <data name="Khoa_Mo_Khoa" xml:space="preserve">
+    <value>Khóa / Mở khóa</value>
+  </data>
+  <data name="Khoa_Tai_Khoan" xml:space="preserve">
+    <value>Khóa tài khoản</value>
+  </data>
+  <data name="Khoang_Ngay_Tra_Cuu_Khong_Duoc_Vuot_Qua_366_Ngay" xml:space="preserve">
+    <value>Khoảng ngày tra cứu không được vượt quá 366 ngày.</value>
+  </data>
+  <data name="Khoang_Thoi_Gian" xml:space="preserve">
+    <value>Khoảng thời gian:</value>
+  </data>
+  <data name="Khoang_Tra_Cuu_Lich_Phan_Ca_Khong_Duoc_Vuot_Qua_31_Ngay" xml:space="preserve">
+    <value>Khoảng tra cứu lịch phân ca không được vượt quá 31 ngày.</value>
+  </data>
+  <data name="Khoi_Luong" xml:space="preserve">
+    <value>Khối lượng</value>
+  </data>
+  <data name="Khoi_Tao_Cau_Truc_Tai_Lieu_PDF" xml:space="preserve">
+    <value>Khởi tạo cấu trúc tài liệu PDF...</value>
+  </data>
+  <data name="Khong_Ap_Dung" xml:space="preserve">
+    <value>Không áp dụng</value>
+  </data>
+  <data name="Khong_Bo" xml:space="preserve">
+    <value>Không bơ</value>
+  </data>
+  <data name="Khong_Cay" xml:space="preserve">
+    <value>Không cay</value>
+  </data>
+  <data name="Khong_Cha_Bong" xml:space="preserve">
+    <value>Không chà bông</value>
+  </data>
+  <data name="Khong_Co_Ca_Lam_Nao_Trong_Khoang_Ngay_Va_Chi_Nhanh_Da_Chon_T" xml:space="preserve">
+    <value>Không có ca làm nào trong khoảng ngày và chi nhánh đã chọn. Thử chọn "Từ ngày" sớm hơn.</value>
+  </data>
+  <data name="Khong_Co_Chi_Nhanh_Hoat_Dong_De_Xep_Lich" xml:space="preserve">
+    <value>Không có chi nhánh hoạt động để xếp lịch.</value>
+  </data>
+  <data name="Khong_Co_Chuong_Trinh_Khuyen_Mai_Nao_Dang_Chay_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>Không có chương trình khuyến mãi nào đang chạy tại chi nhánh.</value>
+  </data>
+  <data name="Khong_Co_Don_Hang_Nao_Trong_Ngay_Da_Chon" xml:space="preserve">
+    <value>Không có đơn hàng nào trong ngày đã chọn.</value>
+  </data>
+  <data name="Khong_Co_Dong_Nao_Chenh_Lech_Ton_Kho_Se_Khong_Thay_Doi" xml:space="preserve">
+    <value>Không có dòng nào chênh lệch, tồn kho sẽ không thay đổi.</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_De_Xuat" xml:space="preserve">
+    <value>Không có dữ liệu để xuất!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_De_Xuat_2" xml:space="preserve">
+    <value>Không có dữ liệu để xuất.</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_2" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn.</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_De_In" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn để in!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_De_Xuat" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn để xuất!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_De_Xuat_File" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn để xuất file!</value>
+  </data>
+  <data name="Khong_Co_Du_Lieu_Trong_Khoang_Thoi_Gian_Da_Chon_Doi_Bo_Loc_R" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn. Đổi bộ lọc rồi bấm "Xem".</value>
+  </data>
+  <data name="Khong_Co_Khach_Hang_Phu_Hop" xml:space="preserve">
+    <value>Không có khách hàng phù hợp.</value>
+  </data>
+  <data name="Khong_Co_Khuyen_Mai" xml:space="preserve">
+    <value>🎁  Không có khuyến mại</value>
+  </data>
+  <data name="Khong_Co_Nguyen_Lieu_Hop_Le_De_Kiem" xml:space="preserve">
+    <value>Không có nguyên liệu hợp lệ để kiểm.</value>
+  </data>
+  <data name="Khong_Co_Tai_Khoan_Phu_Hop_Voi_Bo_Loc" xml:space="preserve">
+    <value>Không có tài khoản phù hợp với bộ lọc.</value>
+  </data>
+  <data name="Khong_Co_Tuy_Chon_Bam_Them_De_Dua_Mon_Vao_Don" xml:space="preserve">
+    <value>Không có tùy chọn — bấm Thêm để đưa món vào đơn.</value>
+  </data>
+  <data name="Khong_Con_Nhan_Vien_Hoat_Dong_Nao_Chua_Co_Tai_Khoan" xml:space="preserve">
+    <value>Không còn nhân viên hoạt động nào chưa có tài khoản.</value>
+  </data>
+  <data name="Khong_Da" xml:space="preserve">
+    <value>Không đá</value>
+  </data>
+  <data name="Khong_Dang_Nhap_Duoc" xml:space="preserve">
+    <value>Không đăng nhập được</value>
+  </data>
+  <data name="Khong_Do_Chua" xml:space="preserve">
+    <value>Không đồ chua</value>
+  </data>
+  <data name="Khong_Doc_Duoc_Ca_Lam" xml:space="preserve">
+    <value>Không đọc được ca làm: </value>
+  </data>
+  <data name="Khong_Doi_Duoc_Trang_Thai_Ban" xml:space="preserve">
+    <value>Không đổi được trạng thái bán: </value>
+  </data>
+  <data name="Khong_Du_Nguyen_Lieu" xml:space="preserve">
+    <value>Không đủ nguyên liệu</value>
+  </data>
+  <data name="Khong_Du_Nguyen_Lieu_Tai_Chi_Nhanh_De_Lam_Don_Nay" xml:space="preserve">
+    <value>Không đủ nguyên liệu tại chi nhánh để làm đơn này:
+
+</value>
+  </data>
+  <data name="Khong_Du_Quyen" xml:space="preserve">
+    <value>Không đủ quyền</value>
+  </data>
+  <data name="Khong_Du_Ton_Kho_De_Duyet_Phieu_Phieu_Van_Giu_Trang_Thai_Nha" xml:space="preserve">
+    <value>Không đủ tồn kho để duyệt phiếu, phiếu vẫn giữ trạng thái Nháp:
+
+</value>
+  </data>
+  <data name="Khong_Du_Ton_Kho_Hien_Con_P0_Can_Xuat_P1" xml:space="preserve">
+    <value>Không đủ tồn kho (hiện còn {0:#,##0.###}, cần xuất {1:#,##0.###}).</value>
+  </data>
+  <data name="Khong_Dua_Leo" xml:space="preserve">
+    <value>Không dưa leo</value>
+  </data>
+  <data name="Khong_Duoc_Nhan_Nhieu_Hon_So_Da_Gui_P0_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Không được nhận nhiều hơn số đã gửi ({0:#,##0.###}). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="Khong_Duong" xml:space="preserve">
+    <value>Không đường</value>
+  </data>
+  <data name="Khong_Ghi_Duoc_File_Co_The_File_Dang_Mo_Trong_Chuong_Trinh_K" xml:space="preserve">
+    <value>Không ghi được file. Có thể file đang mở trong chương trình khác (Excel, trình đọc PDF) </value>
+  </data>
+  <data name="Khong_Hanh" xml:space="preserve">
+    <value>Không hành</value>
+  </data>
+  <data name="Khong_Hop_Le" xml:space="preserve">
+    <value>Không hợp lệ</value>
+  </data>
+  <data name="Khong_Ket_Noi_Duoc_Co_So_Du_Lieu_Hay_Kiem_Tra_SQL_Server_Dan" xml:space="preserve">
+    <value>Không kết nối được cơ sở dữ liệu. Hãy kiểm tra SQL Server đang chạy </value>
+  </data>
+  <data name="Khong_La_Mo" xml:space="preserve">
+    <value>Không lá mơ</value>
+  </data>
+  <data name="Khong_Luu_Duoc_Danh_Muc_Mon" xml:space="preserve">
+    <value>Không lưu được danh mục món: </value>
+  </data>
+  <data name="Khong_Luu_Duoc_Don_Vi_Tinh" xml:space="preserve">
+    <value>Không lưu được đơn vị tính: </value>
+  </data>
+  <data name="Khong_Luu_Duoc_Gia_Ban" xml:space="preserve">
+    <value>Không lưu được giá bán: </value>
+  </data>
+  <data name="Khong_Luu_Duoc_San_Pham" xml:space="preserve">
+    <value>Không lưu được sản phẩm: </value>
+  </data>
+  <data name="Khong_Mayo" xml:space="preserve">
+    <value>Không mayo</value>
+  </data>
+  <data name="Khong_Mo_Duoc_Ban_In_May_Chua_Cai_May_In" xml:space="preserve">
+    <value>Không mở được bản in (máy chưa cài máy in?): </value>
+  </data>
+  <data name="Khong_Mo_Duoc_Tra_Cuu_Don_Hang" xml:space="preserve">
+    <value>Không mở được tra cứu đơn hàng</value>
+  </data>
+  <data name="Khong_Mo_Hanh" xml:space="preserve">
+    <value>Không mỡ hành</value>
+  </data>
+  <data name="Khong_Ngo" xml:space="preserve">
+    <value>Không ngò</value>
+  </data>
+  <data name="Khong_Pate" xml:space="preserve">
+    <value>Không pate</value>
+  </data>
+  <data name="Khong_Pho_Mai" xml:space="preserve">
+    <value>Không phô mai</value>
+  </data>
+  <data name="Khong_Rau" xml:space="preserve">
+    <value>Không rau</value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Ca_Lam" xml:space="preserve">
+    <value>Không tải được danh sách ca làm: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Chi_Nhanh" xml:space="preserve">
+    <value>Không tải được danh sách chi nhánh: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Tai_Khoan" xml:space="preserve">
+    <value>Không tải được danh sách tài khoản: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Danh_Sach_Vai_Tro" xml:space="preserve">
+    <value>Không tải được danh sách vai trò: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Du_Lieu_Tong_Quan" xml:space="preserve">
+    <value>Không tải được dữ liệu tổng quan: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Du_Lieu_Vai_Tro" xml:space="preserve">
+    <value>Không tải được dữ liệu vai trò: </value>
+  </data>
+  <data name="Khong_Tai_Duoc_Ho_So" xml:space="preserve">
+    <value>Không tải được hồ sơ</value>
+  </data>
+  <data name="Khong_Tai_Duoc_Phan_Quyen" xml:space="preserve">
+    <value>Không tải được phân quyền</value>
+  </data>
+  <data name="Khong_Tai_Duoc_Phan_Quyen_2" xml:space="preserve">
+    <value>Không tải được phân quyền: </value>
+  </data>
+  <data name="Khong_Tao_Duoc_Hoa_Don_Dien_Tu" xml:space="preserve">
+    <value>Không tạo được hóa đơn điện tử</value>
+  </data>
+  <data name="Khong_The_Cap_Nhat_Ca_Lam" xml:space="preserve">
+    <value>Không thể cập nhật ca làm</value>
+  </data>
+  <data name="Khong_The_Cap_Nhat_Chi_Nhanh" xml:space="preserve">
+    <value>Không thể cập nhật chi nhánh</value>
+  </data>
+  <data name="Khong_The_Cap_Nhat_Vai_Tro" xml:space="preserve">
+    <value>Không thể cập nhật vai trò</value>
+  </data>
+  <data name="Khong_The_Cap_Tai_Khoan_Cho_Nhan_Vien_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Không thể cấp tài khoản cho nhân viên đã ngừng hoạt động.</value>
+  </data>
+  <data name="Khong_The_Cap_Tai_Khoan_Tai_Chi_Nhanh_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Không thể cấp tài khoản tại chi nhánh đã ngừng hoạt động.</value>
+  </data>
+  <data name="Khong_The_Dat_Lai_Mat_Khau" xml:space="preserve">
+    <value>Không thể đặt lại mật khẩu</value>
+  </data>
+  <data name="Khong_The_Dieu_Chinh_Vi_Ton_Hien_Tai_Thap_Hon_Muc_Giam_Theo" xml:space="preserve">
+    <value>Không thể điều chỉnh vì tồn hiện tại thấp hơn mức giảm theo kiểm kê </value>
+  </data>
+  <data name="Khong_The_Doc_Cau_Hinh_Ket_Noi_Co_So_Du_Lieu_Chi_Tiet" xml:space="preserve">
+    <value>Không thể đọc cấu hình kết nối cơ sở dữ liệu.
+
+Chi tiết: </value>
+  </data>
+  <data name="Khong_The_Doc_Cau_Hinh_Ket_Noi_Co_So_Du_Lieu_Tu_Appsettings" xml:space="preserve">
+    <value>Không thể đọc cấu hình kết nối cơ sở dữ liệu từ appsettings.json.</value>
+  </data>
+  <data name="Khong_The_Doi_Trang_Thai_Ca" xml:space="preserve">
+    <value>Không thể đổi trạng thái ca</value>
+  </data>
+  <data name="Khong_The_Dong_Ca" xml:space="preserve">
+    <value>Không thể đóng ca</value>
+  </data>
+  <data name="Khong_The_Duyet_Ca" xml:space="preserve">
+    <value>Không thể duyệt ca</value>
+  </data>
+  <data name="Khong_The_Huy" xml:space="preserve">
+    <value>Không thể hủy</value>
+  </data>
+  <data name="Khong_The_Huy_Lich" xml:space="preserve">
+    <value>Không thể hủy lịch</value>
+  </data>
+  <data name="Khong_The_Khoa_Chi_Nhanh_Cua_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Không thể khóa chi nhánh của tài khoản đang đăng nhập.</value>
+  </data>
+  <data name="Khong_The_Khoa_Chi_Nhanh_Khi_Van_Con_Ca_Dang_Mo" xml:space="preserve">
+    <value>Không thể khóa chi nhánh khi vẫn còn ca đang mở.</value>
+  </data>
+  <data name="Khong_The_Khoa_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Không thể khóa tài khoản đang đăng nhập.</value>
+  </data>
+  <data name="Khong_The_Luu_Phan_Quyen" xml:space="preserve">
+    <value>Không thể lưu phân quyền</value>
+  </data>
+  <data name="Khong_The_Mo_Ca" xml:space="preserve">
+    <value>Không thể mở ca</value>
+  </data>
+  <data name="Khong_The_Mo_Ca_Cho_Nhan_Vien_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Không thể mở ca cho nhân viên đã ngừng hoạt động.</value>
+  </data>
+  <data name="Khong_The_Mo_Ca_Tai_Chi_Nhanh_Da_Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Không thể mở ca tại chi nhánh đã ngừng hoạt động.</value>
+  </data>
+  <data name="Khong_The_Phan_Cong_Ca" xml:space="preserve">
+    <value>Không thể phân công ca</value>
+  </data>
+  <data name="Khong_The_Tai_Lich_Phan_Ca" xml:space="preserve">
+    <value>Không thể tải lịch phân ca</value>
+  </data>
+  <data name="Khong_The_Tai_Nhan_Vien" xml:space="preserve">
+    <value>Không thể tải nhân viên</value>
+  </data>
+  <data name="Khong_The_Tao_Ca_Lam" xml:space="preserve">
+    <value>Không thể tạo ca làm</value>
+  </data>
+  <data name="Khong_The_Tao_Tai_Khoan" xml:space="preserve">
+    <value>Không thể tạo tài khoản</value>
+  </data>
+  <data name="Khong_The_Thanh_Toan" xml:space="preserve">
+    <value>Không thể thanh toán</value>
+  </data>
+  <data name="Khong_The_Thay_Doi_Trang_Thai" xml:space="preserve">
+    <value>Không thể thay đổi trạng thái</value>
+  </data>
+  <data name="Khong_The_Thay_Doi_Trang_Thai_Chi_Nhanh" xml:space="preserve">
+    <value>Không thể thay đổi trạng thái chi nhánh.</value>
+  </data>
+  <data name="Khong_The_Them_Chi_Nhanh" xml:space="preserve">
+    <value>Không thể thêm chi nhánh</value>
+  </data>
+  <data name="Khong_The_Them_Vai_Tro" xml:space="preserve">
+    <value>Không thể thêm vai trò</value>
+  </data>
+  <data name="Khong_The_Tu_Dong_Mo_File" xml:space="preserve">
+    <value>Không thể tự động mở file: </value>
+  </data>
+  <data name="Khong_The_Xac_Nhan_Schema_QuanLyBanhMi" xml:space="preserve">
+    <value>Không thể xác nhận schema QuanLyBanhMi.</value>
+  </data>
+  <data name="Khong_The_Xoa" xml:space="preserve">
+    <value>Không thể xóa</value>
+  </data>
+  <data name="Khong_Thuc_Hien_Duoc" xml:space="preserve">
+    <value>Không thực hiện được</value>
+  </data>
+  <data name="Khong_Thuc_Hien_Duoc_Vi_Du_Lieu_Nay_Dang_Duoc_Dung_O_Noi_Kha" xml:space="preserve">
+    <value>Không thực hiện được vì dữ liệu này đang được dùng ở nơi khác </value>
+  </data>
+  <data name="Khong_Tim_Thay_Chung_Tu_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Không tìm thấy chứng từ (có thể đã bị xóa).</value>
+  </data>
+  <data name="Khong_Tim_Thay_Gia" xml:space="preserve">
+    <value>Không tìm thấy giá</value>
+  </data>
+  <data name="Khong_Tim_Thay_Hoa_Don_Can_In" xml:space="preserve">
+    <value>Không tìm thấy hóa đơn cần in.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Khach_Hang_Khop_Voi" xml:space="preserve">
+    <value>Không tìm thấy khách hàng khớp với "</value>
+  </data>
+  <data name="Khong_Tim_Thay_Khach_Hang_Than_Thiet_Co_SDT_P0_Don_Se_Duoc_T" xml:space="preserve">
+    <value>Không tìm thấy khách hàng thân thiết có SĐT {0}.
+Đơn sẽ được tính là khách lẻ.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Mon" xml:space="preserve">
+    <value>Không tìm thấy món.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Nguyen_Lieu_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Không tìm thấy nguyên liệu (có thể đã bị xóa).</value>
+  </data>
+  <data name="Khong_Tim_Thay_Nha_Cung_Cap_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Không tìm thấy nhà cung cấp (có thể đã bị xóa).</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Dieu_Chuyen" xml:space="preserve">
+    <value>Không tìm thấy phiếu điều chuyển.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Huy" xml:space="preserve">
+    <value>Không tìm thấy phiếu hủy.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>Không tìm thấy phiếu kiểm kho.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Phieu_Nhap" xml:space="preserve">
+    <value>Không tìm thấy phiếu nhập.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Không tìm thấy tài khoản đang đăng nhập.</value>
+  </data>
+  <data name="Khong_Tim_Thay_Thiet_Bi_Co_The_Da_Bi_Xoa" xml:space="preserve">
+    <value>Không tìm thấy thiết bị (có thể đã bị xóa).</value>
+  </data>
+  <data name="Khong_Tran" xml:space="preserve">
+    <value>Không trần</value>
+  </data>
+  <data name="Khong_Tru_Kho" xml:space="preserve">
+    <value>Không trừ kho</value>
+  </data>
+  <data name="Khong_Tuong_Ca" xml:space="preserve">
+    <value>Không tương cà</value>
+  </data>
+  <data name="Khong_Xa_Lach" xml:space="preserve">
+    <value>Không xà lách</value>
+  </data>
+  <data name="Khong_Xac_Dinh_Duoc_Chi_Nhanh_Cua_Nhan_Vien_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Không xác định được chi nhánh của nhân viên đang đăng nhập.</value>
+  </data>
+  <data name="Khong_Xac_Dinh_Duoc_Chi_Nhanh_Cua_Tai_Khoan_Dang_Dang_Nhap" xml:space="preserve">
+    <value>Không xác định được chi nhánh của tài khoản đang đăng nhập.</value>
+  </data>
+  <data name="Khong_Xac_Dinh_Duoc_Chi_Nhanh_Cua_Tai_Khoan_Hay_Dang_Nhap_La" xml:space="preserve">
+    <value>Không xác định được chi nhánh của tài khoản. Hãy đăng nhập lại hoặc liên hệ quản trị viên.</value>
+  </data>
+  <data name="Khong_Xoa_Duoc_P0_Dang_Dung_Cho_P1_San_Pham_Va_P2_Nguyen_Lie" xml:space="preserve">
+    <value>Không xóa được "{0}": đang dùng cho {1} sản phẩm và {2} nguyên liệu.</value>
+  </data>
+  <data name="Khuyen_Mai" xml:space="preserve">
+    <value>Khuyến mãi</value>
+  </data>
+  <data name="Khuyen_Mai_2" xml:space="preserve">
+    <value>Khuyến mãi: -</value>
+  </data>
+  <data name="Khuyen_Mai_Chi_Ap_Dung_Cho_Don_Ban_Tai_Quay_Khong_Ap_Cho_Gra" xml:space="preserve">
+    <value>⚠ Khuyến mãi chỉ áp dụng cho đơn bán tại quầy (không áp cho GrabFood / ShopeeFood).</value>
+  </data>
+  <data name="Khuyen_Mai_F4" xml:space="preserve">
+    <value>🎁  Khuyến mại  (F4)</value>
+  </data>
+  <data name="Khuyen_Mai_F4_2" xml:space="preserve">
+    <value>🎁 Khuyến mãi (F4)</value>
+  </data>
+  <data name="Kich_Hoat" xml:space="preserve">
+    <value>kích hoạt</value>
+  </data>
+  <data name="Kich_Hoat_Ngung_Ca" xml:space="preserve">
+    <value>Kích hoạt / ngừng ca</value>
+  </data>
+  <data name="Kiem_Ke" xml:space="preserve">
+    <value>Kiểm kê</value>
+  </data>
+  <data name="Kiem_Kho" xml:space="preserve">
+    <value>  📋  Kiểm kho</value>
+  </data>
+  <data name="Kiem_Kho_2" xml:space="preserve">
+    <value>Kiểm kho</value>
+  </data>
+  <data name="Ky_Bao_Cao" xml:space="preserve">
+    <value>Kỳ báo cáo:</value>
+  </data>
+  <data name="Ky_Tieu_Hao" xml:space="preserve">
+    <value>Kỳ tiêu hao:</value>
+  </data>
+  <data name="La_Mo" xml:space="preserve">
+    <value>Lá mơ</value>
+  </data>
+  <data name="Lam_Moi" xml:space="preserve">
+    <value>Làm mơi</value>
+  </data>
+  <data name="Lam_Moi_2" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="Lam_Moi_3" xml:space="preserve">
+    <value>⟳  Làm mới</value>
+  </data>
+  <data name="Lam_Moi_Form" xml:space="preserve">
+    <value>Làm mới form</value>
+  </data>
+  <data name="Lap_Phieu_Dieu_Chuyen" xml:space="preserve">
+    <value>Lập phiếu điều chuyển</value>
+  </data>
+  <data name="Lap_Phieu_Dieu_Chuyen_2" xml:space="preserve">
+    <value>lập phiếu điều chuyển</value>
+  </data>
+  <data name="Lap_Phieu_Huy" xml:space="preserve">
+    <value>Lập phiếu hủy</value>
+  </data>
+  <data name="Lap_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>lập phiếu kiểm kho</value>
+  </data>
+  <data name="Lap_Phieu_Moi" xml:space="preserve">
+    <value>Lập phiếu mới</value>
+  </data>
+  <data name="Lich_Khong_Ton_Tai_Da_Xu_Ly_Hoac_Nam_Ngoai_Chi_Nhanh_Duoc_Ph" xml:space="preserve">
+    <value>Lịch không tồn tại, đã xử lý hoặc nằm ngoài chi nhánh được phép.</value>
+  </data>
+  <data name="Lich_Phan_Ca" xml:space="preserve">
+    <value>Lịch phân ca</value>
+  </data>
+  <data name="Lich_Phan_Ca_Khong_Hop_Le" xml:space="preserve">
+    <value>Lịch phân ca không hợp lệ.</value>
+  </data>
+  <data name="Lich_Su_Kho" xml:space="preserve">
+    <value>Lịch sử kho</value>
+  </data>
+  <data name="Lo_Kho_Tong" xml:space="preserve">
+    <value>Lò / kho tổng</value>
+  </data>
+  <data name="Lo_Kho_Tong_2" xml:space="preserve">
+    <value>Lò/Kho tổng</value>
+  </data>
+  <data name="Loai" xml:space="preserve">
+    <value>Loại</value>
+  </data>
+  <data name="Loai_2" xml:space="preserve">
+    <value>Loại *</value>
+  </data>
+  <data name="Loai_Bieu_Do" xml:space="preserve">
+    <value>Loại biểu đồ:</value>
+  </data>
+  <data name="Loai_Chi_Nhanh_Chi_Nhan_1_Cua_Hang_Hoac_2_Lo_Kho_Tong" xml:space="preserve">
+    <value>Loại chi nhánh chỉ nhận 1 (cửa hàng) hoặc 2 (lò/kho tổng).</value>
+  </data>
+  <data name="Loai_Don" xml:space="preserve">
+    <value>Loại Đơn</value>
+  </data>
+  <data name="Loai_Don_2" xml:space="preserve">
+    <value>Loại đơn</value>
+  </data>
+  <data name="Loai_Don_Vi" xml:space="preserve">
+    <value>Loại đơn vị</value>
+  </data>
+  <data name="Loai_Don_Vi_Theo_Du_Lieu_Chuan_KhoiLuong_TheTich_Hoac_Dem" xml:space="preserve">
+    <value>Loại đơn vị theo dữ liệu chuẩn: KhoiLuong, TheTich hoặc Dem.</value>
+  </data>
+  <data name="Loai_Giam" xml:space="preserve">
+    <value>Loại giảm:</value>
+  </data>
+  <data name="Loai_Giam_Khong_Hop_Le" xml:space="preserve">
+    <value>Loại giảm không hợp lệ.</value>
+  </data>
+  <data name="Loai_Giao_Dich" xml:space="preserve">
+    <value>Loại giao dịch</value>
+  </data>
+  <data name="Loai_San_Pham" xml:space="preserve">
+    <value>Loại sản phẩm</value>
+  </data>
+  <data name="Loai_San_Pham_Khong_Hop_Le" xml:space="preserve">
+    <value>Loại sản phẩm không hợp lệ.</value>
+  </data>
+  <data name="Loai_Thiet_Bi_Khong_Hop_Le" xml:space="preserve">
+    <value>Loại thiết bị không hợp lệ.</value>
+  </data>
+  <data name="Loc" xml:space="preserve">
+    <value>🔍 Lọc</value>
+  </data>
+  <data name="Loi" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="Loi_2" xml:space="preserve">
+    <value>Lỗi: </value>
+  </data>
+  <data name="Loi_Cap_Nhat_Dashboard" xml:space="preserve">
+    <value>Lỗi cập nhật Dashboard: </value>
+  </data>
+  <data name="Loi_Cau_Hinh" xml:space="preserve">
+    <value>Lỗi cấu hình</value>
+  </data>
+  <data name="Loi_Chua_Xu_Ly_Tren_Giao_Dien" xml:space="preserve">
+    <value>Lỗi chưa xử lý trên giao diện</value>
+  </data>
+  <data name="Loi_Hien_Thi_Bieu_Do" xml:space="preserve">
+    <value>Lỗi hiển thị biểu đồ: </value>
+  </data>
+  <data name="Loi_In" xml:space="preserve">
+    <value>Lỗi in</value>
+  </data>
+  <data name="Loi_In_An" xml:space="preserve">
+    <value>Lỗi In Ấn</value>
+  </data>
+  <data name="Loi_In_An_2" xml:space="preserve">
+    <value>Lỗi in ấn</value>
+  </data>
+  <data name="Loi_Khi_Gui_Lenh_In" xml:space="preserve">
+    <value>Lỗi khi gửi lệnh in: </value>
+  </data>
+  <data name="Loi_Khi_Gui_Lenh_In_P0" xml:space="preserve">
+    <value>Lỗi khi gửi lệnh in: {0}</value>
+  </data>
+  <data name="Loi_Khi_Luu_Anh_Bieu_Do" xml:space="preserve">
+    <value>Lỗi khi lưu ảnh biểu đồ: </value>
+  </data>
+  <data name="Loi_Khi_Mo_Xem_Truoc_Ban_In_P0" xml:space="preserve">
+    <value>Lỗi khi mở Xem trước bản in: {0}</value>
+  </data>
+  <data name="Loi_Khi_Tai_Du_Lieu_Xem_Truoc" xml:space="preserve">
+    <value>Lỗi khi tải dữ liệu xem trước: </value>
+  </data>
+  <data name="Loi_Khi_Xuat_File_P0_P1" xml:space="preserve">
+    <value>Lỗi khi xuất file {0}:
+{1}</value>
+  </data>
+  <data name="Loi_Khoi_Tao_Bao_Cao_Thong_Ke" xml:space="preserve">
+    <value>Lỗi khởi tạo Báo Cáo &amp; Thống Kê: </value>
+  </data>
+  <data name="Loi_Luu_Hoa_Don" xml:space="preserve">
+    <value>Lỗi lưu hóa đơn: </value>
+  </data>
+  <data name="Loi_Nghiem_Trong" xml:space="preserve">
+    <value>Lỗi nghiêm trọng</value>
+  </data>
+  <data name="Loi_Nghiem_Trong_Tren_Luong_Nen" xml:space="preserve">
+    <value>Lỗi nghiêm trọng trên luồng nền</value>
+  </data>
+  <data name="Loi_Ngung_Kinh_Doanh_San_Pham" xml:space="preserve">
+    <value>Lỗi ngừng kinh doanh sản phẩm: </value>
+  </data>
+  <data name="Loi_Tai_Bang_Gia_Chi_Nhanh" xml:space="preserve">
+    <value>Lỗi tải bảng giá chi nhánh: </value>
+  </data>
+  <data name="Loi_Tai_Bao_Cao_Doanh_Thu" xml:space="preserve">
+    <value>Lỗi tải báo cáo doanh thu: </value>
+  </data>
+  <data name="Loi_Tai_Bao_Cao_San_Pham_Ban_Chay" xml:space="preserve">
+    <value>Lỗi tải báo cáo sản phẩm bán chạy: </value>
+  </data>
+  <data name="Loi_Tai_Bao_Cao_Ton_Kho_Tieu_Hao" xml:space="preserve">
+    <value>Lỗi tải báo cáo tồn kho &amp; tiêu hao: </value>
+  </data>
+  <data name="Loi_Tai_Chi_Tiet_Don" xml:space="preserve">
+    <value>Lỗi tải chi tiết đơn: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Muc_Hoac_Don_Vi_Cho_San_Pham" xml:space="preserve">
+    <value>Lỗi tải danh mục hoặc đơn vị cho sản phẩm: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Muc_Mon" xml:space="preserve">
+    <value>Lỗi tải danh mục món: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Sach_Chi_Nhanh" xml:space="preserve">
+    <value>Lỗi tải danh sách chi nhánh: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Sach_Don" xml:space="preserve">
+    <value>Lỗi tải danh sách đơn: </value>
+  </data>
+  <data name="Loi_Tai_Danh_Sach_San_Pham" xml:space="preserve">
+    <value>Lỗi tải danh sách sản phẩm: </value>
+  </data>
+  <data name="Loi_Tai_Don_Vi_Tinh" xml:space="preserve">
+    <value>Lỗi tải đơn vị tính: </value>
+  </data>
+  <data name="Loi_Tai_Du_Lieu_Hoa_Don_De_In" xml:space="preserve">
+    <value>Lỗi tải dữ liệu hóa đơn để in: </value>
+  </data>
+  <data name="Loi_Tai_Khach_Hang" xml:space="preserve">
+    <value>Lỗi tải khách hàng: </value>
+  </data>
+  <data name="Loi_Tai_Khuyen_Mai" xml:space="preserve">
+    <value>Lỗi tải khuyến mãi: </value>
+  </data>
+  <data name="Loi_Tai_Khuyen_Mai_Quy_Dinh_Ban_Hang" xml:space="preserve">
+    <value>Lỗi tải khuyến mãi / quy định bán hàng: </value>
+  </data>
+  <data name="Loi_Tai_San_Pham_De_Thiet_Lap_Gia" xml:space="preserve">
+    <value>Lỗi tải sản phẩm để thiết lập giá: </value>
+  </data>
+  <data name="Loi_Tai_Thong_Tin_Chi_Nhanh" xml:space="preserve">
+    <value>Lỗi tải thông tin chi nhánh: </value>
+  </data>
+  <data name="Loi_Tai_Thuc_Don" xml:space="preserve">
+    <value>Lỗi tải thực đơn: </value>
+  </data>
+  <data name="Loi_Thay_Doi_Trang_Thai_Danh_Muc" xml:space="preserve">
+    <value>Lỗi thay đổi trạng thái danh mục: </value>
+  </data>
+  <data name="Loi_Tra_Cuu_Khach_Hang" xml:space="preserve">
+    <value>Lỗi tra cứu khách hàng: </value>
+  </data>
+  <data name="Loi_Xem_Truoc_Ban_In" xml:space="preserve">
+    <value>Lỗi xem trước bản in: </value>
+  </data>
+  <data name="Loi_Xuat_Excel_Dashboard" xml:space="preserve">
+    <value>Lỗi xuất Excel Dashboard: </value>
+  </data>
+  <data name="Loi_Xuat_File" xml:space="preserve">
+    <value>Lỗi xuất file</value>
+  </data>
+  <data name="Loi_Xuat_File_2" xml:space="preserve">
+    <value>Lỗi xuất file: </value>
+  </data>
+  <data name="Loi_Xuat_File_Excel_Xlsx_P0" xml:space="preserve">
+    <value>Lỗi xuất file Excel (.xlsx):
+{0}</value>
+  </data>
+  <data name="Loi_Xuat_File_PDF_Pdf_P0" xml:space="preserve">
+    <value>Lỗi xuất file PDF (.pdf):
+{0}</value>
+  </data>
+  <data name="Loi_Xuat_PDF_Dashboard" xml:space="preserve">
+    <value>Lỗi xuất PDF Dashboard: </value>
+  </data>
+  <data name="Luu" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Luu_Anh_PNG" xml:space="preserve">
+    <value>💾 Lưu Ảnh PNG</value>
+  </data>
+  <data name="Luu_Bao_Cao_Excel_Xlsx" xml:space="preserve">
+    <value>Lưu Báo Cáo Excel (.xlsx)</value>
+  </data>
+  <data name="Luu_Bao_Cao_P0" xml:space="preserve">
+    <value>Lưu báo cáo ({0})</value>
+  </data>
+  <data name="Luu_Bao_Cao_PDF_Pdf" xml:space="preserve">
+    <value>Lưu Báo Cáo PDF (.pdf)</value>
+  </data>
+  <data name="Luu_Bieu_Do_Ra_Hinh_Anh" xml:space="preserve">
+    <value>Lưu Biểu Đồ Ra Hình Ảnh</value>
+  </data>
+  <data name="Luu_Cap_Nhat" xml:space="preserve">
+    <value>Lưu cập nhật</value>
+  </data>
+  <data name="Luu_Cong_Thuc" xml:space="preserve">
+    <value>Lưu công thức</value>
+  </data>
+  <data name="Luu_Ctrl_S" xml:space="preserve">
+    <value>Lưu (Ctrl+S)</value>
+  </data>
+  <data name="Luu_Ghi_Chu" xml:space="preserve">
+    <value>✔ Lưu ghi chú</value>
+  </data>
+  <data name="Luu_Phan_Quyen" xml:space="preserve">
+    <value>Lưu phân quyền</value>
+  </data>
+  <data name="Luu_Phieu" xml:space="preserve">
+    <value>Lưu phiếu</value>
+  </data>
+  <data name="Luu_Phieu_Cho_Duyet" xml:space="preserve">
+    <value>Lưu phiếu (chờ duyệt)</value>
+  </data>
+  <data name="Luu_Y_P0_Nguyen_Lieu_Da_Co_Nhap_Xuat_Hoac_Huy_Ke_Tu_Luc_Bat" xml:space="preserve">
+    <value>
+Lưu ý: {0} nguyên liệu đã có nhập, xuất hoặc hủy kể từ lúc bắt đầu kiểm </value>
+  </data>
+  <data name="Ly_Do" xml:space="preserve">
+    <value>Lý do</value>
+  </data>
+  <data name="Ly_Do_2" xml:space="preserve">
+    <value>Lý do *</value>
+  </data>
+  <data name="Ly_Do_P0" xml:space="preserve">
+    <value>Lý do: {0}</value>
+  </data>
+  <data name="Ly_Do_Toi_Da_255_Ky_Tu" xml:space="preserve">
+    <value>Lý do tối đa 255 ký tự.</value>
+  </data>
+  <data name="Ma" xml:space="preserve">
+    <value>Mã</value>
+  </data>
+  <data name="Ma_CN" xml:space="preserve">
+    <value>Mã CN</value>
+  </data>
+  <data name="Ma_Ca" xml:space="preserve">
+    <value>Mã ca</value>
+  </data>
+  <data name="Ma_Ca_2" xml:space="preserve">
+    <value>Mã ca *</value>
+  </data>
+  <data name="Ma_Ca_3" xml:space="preserve">
+    <value>mã ca</value>
+  </data>
+  <data name="Ma_Ca_Lam_Da_Duoc_Mot_Ca_Khac_Su_Dung" xml:space="preserve">
+    <value>Mã ca làm đã được một ca khác sử dụng.</value>
+  </data>
+  <data name="Ma_Ca_Lam_Da_Ton_Tai" xml:space="preserve">
+    <value>Mã ca làm đã tồn tại.</value>
+  </data>
+  <data name="Ma_Ca_Phai_Co_Tu_1_Den_30_Ky_Tu" xml:space="preserve">
+    <value>Mã ca phải có từ 1 đến 30 ký tự.</value>
+  </data>
+  <data name="Ma_Chi_Nhanh" xml:space="preserve">
+    <value>Mã chi nhánh *</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_2" xml:space="preserve">
+    <value>mã chi nhánh</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_Chi_Duoc_Chua_Chu_Cai_Khong_Dau_Chu_So_Gach_Nga" xml:space="preserve">
+    <value>Mã chi nhánh chỉ được chứa chữ cái không dấu, chữ số, gạch ngang và gạch dưới.</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_Da_Ton_Tai" xml:space="preserve">
+    <value>Mã chi nhánh đã tồn tại.</value>
+  </data>
+  <data name="Ma_Chi_Nhanh_Phai_Co_Tu_2_Den_20_Ky_Tu" xml:space="preserve">
+    <value>Mã chi nhánh phải có từ 2 đến 20 ký tự.</value>
+  </data>
+  <data name="Ma_Don" xml:space="preserve">
+    <value>Mã Đơn</value>
+  </data>
+  <data name="Ma_Don_2" xml:space="preserve">
+    <value>Mã đơn</value>
+  </data>
+  <data name="Ma_Don_Tren" xml:space="preserve">
+    <value>Mã đơn trên </value>
+  </data>
+  <data name="Ma_GD" xml:space="preserve">
+    <value>Mã GD</value>
+  </data>
+  <data name="Ma_Giao_Dich_4_So_Cuoi_The" xml:space="preserve">
+    <value>Mã giao dịch / 4 số cuối thẻ</value>
+  </data>
+  <data name="Ma_Giao_Dich_4_So_Cuoi_The_Neu_Co" xml:space="preserve">
+    <value>Mã giao dịch / 4 số cuối thẻ (nếu có)</value>
+  </data>
+  <data name="Ma_HD" xml:space="preserve">
+    <value>Mã HĐ</value>
+  </data>
+  <data name="Ma_Hoac_Ten_Vai_Tro" xml:space="preserve">
+    <value>Mã hoặc tên vai trò...</value>
+  </data>
+  <data name="Ma_KM" xml:space="preserve">
+    <value>Mã KM:</value>
+  </data>
+  <data name="Ma_Khuyen_Mai" xml:space="preserve">
+    <value>mã khuyến mãi</value>
+  </data>
+  <data name="Ma_Khuyen_Mai_P0_Da_Ton_Tai" xml:space="preserve">
+    <value>Mã khuyến mãi "{0}" đã tồn tại.</value>
+  </data>
+  <data name="Ma_Khuyen_Mai_Toi_Da_30_Ky_Tu" xml:space="preserve">
+    <value>Mã khuyến mãi tối đa 30 ký tự.</value>
+  </data>
+  <data name="Ma_Mon" xml:space="preserve">
+    <value>Mã Món</value>
+  </data>
+  <data name="Ma_NCC" xml:space="preserve">
+    <value>Mã NCC</value>
+  </data>
+  <data name="Ma_NL" xml:space="preserve">
+    <value>Mã NL</value>
+  </data>
+  <data name="Ma_NV" xml:space="preserve">
+    <value>Mã NV</value>
+  </data>
+  <data name="Ma_Nhan_Vien" xml:space="preserve">
+    <value>Mã nhân viên</value>
+  </data>
+  <data name="Ma_Nhan_Vien_Vai_Tro_Va_Chi_Nhanh_Do_Quan_Tri_Vien_Thay_Doi" xml:space="preserve">
+    <value>Mã nhân viên, vai trò và chi nhánh do quản trị viên thay đổi.</value>
+  </data>
+  <data name="Ma_SKU" xml:space="preserve">
+    <value>Mã SKU</value>
+  </data>
+  <data name="Ma_SKU_2" xml:space="preserve">
+    <value>mã SKU</value>
+  </data>
+  <data name="Ma_SKU_Khong_Bat_Buoc" xml:space="preserve">
+    <value>Mã SKU (không bắt buộc)</value>
+  </data>
+  <data name="Ma_SKU_P0_Da_Duoc_Dung_Cho_San_Pham_Khac" xml:space="preserve">
+    <value>Mã SKU "{0}" đã được dùng cho sản phẩm khác.</value>
+  </data>
+  <data name="Ma_SKU_Toi_Da_50_Ky_Tu" xml:space="preserve">
+    <value>Mã SKU tối đa 50 ký tự.</value>
+  </data>
+  <data name="Ma_Ten_Dia_Chi" xml:space="preserve">
+    <value>Mã, tên, địa chỉ...</value>
+  </data>
+  <data name="Ma_Thiet_Bi" xml:space="preserve">
+    <value>Mã thiết bị *</value>
+  </data>
+  <data name="Ma_Thiet_Bi_Da_Ton_Tai_Hay_Dung_Ma_Khac_Bam_Goi_Y" xml:space="preserve">
+    <value>Mã thiết bị đã tồn tại, hãy dùng mã khác (bấm 'Gợi ý').</value>
+  </data>
+  <data name="Ma_Thiet_Bi_Gom_Chu_So_Va_Dau_Gach_Ngang_Dai_3_Den_20_Ky_Tu" xml:space="preserve">
+    <value>Mã thiết bị gồm chữ, số và dấu gạch ngang, dài 3 đến 20 ký tự, không có khoảng trắng (ví dụ TB-CN01-16).</value>
+  </data>
+  <data name="Ma_Vai_Tro" xml:space="preserve">
+    <value>Mã vai trò</value>
+  </data>
+  <data name="Ma_Vai_Tro_2" xml:space="preserve">
+    <value>Mã vai trò *</value>
+  </data>
+  <data name="Ma_Vai_Tro_3" xml:space="preserve">
+    <value>mã vai trò</value>
+  </data>
+  <data name="Ma_Vai_Tro_Chi_Duoc_Chua_Chu_Cai_Khong_Dau_Chu_So_Va_Dau_Gac" xml:space="preserve">
+    <value>Mã vai trò chỉ được chứa chữ cái không dấu, chữ số và dấu gạch dưới.</value>
+  </data>
+  <data name="Ma_Vai_Tro_Chi_Gom_Chu_Khong_Dau_So_Va_Dau_Gach_Duoi" xml:space="preserve">
+    <value>Mã vai trò chỉ gồm chữ không dấu, số và dấu gạch dưới.</value>
+  </data>
+  <data name="Ma_Vai_Tro_Da_Ton_Tai" xml:space="preserve">
+    <value>Mã vai trò đã tồn tại.</value>
+  </data>
+  <data name="Ma_Vai_Tro_Phai_Co_Tu_2_Den_30_Ky_Tu" xml:space="preserve">
+    <value>Mã vai trò phải có từ 2 đến 30 ký tự.</value>
+  </data>
+  <data name="Mac_Dinh_Kiem_Tat_Ca_Bo_Chon_Nhung_Thu_Khong_Kiem_Lan_Nay_Vi" xml:space="preserve">
+    <value>Mặc định kiểm tất cả; bỏ chọn những thứ không kiểm lần này (ví dụ: chỉ kiểm hàng giá trị cao).</value>
+  </data>
+  <data name="Mang_Ve" xml:space="preserve">
+    <value>   •   Mang về</value>
+  </data>
+  <data name="Mang_Ve_2" xml:space="preserve">
+    <value>Mang về</value>
+  </data>
+  <data name="Mang_Ve_3" xml:space="preserve">
+    <value>🛍 Mang về</value>
+  </data>
+  <data name="Mat_Hang" xml:space="preserve">
+    <value> mặt hàng</value>
+  </data>
+  <data name="Mat_Khau" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Mat_Khau_2" xml:space="preserve">
+    <value>Mật khẩu *</value>
+  </data>
+  <data name="Mat_Khau_Khong_Duoc_Vuot_Qua_128_Ky_Tu" xml:space="preserve">
+    <value>Mật khẩu không được vượt quá 128 ký tự.</value>
+  </data>
+  <data name="Mat_Khau_Moi" xml:space="preserve">
+    <value>Mật khẩu mới *</value>
+  </data>
+  <data name="Mat_Khau_Phai_Co_It_Nhat_6_Ky_Tu" xml:space="preserve">
+    <value>Mật khẩu phải có ít nhất 6 ký tự.</value>
+  </data>
+  <data name="Mat_Khau_Xac_Nhan_Khong_Khop" xml:space="preserve">
+    <value>Mật khẩu xác nhận không khớp.</value>
+  </data>
+  <data name="Mat_Lanh_Doi_Mau" xml:space="preserve">
+    <value>Mất lạnh, đổi màu</value>
+  </data>
+  <data name="May_Tinh_Chua_Cai_May_In_Hoac_May_In_Dang_Tat_Hay_Kiem_Tra_M" xml:space="preserve">
+    <value>Máy tính chưa cài máy in hoặc máy in đang tắt. Hãy kiểm tra máy in rồi thử lại.</value>
+  </data>
+  <data name="Mo_Ban_Hang" xml:space="preserve">
+    <value>Mở bán hàng</value>
+  </data>
+  <data name="Mo_Ca" xml:space="preserve">
+    <value>Mở ca</value>
+  </data>
+  <data name="Mo_Ca_Lam" xml:space="preserve">
+    <value>Mở ca làm</value>
+  </data>
+  <data name="Mo_Don_Cho" xml:space="preserve">
+    <value>Mở đơn chờ</value>
+  </data>
+  <data name="Mo_Hanh" xml:space="preserve">
+    <value>Mỡ hành</value>
+  </data>
+  <data name="Mo_Khoa" xml:space="preserve">
+    <value>Mở khóa</value>
+  </data>
+  <data name="Mo_Khoa_2" xml:space="preserve">
+    <value>mở khóa</value>
+  </data>
+  <data name="Mo_Ta" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Mo_Ta_2" xml:space="preserve">
+    <value>mô tả</value>
+  </data>
+  <data name="Mo_Ta_Khong_Duoc_Vuot_Qua_255_Ky_Tu" xml:space="preserve">
+    <value>Mô tả không được vượt quá 255 ký tự.</value>
+  </data>
+  <data name="Mon" xml:space="preserve">
+    <value> món</value>
+  </data>
+  <data name="Mon_2" xml:space="preserve">
+    <value>Món</value>
+  </data>
+  <data name="Mon_Ban_Chay_Nhat" xml:space="preserve">
+    <value>Món Bán Chạy Nhất</value>
+  </data>
+  <data name="Mon_Nay_Bat_Buoc_Co_Cong_Thuc_Hay_Giu_Lai_It_Nhat_Mot_Nguyen" xml:space="preserve">
+    <value>Món này bắt buộc có công thức, hãy giữ lại ít nhất một nguyên liệu.</value>
+  </data>
+  <data name="Mon_P0_Bat_Buoc_Co_Cong_Thuc_Nhung_Chua_Khai_Bao_Khong_The_T" xml:space="preserve">
+    <value>Món "{0}" bắt buộc có công thức nhưng chưa khai báo, không thể trừ kho.</value>
+  </data>
+  <data name="Mon_P0_Hien_Khong_Con_Ban_Tai_Chi_Nhanh_Nay" xml:space="preserve">
+    <value>Món "{0}" hiện không còn bán tại chi nhánh này.</value>
+  </data>
+  <data name="Mot_Nguyen_Lieu_Chi_Duoc_Xuat_Hien_Mot_Lan_Trong_Cong_Thuc" xml:space="preserve">
+    <value>Một nguyên liệu chỉ được xuất hiện một lần trong công thức.</value>
+  </data>
+  <data name="Mot_Nguyen_Lieu_Chi_Duoc_Xuat_Hien_Mot_Lan_Trong_Phieu" xml:space="preserve">
+    <value>Một nguyên liệu chỉ được xuất hiện một lần trong phiếu.</value>
+  </data>
+  <data name="Muc_Da" xml:space="preserve">
+    <value>Mức đá</value>
+  </data>
+  <data name="Muc_Da_Nuoc" xml:space="preserve">
+    <value>Mức đá (nước)</value>
+  </data>
+  <data name="Muc_Duong" xml:space="preserve">
+    <value>Mức đường</value>
+  </data>
+  <data name="Muc_Duong_Nuoc" xml:space="preserve">
+    <value>Mức đường (nước)</value>
+  </data>
+  <data name="Muc_Giam" xml:space="preserve">
+    <value>Mức giảm</value>
+  </data>
+  <data name="NGUYEN_LIEU_SAP_HET" xml:space="preserve">
+    <value>NGUYÊN LIỆU SẮP HẾT</value>
+  </data>
+  <data name="NV_Go_Vap" xml:space="preserve">
+    <value>NV Gò Vấp</value>
+  </data>
+  <data name="NV_Quan_1" xml:space="preserve">
+    <value>NV Quận 1</value>
+  </data>
+  <data name="NV_Thu_Duc" xml:space="preserve">
+    <value>NV Thủ Đức</value>
+  </data>
+  <data name="Neu_Van_Loi_Bao_Quan_Tri_Vien_Chi_Tiet_Da_Ghi_Vao_Nhat_Ky" xml:space="preserve">
+    <value>nếu vẫn lỗi, báo quản trị viên (chi tiết đã ghi vào nhật ký).</value>
+  </data>
+  <data name="Ngay" xml:space="preserve">
+    <value>📅 Ngày:</value>
+  </data>
+  <data name="Ngay_Ban" xml:space="preserve">
+    <value>Ngày Bán</value>
+  </data>
+  <data name="Ngay_Bat_Dau" xml:space="preserve">
+    <value>Ngày bắt đầu:</value>
+  </data>
+  <data name="Ngay_Bat_Dau_Khong_Duoc_Sau_Ngay_Ket_Thuc" xml:space="preserve">
+    <value>Ngày bắt đầu không được sau ngày kết thúc.</value>
+  </data>
+  <data name="Ngay_Bat_Dau_Phai_Truoc_Hoac_Bang_Ngay_Ket_Thuc" xml:space="preserve">
+    <value>Ngày bắt đầu phải trước hoặc bằng ngày kết thúc</value>
+  </data>
+  <data name="Ngay_Dat" xml:space="preserve">
+    <value>Ngày đặt</value>
+  </data>
+  <data name="Ngay_Dat_Khong_Duoc_O_Tuong_Lai" xml:space="preserve">
+    <value>Ngày đặt không được ở tương lai</value>
+  </data>
+  <data name="Ngay_Dat_Khong_Duoc_O_Tuong_Lai_2" xml:space="preserve">
+    <value>Ngày đặt không được ở tương lai.</value>
+  </data>
+  <data name="Ngay_Gui" xml:space="preserve">
+    <value>Ngày gửi</value>
+  </data>
+  <data name="Ngay_In_P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>Ngày in: {0:dd/MM/yyyy HH:mm:ss}   |   Người lập: {1}</value>
+  </data>
+  <data name="Ngay_Ket_Thuc" xml:space="preserve">
+    <value>Ngày kết thúc:</value>
+  </data>
+  <data name="Ngay_Ket_Thuc_Khong_Duoc_Truoc_Ngay_Bat_Dau" xml:space="preserve">
+    <value>Ngày kết thúc không được trước ngày bắt đầu.</value>
+  </data>
+  <data name="Ngay_Ket_Thuc_Khong_Hop_Le" xml:space="preserve">
+    <value>Ngày kết thúc không hợp lệ.</value>
+  </data>
+  <data name="Ngay_Ket_Thuc_Phai_Sau_Ngay_Bat_Dau" xml:space="preserve">
+    <value>Ngày kết thúc phải sau ngày bắt đầu.</value>
+  </data>
+  <data name="Ngay_Kiem" xml:space="preserve">
+    <value>Ngày kiểm</value>
+  </data>
+  <data name="Ngay_Lam" xml:space="preserve">
+    <value>Ngày làm</value>
+  </data>
+  <data name="Ngay_Lap" xml:space="preserve">
+    <value>Ngày lập</value>
+  </data>
+  <data name="Ngay_Mua" xml:space="preserve">
+    <value>Ngày mua</value>
+  </data>
+  <data name="Ngay_Mua_Khong_Duoc_O_Tuong_Lai" xml:space="preserve">
+    <value>Ngày mua không được ở tương lai</value>
+  </data>
+  <data name="Ngay_Mua_Khong_Duoc_O_Tuong_Lai_2" xml:space="preserve">
+    <value>Ngày mua không được ở tương lai.</value>
+  </data>
+  <data name="Ngay_Nhan" xml:space="preserve">
+    <value>Ngày nhận</value>
+  </data>
+  <data name="Ngay_Tao" xml:space="preserve">
+    <value>Ngày_tạo</value>
+  </data>
+  <data name="Ngay_Xuat" xml:space="preserve">
+    <value>Ngày xuất:</value>
+  </data>
+  <data name="Ngay_Xuat_P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>Ngày xuất: {0:dd/MM/yyyy HH:mm:ss}   |   Người lập: {1}</value>
+  </data>
+  <data name="Ngo_Ri" xml:space="preserve">
+    <value>Ngò rí</value>
+  </data>
+  <data name="Ngung" xml:space="preserve">
+    <value> (Ngừng)</value>
+  </data>
+  <data name="Ngung_2" xml:space="preserve">
+    <value>ngừng</value>
+  </data>
+  <data name="Ngung_Ban" xml:space="preserve">
+    <value>Ngừng bán</value>
+  </data>
+  <data name="Ngung_Dung" xml:space="preserve">
+    <value> (ngừng dùng)</value>
+  </data>
+  <data name="Ngung_Dung_2" xml:space="preserve">
+    <value>Ngừng dùng</value>
+  </data>
+  <data name="Ngung_Hoat_Dong" xml:space="preserve">
+    <value>Ngưng hoạt động</value>
+  </data>
+  <data name="Ngung_Hoat_Dong_Khach_Hang_Nay_Lich_Su_Mua_Hang_Va_Diem_Van" xml:space="preserve">
+    <value>Ngưng hoạt động khách hàng này? Lịch sử mua hàng và điểm vẫn được giữ.</value>
+  </data>
+  <data name="Ngung_Hop_Tac" xml:space="preserve">
+    <value>Ngừng hợp tác</value>
+  </data>
+  <data name="Ngung_Hop_Tac_Voi_Nha_Cung_Cap_Nay" xml:space="preserve">
+    <value>Ngừng hợp tác với nhà cung cấp này?
+
+</value>
+  </data>
+  <data name="Ngung_KH" xml:space="preserve">
+    <value>Ngưng KH</value>
+  </data>
+  <data name="Ngung_Kinh_Doanh" xml:space="preserve">
+    <value> [Ngừng kinh doanh]</value>
+  </data>
+  <data name="Ngung_Kinh_Doanh_2" xml:space="preserve">
+    <value>Ngừng kinh doanh</value>
+  </data>
+  <data name="Ngung_Kinh_Doanh_San_Pham_Nay_Tren_Toan_He_Thong_Du_Lieu_Gia" xml:space="preserve">
+    <value>Ngừng kinh doanh sản phẩm này trên toàn hệ thống? Dữ liệu giá và hóa đơn cũ vẫn được giữ.</value>
+  </data>
+  <data name="Ngung_Mo_Ban" xml:space="preserve">
+    <value>Ngừng / Mở bán</value>
+  </data>
+  <data name="Ngung_Mo_Lai" xml:space="preserve">
+    <value>Ngừng / Mở lại</value>
+  </data>
+  <data name="Ngung_Su_Dung" xml:space="preserve">
+    <value>ngừng sử dụng</value>
+  </data>
+  <data name="Ngung_Su_Dung_Nguyen_Lieu_Nay" xml:space="preserve">
+    <value>Ngừng sử dụng nguyên liệu này?
+</value>
+  </data>
+  <data name="Nguoi_Gui" xml:space="preserve">
+    <value>Người gửi</value>
+  </data>
+  <data name="Nguoi_Kiem" xml:space="preserve">
+    <value>Người kiểm</value>
+  </data>
+  <data name="Nguoi_Lap" xml:space="preserve">
+    <value>Người lập</value>
+  </data>
+  <data name="Nguoi_Lap_Bao_Cao" xml:space="preserve">
+    <value>Người lập báo cáo:</value>
+  </data>
+  <data name="Nguoi_Nhan" xml:space="preserve">
+    <value>Người nhận</value>
+  </data>
+  <data name="Nguoi_Thuc_Hien" xml:space="preserve">
+    <value>Người thực hiện</value>
+  </data>
+  <data name="Nguon" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Nguon_2" xml:space="preserve">
+    <value>Nguồn:</value>
+  </data>
+  <data name="Nguon_Don" xml:space="preserve">
+    <value>Nguồn đơn:</value>
+  </data>
+  <data name="Nguyen_Lieu" xml:space="preserve">
+    <value>Nguyên liệu</value>
+  </data>
+  <data name="Nguyen_Lieu_2" xml:space="preserve">
+    <value>Nguyên liệu:</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc" xml:space="preserve">
+    <value>  🥣  Nguyên liệu - công thức</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc_2" xml:space="preserve">
+    <value> Nguyên liệu - công thức</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc_3" xml:space="preserve">
+    <value>Nguyên liệu - công thức</value>
+  </data>
+  <data name="Nguyen_Lieu_Cong_Thuc_4" xml:space="preserve">
+    <value>Nguyên liệu – công thức</value>
+  </data>
+  <data name="Nguyen_Lieu_Da_Co_Ton_Kho_Cong_Thuc_Hoac_Phieu_Nen_Khong_The" xml:space="preserve">
+    <value>Nguyên liệu đã có tồn kho, công thức hoặc phiếu nên không thể đổi đơn vị gốc </value>
+  </data>
+  <data name="Nguyen_Lieu_Da_Co_Trong_Cong_Thuc_Hay_Sua_Dinh_Luong_O_Bang" xml:space="preserve">
+    <value>Nguyên liệu đã có trong công thức, hãy sửa định lượng ở bảng bên dưới</value>
+  </data>
+  <data name="Nguyen_Lieu_Da_Co_Trong_Phieu_Hay_Sua_So_Luong_O_Bang_Ben_Du" xml:space="preserve">
+    <value>Nguyên liệu đã có trong phiếu, hãy sửa số lượng ở bảng bên dưới</value>
+  </data>
+  <data name="Nguyen_Lieu_Dung" xml:space="preserve">
+    <value>Nguyên liệu dùng</value>
+  </data>
+  <data name="Nguyen_Lieu_Se_Khong_Con_Xuat_Hien_Khi_Lap_Phieu_Moi_Hoac_Th" xml:space="preserve">
+    <value>
+Nguyên liệu sẽ không còn xuất hiện khi lập phiếu mới hoặc thêm vào công thức.</value>
+  </data>
+  <data name="Nha_Cung_Cap" xml:space="preserve">
+    <value>  🏢  Nhà cung cấp</value>
+  </data>
+  <data name="Nha_Cung_Cap_2" xml:space="preserve">
+    <value>Nhà cung cấp</value>
+  </data>
+  <data name="Nha_Cung_Cap_3" xml:space="preserve">
+    <value>Nhà cung cấp *</value>
+  </data>
+  <data name="Nha_Cung_Cap_Khong_Ton_Tai_Hoac_Da_Ngung_Hop_Tac" xml:space="preserve">
+    <value>Nhà cung cấp không tồn tại hoặc đã ngừng hợp tác.</value>
+  </data>
+  <data name="Nhan_Hang" xml:space="preserve">
+    <value>nhận hàng</value>
+  </data>
+  <data name="Nhan_Hang_Ngay_Cong_Kho_Luon" xml:space="preserve">
+    <value>Nhận hàng ngay (công kho luôn)</value>
+  </data>
+  <data name="Nhan_Tu_P0_P1" xml:space="preserve">
+    <value>Nhận từ {0} - {1}</value>
+  </data>
+  <data name="Nhan_Vien" xml:space="preserve">
+    <value>Nhân viên</value>
+  </data>
+  <data name="Nhan_Vien_2" xml:space="preserve">
+    <value>Nhân viên *</value>
+  </data>
+  <data name="Nhan_Vien_3" xml:space="preserve">
+    <value>Nhân_viên</value>
+  </data>
+  <data name="Nhan_Vien_4" xml:space="preserve">
+    <value>👥  Nhân Viên</value>
+  </data>
+  <data name="Nhan_Vien_Da_Co_Tai_Khoan" xml:space="preserve">
+    <value>Nhân viên đã có tài khoản.</value>
+  </data>
+  <data name="Nhan_Vien_Da_Duoc_Xep_Ca_Nay_Trong_Ngay_Da_Chon" xml:space="preserve">
+    <value>Nhân viên đã được xếp ca này trong ngày đã chọn.</value>
+  </data>
+  <data name="Nhan_Vien_Hoac_Ca_Lam_Khong_Hop_Le" xml:space="preserve">
+    <value>Nhân viên hoặc ca làm không hợp lệ.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Hoat_Dong_Hoac_Khong_Thuoc_Chi_Nhanh_Da_Chon" xml:space="preserve">
+    <value>Nhân viên không hoạt động hoặc không thuộc chi nhánh đã chọn.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Hop_Le" xml:space="preserve">
+    <value>Nhân viên không hợp lệ.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Thuoc_Chi_Nhanh_Da_Chon" xml:space="preserve">
+    <value>Nhân viên không thuộc chi nhánh đã chọn.</value>
+  </data>
+  <data name="Nhan_Vien_Khong_Ton_Tai" xml:space="preserve">
+    <value>Nhân viên không tồn tại.</value>
+  </data>
+  <data name="Nhap" xml:space="preserve">
+    <value>Nháp</value>
+  </data>
+  <data name="Nhap_De_Loc" xml:space="preserve">
+    <value>Nhập để lọc...</value>
+  </data>
+  <data name="Nhap_Dup_Mot_Dong_De_Xem_Chung_Tu" xml:space="preserve">
+    <value>   •   Nhấp đúp một dòng để xem chứng từ</value>
+  </data>
+  <data name="Nhap_Dup_O_SL_Thuc_Te_De_Nhap_So_Duoc_Luu_Ngay" xml:space="preserve">
+    <value>   •   Nhấp đúp ô "SL thực tế" để nhập; số được lưu ngay</value>
+  </data>
+  <data name="Nhap_Ghi_Chu_Hoac_Bam_Chon_Nhanh_Ben_Duoi" xml:space="preserve">
+    <value>Nhập ghi chú hoặc bấm chọn nhanh bên dưới</value>
+  </data>
+  <data name="Nhap_Hang" xml:space="preserve">
+    <value>Nhập hàng</value>
+  </data>
+  <data name="Nhap_Ho_Ten" xml:space="preserve">
+    <value>Nhập họ tên.</value>
+  </data>
+  <data name="Nhap_Hoac_Chon_Ly_Do_Huy" xml:space="preserve">
+    <value>Nhập hoặc chọn lý do hủy</value>
+  </data>
+  <data name="Nhap_Ma_Hoac_Bam_Goi_Y" xml:space="preserve">
+    <value>Nhập mã hoặc bấm 'Gợi ý'</value>
+  </data>
+  <data name="Nhap_Ma_Va_Ten_Chuong_Trinh" xml:space="preserve">
+    <value>Nhập mã và tên chương trình.</value>
+  </data>
+  <data name="Nhap_P0" xml:space="preserve">
+    <value>Nhập {0}.</value>
+  </data>
+  <data name="Nhap_So_Dien_Thoai" xml:space="preserve">
+    <value>Nhập số điện thoại.</value>
+  </data>
+  <data name="Nhap_Ten_Danh_Muc" xml:space="preserve">
+    <value>Nhập tên danh mục.</value>
+  </data>
+  <data name="Nhap_Ten_Don_Vi" xml:space="preserve">
+    <value>Nhập tên đơn vị.</value>
+  </data>
+  <data name="Nhap_Ten_Nguyen_Lieu" xml:space="preserve">
+    <value>Nhập tên nguyên liệu</value>
+  </data>
+  <data name="Nhap_Ten_Nha_Cung_Cap" xml:space="preserve">
+    <value>Nhập tên nhà cung cấp</value>
+  </data>
+  <data name="Nhap_Ten_San_Pham" xml:space="preserve">
+    <value>Nhập tên sản phẩm.</value>
+  </data>
+  <data name="Nhap_Ten_Thiet_Bi" xml:space="preserve">
+    <value>Nhập tên thiết bị</value>
+  </data>
+  <data name="Nhap_Xuat_Kho" xml:space="preserve">
+    <value>  📥  Nhập/xuất kho</value>
+  </data>
+  <data name="Nhap_Xuat_Kho_2" xml:space="preserve">
+    <value>Nhập / xuất kho</value>
+  </data>
+  <data name="Nhap_Xuat_Kho_3" xml:space="preserve">
+    <value>Nhập xuất kho</value>
+  </data>
+  <data name="Nhap_Xuat_Kho_4" xml:space="preserve">
+    <value>Nhập/xuất kho</value>
+  </data>
+  <data name="Nhieu_Cay" xml:space="preserve">
+    <value>Nhiều cay</value>
+  </data>
+  <data name="Nhieu_Da" xml:space="preserve">
+    <value>Nhiều đá</value>
+  </data>
+  <data name="Nhieu_Duong" xml:space="preserve">
+    <value>Nhiều đường</value>
+  </data>
+  <data name="Nhom_Don_Vi" xml:space="preserve">
+    <value>Nhóm đơn vị</value>
+  </data>
+  <data name="Noi_That" xml:space="preserve">
+    <value>Nội thất</value>
+  </data>
+  <data name="Nuong_Gion" xml:space="preserve">
+    <value>Nướng giòn</value>
+  </data>
+  <data name="P0_Ca_Lam" xml:space="preserve">
+    <value>{0:N0} ca làm</value>
+  </data>
+  <data name="P0_Can_Chu_Y_Bao_Tri_Hu_Hong" xml:space="preserve">
+    <value>   •   {0} cần chú ý (bảo trì / hư hỏng)</value>
+  </data>
+  <data name="P0_Can_Gui_P1_Kho_Chi_Con_P2_P3" xml:space="preserve">
+    <value>• {0}: cần gửi {1:#,##0.###}, kho chỉ còn {2:#,##0.###} {3}</value>
+  </data>
+  <data name="P0_Can_P1_Chi_Con_P2_P3" xml:space="preserve">
+    <value>• {0}: cần {1:#,##0.###}, chỉ còn {2:#,##0.###} {3}</value>
+  </data>
+  <data name="P0_Can_P1_P2" xml:space="preserve">
+    <value>• {0}: cần {1} {2}, </value>
+  </data>
+  <data name="P0_Chi_Gom_Chu_Khong_Dau_So_Va" xml:space="preserve">
+    <value>{0} chỉ gồm chữ không dấu, số, '-' và '_'.</value>
+  </data>
+  <data name="P0_Chi_Nhanh" xml:space="preserve">
+    <value>{0:N0} chi nhánh</value>
+  </data>
+  <data name="P0_Chi_Nhanh_P1" xml:space="preserve">
+    <value>{0} chi nhánh '{1}'?</value>
+  </data>
+  <data name="P0_Chua_Duoc_Dung_Trong_Cong_Thuc_Mon_Nao" xml:space="preserve">
+    <value>"{0}" chưa được dùng trong công thức món nào.</value>
+  </data>
+  <data name="P0_D_P1_P2" xml:space="preserve">
+    <value>{0:N0} đ  ({1:N0} × {2:N0})</value>
+  </data>
+  <data name="P0_Da_Het_Nguyen_Lieu_Tai_Chi_Nhanh" xml:space="preserve">
+    <value>"{0}" đã hết nguyên liệu tại chi nhánh.</value>
+  </data>
+  <data name="P0_Dat_P1_Nhan_P2" xml:space="preserve">
+    <value>{0}  •  đặt {1}  •  nhận {2}
+</value>
+  </data>
+  <data name="P0_Don_Cho" xml:space="preserve">
+    <value>{0} đơn chờ</value>
+  </data>
+  <data name="P0_Don_Hoan_Thanh_Doanh_Thu_P1_D_Khong_Tinh_Ship" xml:space="preserve">
+    <value>{0:N0} đơn hoàn thành  •  Doanh thu {1} đ (không tính ship)</value>
+  </data>
+  <data name="P0_Don_Nay_P1" xml:space="preserve">
+    <value>{0}  •  đơn này +{1:N0}</value>
+  </data>
+  <data name="P0_Dong" xml:space="preserve">
+    <value>{0:N0} dòng</value>
+  </data>
+  <data name="P0_Dong_2" xml:space="preserve">
+    <value>{0} dòng</value>
+  </data>
+  <data name="P0_Dong_P1_Thiet_Bi_Dang_Quan_Ly_Gia_Tri_Mua_P2_D" xml:space="preserve">
+    <value>{0} dòng   •   {1:N0} thiết bị đang quản lý   •   Giá trị mua {2:N0} đ</value>
+  </data>
+  <data name="P0_Duoc_Dung_Trong_P1_Mon_P2_P3" xml:space="preserve">
+    <value>"{0}" được dùng trong {1} món:
+
+{2}{3}</value>
+  </data>
+  <data name="P0_Hang_P1_P2_P3_Diem" xml:space="preserve">
+    <value>⭐ {0}  •  Hạng {1}{2}  •  {3:N0} điểm</value>
+  </data>
+  <data name="P0_Hao_Hut_Van_Chuyen_P1" xml:space="preserve">
+    <value>{0}; hao hụt vận chuyển {1:#,##0.###}</value>
+  </data>
+  <data name="P0_Kiem_Ke_Giam_P1_Nhung_Ton_Hien_Tai_Chi_Con_P2_P3" xml:space="preserve">
+    <value>• {0}: kiểm kê giảm {1:#,##0.###} nhưng tồn hiện tại chỉ còn {2:#,##0.###} {3}</value>
+  </data>
+  <data name="P0_Lich_Phan_Ca" xml:space="preserve">
+    <value>{0:N0} lịch phân ca</value>
+  </data>
+  <data name="P0_Mon" xml:space="preserve">
+    <value>{0} món</value>
+  </data>
+  <data name="P0_Muc_Khac" xml:space="preserve">
+    <value>+ {0} mục khác</value>
+  </data>
+  <data name="P0_Nguoi_Kiem_P1" xml:space="preserve">
+    <value>{0}  •  người kiểm: {1}</value>
+  </data>
+  <data name="P0_Nguoi_Lap_P1" xml:space="preserve">
+    <value>{0}  •  người lập: {1}
+</value>
+  </data>
+  <data name="P0_Nguyen_Lieu" xml:space="preserve">
+    <value>{0} nguyên liệu</value>
+  </data>
+  <data name="P0_Nguyen_Lieu_Nhap_Dup_O_Dinh_Luong_De_Sua" xml:space="preserve">
+    <value>{0} nguyên liệu  •  nhấp đúp ô "Định lượng" để sửa</value>
+  </data>
+  <data name="P0_Nguyen_Lieu_P1_Dong_Lech" xml:space="preserve">
+    <value>{0} nguyên liệu   •   {1} dòng lệch</value>
+  </data>
+  <data name="P0_Nguyen_Lieu_P1_Het_Hang_P2_Sap_Het" xml:space="preserve">
+    <value>{0} nguyên liệu   •   {1} hết hàng   •   {2} sắp hết</value>
+  </data>
+  <data name="P0_Nha_Cung_Cap" xml:space="preserve">
+    <value>{0} nhà cung cấp</value>
+  </data>
+  <data name="P0_P1_D" xml:space="preserve">
+    <value>{0:0.0}% · {1} đ</value>
+  </data>
+  <data name="P0_P1_D_2" xml:space="preserve">
+    <value>{0}  {1}đ</value>
+  </data>
+  <data name="P0_P1_D_3" xml:space="preserve">
+    <value>🎁 {0} (−{1} đ)</value>
+  </data>
+  <data name="P0_P1_P2_Mon_P3" xml:space="preserve">
+    <value>#{0}   {1:HH:mm}   •   {2} món   •   {3}</value>
+  </data>
+  <data name="P0_P1_Ton_P2" xml:space="preserve">
+    <value>{0} ({1})  —  tồn {2:#,##0.###}</value>
+  </data>
+  <data name="P0_Phai_Tu_P1_Den_P2_Ky_Tu" xml:space="preserve">
+    <value>{0} phải từ {1} đến {2} ký tự.</value>
+  </data>
+  <data name="P0_Phieu_Nhap_Con_No_P1_D" xml:space="preserve">
+    <value>{0:N0} phiếu nhập
+Còn nợ: {1:N0} đ</value>
+  </data>
+  <data name="P0_Phieu_P1_Cho_Duyet" xml:space="preserve">
+    <value>{0} phiếu   •   {1} chờ duyệt</value>
+  </data>
+  <data name="P0_Phieu_P1_Chua_Hoan_Tat" xml:space="preserve">
+    <value>{0} phiếu   •   {1} chưa hoàn tất</value>
+  </data>
+  <data name="P0_Phieu_P1_Dang_Kiem" xml:space="preserve">
+    <value>{0} phiếu   •   {1} đang kiểm</value>
+  </data>
+  <data name="P0_Phieu_Tong_Tien_P1_D_Con_No_P2_D" xml:space="preserve">
+    <value>{0} phiếu   •   Tổng tiền {1:N0} đ   •   Còn nợ {2:N0} đ</value>
+  </data>
+  <data name="P0_Tai_Khoan_P1" xml:space="preserve">
+    <value>{0} tài khoản '{1}'?</value>
+  </data>
+  <data name="P0_Toi_Da_P1_Ky_Tu" xml:space="preserve">
+    <value>{0} tối đa {1} ký tự.</value>
+  </data>
+  <data name="P0_Vai_Tro" xml:space="preserve">
+    <value>{0:N0} vai trò</value>
+  </data>
+  <data name="P_B_HOA_DON_BAN_HANG_DIEN_TU_B_Br_Span_Class_Muted_So" xml:space="preserve">
+    <value>&lt;p&gt;&lt;b&gt;HÓA ĐƠN BÁN HÀNG ĐIỆN TỬ&lt;/b&gt;&lt;br&gt;&lt;span class="muted"&gt;Số </value>
+  </data>
+  <data name="P_Class_Muted_Cam_On_Quy_Khach_P_Body_Html" xml:space="preserve">
+    <value>&lt;p class="muted"&gt;Cảm ơn quý khách!&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</value>
+  </data>
+  <data name="P_Class_Total_Tong_Thanh_Toan" xml:space="preserve">
+    <value>&lt;p class="total"&gt;Tổng thanh toán: </value>
+  </data>
+  <data name="P_Khach_Hang" xml:space="preserve">
+    <value>&lt;p&gt;Khách hàng: </value>
+  </data>
+  <data name="P_Tien_Hang" xml:space="preserve">
+    <value>&lt;p&gt;Tiền hàng: </value>
+  </data>
+  <data name="Pha_Che" xml:space="preserve">
+    <value>Pha chế</value>
+  </data>
+  <data name="Phai_Tra" xml:space="preserve">
+    <value>Phải trả</value>
+  </data>
+  <data name="Phan_Ca" xml:space="preserve">
+    <value>Phân ca</value>
+  </data>
+  <data name="Phan_Quyen_Vai_Tro" xml:space="preserve">
+    <value>Phân quyền vai trò</value>
+  </data>
+  <data name="Phi_Ship" xml:space="preserve">
+    <value>Phí ship</value>
+  </data>
+  <data name="Phi_Ship_VND" xml:space="preserve">
+    <value>Phí Ship (VNĐ)</value>
+  </data>
+  <data name="Phien_Dang_Nhap_Chua_Co_Chi_Nhanh_Hop_Le" xml:space="preserve">
+    <value>Phiên đăng nhập chưa có chi nhánh hợp lệ.</value>
+  </data>
+  <data name="Phien_Dang_Nhap_Chua_Co_Nhan_Vien_Chi_Nhanh_Hop_Le_Hay_Dang" xml:space="preserve">
+    <value>Phiên đăng nhập chưa có nhân viên / chi nhánh hợp lệ. Hãy đăng nhập lại trước khi thao tác kho.</value>
+  </data>
+  <data name="Phieu_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>Phiếu chưa có dòng nào</value>
+  </data>
+  <data name="Phieu_Chua_Duoc_Gui_Hoac_Da_Duoc_Nhan_Roi" xml:space="preserve">
+    <value>Phiếu chưa được gửi hoặc đã được nhận rồi.</value>
+  </data>
+  <data name="Phieu_Da_Co_Thanh_Toan_Nen_Khong_The_Huy" xml:space="preserve">
+    <value>Phiếu đã có thanh toán nên không thể hủy.</value>
+  </data>
+  <data name="Phieu_Da_Hoan_Thanh_Hoac_Da_Bi_Xoa_Nen_Khong_Sua_Duoc" xml:space="preserve">
+    <value>Phiếu đã hoàn thành (hoặc đã bị xóa) nên không sửa được.</value>
+  </data>
+  <data name="Phieu_Da_Huy" xml:space="preserve">
+    <value>✖  Phiếu đã hủy</value>
+  </data>
+  <data name="Phieu_Dang_Lap_Do_Chua_Luu_Dong_Form_Va_Bo_Cac_Dong_Da_Nhap" xml:space="preserve">
+    <value>Phiếu đang lập dở chưa lưu.
+Đóng form và bỏ các dòng đã nhập?</value>
+  </data>
+  <data name="Phieu_Dieu_Chuyen_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>Phiếu điều chuyển chưa có dòng nào.</value>
+  </data>
+  <data name="Phieu_Dieu_Chuyen_DC_P0_P1" xml:space="preserve">
+    <value>Phiếu điều chuyển DC{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Phieu_Huy_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>Phiếu hủy chưa có dòng nào.</value>
+  </data>
+  <data name="Phieu_Huy_Hao_Hut_HH_P0_P1" xml:space="preserve">
+    <value>Phiếu hủy hao hụt HH{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Phieu_Khong_Co_Dong_Chi_Tiet" xml:space="preserve">
+    <value>Phiếu không có dòng chi tiết.</value>
+  </data>
+  <data name="Phieu_Kiem_Kho_KK_P0_P1" xml:space="preserve">
+    <value>Phiếu kiểm kho KK{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Phieu_Nay_Da_Duoc_Xu_Ly_Nen_Khong_The_Duyet_Lai" xml:space="preserve">
+    <value>Phiếu này đã được xử lý nên không thể duyệt lại.</value>
+  </data>
+  <data name="Phieu_Nay_Da_Duoc_Xu_Ly_Nen_Khong_The_Nhan_Hang_Lai" xml:space="preserve">
+    <value>Phiếu này đã được xử lý nên không thể nhận hàng lại.</value>
+  </data>
+  <data name="Phieu_Nay_Da_Hoan_Thanh_Roi" xml:space="preserve">
+    <value>Phiếu này đã hoàn thành rồi.</value>
+  </data>
+  <data name="Phieu_Nay_Khong_Con_O_Trang_Thai_Cho_Gui" xml:space="preserve">
+    <value>Phiếu này không còn ở trạng thái chờ gửi.</value>
+  </data>
+  <data name="Phieu_Nhap_Chua_Co_Dong_Nao" xml:space="preserve">
+    <value>Phiếu nhập chưa có dòng nào.</value>
+  </data>
+  <data name="Phieu_Nhap_PN_P0_P1" xml:space="preserve">
+    <value>Phiếu nhập PN{0:D5}  •  {1}
+</value>
+  </data>
+  <data name="Pho_Mai_Mozzarella" xml:space="preserve">
+    <value>Phô mai Mozzarella</value>
+  </data>
+  <data name="QL_Go_Vap" xml:space="preserve">
+    <value>QL Gò Vấp</value>
+  </data>
+  <data name="QL_Quan_1" xml:space="preserve">
+    <value>QL Quận 1</value>
+  </data>
+  <data name="QL_Thu_Duc" xml:space="preserve">
+    <value>QL Thủ Đức</value>
+  </data>
+  <data name="QUAN_TRI" xml:space="preserve">
+    <value>QUẢN TRỊ</value>
+  </data>
+  <data name="QUAN_TRI_TOAN_HE_THONG" xml:space="preserve">
+    <value>QUẢN TRỊ TOÀN HỆ THỐNG</value>
+  </data>
+  <data name="Quan_Huyen_Tinh_TP_Vd_Quan_1_TP_HCM" xml:space="preserve">
+    <value>Quận/Huyện, Tỉnh/TP (vd: Quận 1, TP.HCM)</value>
+  </data>
+  <data name="Quan_Ly" xml:space="preserve">
+    <value>Quản lý</value>
+  </data>
+  <data name="Quan_Ly_Ca_Lam" xml:space="preserve">
+    <value>Quản lý ca làm</value>
+  </data>
+  <data name="Quan_Ly_Chi_Nhanh" xml:space="preserve">
+    <value>Quản lý chi nhánh</value>
+  </data>
+  <data name="Quan_Ly_Kho" xml:space="preserve">
+    <value>Quản lý kho</value>
+  </data>
+  <data name="Quan_Ly_Tai_Khoan" xml:space="preserve">
+    <value>Quản lý tài khoản</value>
+  </data>
+  <data name="Quan_Ly_Tai_Khoan_He_Thong" xml:space="preserve">
+    <value>Quản lý tài khoản hệ thống</value>
+  </data>
+  <data name="Quan_Ly_Thuc_Don" xml:space="preserve">
+    <value>Quản lý thực đơn</value>
+  </data>
+  <data name="Quan_Ly_Vai_Tro_Va_Phan_Quyen" xml:space="preserve">
+    <value>Quản lý vai trò và phân quyền</value>
+  </data>
+  <data name="Quan_Tri_2" xml:space="preserve">
+    <value>Quản trị</value>
+  </data>
+  <data name="Quan_Tri_3" xml:space="preserve">
+    <value>⚙  Quản Trị</value>
+  </data>
+  <data name="Quan_Tri_He_Thong" xml:space="preserve">
+    <value>Quản trị hệ thống</value>
+  </data>
+  <data name="Quan_Tri_Vien" xml:space="preserve">
+    <value>Quản trị viên</value>
+  </data>
+  <data name="Quay_Lai" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Quay_Thu_Ngan" xml:space="preserve">
+    <value>Quầy thu ngân</value>
+  </data>
+  <data name="Quen_Mat_Khau" xml:space="preserve">
+    <value>Quên mật khẩu?</value>
+  </data>
+  <data name="Quen_Mat_Khau_Lien_He_Quan_Tri_Vien_De_Duoc_Dat_Lai" xml:space="preserve">
+    <value>Quên mật khẩu? Liên hệ quản trị viên để được đặt lại.</value>
+  </data>
+  <data name="Quyen_Chuc_Nang" xml:space="preserve">
+    <value>Quyền chức năng</value>
+  </data>
+  <data name="Quyen_Han" xml:space="preserve">
+    <value>Quyền Hạn</value>
+  </data>
+  <data name="Roi_Vai_Do_Vo" xml:space="preserve">
+    <value>Rơi vãi, đổ vỡ</value>
+  </data>
+  <data name="SAN_PHAM_BAN_CHAY_NHAT" xml:space="preserve">
+    <value>🥇 SẢN PHẨM BÁN CHẠY NHẤT</value>
+  </data>
+  <data name="SDT" xml:space="preserve">
+    <value>SĐT</value>
+  </data>
+  <data name="SL" xml:space="preserve">
+    <value>SL</value>
+  </data>
+  <data name="SL_Gui" xml:space="preserve">
+    <value>SL gửi</value>
+  </data>
+  <data name="SL_He_Thong" xml:space="preserve">
+    <value>SL hệ thống</value>
+  </data>
+  <data name="SL_Thay_Doi" xml:space="preserve">
+    <value>SL thay đổi</value>
+  </data>
+  <data name="SL_Thuc_Nhan" xml:space="preserve">
+    <value>SL thực nhận</value>
+  </data>
+  <data name="SL_Thuc_Te" xml:space="preserve">
+    <value>SL thực tế</value>
+  </data>
+  <data name="SO_LUONG_MON_BAN" xml:space="preserve">
+    <value>SỐ LƯỢNG MÓN BÁN</value>
+  </data>
+  <data name="SO_SANH_DOANH_THU_GIUA_CAC_CHI_NHANH" xml:space="preserve">
+    <value>SO SÁNH DOANH THU GIỮA CÁC CHI NHÁNH</value>
+  </data>
+  <data name="SQL_Server_LocalDB_Chua_Khoi_Dong_Duoc_Thuong_Do_No_Vua_Tu_T" xml:space="preserve">
+    <value>SQL Server LocalDB chưa khởi động được (thường do nó vừa tự tắt sau một lúc không dùng). </value>
+  </data>
+  <data name="STT" xml:space="preserve">
+    <value>STT</value>
+  </data>
+  <data name="S_" xml:space="preserve">
+    <value>×</value>
+  </data>
+  <data name="S_01_Danh_Muc" xml:space="preserve">
+    <value>01   Danh mục</value>
+  </data>
+  <data name="S_02_San_Pham" xml:space="preserve">
+    <value>02   Sản phẩm</value>
+  </data>
+  <data name="S_03_Don_Vi_Tinh" xml:space="preserve">
+    <value>03   Đơn vị tính</value>
+  </data>
+  <data name="S_04_Gia_Theo_Chi_Nhanh" xml:space="preserve">
+    <value>04   Giá theo chi nhánh</value>
+  </data>
+  <data name="S_0_Ca_Lam" xml:space="preserve">
+    <value>0 ca làm</value>
+  </data>
+  <data name="S_0_Chi_Nhanh" xml:space="preserve">
+    <value>0 chi nhánh</value>
+  </data>
+  <data name="S_0_D" xml:space="preserve">
+    <value>#,##0 'đ'</value>
+  </data>
+  <data name="S_0_D_2" xml:space="preserve">
+    <value>0 đ</value>
+  </data>
+  <data name="S_0_Lich_Phan_Ca" xml:space="preserve">
+    <value>0 lịch phân ca</value>
+  </data>
+  <data name="S_0_Tai_Khoan" xml:space="preserve">
+    <value>0 tài khoản</value>
+  </data>
+  <data name="S_0_Vai_Tro" xml:space="preserve">
+    <value>0 vai trò</value>
+  </data>
+  <data name="S_0d" xml:space="preserve">
+    <value>0đ</value>
+  </data>
+  <data name="S_1_Chon_Loai_Bao_Cao" xml:space="preserve">
+    <value>1. Chọn loại báo cáo</value>
+  </data>
+  <data name="S_2_Pham_Vi_Du_Lieu" xml:space="preserve">
+    <value>2. Phạm vi dữ liệu</value>
+  </data>
+  <data name="S_30_Ngay" xml:space="preserve">
+    <value>⚡ 30 Ngày</value>
+  </data>
+  <data name="S_3_Dinh_Dang_Tep_Xuat" xml:space="preserve">
+    <value>3. Định dạng tệp xuất</value>
+  </data>
+  <data name="S_7_Ngay_Gan_Nhat" xml:space="preserve">
+    <value>📅 7 ngày gần nhất</value>
+  </data>
+  <data name="San_Pham" xml:space="preserve">
+    <value> sản phẩm</value>
+  </data>
+  <data name="San_Pham_2" xml:space="preserve">
+    <value>Sản phẩm</value>
+  </data>
+  <data name="San_Pham_Ban_Chay" xml:space="preserve">
+    <value>Sản phẩm bán chạy</value>
+  </data>
+  <data name="San_Pham_Best_Seller" xml:space="preserve">
+    <value>🏆 Sản Phẩm Best Seller</value>
+  </data>
+  <data name="San_Pham_Dung" xml:space="preserve">
+    <value>Sản phẩm dùng</value>
+  </data>
+  <data name="San_Pham_Khong_Con_Ton_Tai" xml:space="preserve">
+    <value>Sản phẩm không còn tồn tại.</value>
+  </data>
+  <data name="San_Sang_Xuat_Bao_Cao" xml:space="preserve">
+    <value>Sẵn sàng xuất báo cáo...</value>
+  </data>
+  <data name="Sao_Chep_Anh" xml:space="preserve">
+    <value>📋 Sao Chép Ảnh</value>
+  </data>
+  <data name="Sap_Het" xml:space="preserve">
+    <value>▲ Sắp hết</value>
+  </data>
+  <data name="Sap_Het_2" xml:space="preserve">
+    <value>⚠️ Sắp Hết</value>
+  </data>
+  <data name="Sap_Het_Hang_Duoi_Dinh_Muc" xml:space="preserve">
+    <value>⚠️ Sắp hết hàng (Dưới định mức)</value>
+  </data>
+  <data name="Se_Lam_Sai_Toan_Bo_So_Lieu_Cu" xml:space="preserve">
+    <value>(sẽ làm sai toàn bộ số liệu cũ).</value>
+  </data>
+  <data name="So" xml:space="preserve">
+    <value>Số: </value>
+  </data>
+  <data name="SoTien_So_Tien" xml:space="preserve">
+    <value>SoTien — Số tiền</value>
+  </data>
+  <data name="So_Dien_Thoai" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="So_Dien_Thoai_2" xml:space="preserve">
+    <value>Số điện thoại:</value>
+  </data>
+  <data name="So_Dien_Thoai_Chi_Gom_Chu_So_Co_The_Co_Khoang_Trang_Dau_Cham" xml:space="preserve">
+    <value>Số điện thoại chỉ gồm chữ số (có thể có khoảng trắng, dấu chấm, gạch).</value>
+  </data>
+  <data name="So_Dien_Thoai_F3" xml:space="preserve">
+    <value>Số điện thoại (F3)</value>
+  </data>
+  <data name="So_Dien_Thoai_Gom_8_15_Chu_So_Co_The_Bat_Dau_Bang" xml:space="preserve">
+    <value>Số điện thoại gồm 8–15 chữ số (có thể bắt đầu bằng +).</value>
+  </data>
+  <data name="So_Dien_Thoai_P0_Da_Thuoc_Ve_Khach_Hang_Khac" xml:space="preserve">
+    <value>Số điện thoại {0} đã thuộc về khách hàng khác.</value>
+  </data>
+  <data name="So_Dien_Thoai_Phai_Bat_Dau_Bang_So_0" xml:space="preserve">
+    <value>Số điện thoại phải bắt đầu bằng số 0.</value>
+  </data>
+  <data name="So_Dien_Thoai_Phai_Co_7_20_Ky_Tu_Va_Chi_Chua_Chu_So_Khoang_T" xml:space="preserve">
+    <value>Số điện thoại phải có 7-20 ký tự và chỉ chứa chữ số, khoảng trắng, +, -, (, ).</value>
+  </data>
+  <data name="So_Dien_Thoai_Phai_Co_9_11_Chu_So" xml:space="preserve">
+    <value>Số điện thoại phải có 9–11 chữ số.</value>
+  </data>
+  <data name="So_Don_Hang" xml:space="preserve">
+    <value>Số Đơn Hàng</value>
+  </data>
+  <data name="So_Dong" xml:space="preserve">
+    <value>Số dòng</value>
+  </data>
+  <data name="So_Luong" xml:space="preserve">
+    <value>Số lượng</value>
+  </data>
+  <data name="So_Luong_2" xml:space="preserve">
+    <value>Số lượng *</value>
+  </data>
+  <data name="So_Luong_3" xml:space="preserve">
+    <value>Số lượng:</value>
+  </data>
+  <data name="So_Luong_Ban" xml:space="preserve">
+    <value>Số Lượng Bán</value>
+  </data>
+  <data name="So_Luong_Ban_2" xml:space="preserve">
+    <value>Số lượng bán</value>
+  </data>
+  <data name="So_Luong_Da_Ban" xml:space="preserve">
+    <value>Số Lượng Đã Bán</value>
+  </data>
+  <data name="So_Luong_Gui" xml:space="preserve">
+    <value>Số lượng gửi</value>
+  </data>
+  <data name="So_Luong_Gui_2" xml:space="preserve">
+    <value>Số lượng gửi:</value>
+  </data>
+  <data name="So_Luong_Gui_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Số lượng gửi phải lớn hơn 0</value>
+  </data>
+  <data name="So_Luong_Gui_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Số lượng gửi phải lớn hơn 0.</value>
+  </data>
+  <data name="So_Luong_Huy" xml:space="preserve">
+    <value>Số lượng hủy</value>
+  </data>
+  <data name="So_Luong_Huy_2" xml:space="preserve">
+    <value>Số lượng hủy:</value>
+  </data>
+  <data name="So_Luong_Huy_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Số lượng hủy phải lớn hơn 0</value>
+  </data>
+  <data name="So_Luong_Huy_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Số lượng hủy phải lớn hơn 0.</value>
+  </data>
+  <data name="So_Luong_Nhan_Thuc_Te" xml:space="preserve">
+    <value>Số lượng nhận thực tế</value>
+  </data>
+  <data name="So_Luong_Phai_La_So_Lon_Hon_0_Dung_Dau_Phay_Cho_Phan_Thap_Ph" xml:space="preserve">
+    <value>Số lượng phải là số lớn hơn 0 (dùng dấu phẩy cho phần thập phân, ví dụ 2,5). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="So_Luong_Phai_La_So_Nguyen_Tu_1_Den_999" xml:space="preserve">
+    <value>Số lượng phải là số nguyên từ 1 đến 999.</value>
+  </data>
+  <data name="So_Luong_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Số lượng phải lớn hơn 0</value>
+  </data>
+  <data name="So_Luong_Phai_Lon_Hon_0_2" xml:space="preserve">
+    <value>Số lượng phải lớn hơn 0.</value>
+  </data>
+  <data name="So_Luong_Phai_Tu_1_Den_999" xml:space="preserve">
+    <value>Số lượng phải từ 1 đến 999.</value>
+  </data>
+  <data name="So_Luong_Thuc_Nhan_Phai_La_So_Khong_Am_Dung_Dau_Phay_Cho_Pha" xml:space="preserve">
+    <value>Số lượng thực nhận phải là số không âm (dùng dấu phẩy cho phần thập phân). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="So_Luong_Thuc_Nhan_Phai_Tu_0_Den_So_Luong_Da_Gui" xml:space="preserve">
+    <value>Số lượng thực nhận phải từ 0 đến số lượng đã gửi.</value>
+  </data>
+  <data name="So_Mon_Dung" xml:space="preserve">
+    <value>Số món dùng</value>
+  </data>
+  <data name="So_NL" xml:space="preserve">
+    <value>Số NL</value>
+  </data>
+  <data name="So_Nha_Duong_Phuong_Quan" xml:space="preserve">
+    <value>Số nhà, đường, phường / quận</value>
+  </data>
+  <data name="So_Phieu" xml:space="preserve">
+    <value>Số phiếu</value>
+  </data>
+  <data name="So_Phieu_Nhap" xml:space="preserve">
+    <value>Số phiếu nhập</value>
+  </data>
+  <data name="So_Quyen" xml:space="preserve">
+    <value>Số quyền</value>
+  </data>
+  <data name="So_Sanh_Doanh_Thu_Theo_Chi_Nhanh_Bieu_Do_Cot" xml:space="preserve">
+    <value>🏪 So sánh doanh thu theo Chi nhánh (Biểu đồ cột)</value>
+  </data>
+  <data name="So_Thuc_Te_Khong_Duoc_Am" xml:space="preserve">
+    <value>Số thực tế không được âm.</value>
+  </data>
+  <data name="So_Thuc_Te_Phai_La_So_Khong_Am_Dung_Dau_Phay_Cho_Phan_Thap_P" xml:space="preserve">
+    <value>Số thực tế phải là số không âm (dùng dấu phẩy cho phần thập phân, ví dụ 2,5). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="So_Tien_Khach_Dua_Khong_Hop_Le" xml:space="preserve">
+    <value>Số tiền khách đưa không hợp lệ.</value>
+  </data>
+  <data name="So_Tien_Phai_Tu_0_Den_9_999_999_999_999_999_99" xml:space="preserve">
+    <value>Số tiền phải từ 0 đến 9.999.999.999.999.999,99.</value>
+  </data>
+  <data name="So_Tien_Thanh_Toan_Cho_Phieu_P0_Con_No_P1_D" xml:space="preserve">
+    <value>Số tiền thanh toán cho phiếu {0} (còn nợ {1:N0} đ):</value>
+  </data>
+  <data name="So_Tien_Thanh_Toan_Phai_Lon_Hon_0" xml:space="preserve">
+    <value>Số tiền thanh toán phải lớn hơn 0.</value>
+  </data>
+  <data name="So_Tien_Tren_Don_Khong_Khop_Voi_Gia_Khuyen_Mai_Hoac_Diem_Hie" xml:space="preserve">
+    <value>Số tiền trên đơn không khớp với giá, khuyến mãi hoặc điểm hiện hành (có thể vừa được thay đổi). </value>
+  </data>
+  <data name="So_Tien_Vuot_Qua_Cong_No_Con_Lai_P0_D" xml:space="preserve">
+    <value>Số tiền vượt quá công nợ còn lại ({0:N0} đ).</value>
+  </data>
+  <data name="Sot_Mayonnaise" xml:space="preserve">
+    <value>Sốt mayonnaise</value>
+  </data>
+  <data name="Sua" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="Sua_Ca_Da_Chon" xml:space="preserve">
+    <value>Sửa ca đã chọn</value>
+  </data>
+  <data name="Sua_Ca_Lam" xml:space="preserve">
+    <value>Sửa ca làm</value>
+  </data>
+  <data name="Sua_Thong_Tin" xml:space="preserve">
+    <value>Sửa thông tin</value>
+  </data>
+  <data name="THANH_TOAN_F9" xml:space="preserve">
+    <value>💰 THANH TOÁN  (F9)</value>
+  </data>
+  <data name="TIEM_BANH_MI_NGON_QUAN_LY_BAN_HANG" xml:space="preserve">
+    <value>TIỆM BÁNH MÌ NGON - QUẢN LÝ BÁN HÀNG</value>
+  </data>
+  <data name="TIEN_HANH_XUAT_FILE_BAO_CAO" xml:space="preserve">
+    <value>🚀 TIẾN HÀNH XUẤT FILE BÁO CÁO</value>
+  </data>
+  <data name="TIEU_HAO_BAN_HANG_2" xml:space="preserve">
+    <value>📉 TIÊU HAO BÁN HÀNG</value>
+  </data>
+  <data name="TOM_TAT_CHI_SO_QUAN_TRONG" xml:space="preserve">
+    <value>"--- TÓM TẮT CHỈ SỐ QUAN TRỌNG ---"</value>
+  </data>
+  <data name="TONG" xml:space="preserve">
+    <value>TỔNG</value>
+  </data>
+  <data name="TONG_CONG" xml:space="preserve">
+    <value>TỔNG CỘNG</value>
+  </data>
+  <data name="TONG_DA_NHAP_KHO" xml:space="preserve">
+    <value>📥 TỔNG ĐÃ NHẬP KHO</value>
+  </data>
+  <data name="TONG_DON_HANG" xml:space="preserve">
+    <value>TỔNG ĐƠN HÀNG</value>
+  </data>
+  <data name="TONG_DON_HOAN_THANH" xml:space="preserve">
+    <value>TỔNG ĐƠN HOÀN THÀNH</value>
+  </data>
+  <data name="TONG_HOP_CHI_SO_QUAN_TRONG" xml:space="preserve">
+    <value>TỔNG HỢP CHỈ SỐ QUAN TRỌNG</value>
+  </data>
+  <data name="TONG_MAT_HANG_NL_2" xml:space="preserve">
+    <value>📦 TỔNG MẶT HÀNG NL</value>
+  </data>
+  <data name="TONG_SAN_PHAM_BAN_RA_2" xml:space="preserve">
+    <value>🥪 TỔNG SẢN PHẨM BÁN RA</value>
+  </data>
+  <data name="TONG_THANH_TOAN" xml:space="preserve">
+    <value>TỔNG THANH TOÁN</value>
+  </data>
+  <data name="TONG_THUC_THU" xml:space="preserve">
+    <value>TỔNG THỰC THU</value>
+  </data>
+  <data name="TONG_TIEN_GIAM_GIA" xml:space="preserve">
+    <value>TỔNG TIỀN GIẢM GIÁ</value>
+  </data>
+  <data name="TOP_10_MON_BAN_CHAY_NHAT" xml:space="preserve">
+    <value>TOP 10 MÓN BÁN CHẠY NHẤT</value>
+  </data>
+  <data name="TOP_10_SAN_PHAM_BAN_CHAY_NHAT_SO_LUONG_BAN" xml:space="preserve">
+    <value>TOP 10 SẢN PHẨM BÁN CHẠY NHẤT (SỐ LƯỢNG BÁN)</value>
+  </data>
+  <data name="TOP_MON_BAN_CHAY_HOM_NAY" xml:space="preserve">
+    <value>TOP MÓN BÁN CHẠY HÔM NAY</value>
+  </data>
+  <data name="TRUNG_BINH_DON" xml:space="preserve">
+    <value>TRUNG BÌNH / ĐƠN</value>
+  </data>
+  <data name="TRUY_CAP_NHANH" xml:space="preserve">
+    <value>TRUY CẬP NHANH</value>
+  </data>
+  <data name="Table_Tr_Th_Mon_Th_Th_Class_R_SL_Th_Th_Class_R_Don_Gia_Th_Th" xml:space="preserve">
+    <value>&lt;table&gt;&lt;tr&gt;&lt;th&gt;Món&lt;/th&gt;&lt;th class="r"&gt;SL&lt;/th&gt;&lt;th class="r"&gt;Đơn giá&lt;/th&gt;&lt;th class="r"&gt;Thành tiền&lt;/th&gt;&lt;/tr&gt;</value>
+  </data>
+  <data name="Tai_Ban" xml:space="preserve">
+    <value>Tại bàn</value>
+  </data>
+  <data name="Tai_Ban_2" xml:space="preserve">
+    <value>🪑 Tại bàn</value>
+  </data>
+  <data name="Tai_Du_Lieu_That_Bai" xml:space="preserve">
+    <value>Tải dữ liệu thất bại.</value>
+  </data>
+  <data name="Tai_Khoan" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="Tai_Khoan_Bi_Khoa" xml:space="preserve">
+    <value>Tài khoản bị khóa</value>
+  </data>
+  <data name="Tai_Khoan_Dang_Bi_Tam_Khoa_Do_Dang_Nhap_Sai_Nhieu_Lan_Vui_Lo" xml:space="preserve">
+    <value>Tài khoản đang bị tạm khóa do đăng nhập sai nhiều lần. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="Tai_Khoan_Hoac_Nhan_Vien_Da_Ngung_Hoat_Dong_Vui_Long_Lien_He" xml:space="preserve">
+    <value>Tài khoản hoặc nhân viên đã ngừng hoạt động. Vui lòng liên hệ quản trị viên.</value>
+  </data>
+  <data name="Tai_Khoan_Ket_Noi_Co_So_Du_Lieu_Khong_Du_Quyen_Hay_Bao_Quan" xml:space="preserve">
+    <value>Tài khoản kết nối cơ sở dữ liệu không đủ quyền. Hãy báo quản trị viên.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_In_Hoa_Don" xml:space="preserve">
+    <value>Tài khoản không có quyền in hóa đơn.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_P0" xml:space="preserve">
+    <value>Tài khoản không có quyền {0}.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_Thanh_Toan_Don_Hang" xml:space="preserve">
+    <value>Tài khoản không có quyền thanh toán đơn hàng.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_Thuc_Hien_Thao_Tac_Nay" xml:space="preserve">
+    <value>Tài khoản không có quyền thực hiện thao tác này.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Co_Quyen_Tra_Cuu_Hoa_Don" xml:space="preserve">
+    <value>Tài khoản không có quyền tra cứu hóa đơn.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Hop_Le" xml:space="preserve">
+    <value>Tài khoản không hợp lệ.</value>
+  </data>
+  <data name="Tai_Khoan_Khong_Ton_Tai" xml:space="preserve">
+    <value>Tài khoản không tồn tại.</value>
+  </data>
+  <data name="Tai_Khoan_Tam_Khoa" xml:space="preserve">
+    <value>Tài khoản tạm khóa</value>
+  </data>
+  <data name="Tai_Lai" xml:space="preserve">
+    <value>Tải lại</value>
+  </data>
+  <data name="Tai_Lai_2" xml:space="preserve">
+    <value>⟳ Tải lại</value>
+  </data>
+  <data name="Tai_Lieu_HTML_In_An_PDF_Html_Html_Tat_Ca_Tep" xml:space="preserve">
+    <value>Tài liệu HTML in ấn / PDF (*.html)|*.html|Tất cả tệp (*.*)|*.*</value>
+  </data>
+  <data name="Tai_Quay" xml:space="preserve">
+    <value>Tại quầy</value>
+  </data>
+  <data name="Tam" xml:space="preserve">
+    <value>tạm</value>
+  </data>
+  <data name="Tang_P0_Giam_P1_P2" xml:space="preserve">
+    <value>   •   Tăng +{0:#,##0.###}   •   Giảm {1:#,##0.###} {2}</value>
+  </data>
+  <data name="Tat_Ca" xml:space="preserve">
+    <value>(Tất cả)</value>
+  </data>
+  <data name="Tat_Ca_2" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh" xml:space="preserve">
+    <value>(Tất cả chi nhánh)</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh_2" xml:space="preserve">
+    <value>-- Tất cả chi nhánh --</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh_3" xml:space="preserve">
+    <value>Tất cả chi nhánh</value>
+  </data>
+  <data name="Tat_Ca_Chi_Nhanh_Chi_Xem" xml:space="preserve">
+    <value>Tất cả chi nhánh — chỉ xem</value>
+  </data>
+  <data name="Tat_Ca_Danh_Muc" xml:space="preserve">
+    <value>-- Tất cả danh mục --</value>
+  </data>
+  <data name="Tat_Ca_Loai" xml:space="preserve">
+    <value>(Tất cả loại)</value>
+  </data>
+  <data name="Tat_Ca_Loai_2" xml:space="preserve">
+    <value>Tất cả loại</value>
+  </data>
+  <data name="Tat_Ca_Loai_Giao_Dich" xml:space="preserve">
+    <value>(Tất cả loại giao dịch)</value>
+  </data>
+  <data name="Tat_Ca_Nguyen_Lieu" xml:space="preserve">
+    <value>(Tất cả nguyên liệu)</value>
+  </data>
+  <data name="Tat_Ca_Nguyen_Lieu_2" xml:space="preserve">
+    <value>-- Tất cả nguyên liệu --</value>
+  </data>
+  <data name="Tat_Ca_Nguyen_Lieu_Deu_Tren_Muc_Ton_Toi_Thieu" xml:space="preserve">
+    <value>Tất cả nguyên liệu đều trên mức tồn tối thiểu.</value>
+  </data>
+  <data name="Tat_Ca_Tinh_Trang" xml:space="preserve">
+    <value>(Tất cả tình trạng)</value>
+  </data>
+  <data name="Tat_Ca_Trang_Thai" xml:space="preserve">
+    <value>Tất cả trạng thái</value>
+  </data>
+  <data name="Tat_Chuong_Trinh_Khuyen_Mai_Nay_Thu_Ngan_Se_Khong_Ap_Dung_Du" xml:space="preserve">
+    <value>Tắt chương trình khuyến mãi này? Thu ngân sẽ không áp dụng được nữa.</value>
+  </data>
+  <data name="Tat_KM" xml:space="preserve">
+    <value>Tắt KM</value>
+  </data>
+  <data name="Tat_Khuyen_Mai" xml:space="preserve">
+    <value>Tắt khuyến mãi</value>
+  </data>
+  <data name="Ten" xml:space="preserve">
+    <value>Tên *</value>
+  </data>
+  <data name="Ten_Ca" xml:space="preserve">
+    <value>Tên ca *</value>
+  </data>
+  <data name="Ten_Ca_2" xml:space="preserve">
+    <value>tên ca</value>
+  </data>
+  <data name="Ten_Ca_Phai_Co_Tu_1_Den_100_Ky_Tu" xml:space="preserve">
+    <value>Tên ca phải có từ 1 đến 100 ký tự.</value>
+  </data>
+  <data name="Ten_Chi_Nhanh" xml:space="preserve">
+    <value>Tên chi nhánh</value>
+  </data>
+  <data name="Ten_Chi_Nhanh_2" xml:space="preserve">
+    <value>Tên chi nhánh *</value>
+  </data>
+  <data name="Ten_Chi_Nhanh_3" xml:space="preserve">
+    <value>tên chi nhánh</value>
+  </data>
+  <data name="Ten_Chi_Nhanh_Phai_Co_Tu_1_Den_200_Ky_Tu" xml:space="preserve">
+    <value>Tên chi nhánh phải có từ 1 đến 200 ký tự.</value>
+  </data>
+  <data name="Ten_Chuong_Trinh" xml:space="preserve">
+    <value>Tên chương trình</value>
+  </data>
+  <data name="Ten_Chuong_Trinh_2" xml:space="preserve">
+    <value>Tên chương trình:</value>
+  </data>
+  <data name="Ten_Chuong_Trinh_3" xml:space="preserve">
+    <value>tên chương trình</value>
+  </data>
+  <data name="Ten_Dang_Nhap" xml:space="preserve">
+    <value>Tên Đăng Nhập</value>
+  </data>
+  <data name="Ten_Dang_Nhap_2" xml:space="preserve">
+    <value>Tên đăng nhập</value>
+  </data>
+  <data name="Ten_Dang_Nhap_3" xml:space="preserve">
+    <value>Tên đăng nhập *</value>
+  </data>
+  <data name="Ten_Dang_Nhap_4" xml:space="preserve">
+    <value>Tên_đăng_nhập</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Da_Ton_Tai" xml:space="preserve">
+    <value>Tên đăng nhập đã tồn tại.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Hoac_Mat_Khau_Khong_Chinh_Xac" xml:space="preserve">
+    <value>Tên đăng nhập hoặc mật khẩu không chính xác.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Hoac_Nhan_Vien_Da_Duoc_Gan_Voi_Mot_Tai_Khoan_K" xml:space="preserve">
+    <value>Tên đăng nhập hoặc nhân viên đã được gắn với một tài khoản khác.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Khong_Duoc_Chua_Khoang_Trang" xml:space="preserve">
+    <value>Tên đăng nhập không được chứa khoảng trắng.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Nhan_Vien_Hoac_Ma_NV" xml:space="preserve">
+    <value>Tên đăng nhập, nhân viên hoặc mã NV...</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Phai_Co_Tu_3_Den_50_Ky_Tu" xml:space="preserve">
+    <value>Tên đăng nhập phải có từ 3 đến 50 ký tự.</value>
+  </data>
+  <data name="Ten_Dang_Nhap_Phai_Tu_3_Den_50_Ky_Tu" xml:space="preserve">
+    <value>Tên đăng nhập phải từ 3 đến 50 ký tự.</value>
+  </data>
+  <data name="Ten_Danh_Muc" xml:space="preserve">
+    <value>Tên danh mục</value>
+  </data>
+  <data name="Ten_Danh_Muc_2" xml:space="preserve">
+    <value>tên danh mục</value>
+  </data>
+  <data name="Ten_Don_Vi" xml:space="preserve">
+    <value>Tên đơn vị</value>
+  </data>
+  <data name="Ten_Don_Vi_2" xml:space="preserve">
+    <value>tên đơn vị</value>
+  </data>
+  <data name="Ten_Hoac_Ma_Chuong_Trinh" xml:space="preserve">
+    <value>Tên hoặc mã chương trình</value>
+  </data>
+  <data name="Ten_Mon" xml:space="preserve">
+    <value>Tên Món</value>
+  </data>
+  <data name="Ten_Mon_2" xml:space="preserve">
+    <value>Tên món</value>
+  </data>
+  <data name="Ten_Mon_3" xml:space="preserve">
+    <value>📝 Tên món</value>
+  </data>
+  <data name="Ten_Mon_P0_Mon" xml:space="preserve">
+    <value>Tên món  ({0} món)</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu" xml:space="preserve">
+    <value>Tên Nguyên Liệu</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu_2" xml:space="preserve">
+    <value>Tên nguyên liệu...</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu_Khong_Duoc_De_Trong" xml:space="preserve">
+    <value>Tên nguyên liệu không được để trống.</value>
+  </data>
+  <data name="Ten_Nguyen_Lieu_Toi_Da_200_Ky_Tu" xml:space="preserve">
+    <value>Tên nguyên liệu tối đa 200 ký tự.</value>
+  </data>
+  <data name="Ten_Nha_Cung_Cap_Khong_Duoc_De_Trong" xml:space="preserve">
+    <value>Tên nhà cung cấp không được để trống.</value>
+  </data>
+  <data name="Ten_San_Pham" xml:space="preserve">
+    <value>Tên Sản Phẩm</value>
+  </data>
+  <data name="Ten_San_Pham_2" xml:space="preserve">
+    <value>tên sản phẩm</value>
+  </data>
+  <data name="Ten_Thiet_Bi" xml:space="preserve">
+    <value>Tên thiết bị</value>
+  </data>
+  <data name="Ten_Thiet_Bi_2" xml:space="preserve">
+    <value>Tên thiết bị *</value>
+  </data>
+  <data name="Ten_Thiet_Bi_Khong_Duoc_De_Trong" xml:space="preserve">
+    <value>Tên thiết bị không được để trống.</value>
+  </data>
+  <data name="Ten_Thiet_Bi_Toi_Da_200_Ky_Tu" xml:space="preserve">
+    <value>Tên thiết bị tối đa 200 ký tự.</value>
+  </data>
+  <data name="Ten_Vai_Tro" xml:space="preserve">
+    <value>Tên vai trò</value>
+  </data>
+  <data name="Ten_Vai_Tro_2" xml:space="preserve">
+    <value>Tên vai trò *</value>
+  </data>
+  <data name="Ten_Vai_Tro_3" xml:space="preserve">
+    <value>tên vai trò</value>
+  </data>
+  <data name="Ten_Vai_Tro_Phai_Co_Tu_1_Den_100_Ky_Tu" xml:space="preserve">
+    <value>Tên vai trò phải có từ 1 đến 100 ký tự.</value>
+  </data>
+  <data name="Tep_Adobe_PDF_Pdf" xml:space="preserve">
+    <value>📕 Tệp Adobe PDF (*.pdf)</value>
+  </data>
+  <data name="Tep_Adobe_PDF_Pdf_Pdf" xml:space="preserve">
+    <value>Tệp Adobe PDF (*.pdf)|*.pdf</value>
+  </data>
+  <data name="Tep_CSV_Chuan_Csv_UTF_8" xml:space="preserve">
+    <value>📄 Tệp CSV chuẩn (*.csv UTF-8)</value>
+  </data>
+  <data name="Tep_Excel_CSV_Csv_Csv_Tat_Ca_Tep" xml:space="preserve">
+    <value>Tệp Excel CSV (*.csv)|*.csv|Tất cả tệp (*.*)|*.*</value>
+  </data>
+  <data name="Tep_Microsoft_Excel_Xlsx" xml:space="preserve">
+    <value>📊 Tệp Microsoft Excel (*.xlsx)</value>
+  </data>
+  <data name="Tep_Microsoft_Excel_Xlsx_Xlsx" xml:space="preserve">
+    <value>Tệp Microsoft Excel (*.xlsx)|*.xlsx</value>
+  </data>
+  <data name="Thang_Nay" xml:space="preserve">
+    <value>📅 Tháng này</value>
+  </data>
+  <data name="Thang_Truoc" xml:space="preserve">
+    <value>📅 Tháng trước</value>
+  </data>
+  <data name="Thanh_Cong" xml:space="preserve">
+    <value>Thành công</value>
+  </data>
+  <data name="Thanh_Pham" xml:space="preserve">
+    <value>Thành phẩm</value>
+  </data>
+  <data name="Thanh_Tien" xml:space="preserve">
+    <value>Thành tiền</value>
+  </data>
+  <data name="Thanh_Tien_D" xml:space="preserve">
+    <value>Thành tiền (đ)</value>
+  </data>
+  <data name="Thanh_Toan" xml:space="preserve">
+    <value>Thanh toán</value>
+  </data>
+  <data name="Thanh_Toan_Cong_No" xml:space="preserve">
+    <value>Thanh toán công nợ</value>
+  </data>
+  <data name="Thanh_Toan_F9_2" xml:space="preserve">
+    <value>💵  Thanh toán  (F9)</value>
+  </data>
+  <data name="Thanh_Toan_Thanh_Cong" xml:space="preserve">
+    <value>✅ Thanh toán thành công</value>
+  </data>
+  <data name="Thao_Tac" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="Thao_Tac_2" xml:space="preserve">
+    <value>Thao_tác</value>
+  </data>
+  <data name="Thao_Tac_Vua_Roi_Chua_Hoan_Tat_Ban_Co_The_Tiep_Tuc_Lam_Viec" xml:space="preserve">
+    <value>
+
+Thao tác vừa rồi chưa hoàn tất. Bạn có thể tiếp tục làm việc; chi tiết đã được ghi vào nhật ký lỗi.</value>
+  </data>
+  <data name="The" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="The_Khach_Hang_Da_Ngung_Su_Dung" xml:space="preserve">
+    <value>Thẻ khách hàng đã ngưng sử dụng.</value>
+  </data>
+  <data name="The_Khach_Hang_Nay_Da_Ngung_Su_Dung" xml:space="preserve">
+    <value>Thẻ khách hàng này đã ngưng sử dụng.</value>
+  </data>
+  <data name="The_Tich" xml:space="preserve">
+    <value>Thể tích</value>
+  </data>
+  <data name="Them" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="Them_1_Phan" xml:space="preserve">
+    <value>➕  Thêm 1 phần</value>
+  </data>
+  <data name="Them_Ca" xml:space="preserve">
+    <value>Thêm ca</value>
+  </data>
+  <data name="Them_Ca_Lam" xml:space="preserve">
+    <value>Thêm ca làm</value>
+  </data>
+  <data name="Them_Chi_Nhanh" xml:space="preserve">
+    <value>Thêm chi nhánh</value>
+  </data>
+  <data name="Them_Chuong_Trinh_KM_Thanh_Cong" xml:space="preserve">
+    <value>Thêm chương trình KM thành công!</value>
+  </data>
+  <data name="Them_Dong" xml:space="preserve">
+    <value>+ Thêm dòng</value>
+  </data>
+  <data name="Them_Khac" xml:space="preserve">
+    <value>Thêm / khác</value>
+  </data>
+  <data name="Them_Khach_Hang_Thanh_Cong" xml:space="preserve">
+    <value>Thêm khách hàng thành công!</value>
+  </data>
+  <data name="Them_Luu_Gia" xml:space="preserve">
+    <value>＋  Thêm / lưu giá</value>
+  </data>
+  <data name="Them_Moi" xml:space="preserve">
+    <value>+ Thêm mới</value>
+  </data>
+  <data name="Them_Moi_2" xml:space="preserve">
+    <value>Thêm mới</value>
+  </data>
+  <data name="Them_Moi_3" xml:space="preserve">
+    <value>＋  Thêm mới</value>
+  </data>
+  <data name="Them_Mon" xml:space="preserve">
+    <value>＋  Thêm món</value>
+  </data>
+  <data name="Them_Ot" xml:space="preserve">
+    <value>Thêm ớt</value>
+  </data>
+  <data name="Them_P0_D" xml:space="preserve">
+    <value>Thêm  ·  {0}đ</value>
+  </data>
+  <data name="Them_Pate" xml:space="preserve">
+    <value>Thêm pate</value>
+  </data>
+  <data name="Them_Tai_Khoan" xml:space="preserve">
+    <value>+ Thêm tài khoản</value>
+  </data>
+  <data name="Them_Tai_Khoan_2" xml:space="preserve">
+    <value>Thêm tài khoản</value>
+  </data>
+  <data name="Them_Vai_Tro" xml:space="preserve">
+    <value>Thêm vai trò</value>
+  </data>
+  <data name="Thiet_Bi" xml:space="preserve">
+    <value>  ⚙️  Thiết bị</value>
+  </data>
+  <data name="Thiet_Bi_2" xml:space="preserve">
+    <value>Thiết bị</value>
+  </data>
+  <data name="Thiet_Bi_Se_Khong_Con_Tinh_Vao_So_Luong_Va_Gia_Tri_Tai_San" xml:space="preserve">
+    <value>Thiết bị sẽ không còn tính vào số lượng và giá trị tài sản. </value>
+  </data>
+  <data name="Thiet_Lap_Thong_So_Xuat_File" xml:space="preserve">
+    <value>Thiết lập thông số xuất file</value>
+  </data>
+  <data name="Thieu" xml:space="preserve">
+    <value>Thiếu </value>
+  </data>
+  <data name="Thieu_P0_D" xml:space="preserve">
+    <value>Thiếu {0} đ</value>
+  </data>
+  <data name="Thieu_Thong_Tin" xml:space="preserve">
+    <value>Thiếu thông tin</value>
+  </data>
+  <data name="Thoat_Chuong_Trinh" xml:space="preserve">
+    <value>Thoát chương trình</value>
+  </data>
+  <data name="Thoi_Diem_Xuat_P0" xml:space="preserve">
+    <value>"Thời điểm xuất:","{0:dd/MM/yyyy HH:mm:ss}"</value>
+  </data>
+  <data name="Thoi_Gian" xml:space="preserve">
+    <value>Thời Gian</value>
+  </data>
+  <data name="Thoi_Gian_2" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="Thoi_Gian_P0" xml:space="preserve">
+    <value>"Thời gian:","{0}"</value>
+  </data>
+  <data name="Thoi_Gian_P0_Chi_Nhanh_P1" xml:space="preserve">
+    <value>Thời gian: {0}   |   Chi nhánh: {1}</value>
+  </data>
+  <data name="Thoi_Gian_P0_P1" xml:space="preserve">
+    <value>Thời gian: {0:dd/MM/yyyy} - {1:dd/MM/yyyy}</value>
+  </data>
+  <data name="Thong_Bao" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="Thong_Ke" xml:space="preserve">
+    <value>Thống kê</value>
+  </data>
+  <data name="Thong_Tin_Chua_Day_Du" xml:space="preserve">
+    <value>Thông tin chưa đầy đủ</value>
+  </data>
+  <data name="Thong_Tin_Chuong_Trinh" xml:space="preserve">
+    <value>Thông tin chương trình</value>
+  </data>
+  <data name="Thong_Tin_Danh_Muc" xml:space="preserve">
+    <value>Thông tin danh mục</value>
+  </data>
+  <data name="Thong_Tin_Don_Vi" xml:space="preserve">
+    <value>Thông tin đơn vị</value>
+  </data>
+  <data name="Thong_Tin_Khach_Hang" xml:space="preserve">
+    <value>Thông tin khách hàng</value>
+  </data>
+  <data name="Thong_Tin_Nguyen_Lieu" xml:space="preserve">
+    <value>Thông tin nguyên liệu</value>
+  </data>
+  <data name="Thong_Tin_Nha_Cung_Cap" xml:space="preserve">
+    <value>Thông tin nhà cung cấp</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Dieu_Chuyen" xml:space="preserve">
+    <value>Thông tin phiếu điều chuyển</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Huy" xml:space="preserve">
+    <value>Thông tin phiếu hủy</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>Thông tin phiếu kiểm kho</value>
+  </data>
+  <data name="Thong_Tin_Phieu_Nhap" xml:space="preserve">
+    <value>Thông tin phiếu nhập</value>
+  </data>
+  <data name="Thong_Tin_San_Pham" xml:space="preserve">
+    <value>Thông tin sản phẩm</value>
+  </data>
+  <data name="Thong_Tin_Tai_Khoan" xml:space="preserve">
+    <value>Thông tin tài khoản</value>
+  </data>
+  <data name="Thong_Tin_Thiet_Bi" xml:space="preserve">
+    <value>Thông tin thiết bị</value>
+  </data>
+  <data name="Thu_Ngan" xml:space="preserve">
+    <value> · Thu ngân </value>
+  </data>
+  <data name="Thu_Ngan_2" xml:space="preserve">
+    <value>Thu Ngân</value>
+  </data>
+  <data name="Thu_Ngan_3" xml:space="preserve">
+    <value>Thu ngân</value>
+  </data>
+  <data name="Thu_Ngan_4" xml:space="preserve">
+    <value>Thu ngân: </value>
+  </data>
+  <data name="Thua" xml:space="preserve">
+    <value>Thừa </value>
+  </data>
+  <data name="Thua_0_D" xml:space="preserve">
+    <value>Thừa 0 đ</value>
+  </data>
+  <data name="Thuc_Dem" xml:space="preserve">
+    <value>Thực đếm</value>
+  </data>
+  <data name="Thuc_Don" xml:space="preserve">
+    <value>Thực đơn</value>
+  </data>
+  <data name="Thuc_Don_Mon" xml:space="preserve">
+    <value>🥪  Thực Đơn (Món)</value>
+  </data>
+  <data name="Thuc_Thu_VND" xml:space="preserve">
+    <value>Thực Thu (VNĐ)</value>
+  </data>
+  <data name="Tiem_Banh_Mi_He_Thong_Quan_Ly_Ban_Hang" xml:space="preserve">
+    <value>Tiệm Bánh Mì — Hệ Thống Quản Lý Bán Hàng</value>
+  </data>
+  <data name="Tien" xml:space="preserve">
+    <value>Tiền</value>
+  </data>
+  <data name="Tien_Dau_Ca" xml:space="preserve">
+    <value>Tiền đầu ca *</value>
+  </data>
+  <data name="Tien_Hang_Tinh_Khuyen_Mai" xml:space="preserve">
+    <value>Tiền hàng tính khuyến mãi</value>
+  </data>
+  <data name="Tien_Hang_Tinh_Khuyen_Mai_Khong_Tinh_Combo_P0_D" xml:space="preserve">
+    <value>Tiền hàng tính khuyến mãi (không tính combo): {0} đ</value>
+  </data>
+  <data name="Tien_Hang_VND" xml:space="preserve">
+    <value>Tiền Hàng (VNĐ)</value>
+  </data>
+  <data name="Tien_Khach_Dua" xml:space="preserve">
+    <value>Tiền khách đưa</value>
+  </data>
+  <data name="Tien_Mat" xml:space="preserve">
+    <value>Tiền mặt</value>
+  </data>
+  <data name="Tien_Thoi" xml:space="preserve">
+    <value> · Tiền thối </value>
+  </data>
+  <data name="Tien_Thoi_Lai_P0" xml:space="preserve">
+    <value>Tiền thối lại:  {0}</value>
+  </data>
+  <data name="Tien_Thua" xml:space="preserve">
+    <value>Tiền thừa</value>
+  </data>
+  <data name="Tien_Thuc_Dem" xml:space="preserve">
+    <value>Tiền thực đếm *</value>
+  </data>
+  <data name="Tieu_Hao_Ban_Hang" xml:space="preserve">
+    <value>Tiêu Hao Bán Hàng</value>
+  </data>
+  <data name="Tim" xml:space="preserve">
+    <value>Tìm</value>
+  </data>
+  <data name="Tim_Kiem" xml:space="preserve">
+    <value>Tìm kiếm:</value>
+  </data>
+  <data name="Tim_Kiem_2" xml:space="preserve">
+    <value>🔍 Tìm kiếm</value>
+  </data>
+  <data name="Tim_Kiem_Theo_Ten_Tai_Khoan_Nhan_Vien" xml:space="preserve">
+    <value>Tìm kiếm theo tên, tài khoản, nhân viên...</value>
+  </data>
+  <data name="Tim_Mon_SKU_Hoac_Ma_Chi_Nhanh" xml:space="preserve">
+    <value>Tìm món, SKU hoặc mã chi nhánh...</value>
+  </data>
+  <data name="Tim_Mon_Theo_Ten_Hoac_Ma" xml:space="preserve">
+    <value>Tìm món theo tên hoặc mã ...</value>
+  </data>
+  <data name="Tim_Nguyen_Lieu" xml:space="preserve">
+    <value>Tìm nguyên liệu ...</value>
+  </data>
+  <data name="Tim_Nguyen_Lieu_2" xml:space="preserve">
+    <value>Tìm nguyên liệu...</value>
+  </data>
+  <data name="Tim_SDT_Ten" xml:space="preserve">
+    <value>Tìm SĐT / tên:</value>
+  </data>
+  <data name="Tim_Ten_Danh_Muc" xml:space="preserve">
+    <value>Tìm tên danh mục...</value>
+  </data>
+  <data name="Tim_Ten_Don_Vi" xml:space="preserve">
+    <value>Tìm tên đơn vị...</value>
+  </data>
+  <data name="Tim_Ten_Mon_Hoac_SKU" xml:space="preserve">
+    <value>Tìm tên món hoặc SKU...</value>
+  </data>
+  <data name="Tim_Theo_Nguyen_Lieu" xml:space="preserve">
+    <value>Tìm theo nguyên liệu ...</value>
+  </data>
+  <data name="Tim_Theo_So_Phieu_Chi_Nhanh_Hoac_Nguoi_Gui_Nhan" xml:space="preserve">
+    <value>Tìm theo số phiếu, chi nhánh hoặc người gửi/nhận...</value>
+  </data>
+  <data name="Tim_Theo_So_Phieu_Hoac_Nha_Cung_Cap" xml:space="preserve">
+    <value>Tìm theo số phiếu hoặc nhà cung cấp...</value>
+  </data>
+  <data name="Tim_Theo_So_Phieu_Nguoi_Lap_Hoac_Ly_Do" xml:space="preserve">
+    <value>Tìm theo số phiếu, người lập hoặc lý do...</value>
+  </data>
+  <data name="Tim_Theo_Ten_Hoac_Ma_Thiet_Bi" xml:space="preserve">
+    <value>Tìm theo tên hoặc mã thiết bị...</value>
+  </data>
+  <data name="Tim_Theo_Ten_SDT_Dia_Chi" xml:space="preserve">
+    <value>Tìm theo tên, SĐT, địa chỉ,...</value>
+  </data>
+  <data name="Tinh_Trang" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="Tinh_Trang_2" xml:space="preserve">
+    <value>Tình trạng *</value>
+  </data>
+  <data name="Tinh_Trang_Khong_Hop_Le" xml:space="preserve">
+    <value>Tình trạng không hợp lệ.</value>
+  </data>
+  <data name="Tinh_Trang_Ton" xml:space="preserve">
+    <value>Tình trạng tồn:</value>
+  </data>
+  <data name="Toi_Da_P0" xml:space="preserve">
+    <value> (tối đa {0})</value>
+  </data>
+  <data name="Toi_Da_P0_Ky_Tu" xml:space="preserve">
+    <value>Tối đa {0} ký tự.</value>
+  </data>
+  <data name="Ton_CN_Cua_Ban" xml:space="preserve">
+    <value>Tồn (CN của bạn)</value>
+  </data>
+  <data name="Ton_Cuoi_Ngay_Khong_Dung_Duoc_Nua" xml:space="preserve">
+    <value>Tồn cuối ngày, không dùng được nữa</value>
+  </data>
+  <data name="Ton_Hien_Tai" xml:space="preserve">
+    <value>Tồn hiện tại</value>
+  </data>
+  <data name="Ton_Kho" xml:space="preserve">
+    <value>Tồn kho</value>
+  </data>
+  <data name="Ton_Kho_Gui" xml:space="preserve">
+    <value>Tồn kho gửi</value>
+  </data>
+  <data name="Ton_Kho_Gui_Hien_Tai" xml:space="preserve">
+    <value>Tồn kho gửi (hiện tại)</value>
+  </data>
+  <data name="Ton_Kho_Gui_P0_P1" xml:space="preserve">
+    <value>Tồn kho gửi: {0:#,##0.###} {1}</value>
+  </data>
+  <data name="Ton_Kho_Hien_Tai" xml:space="preserve">
+    <value>Tồn Kho Hiện Tại</value>
+  </data>
+  <data name="Ton_Kho_Tieu_Hao" xml:space="preserve">
+    <value>📦 Tồn Kho &amp; Tiêu Hao</value>
+  </data>
+  <data name="Ton_Kho_Va_Tieu_Hao" xml:space="preserve">
+    <value>Tồn kho và tiêu hao</value>
+  </data>
+  <data name="Ton_P0_P1" xml:space="preserve">
+    <value>Tồn: {0:#,##0.###} {1}</value>
+  </data>
+  <data name="Ton_Sau" xml:space="preserve">
+    <value>Tồn sau</value>
+  </data>
+  <data name="Ton_Tai_Chi_Nhanh_Cua_Ban_P0_P1" xml:space="preserve">
+    <value>Tồn tại chi nhánh của bạn: {0:#,##0.###} {1}
+</value>
+  </data>
+  <data name="Ton_Toi_Thieu" xml:space="preserve">
+    <value>Tồn Tối Thiểu</value>
+  </data>
+  <data name="Ton_Toi_Thieu_2" xml:space="preserve">
+    <value>Tồn tối thiểu</value>
+  </data>
+  <data name="Ton_Toi_Thieu_Phai_Lon_Hon_Hoac_Bang_0" xml:space="preserve">
+    <value>Tồn tối thiểu phải lớn hơn hoặc bằng 0.</value>
+  </data>
+  <data name="Tong_Da_Nhap" xml:space="preserve">
+    <value>Tổng Đã Nhập</value>
+  </data>
+  <data name="Tong_Don_Hang_2" xml:space="preserve">
+    <value>Tổng Đơn Hàng</value>
+  </data>
+  <data name="Tong_Don_Hoan_Thanh_2" xml:space="preserve">
+    <value>Tổng Đơn Hoàn Thành</value>
+  </data>
+  <data name="Tong_Dung_La_P0_D_Hay_Kiem_Tra_Lai_Don_Roi_Thanh_Toan" xml:space="preserve">
+    <value>Tổng đúng là {0:N0} đ. Hãy kiểm tra lại đơn rồi thanh toán.</value>
+  </data>
+  <data name="Tong_Giam_Gia" xml:space="preserve">
+    <value>Tổng Giảm Giá</value>
+  </data>
+  <data name="Tong_Hop_Theo_Ngay" xml:space="preserve">
+    <value>📅 Tổng hợp theo ngày</value>
+  </data>
+  <data name="Tong_Luong_Da_Nhap_Kho" xml:space="preserve">
+    <value>Tổng Lượng Đã Nhập Kho</value>
+  </data>
+  <data name="Tong_Luong_Tieu_Hao" xml:space="preserve">
+    <value>Tổng Lượng Tiêu Hao</value>
+  </data>
+  <data name="Tong_Luong_Tieu_Hao_Ban_Hang" xml:space="preserve">
+    <value>Tổng Lượng Tiêu Hao Bán Hàng</value>
+  </data>
+  <data name="Tong_Mat_Hang" xml:space="preserve">
+    <value>Tổng Mặt Hàng</value>
+  </data>
+  <data name="Tong_Mat_Hang_NL" xml:space="preserve">
+    <value>Tổng Mặt Hàng NL</value>
+  </data>
+  <data name="Tong_Mon_Da_Ban" xml:space="preserve">
+    <value>Tổng Món Đã Bán</value>
+  </data>
+  <data name="Tong_Quan" xml:space="preserve">
+    <value>Tổng quan</value>
+  </data>
+  <data name="Tong_Quan_2" xml:space="preserve">
+    <value>🏠  Tổng Quan</value>
+  </data>
+  <data name="Tong_Quan_Bao_Cao" xml:space="preserve">
+    <value>Tổng quan báo cáo</value>
+  </data>
+  <data name="Tong_San_Pham_Ban_Ra" xml:space="preserve">
+    <value>Tổng Sản Phẩm Bán Ra</value>
+  </data>
+  <data name="Tong_Thanh_Toan_P0_D" xml:space="preserve">
+    <value>Tổng thanh toán: {0:N0} đ</value>
+  </data>
+  <data name="Tong_Thu_VND" xml:space="preserve">
+    <value>Tổng Thu (VNĐ)</value>
+  </data>
+  <data name="Tong_Thuc_Thu_2" xml:space="preserve">
+    <value>Tổng Thực Thu</value>
+  </data>
+  <data name="Tong_Tien" xml:space="preserve">
+    <value>Tổng tiền</value>
+  </data>
+  <data name="Tong_Tien_Giam_Gia_2" xml:space="preserve">
+    <value>Tổng Tiền Giảm Giá</value>
+  </data>
+  <data name="Tong_Tien_Hang" xml:space="preserve">
+    <value>Tổng tiền hàng</value>
+  </data>
+  <data name="Tong_Tien_Hang_VND" xml:space="preserve">
+    <value>Tổng Tiền Hàng (VNĐ)</value>
+  </data>
+  <data name="Tong_Tien_P0" xml:space="preserve">
+    <value>Tổng tiền:  {0}</value>
+  </data>
+  <data name="Tong_Tien_P0_D" xml:space="preserve">
+    <value>Tổng tiền: {0:N0} đ</value>
+  </data>
+  <data name="Tong_Ton_Moi_Chi_Nhanh_P0_P1" xml:space="preserve">
+    <value>Tổng tồn mọi chi nhánh: {0:#,##0.###} {1}
+</value>
+  </data>
+  <data name="Top_10_Mon_Ban_Chay_Nhat_Bieu_Do_Ngang" xml:space="preserve">
+    <value>🏆 Top 10 Món bán chạy nhất (Biểu đồ ngang)</value>
+  </data>
+  <data name="Tr" xml:space="preserve">
+    <value> tr</value>
+  </data>
+  <data name="Tra_Cuu" xml:space="preserve">
+    <value>🔍 Tra Cứu</value>
+  </data>
+  <data name="Tra_Cuu_Don_Hang" xml:space="preserve">
+    <value>Tra cứu đơn hàng</value>
+  </data>
+  <data name="Tra_Mot_Phan" xml:space="preserve">
+    <value>Trả một phần</value>
+  </data>
+  <data name="Trang_Chu_P0" xml:space="preserve">
+    <value>Trang chủ  ›  {0}</value>
+  </data>
+  <data name="Trang_Chu_Quan_Ly_Tai_Khoan" xml:space="preserve">
+    <value>Trang chủ  ›  Quản lý tài khoản</value>
+  </data>
+  <data name="Trang_Chu_Quan_Tri_He_Thong" xml:space="preserve">
+    <value>Trang chủ  ›  Quản trị hệ thống</value>
+  </data>
+  <data name="Trang_Thai" xml:space="preserve">
+    <value>Trạng Thái</value>
+  </data>
+  <data name="Trang_Thai_2" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Trang_Thai_3" xml:space="preserve">
+    <value>Trạng_thái</value>
+  </data>
+  <data name="Trang_Thai_Ca_Lam_Khong_Hop_Le" xml:space="preserve">
+    <value>Trạng thái ca làm không hợp lệ.</value>
+  </data>
+  <data name="Trang_Thai_Canh_Bao" xml:space="preserve">
+    <value>Trạng Thái Cảnh Báo</value>
+  </data>
+  <data name="Trang_Thai_TT" xml:space="preserve">
+    <value>Trạng Thái TT</value>
+  </data>
+  <data name="Trong_Appsettings_Json_Chua_Dung_Hay_Bam_Dang_Nhap_Lai_Sau_V" xml:space="preserve">
+    <value>trong appsettings.json chưa đúng). Hãy bấm Đăng nhập lại sau vài giây.</value>
+  </data>
+  <data name="Trong_Dua_Du" xml:space="preserve">
+    <value>Trống = đưa đủ</value>
+  </data>
+  <data name="Tu" xml:space="preserve">
+    <value>Từ:</value>
+  </data>
+  <data name="Tu_Choi" xml:space="preserve">
+    <value>Từ chối</value>
+  </data>
+  <data name="Tu_Choi_Phieu_P0_Kho_Khong_Bi_Anh_Huong_Va_Phieu_Khong_The_D" xml:space="preserve">
+    <value>Từ chối phiếu {0}?
+
+Kho không bị ảnh hưởng và phiếu không thể duyệt lại.</value>
+  </data>
+  <data name="Tu_Dong" xml:space="preserve">
+    <value>(Tự động)</value>
+  </data>
+  <data name="Tu_Dong_Luc_Luu" xml:space="preserve">
+    <value>(Tự động: lúc lưu)</value>
+  </data>
+  <data name="Tu_Khoa_Tim_Kiem_Khong_Duoc_Vuot_Qua_100_Ky_Tu" xml:space="preserve">
+    <value>Từ khóa tìm kiếm không được vượt quá 100 ký tự.</value>
+  </data>
+  <data name="Tu_Ngay" xml:space="preserve">
+    <value>Từ ngày</value>
+  </data>
+  <data name="Tu_Ngay_2" xml:space="preserve">
+    <value>Từ ngày:</value>
+  </data>
+  <data name="Tuong_Ca" xml:space="preserve">
+    <value>Tương cà</value>
+  </data>
+  <data name="Tuy_Chinh_Mon" xml:space="preserve">
+    <value>Tùy chỉnh món</value>
+  </data>
+  <data name="Tuy_Chon_Khoang_Ngay" xml:space="preserve">
+    <value>⚙️ Tùy chọn khoảng ngày</value>
+  </data>
+  <data name="Ty" xml:space="preserve">
+    <value> tỷ</value>
+  </data>
+  <data name="Ty_Trong" xml:space="preserve">
+    <value>Tỷ Trọng (%)</value>
+  </data>
+  <data name="Ung_Dung_Se_Dong_Chi_Tiet_Da_Duoc_Ghi_Vao_Nhat_Ky_Loi" xml:space="preserve">
+    <value>
+
+Ứng dụng sẽ đóng. Chi tiết đã được ghi vào nhật ký lỗi.</value>
+  </data>
+  <data name="Va" xml:space="preserve">
+    <value> và </value>
+  </data>
+  <data name="Va_Chuoi_Ket_Noi_Trong_Appsettings_Json" xml:space="preserve">
+    <value>và chuỗi kết nối trong appsettings.json.</value>
+  </data>
+  <data name="Va_P0_Mon_Khac" xml:space="preserve">
+    <value>
+… và {0} món khác</value>
+  </data>
+  <data name="Vai_Tro" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="Vai_Tro_2" xml:space="preserve">
+    <value>Vai trò *</value>
+  </data>
+  <data name="Vai_Tro_3" xml:space="preserve">
+    <value>Vai_trò</value>
+  </data>
+  <data name="Vai_Tro_Khong_Hop_Le" xml:space="preserve">
+    <value>Vai trò không hợp lệ.</value>
+  </data>
+  <data name="Vai_Tro_Khong_Ton_Tai" xml:space="preserve">
+    <value>Vai trò không tồn tại.</value>
+  </data>
+  <data name="Vai_Tro_Quyen" xml:space="preserve">
+    <value>Vai trò &amp; quyền</value>
+  </data>
+  <data name="Vai_Tro_Va_Quyen" xml:space="preserve">
+    <value>Vai trò và quyền</value>
+  </data>
+  <data name="Ve_Lai" xml:space="preserve">
+    <value>📊 Vẽ Lại</value>
+  </data>
+  <data name="Vi_Dien_Tu" xml:space="preserve">
+    <value>Ví điện tử</value>
+  </data>
+  <data name="Vi_Du_0901_234_567" xml:space="preserve">
+    <value>Ví dụ: 0901 234 567</value>
+  </data>
+  <data name="Vi_Du_Da_Co_Hoa_Don_Cong_Thuc_Hoac_Phieu_Kho_Tham_Chieu" xml:space="preserve">
+    <value>(ví dụ: đã có hoá đơn, công thức hoặc phiếu kho tham chiếu). </value>
+  </data>
+  <data name="Vui_Long_Chon_Ca_Lam_Can_Doi_Trang_Thai" xml:space="preserve">
+    <value>Vui lòng chọn ca làm cần đổi trạng thái.</value>
+  </data>
+  <data name="Vui_Long_Chon_Ca_Lam_Can_Sua" xml:space="preserve">
+    <value>Vui lòng chọn ca làm cần sửa.</value>
+  </data>
+  <data name="Vui_Long_Chon_Chi_Nhanh_Nhan_Vien_Va_Ca_Lam" xml:space="preserve">
+    <value>Vui lòng chọn chi nhánh, nhân viên và ca làm.</value>
+  </data>
+  <data name="Vui_Long_Chon_Chuong_Trinh_Can_Cap_Nhat" xml:space="preserve">
+    <value>Vui lòng chọn chương trình cần cập nhật!</value>
+  </data>
+  <data name="Vui_Long_Chon_Chuong_Trinh_Can_Tat" xml:space="preserve">
+    <value>Vui lòng chọn chương trình cần tắt!</value>
+  </data>
+  <data name="Vui_Long_Chon_Khach_Can_Cap_Nhat" xml:space="preserve">
+    <value>Vui lòng chọn khách cần cập nhật!</value>
+  </data>
+  <data name="Vui_Long_Chon_Khach_Can_Ngung" xml:space="preserve">
+    <value>Vui lòng chọn khách cần ngưng!</value>
+  </data>
+  <data name="Vui_Long_Chon_Lich_Can_Huy" xml:space="preserve">
+    <value>Vui lòng chọn lịch cần hủy.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Ca_Lam" xml:space="preserve">
+    <value>Vui lòng chọn một ca làm.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Chi_Nhanh" xml:space="preserve">
+    <value>Vui lòng chọn một chi nhánh.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Tai_Khoan_Trong_Danh_Sach" xml:space="preserve">
+    <value>Vui lòng chọn một tài khoản trong danh sách.</value>
+  </data>
+  <data name="Vui_Long_Chon_Mot_Vai_Tro" xml:space="preserve">
+    <value>Vui lòng chọn một vai trò.</value>
+  </data>
+  <data name="Vui_Long_Chon_Nhan_Vien_Va_Vai_Tro" xml:space="preserve">
+    <value>Vui lòng chọn nhân viên và vai trò.</value>
+  </data>
+  <data name="Vui_Long_Nhap_Mat_Khau" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu.</value>
+  </data>
+  <data name="Vui_Long_Nhap_So_Dien_Thoai_Khach_Hang" xml:space="preserve">
+    <value>Vui lòng nhập số điện thoại khách hàng.</value>
+  </data>
+  <data name="Vui_Long_Nhap_Ten_Dang_Nhap" xml:space="preserve">
+    <value>Vui lòng nhập tên đăng nhập.</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Chi_Con_P0_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Vượt quá tồn kho (chỉ còn {0:#,##0.###}). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Chi_Con_P0_P1" xml:space="preserve">
+    <value>Vượt quá tồn kho (chỉ còn {0:#,##0.###} {1})</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Gui_Chi_Con_P0_Nhan_Esc_De_Hoan_Lai" xml:space="preserve">
+    <value>Vượt quá tồn kho gửi (chỉ còn {0:#,##0.###}). Nhấn Esc để hoàn lại.</value>
+  </data>
+  <data name="Vuot_Qua_Ton_Kho_Gui_Chi_Con_P0_P1" xml:space="preserve">
+    <value>Vượt quá tồn kho gửi (chỉ còn {0:#,##0.###} {1})</value>
+  </data>
+  <data name="XU_HUONG_DOANH_THU_THEO_NGAY_DUONG" xml:space="preserve">
+    <value>XU HƯỚNG DOANH THU THEO NGÀY (ĐƯỜNG)</value>
+  </data>
+  <data name="Xa_Lach" xml:space="preserve">
+    <value>Xà lách</value>
+  </data>
+  <data name="Xac_Nhan" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="Xac_Nhan_2" xml:space="preserve">
+    <value>Xác nhận *</value>
+  </data>
+  <data name="Xac_Nhan_Da_Nhan_Du_Hang_Cua_Phieu_P0" xml:space="preserve">
+    <value>Xác nhận đã nhận đủ hàng của phiếu {0}?</value>
+  </data>
+  <data name="Xac_Nhan_Da_Nhan_Du_Hang_Cua_Phieu_P0_Kho_Se_Duoc_Cong_Ngay" xml:space="preserve">
+    <value>Xác nhận đã nhận đủ hàng của phiếu {0}?
+
+Kho sẽ được cộng ngay và không thể hoàn tác.</value>
+  </data>
+  <data name="Xac_Nhan_Nhan_Hang" xml:space="preserve">
+    <value>Xác nhận nhận hàng</value>
+  </data>
+  <data name="Xem_Mon_Dang_Dung" xml:space="preserve">
+    <value>Xem món đang dùng</value>
+  </data>
+  <data name="Xem_Truoc_Ban_In_In_Print_Preview" xml:space="preserve">
+    <value>🖨️ Xem Trước Bản In &amp; In (Print Preview)</value>
+  </data>
+  <data name="Xem_Truoc_Ban_In_P0" xml:space="preserve">
+    <value>Xem Trước Bản In — {0}</value>
+  </data>
+  <data name="Xem_Truoc_Bao_Cao" xml:space="preserve">
+    <value>Xem trước báo cáo</value>
+  </data>
+  <data name="Xem_Truoc_Du_Lieu_Preview" xml:space="preserve">
+    <value>🔍 Xem Trước Dữ Liệu (Preview)</value>
+  </data>
+  <data name="Xem_Truoc_Hoa_Don_P0" xml:space="preserve">
+    <value>Xem trước hóa đơn {0}</value>
+  </data>
+  <data name="Xep_Theo" xml:space="preserve">
+    <value>Xếp theo:</value>
+  </data>
+  <data name="Xin_Chao" xml:space="preserve">
+    <value>Xin chào!</value>
+  </data>
+  <data name="Xin_Chao_Admin_Quan_Ly" xml:space="preserve">
+    <value>Xin chào: Admin (Quản lý)</value>
+  </data>
+  <data name="Xin_Chao_P0" xml:space="preserve">
+    <value>Xin chào, {0}!</value>
+  </data>
+  <data name="Xoa_DH" xml:space="preserve">
+    <value>Xóa ĐH</value>
+  </data>
+  <data name="Xoa_Don" xml:space="preserve">
+    <value>Xóa đơn</value>
+  </data>
+  <data name="Xoa_Don_Vi" xml:space="preserve">
+    <value>Xóa đơn vị</value>
+  </data>
+  <data name="Xoa_Don_Vi_Da_Chon_Viec_Nay_Khong_Hoan_Tac_Duoc" xml:space="preserve">
+    <value>Xóa đơn vị đã chọn? Việc này không hoàn tác được.</value>
+  </data>
+  <data name="Xoa_Dong" xml:space="preserve">
+    <value>Xóa dòng</value>
+  </data>
+  <data name="Xoa_Mon_Khoi_Don" xml:space="preserve">
+    <value>🗑  Xóa món khỏi đơn</value>
+  </data>
+  <data name="Xoa_P0_Don" xml:space="preserve">
+    <value>Xóa {0} đơn</value>
+  </data>
+  <data name="Xoa_P0_Don_Dang_Cho" xml:space="preserve">
+    <value>Xóa {0} đơn đang chờ?</value>
+  </data>
+  <data name="Xoa_Phieu" xml:space="preserve">
+    <value>Xóa phiếu</value>
+  </data>
+  <data name="Xoa_Phieu_Kiem_Kho" xml:space="preserve">
+    <value>xóa phiếu kiểm kho</value>
+  </data>
+  <data name="Xoa_Phieu_Kiem_Kho_P0_So_Da_Nhap_Se_Mat_Kho_Khong_Bi_Anh_Huo" xml:space="preserve">
+    <value>Xóa phiếu kiểm kho {0}?
+
+Số đã nhập sẽ mất. Kho không bị ảnh hưởng.</value>
+  </data>
+  <data name="Xoa_Tat_Ca_Don_Cho" xml:space="preserve">
+    <value>Xóa tất cả đơn chờ</value>
+  </data>
+  <data name="Xoa_Toan_Bo_Mon_Trong_Don_Dang_Order" xml:space="preserve">
+    <value>Xóa toàn bộ món trong đơn đang order?</value>
+  </data>
+  <data name="Xu_Huong_Doanh_Thu_Theo_Ngay_Bieu_Do_Duong" xml:space="preserve">
+    <value>📉 Xu hướng doanh thu theo ngày (Biểu đồ đường)</value>
+  </data>
+  <data name="Xuat_CSV" xml:space="preserve">
+    <value>Xuất CSV</value>
+  </data>
+  <data name="Xuat_Excel" xml:space="preserve">
+    <value>📊 Xuất Excel</value>
+  </data>
+  <data name="Xuat_File_Bao_Cao" xml:space="preserve">
+    <value>Xuất file báo cáo</value>
+  </data>
+  <data name="Xuat_File_Bao_Cao_2" xml:space="preserve">
+    <value>📑 Xuất File Báo Cáo</value>
+  </data>
+  <data name="Xuat_File_CSV_Thanh_Cong" xml:space="preserve">
+    <value>Xuất file CSV thành công!</value>
+  </data>
+  <data name="Xuat_File_Excel_Thanh_Cong" xml:space="preserve">
+    <value>Xuất file Excel thành công!</value>
+  </data>
+  <data name="Xuat_File_HTML_Thanh_Cong" xml:space="preserve">
+    <value>Xuất file HTML thành công!</value>
+  </data>
+  <data name="Xuat_File_PDF_Thanh_Cong" xml:space="preserve">
+    <value>Xuất file PDF thành công!</value>
+  </data>
+  <data name="Xuat_File_Thanh_Cong" xml:space="preserve">
+    <value>Xuất file thành công</value>
+  </data>
+  <data name="Xuat_File_Thanh_Cong_Duong_Dan_P0_Ban_Co_Muon_Mo_File_Nay_Ng" xml:space="preserve">
+    <value>Xuất file thành công!
+Đường dẫn:
+{0}
+
+Bạn có muốn mở file này ngay bây giờ không?</value>
+  </data>
+  <data name="Xuat_Hien_Khi_Lap_Phieu_Nhap_Moi" xml:space="preserve">
+    <value>xuất hiện khi lập phiếu nhập mới.</value>
+  </data>
+  <data name="Xuat_Hoa_Don_Dien_Tu" xml:space="preserve">
+    <value>Xuất Hóa đơn điện tử</value>
+  </data>
+  <data name="Xuat_PDF" xml:space="preserve">
+    <value>📕 Xuất PDF</value>
+  </data>
+  <data name="Yeu_Cau" xml:space="preserve">
+    <value>Yêu cầu</value>
+  </data>
+</root>

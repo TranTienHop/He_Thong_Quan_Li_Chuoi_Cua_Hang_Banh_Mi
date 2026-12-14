@@ -12,7 +12,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
     /// <summary>Một ca trong danh mục ca làm (ô chọn ca).</summary>
     public sealed record DanhMucCaDong(int MaCaLam, string MaCode, string TenCa, TimeSpan GioBatDau, TimeSpan GioKetThuc, bool DangHoatDong)
     {
-        public string HienThi => $"{MaCode} · {TenCa}{(DangHoatDong ? "" : " (Ngừng)")}";
+        public string HienThi => $"{MaCode} · {TenCa}{(DangHoatDong ? "" : L.T(" (Ngừng)"))}";
     }
 
     /// <summary>Một dòng lịch phân ca (tên thuộc tính trùng tên cột lưới cũ).</summary>
@@ -74,7 +74,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             await using var db = AppDb.Create();
             var ca = new DanhMucCaLam { MaCode = maCode, TenCa = ten, GioBatDau = batDau, GioKetThuc = ketThuc };
             db.DanhMucCaLams.Add(ca);
-            await LuuAsync(db, "Mã ca làm đã tồn tại.");
+            await LuuAsync(db, L.T("Mã ca làm đã tồn tại."));
             return ca.MaCaLam;
         }
 
@@ -82,12 +82,12 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         {
             await using var db = AppDb.Create();
             DanhMucCaLam ca = await db.DanhMucCaLams.FindAsync(maCaLam)
-                ?? throw new InvalidOperationException("Ca làm không tồn tại.");
+                ?? throw new InvalidOperationException(L.T("Ca làm không tồn tại."));
             ca.MaCode = maCode;
             ca.TenCa = ten;
             ca.GioBatDau = batDau;
             ca.GioKetThuc = ketThuc;
-            await LuuAsync(db, "Mã ca làm đã được một ca khác sử dụng.");
+            await LuuAsync(db, L.T("Mã ca làm đã được một ca khác sử dụng."));
         }
 
         public async Task<bool> DoiTrangThaiCaAsync(int maCaLam)
@@ -128,9 +128,9 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             bool nhanVienHopLe = await db.NhanViens.AnyAsync(n => n.MaNhanVien == maNhanVien && n.DangHoatDong
                 && n.MaChiNhanh == maChiNhanh && n.MaChiNhanhNavigation.DangHoatDong);
             if (!nhanVienHopLe)
-                throw new InvalidOperationException("Nhân viên không hoạt động hoặc không thuộc chi nhánh đã chọn.");
+                throw new InvalidOperationException(L.T("Nhân viên không hoạt động hoặc không thuộc chi nhánh đã chọn."));
             if (!await db.DanhMucCaLams.AnyAsync(c => c.MaCaLam == maCaLam && c.DangHoatDong))
-                throw new InvalidOperationException("Ca làm không tồn tại hoặc đã ngừng sử dụng.");
+                throw new InvalidOperationException(L.T("Ca làm không tồn tại hoặc đã ngừng sử dụng."));
 
             var lich = new LichPhanCa
             {
@@ -138,7 +138,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             };
             db.LichPhanCas.Add(lich);
             // Ràng buộc UNIQUE (nhân viên, ca, ngày) trong CSDL chặn xếp trùng kể cả khi hai máy bấm cùng lúc.
-            await LuuAsync(db, "Nhân viên đã được xếp ca này trong ngày đã chọn.");
+            await LuuAsync(db, L.T("Nhân viên đã được xếp ca này trong ngày đã chọn."));
             return lich.MaLich;
         }
 

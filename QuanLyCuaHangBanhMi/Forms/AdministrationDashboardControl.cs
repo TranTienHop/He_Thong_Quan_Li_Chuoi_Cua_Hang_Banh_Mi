@@ -11,10 +11,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             InitializeComponent();
             lblUser.Text = $"{UserSession.FullName} · {UserSession.RoleName}";
             btnHome.Click += (_, _) => ShowHome();
-            btnAccounts.Click += (_, _) => ShowSection("SYS_ACCOUNT", "Tài khoản", tabAccounts: true);
-            btnRoles.Click += (_, _) => ShowSection("SYS_ROLE", "Vai trò & quyền", tabRoles: true);
-            btnBranches.Click += (_, _) => ShowSection("SYS_BRANCH", "Chi nhánh", tabBranches: true);
-            btnShifts.Click += (_, _) => ShowSection("SYS_SHIFT", "Ca làm", tabShifts: true);
+            btnAccounts.Click += (_, _) => ShowSection("SYS_ACCOUNT", L.T("Tài khoản"), tabAccounts: true);
+            btnRoles.Click += (_, _) => ShowSection("SYS_ROLE", L.T("Vai trò & quyền"), tabRoles: true);
+            btnBranches.Click += (_, _) => ShowSection("SYS_BRANCH", L.T("Chi nhánh"), tabBranches: true);
+            btnShifts.Click += (_, _) => ShowSection("SYS_SHIFT", L.T("Ca làm"), tabShifts: true);
             ShowHome();
         }
 
@@ -35,11 +35,11 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             switch (key)
             {
-                case "admin.accounts": ShowSection("SYS_ACCOUNT", "Tài khoản", tabAccounts: true); break;
-                case "admin.roles": ShowSection("SYS_ROLE", "Vai trò và quyền", tabRoles: true); break;
-                case "admin.branches": ShowSection("SYS_BRANCH", "Chi nhánh", tabBranches: true); break;
-                case "admin.shifts": ShowSection("SYS_SHIFT", "Ca làm", tabShifts: true); break;
-                case "admin.schedule": ShowSection("SYS_SHIFT", "Lịch phân ca", tabSchedule: true); break;
+                case "admin.accounts": ShowSection("SYS_ACCOUNT", L.T("Tài khoản"), tabAccounts: true); break;
+                case "admin.roles": ShowSection("SYS_ROLE", L.T("Vai trò và quyền"), tabRoles: true); break;
+                case "admin.branches": ShowSection("SYS_BRANCH", L.T("Chi nhánh"), tabBranches: true); break;
+                case "admin.shifts": ShowSection("SYS_SHIFT", L.T("Ca làm"), tabShifts: true); break;
+                case "admin.schedule": ShowSection("SYS_SHIFT", L.T("Lịch phân ca"), tabSchedule: true); break;
                 default: ShowHome(); break;
             }
         }
@@ -57,7 +57,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             administration.Visible = false;
             homePanel.Visible = true;
-            lblBreadcrumb.Text = "Trang chủ  ›  Quản trị hệ thống";
+            lblBreadcrumb.Text = L.T("Trang chủ  ›  Quản trị hệ thống");
             SetSelected(btnHome);
         }
 
@@ -67,15 +67,15 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (!UserSession.HasPermission(permission))
             {
-                MessageBox.Show("Bạn không có quyền truy cập chức năng này.",
-                    "Không đủ quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Bạn không có quyền truy cập chức năng này."),
+                    L.T("Không đủ quyền"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             administration.NavigateToSection(tabAccounts, tabRoles, tabBranches, tabShifts, tabSchedule);
             homePanel.Visible = false;
             administration.Visible = true;
-            lblBreadcrumb.Text = $"Trang chủ  ›  {title}";
+            lblBreadcrumb.Text = L.F("Trang chủ  ›  {0}", title);
             SetSelected(tabAccounts ? btnAccounts :
                 tabRoles ? btnRoles : tabBranches ? btnBranches : btnShifts);
         }

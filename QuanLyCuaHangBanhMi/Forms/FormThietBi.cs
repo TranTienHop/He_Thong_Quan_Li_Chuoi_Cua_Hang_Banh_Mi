@@ -36,8 +36,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 c.DropDownStyle = ComboBoxStyle.DropDownList;
 
             // Danh sách cố định (không cần truy vấn DB)
-            cboLocLoai.BindList(ThietBiService.Pairs(ThietBiService.Loai, "(Tất cả loại)"), "Text", "Code");
-            cboLocTT.BindList(ThietBiService.Pairs(ThietBiService.TinhTrang, "(Tất cả tình trạng)"), "Text", "Code");
+            cboLocLoai.BindList(ThietBiService.Pairs(ThietBiService.Loai, L.T("(Tất cả loại)")), "Text", "Code");
+            cboLocTT.BindList(ThietBiService.Pairs(ThietBiService.TinhTrang, L.T("(Tất cả tình trạng)")), "Text", "Code");
             cboLoai.BindList(ThietBiService.Pairs(ThietBiService.Loai), "Text", "Code");
             cboTinhTrang.BindList(ThietBiService.Pairs(ThietBiService.TinhTrang), "Text", "Code");
 
@@ -69,7 +69,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             _dangNap = true;
             var dtLoc = LookupService.ChiNhanh();
-            if (Session.LaAdmin) dtLoc.ThemTatCa("TenChiNhanh", "MaChiNhanh", -1, "(Tất cả chi nhánh)");
+            if (Session.LaAdmin) dtLoc.ThemTatCa("TenChiNhanh", "MaChiNhanh", -1, L.T("(Tất cả chi nhánh)"));
             cboLocCN.BindList(dtLoc, "TenChiNhanh", "MaChiNhanh");
             cboLocCN.SelectedValue = Session.LaAdmin ? giuLoc : Session.MaChiNhanh;
             cboLocCN.Enabled = Session.LaAdmin;               // quản lý chỉ xem chi nhánh của mình
@@ -105,14 +105,14 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgv.HideCols("MaThietBi", "MaChiNhanh", "GhiChu");
                 dgv.Heads(
                     ("MaCode", "Mã"),
-                    ("TenChiNhanh", "Chi nhánh"),
-                    ("TenThietBi", "Tên thiết bị"),
-                    ("LoaiThietBi", "Loại"),
-                    ("SoLuong", "SL"),
-                    ("NgayMua", "Ngày mua"),
-                    ("DonGiaMua", "Đơn giá mua"),
-                    ("GiaTri", "Giá trị"),
-                    ("TinhTrang", "Tình trạng"));
+                    ("TenChiNhanh", L.T("Chi nhánh")),
+                    ("TenThietBi", L.T("Tên thiết bị")),
+                    ("LoaiThietBi", L.T("Loại")),
+                    ("SoLuong", L.T("SL")),
+                    ("NgayMua", L.T("Ngày mua")),
+                    ("DonGiaMua", L.T("Đơn giá mua")),
+                    ("GiaTri", L.T("Giá trị")),
+                    ("TinhTrang", L.T("Tình trạng")));
                 dgv.Columns["MaCode"]!.FillWeight = 90;
                 dgv.Columns["TenChiNhanh"]!.FillWeight = 120;
                 dgv.Columns["TenThietBi"]!.FillWeight = 220;
@@ -165,8 +165,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             int chuY = conQuanLy.Count(r => r.TinhTrang is "BaoTri" or "HuHong");
 
             lblTongKet.ForeColor = chuY > 0 ? Theme.Warning : Theme.Muted;
-            lblTongKet.Text = $"{dt.Count} dòng   •   {tongSL:N0} thiết bị đang quản lý   •   Giá trị mua {giaTri:N0} đ" +
-                              (chuY > 0 ? $"   •   {chuY} cần chú ý (bảo trì / hư hỏng)" : "");
+            lblTongKet.Text = L.F("{0} dòng   •   {1:N0} thiết bị đang quản lý   •   Giá trị mua {2:N0} đ", dt.Count, tongSL, giaTri) +
+                              (chuY > 0 ? L.F("   •   {0} cần chú ý (bảo trì / hư hỏng)", chuY) : "");
         }
 
         private void Dgv_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
@@ -275,8 +275,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void CapNhatGiaTri()
         {
             lblGiaTri.Text = numDonGia.Value > 0
-                ? $"{numSoLuong.Value * numDonGia.Value:N0} đ  ({numSoLuong.Value:N0} × {numDonGia.Value:N0})"
-                : "— (chưa nhập đơn giá)";
+                ? L.F("{0:N0} đ  ({1:N0} × {2:N0})", numSoLuong.Value * numDonGia.Value, numSoLuong.Value, numDonGia.Value)
+                : L.T("— (chưa nhập đơn giá)");
         }
 
         // ==================================================================
@@ -289,44 +289,44 @@ namespace QuanLyCuaHangBanhMi.Forms
             string ma = txtMaCode.Text.Trim();
             if (_ma == null && ma.Length == 0)
             {
-                Err.SetError(txtMaCode, "Nhập mã hoặc bấm 'Gợi ý'");
+                Err.SetError(txtMaCode, L.T("Nhập mã hoặc bấm 'Gợi ý'"));
                 txtMaCode.Focus();
                 return;
             }
             if (cboChiNhanh.SelectedValue is not int cn)
             {
-                Err.SetError(cboChiNhanh, "Chọn chi nhánh");
+                Err.SetError(cboChiNhanh, L.T("Chọn chi nhánh"));
                 return;
             }
             string ten = txtTen.Text.Trim();
             if (ten.Length == 0)
             {
-                Err.SetError(txtTen, "Nhập tên thiết bị");
+                Err.SetError(txtTen, L.T("Nhập tên thiết bị"));
                 txtTen.Focus();
                 return;
             }
             if (cboLoai.SelectedValue is not string loai || loai.Length == 0)
             {
-                Err.SetError(cboLoai, "Chọn loại thiết bị");
+                Err.SetError(cboLoai, L.T("Chọn loại thiết bị"));
                 cboLoai.Focus();
                 return;
             }
             if (cboTinhTrang.SelectedValue is not string tt)
             {
-                Err.SetError(cboTinhTrang, "Chọn tình trạng");
+                Err.SetError(cboTinhTrang, L.T("Chọn tình trạng"));
                 return;
             }
             if (dtpNgayMua.Checked && dtpNgayMua.Value.Date > DateTime.Today)
             {
-                Err.SetError(dtpNgayMua, "Ngày mua không được ở tương lai");
+                Err.SetError(dtpNgayMua, L.T("Ngày mua không được ở tương lai"));
                 return;
             }
 
             // Thanh lý là thao tác "xóa mềm" nên hỏi lại trước khi đổi
             if (_ma != null && _ttCu != "ThanhLy" && tt == "ThanhLy" &&
-                !Msg.Hoi("Chuyển thiết bị này sang \"Đã thanh lý\"?\n\n" +
-                         "Thiết bị sẽ không còn tính vào số lượng và giá trị tài sản. " +
-                         "Dòng vẫn được giữ lại để tra cứu."))
+                !Msg.Hoi(L.T("Chuyển thiết bị này sang \"Đã thanh lý\"?\n\n") +
+                         L.T("Thiết bị sẽ không còn tính vào số lượng và giá trị tài sản. ") +
+                         L.T("Dòng vẫn được giữ lại để tra cứu.")))
                 return;
 
             try
@@ -340,7 +340,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 int id = await ThietBiService.LuuAsync(dto, GioiHanCN);
                 NapDanhSach(id);
                 lblTongKet.ForeColor = Theme.Success;
-                lblTongKet.Text = $"Đã lưu \"{ten}\" lúc {DateTime.Now:HH:mm:ss}.";
+                lblTongKet.Text = L.F("Đã lưu \"{0}\" lúc {1:HH:mm:ss}.", ten, DateTime.Now);
             }
             catch (Exception ex)
             {

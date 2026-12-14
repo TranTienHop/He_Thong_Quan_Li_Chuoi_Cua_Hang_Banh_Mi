@@ -35,8 +35,8 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             var dt = OrderRepository.GetOpenShift(maChiNhanh);
             return dt.Rows.Count > 0
-                ? $"Ca #{dt.Rows[0]["MaCa"]} mở lúc {dt.Rows[0].Field<DateTime>("GioMo"):HH:mm}"
-                : "Chưa mở ca";
+                ? L.F("Ca #{0} mở lúc {1:HH:mm}", dt.Rows[0]["MaCa"], dt.Rows[0].Field<DateTime>("GioMo"))
+                : L.T("Chưa mở ca");
         }
 
         public DataTable GetActivePromotions(int maChiNhanh)
@@ -73,11 +73,11 @@ namespace QuanLyCuaHangBanhMi.Services
             AuthorizationGuard.Demand(PermissionCodes.PosPayment);
             ArgumentNullException.ThrowIfNull(request);
             if (request.ChiTiet.Count == 0)
-                throw new InvalidOperationException("Đơn chưa có món nào.");
+                throw new InvalidOperationException(L.T("Đơn chưa có món nào."));
 
             (DonHang don, KetQuaTinhTien kq) = TinhLaiDon(request);
             if (request.DiemTru > kq.DiemDoiToiDa)
-                throw new InvalidOperationException($"Khách chỉ đổi được tối đa {kq.DiemDoiToiDa:N0} điểm cho đơn này.");
+                throw new InvalidOperationException(L.F("Khách chỉ đổi được tối đa {0:N0} điểm cho đơn này.", kq.DiemDoiToiDa));
 
             bool khop = kq.TienHang == request.TienHang
                      && kq.TongGiam == request.TienGiam
@@ -88,8 +88,8 @@ namespace QuanLyCuaHangBanhMi.Services
                      && (request.MaKhuyenMai == null) == (kq.TienGiamKhuyenMai == 0);
             if (!khop)
                 throw new InvalidOperationException(
-                    "Số tiền trên đơn không khớp với giá, khuyến mãi hoặc điểm hiện hành (có thể vừa được thay đổi). " +
-                    $"Tổng đúng là {kq.TongThanhToan:N0} đ. Hãy kiểm tra lại đơn rồi thanh toán.");
+                    L.T("Số tiền trên đơn không khớp với giá, khuyến mãi hoặc điểm hiện hành (có thể vừa được thay đổi). ") +
+                    L.F("Tổng đúng là {0:N0} đ. Hãy kiểm tra lại đơn rồi thanh toán.", kq.TongThanhToan));
 
             don.PhanBoGiam(kq.TongGiam);
             var daKiemTra = new CheckoutRequest
@@ -125,12 +125,12 @@ namespace QuanLyCuaHangBanhMi.Services
             foreach (ChiTietDonHang dong in request.ChiTiet)
             {
                 if (!gia.TryGetValue(dong.MaSanPham, out GiaMonHienHanh? g))
-                    throw new InvalidOperationException($"Món \"{dong.TenSanPham}\" hiện không còn bán tại chi nhánh này.");
+                    throw new InvalidOperationException(L.F("Món \"{0}\" hiện không còn bán tại chi nhánh này.", dong.TenSanPham));
                 // Đơn giá = giá bán tại chi nhánh + tiền các tùy chọn (topping) đã chọn.
                 decimal donGiaDung = g.GiaBan + dong.TuyChon.Sum(t => t.GiaThem);
                 if (dong.DonGia != donGiaDung)
                     throw new InvalidOperationException(
-                        $"Giá món \"{g.TenSanPham}\" đã thay đổi ({donGiaDung:N0} đ). Hãy tải lại thực đơn rồi thanh toán.");
+                        L.F("Giá món \"{0}\" đã thay đổi ({1:N0} đ). Hãy tải lại thực đơn rồi thanh toán.", g.TenSanPham, donGiaDung));
 
                 SanPhamBanHang mon = SanPhamBanHangFactory.Create(g.MaSanPham, g.TenSanPham, g.LoaiSanPham, g.TenDanhMuc, g.GiaBan, null);
                 don.ThemMon(mon, dong.SoLuong, donGiaDung, donGiaDung, dong.GhiChu, dong.TuyChon);
@@ -138,12 +138,12 @@ namespace QuanLyCuaHangBanhMi.Services
 
             if (request.MaKhachHang is int maKhach)
                 don.GanKhachHang(_banHang.KhachHangDangHoatDong(maKhach)
-                    ?? throw new InvalidOperationException("Khách hàng không tồn tại hoặc đã ngưng hoạt động."));
+                    ?? throw new InvalidOperationException(L.T("Khách hàng không tồn tại hoặc đã ngưng hoạt động.")));
 
             KhuyenMaiDonHang? km = null;
             if (request.MaKhuyenMai is int maKm)
                 km = _banHang.KhuyenMaiConHieuLuc(maKm, request.MaChiNhanh)
-                    ?? throw new InvalidOperationException("Chương trình khuyến mãi đã hết hạn hoặc bị tắt. Vui lòng chọn lại.");
+                    ?? throw new InvalidOperationException(L.T("Chương trình khuyến mãi đã hết hạn hoặc bị tắt. Vui lòng chọn lại."));
 
             KetQuaTinhTien kq = TinhTienDonHang.Tinh(don, km, request.NguonDon, request.LoaiDon,
                 request.PhiShip, request.DiemTru, quyDinh);

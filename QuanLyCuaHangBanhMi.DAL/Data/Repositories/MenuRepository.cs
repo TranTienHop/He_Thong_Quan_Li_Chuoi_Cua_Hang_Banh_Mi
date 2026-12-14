@@ -75,7 +75,7 @@ public sealed class EfMenuRepository : IMenuRepository
         await using var db = Db();
         DanhMuc danhMuc = maDanhMuc == 0
             ? db.DanhMucs.Add(new DanhMuc()).Entity
-            : await db.DanhMucs.FindAsync(maDanhMuc) ?? throw new InvalidOperationException("Danh mục không còn tồn tại.");
+            : await db.DanhMucs.FindAsync(maDanhMuc) ?? throw new InvalidOperationException(L.T("Danh mục không còn tồn tại."));
         danhMuc.TenDanhMuc = tenDanhMuc;
         danhMuc.DangHoatDong = dangHoatDong;
         await db.SaveChangesAsync();
@@ -120,7 +120,7 @@ public sealed class EfMenuRepository : IMenuRepository
         await using var db = Db();
         DonVi donVi = maDonVi == 0
             ? db.DonVis.Add(new DonVi()).Entity
-            : await db.DonVis.FindAsync(maDonVi) ?? throw new InvalidOperationException("Đơn vị không còn tồn tại.");
+            : await db.DonVis.FindAsync(maDonVi) ?? throw new InvalidOperationException(L.T("Đơn vị không còn tồn tại."));
         donVi.TenDonVi = tenDonVi;
         donVi.LoaiDonVi = loaiDonVi;
         await db.SaveChangesAsync();
@@ -164,7 +164,7 @@ public sealed class EfMenuRepository : IMenuRepository
             .OrderBy(sp => sp.TenSanPham)
             .Select(sp => new LuaChon(sp.MaSanPham,
                 (sp.MaSku == null || sp.MaSku == "" ? sp.TenSanPham : sp.MaSku + " · " + sp.TenSanPham)
-                + (sp.DangHoatDong ? "" : " [Ngừng kinh doanh]")))
+                + (sp.DangHoatDong ? "" : L.T(" [Ngừng kinh doanh]"))))
             .ToListAsync();
     }
 
@@ -179,7 +179,7 @@ public sealed class EfMenuRepository : IMenuRepository
         await using var db = Db();
         SanPham sp = luu.MaSanPham == 0
             ? db.SanPhams.Add(new SanPham()).Entity
-            : await db.SanPhams.FindAsync(luu.MaSanPham) ?? throw new InvalidOperationException("Sản phẩm không còn tồn tại.");
+            : await db.SanPhams.FindAsync(luu.MaSanPham) ?? throw new InvalidOperationException(L.T("Sản phẩm không còn tồn tại."));
         sp.MaDanhMuc = luu.MaDanhMuc;
         sp.MaDonViBan = luu.MaDonViBan;
         sp.TenSanPham = luu.TenSanPham;

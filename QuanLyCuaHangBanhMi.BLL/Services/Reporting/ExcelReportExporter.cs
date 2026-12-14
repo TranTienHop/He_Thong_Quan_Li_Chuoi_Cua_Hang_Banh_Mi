@@ -26,11 +26,11 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
         {
             await Task.Run(() =>
             {
-                statusProgress?.Report("Đang chuẩn bị dữ liệu xuất Excel...");
+                statusProgress?.Report(L.T("Đang chuẩn bị dữ liệu xuất Excel..."));
                 progress?.Report(15);
 
                 using var workbook = new XLWorkbook();
-                var worksheet = workbook.Worksheets.Add("Báo Cáo");
+                var worksheet = workbook.Worksheets.Add(L.T("Báo Cáo"));
 
                 worksheet.ShowGridLines = true;
 
@@ -50,36 +50,36 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
 
                 // 2. Thông tin phạm vi
                 int currentRow = 4;
-                worksheet.Cell(currentRow, 2).Value = "Khoảng thời gian:";
+                worksheet.Cell(currentRow, 2).Value = L.T("Khoảng thời gian:");
                 worksheet.Cell(currentRow, 2).Style.Font.Bold = true;
                 worksheet.Cell(currentRow, 3).Value = period;
 
                 currentRow++;
-                worksheet.Cell(currentRow, 2).Value = "Chi nhánh:";
+                worksheet.Cell(currentRow, 2).Value = L.T("Chi nhánh:");
                 worksheet.Cell(currentRow, 2).Style.Font.Bold = true;
                 worksheet.Cell(currentRow, 3).Value = branchName;
 
                 currentRow++;
-                worksheet.Cell(currentRow, 2).Value = "Ngày xuất:";
+                worksheet.Cell(currentRow, 2).Value = L.T("Ngày xuất:");
                 worksheet.Cell(currentRow, 2).Style.Font.Bold = true;
                 worksheet.Cell(currentRow, 3).Value = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
 
                 currentRow++;
-                worksheet.Cell(currentRow, 2).Value = "Người lập báo cáo:";
+                worksheet.Cell(currentRow, 2).Value = L.T("Người lập báo cáo:");
                 worksheet.Cell(currentRow, 2).Style.Font.Bold = true;
-                worksheet.Cell(currentRow, 3).Value = string.IsNullOrEmpty(UserSession.FullName) ? "Quản trị viên" : $"{UserSession.FullName} ({UserSession.RoleName})";
+                worksheet.Cell(currentRow, 3).Value = string.IsNullOrEmpty(UserSession.FullName) ? L.T("Quản trị viên") : $"{UserSession.FullName} ({UserSession.RoleName})";
 
                 currentRow += 2;
 
                 // 3. Khối KPI tóm tắt
                 if (summaryKpis != null && summaryKpis.Count > 0)
                 {
-                    statusProgress?.Report("Đang định dạng các chỉ số KPI...");
+                    statusProgress?.Report(L.T("Đang định dạng các chỉ số KPI..."));
                     progress?.Report(30);
 
                     var kpiTitle = worksheet.Range(currentRow, 2, currentRow, colCount + 1);
                     kpiTitle.Merge();
-                    kpiTitle.Value = "TỔNG HỢP CHỈ SỐ QUAN TRỌNG";
+                    kpiTitle.Value = L.T("TỔNG HỢP CHỈ SỐ QUAN TRỌNG");
                     kpiTitle.Style.Font.Bold = true;
                     kpiTitle.Style.Font.FontSize = 11;
                     kpiTitle.Style.Fill.BackgroundColor = XLColor.FromHtml("#EAECEE");
@@ -89,7 +89,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
 
                     foreach (var kvp in summaryKpis)
                     {
-                        worksheet.Cell(currentRow, 2).Value = kvp.Key;
+                        worksheet.Cell(currentRow, 2).Value = L.T(kvp.Key);
                         worksheet.Cell(currentRow, 2).Style.Font.Bold = true;
                         worksheet.Cell(currentRow, 2).Style.Fill.BackgroundColor = XLColor.FromHtml("#F8F9FA");
 
@@ -107,7 +107,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 }
 
                 // 4. Bảng dữ liệu chính
-                statusProgress?.Report("Đang ghi dữ liệu báo cáo vào Excel...");
+                statusProgress?.Report(L.T("Đang ghi dữ liệu báo cáo vào Excel..."));
                 progress?.Report(45);
 
                 int tableStartRow = currentRow;
@@ -116,7 +116,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 for (int c = 0; c < dataTable.Columns.Count; c++)
                 {
                     var cell = worksheet.Cell(tableStartRow, c + 2);
-                    cell.Value = dataTable.Columns[c].ColumnName;
+                    cell.Value = L.T(dataTable.Columns[c].ColumnName);
                     cell.Style.Font.Bold = true;
                     cell.Style.Font.FontColor = XLColor.White;
                     cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#34495E");
@@ -188,7 +188,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                             }
                             else
                             {
-                                cell.Value = str;
+                                cell.Value = L.T(str);
                                 cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Left;
                             }
                         }
@@ -212,7 +212,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 }
 
                 // 5. Tự động chỉnh độ rộng cột
-                statusProgress?.Report("Đang tự động căn chỉnh kích thước cột...");
+                statusProgress?.Report(L.T("Đang tự động căn chỉnh kích thước cột..."));
                 progress?.Report(85);
 
                 for (int c = 0; c < dataTable.Columns.Count; c++)
@@ -222,12 +222,12 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 worksheet.Column(1).Width = 3;
 
                 // 6. Lưu file
-                statusProgress?.Report("Đang lưu tệp Excel vào đĩa...");
+                statusProgress?.Report(L.T("Đang lưu tệp Excel vào đĩa..."));
                 progress?.Report(95);
 
                 workbook.SaveAs(filePath);
 
-                statusProgress?.Report("Xuất file Excel thành công!");
+                statusProgress?.Report(L.T("Xuất file Excel thành công!"));
                 progress?.Report(100);
             });
         }

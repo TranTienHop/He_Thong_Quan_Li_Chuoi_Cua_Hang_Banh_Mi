@@ -33,11 +33,11 @@ public sealed class MenuService
     public async Task<List<LuaChon>> ChiNhanhLuaChonAsync()
     {
         if (!UserSession.IsAdmin && UserSession.MaChiNhanh <= 0)
-            throw new InvalidOperationException("Không xác định được chi nhánh của tài khoản. Hãy đăng nhập lại hoặc liên hệ quản trị viên.");
+            throw new InvalidOperationException(L.T("Không xác định được chi nhánh của tài khoản. Hãy đăng nhập lại hoặc liên hệ quản trị viên."));
 
         var chiNhanh = await _repo.ChiNhanhDangHoatDongAsync(PhamViChiNhanh);
         var luaChon = chiNhanh.Select(cn => new LuaChon(cn.MaChiNhanh, $"{cn.MaCode} · {cn.TenChiNhanh}")).ToList();
-        if (UserSession.IsAdmin) luaChon.Insert(0, new LuaChon(-1, "Tất cả chi nhánh — chỉ xem"));
+        if (UserSession.IsAdmin) luaChon.Insert(0, new LuaChon(-1, L.T("Tất cả chi nhánh — chỉ xem")));
         return luaChon;
     }
 
@@ -49,7 +49,7 @@ public sealed class MenuService
     public Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, bool dangHoatDong)
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuCategory);
-        string ten = BatBuoc(tenDanhMuc, "Nhập tên danh mục.", 100);
+        string ten = BatBuoc(tenDanhMuc, L.T("Nhập tên danh mục."), 100);
         return _repo.LuuDanhMucAsync(maDanhMuc, ten, dangHoatDong);
     }
 
@@ -67,9 +67,9 @@ public sealed class MenuService
     public Task LuuDonViAsync(int maDonVi, string tenDonVi, string? loaiDonVi)
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuUnit);
-        string ten = BatBuoc(tenDonVi, "Nhập tên đơn vị.", 50);
+        string ten = BatBuoc(tenDonVi, L.T("Nhập tên đơn vị."), 50);
         if (loaiDonVi == null || !LoaiDonViHopLe.Contains(loaiDonVi))
-            throw new InvalidOperationException("Chọn loại đơn vị: khối lượng, thể tích hoặc đếm.");
+            throw new InvalidOperationException(L.T("Chọn loại đơn vị: khối lượng, thể tích hoặc đếm."));
         return _repo.LuuDonViAsync(maDonVi, ten, loaiDonVi);
     }
 
@@ -78,10 +78,10 @@ public sealed class MenuService
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuUnit);
         DonViDong donVi = await _repo.TimDonViAsync(maDonVi)
-            ?? throw new InvalidOperationException("Đơn vị không còn tồn tại.");
+            ?? throw new InvalidOperationException(L.T("Đơn vị không còn tồn tại."));
         if (donVi.DangDuocDung)
             throw new InvalidOperationException(
-                $"Không xóa được \"{donVi.TenDonVi}\": đang dùng cho {donVi.SoSanPham} sản phẩm và {donVi.SoNguyenLieu} nguyên liệu.");
+                L.F("Không xóa được \"{0}\": đang dùng cho {1} sản phẩm và {2} nguyên liệu.", donVi.TenDonVi, donVi.SoSanPham, donVi.SoNguyenLieu));
         await _repo.XoaDonViAsync(maDonVi);
     }
 
@@ -93,15 +93,15 @@ public sealed class MenuService
     public async Task LuuSanPhamAsync(SanPhamLuu sanPham)
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuProduct);
-        string ten = BatBuoc(sanPham.TenSanPham, "Nhập tên sản phẩm.", 200);
+        string ten = BatBuoc(sanPham.TenSanPham, L.T("Nhập tên sản phẩm."), 200);
         string? sku = string.IsNullOrWhiteSpace(sanPham.MaSKU) ? null : sanPham.MaSKU.Trim();
-        if (sku is { Length: > 50 }) throw new InvalidOperationException("Mã SKU tối đa 50 ký tự.");
+        if (sku is { Length: > 50 }) throw new InvalidOperationException(L.T("Mã SKU tối đa 50 ký tự."));
         if (sanPham.MaDanhMuc <= 0 || sanPham.MaDonViBan <= 0)
-            throw new InvalidOperationException("Chọn danh mục và đơn vị bán.");
+            throw new InvalidOperationException(L.T("Chọn danh mục và đơn vị bán."));
         if (!LoaiSanPhamHopLe.Contains(sanPham.LoaiSanPham))
-            throw new InvalidOperationException("Loại sản phẩm không hợp lệ.");
+            throw new InvalidOperationException(L.T("Loại sản phẩm không hợp lệ."));
         if (sku != null && await _repo.TrungSkuAsync(sku, sanPham.MaSanPham))
-            throw new InvalidOperationException($"Mã SKU \"{sku}\" đã được dùng cho sản phẩm khác.");
+            throw new InvalidOperationException(L.F("Mã SKU \"{0}\" đã được dùng cho sản phẩm khác.", sku));
 
         // Combo lấy nguyên liệu từ các món con, không có công thức riêng.
         bool batBuocCongThuc = sanPham.LoaiSanPham != "Combo" && sanPham.BatBuocCongThuc;
@@ -128,8 +128,8 @@ public sealed class MenuService
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuPrice);
         KiemTraChiNhanhDuocSua(maChiNhanh);
-        if (maSanPham <= 0) throw new InvalidOperationException("Chọn sản phẩm cần thiết lập giá.");
-        if (giaBan < 0) throw new InvalidOperationException("Giá bán không được âm.");
+        if (maSanPham <= 0) throw new InvalidOperationException(L.T("Chọn sản phẩm cần thiết lập giá."));
+        if (giaBan < 0) throw new InvalidOperationException(L.T("Giá bán không được âm."));
         return _repo.LuuGiaAsync(maChiNhanh, maSanPham, giaBan, conBan, chiCapNhat);
     }
 
@@ -142,16 +142,16 @@ public sealed class MenuService
 
     private static void KiemTraChiNhanhDuocSua(int maChiNhanh)
     {
-        if (maChiNhanh <= 0) throw new InvalidOperationException("Chọn một chi nhánh cụ thể trước khi lưu giá.");
+        if (maChiNhanh <= 0) throw new InvalidOperationException(L.T("Chọn một chi nhánh cụ thể trước khi lưu giá."));
         if (!UserSession.IsAdmin && maChiNhanh != UserSession.MaChiNhanh)
-            throw new InvalidOperationException("Bạn chỉ được thay đổi giá tại chi nhánh được phân công.");
+            throw new InvalidOperationException(L.T("Bạn chỉ được thay đổi giá tại chi nhánh được phân công."));
     }
 
     private static string BatBuoc(string? giaTri, string thongBao, int doDaiToiDa)
     {
         string v = (giaTri ?? "").Trim();
         if (v.Length == 0) throw new InvalidOperationException(thongBao);
-        if (v.Length > doDaiToiDa) throw new InvalidOperationException($"Tối đa {doDaiToiDa} ký tự.");
+        if (v.Length > doDaiToiDa) throw new InvalidOperationException(L.F("Tối đa {0} ký tự.", doDaiToiDa));
         return v;
     }
 }

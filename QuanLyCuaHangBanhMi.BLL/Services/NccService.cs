@@ -30,7 +30,7 @@ namespace QuanLyCuaHangBanhMi.Services
             var x = new string(s.Where(c => !char.IsWhiteSpace(c) && c != '.' && c != '-').ToArray());
             if (!Regex.IsMatch(x, @"^\+?\d{8,15}$"))
             {
-                loi = "Số điện thoại gồm 8–15 chữ số (có thể bắt đầu bằng +).";
+                loi = L.T("Số điện thoại gồm 8–15 chữ số (có thể bắt đầu bằng +).");
                 return null;
             }
             return x;
@@ -41,7 +41,7 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             ten = (ten ?? "").Trim();
             if (ten.Length == 0)
-                throw new InvalidOperationException("Tên nhà cung cấp không được để trống.");
+                throw new InvalidOperationException(L.T("Tên nhà cung cấp không được để trống."));
 
             string? sdtChuan = ChuanHoaSdt(sdt, out string? loiSdt);
             if (loiSdt != null) throw new InvalidOperationException(loiSdt);
@@ -50,7 +50,7 @@ namespace QuanLyCuaHangBanhMi.Services
 
             // Không có ràng buộc UNIQUE ở DB nên kiểm tra trùng tên tại đây
             if (await Repo.TrungTenAsync(ten, ma ?? 0))
-                throw new InvalidOperationException($"Đã có nhà cung cấp tên \"{ten}\".");
+                throw new InvalidOperationException(L.F("Đã có nhà cung cấp tên \"{0}\".", ten));
 
             return await Repo.LuuAsync(ma, ten, sdtChuan, dc, hoatDong);
         }

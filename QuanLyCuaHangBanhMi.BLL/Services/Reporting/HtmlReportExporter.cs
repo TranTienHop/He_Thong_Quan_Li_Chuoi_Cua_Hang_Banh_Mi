@@ -8,7 +8,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
     public sealed class HtmlReportExporter : ReportExporterBase
     {
         public override string FormatDisplayName => "HTML / PDF";
-        public override string FileFilter => "Tài liệu HTML in ấn / PDF (*.html)|*.html|Tất cả tệp (*.*)|*.*";
+        public override string FileFilter => L.T("Tài liệu HTML in ấn / PDF (*.html)|*.html|Tất cả tệp (*.*)|*.*");
         public override string DefaultExtension => ".html";
 
         public override string BuildFileContent(
@@ -54,13 +54,13 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
             sb.AppendLine("    <div class=\"report-card\">");
             sb.AppendLine("        <div class=\"header\">");
             sb.AppendLine("            <div>");
-            sb.AppendLine("                <div class=\"shop-name\">🥪 TIỆM BÁNH MÌ NGON</div>");
+            sb.AppendLine(L.T("                <div class=\"shop-name\">🥪 TIỆM BÁNH MÌ NGON</div>"));
             sb.AppendLine($"                <div class=\"report-title\">{title.ToUpperInvariant()}</div>");
-            sb.AppendLine($"                <div class=\"meta-info\">Khoảng thời gian: <b>{period}</b> | Chi nhánh: <b>{branchName}</b></div>");
+            sb.AppendLine(L.F("                <div class=\"meta-info\">Khoảng thời gian: <b>{0}</b> | Chi nhánh: <b>{1}</b></div>", period, branchName));
             sb.AppendLine("            </div>");
             sb.AppendLine("            <div style=\"text-align: right;\">");
-            sb.AppendLine($"                <div class=\"meta-info\">Ngày lập: {DateTime.Now:dd/MM/yyyy HH:mm}</div>");
-            sb.AppendLine("                <button class=\"no-print\" onclick=\"window.print()\" style=\"margin-top: 8px; padding: 6px 14px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;\">🖨️ In Báo Cáo / Lưu PDF</button>");
+            sb.AppendLine(L.F("                <div class=\"meta-info\">Ngày lập: {0:dd/MM/yyyy HH:mm}</div>", DateTime.Now));
+            sb.AppendLine(L.T("                <button class=\"no-print\" onclick=\"window.print()\" style=\"margin-top: 8px; padding: 6px 14px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;\">🖨️ In Báo Cáo / Lưu PDF</button>"));
             sb.AppendLine("            </div>");
             sb.AppendLine("        </div>");
 
@@ -70,7 +70,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 foreach (var kpi in summaryKpis)
                 {
                     sb.AppendLine("            <div class=\"kpi-card\">");
-                    sb.AppendLine($"                <div class=\"kpi-title\">{kpi.Key}</div>");
+                    sb.AppendLine($"                <div class=\"kpi-title\">{L.T(kpi.Key)}</div>");
                     sb.AppendLine($"                <div class=\"kpi-val\">{kpi.Value}</div>");
                     sb.AppendLine("            </div>");
                 }
@@ -80,7 +80,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
             sb.AppendLine("        <table>");
             sb.AppendLine("            <thead><tr>");
             foreach (DataColumn col in dataTable.Columns)
-                sb.AppendLine($"                <th>{col.ColumnName}</th>");
+                sb.AppendLine($"                <th>{L.T(col.ColumnName)}</th>");
             sb.AppendLine("            </tr></thead><tbody>");
 
             foreach (DataRow row in dataTable.Rows)
@@ -93,9 +93,9 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
 
             sb.AppendLine("            </tbody></table>");
             sb.AppendLine("        <div class=\"signatures\">");
-            sb.AppendLine("            <div class=\"sig-box\"><div class=\"sig-title\">Người Lập Biểu</div><div>(Ký và ghi rõ họ tên)</div></div>");
-            sb.AppendLine("            <div class=\"sig-box\"><div class=\"sig-title\">Kế Toán Trưởng</div><div>(Ký và ghi rõ họ tên)</div></div>");
-            sb.AppendLine("            <div class=\"sig-box\"><div class=\"sig-title\">Giám Đốc / Chủ Quán</div><div>(Ký và đóng dấu)</div></div>");
+            sb.AppendLine(L.T("            <div class=\"sig-box\"><div class=\"sig-title\">Người Lập Biểu</div><div>(Ký và ghi rõ họ tên)</div></div>"));
+            sb.AppendLine(L.T("            <div class=\"sig-box\"><div class=\"sig-title\">Kế Toán Trưởng</div><div>(Ký và ghi rõ họ tên)</div></div>"));
+            sb.AppendLine(L.T("            <div class=\"sig-box\"><div class=\"sig-title\">Giám Đốc / Chủ Quán</div><div>(Ký và đóng dấu)</div></div>"));
             sb.AppendLine("        </div>");
             sb.AppendLine("    </div></body></html>");
             return sb.ToString();

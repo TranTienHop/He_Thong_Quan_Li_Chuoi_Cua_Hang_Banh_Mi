@@ -86,7 +86,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             else
             {
                 ncc = await db.NhaCungCaps.FindAsync(ma.Value)
-                    ?? throw new InvalidOperationException("Không tìm thấy nhà cung cấp (có thể đã bị xóa).");
+                    ?? throw new InvalidOperationException(L.T("Không tìm thấy nhà cung cấp (có thể đã bị xóa)."));
             }
             ncc.TenNcc = ten;
             ncc.SoDienThoai = sdt;
@@ -151,7 +151,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             else
             {
                 tb = await db.ThietBis.FindAsync(ma.Value)
-                    ?? throw new InvalidOperationException("Không tìm thấy thiết bị (có thể đã bị xóa).");
+                    ?? throw new InvalidOperationException(L.T("Không tìm thấy thiết bị (có thể đã bị xóa)."));
             }
             tb.TenThietBi = ten;
             tb.LoaiThietBi = loai;
@@ -163,7 +163,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             try { await db.SaveChangesAsync(); }
             catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
             {
-                throw new InvalidOperationException("Mã thiết bị đã tồn tại, hãy dùng mã khác (bấm 'Gợi ý').", ex);
+                throw new InvalidOperationException(L.T("Mã thiết bị đã tồn tại, hãy dùng mã khác (bấm 'Gợi ý')."), ex);
             }
             return tb.MaThietBi;
         }
@@ -249,12 +249,12 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             else
             {
                 nl = await db.NguyenLieus.FindAsync(ma.Value)
-                    ?? throw new InvalidOperationException("Không tìm thấy nguyên liệu (có thể đã bị xóa).");
+                    ?? throw new InvalidOperationException(L.T("Không tìm thấy nguyên liệu (có thể đã bị xóa)."));
                 // Lớp bảo vệ thật nằm ở đây; form chỉ khóa ô cho dễ nhìn.
                 if (nl.MaDonViGoc != maDonVi && await CoPhatSinhAsync(ma.Value))
                     throw new InvalidOperationException(
-                        "Nguyên liệu đã có tồn kho, công thức hoặc phiếu nên không thể đổi đơn vị gốc " +
-                        "(sẽ làm sai toàn bộ số liệu cũ).");
+                        L.T("Nguyên liệu đã có tồn kho, công thức hoặc phiếu nên không thể đổi đơn vị gốc ") +
+                        L.T("(sẽ làm sai toàn bộ số liệu cũ)."));
             }
             nl.TenNguyenLieu = ten;
             nl.MaDonViGoc = maDonVi;
@@ -297,12 +297,12 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         {
             await using var db = AppDb.Create();
             SanPham sp = await db.SanPhams.Include(s => s.CongThucs).SingleOrDefaultAsync(s => s.MaSanPham == maSanPham)
-                ?? throw new InvalidOperationException("Không tìm thấy món.");
+                ?? throw new InvalidOperationException(L.T("Không tìm thấy món."));
             if (!string.Equals(sp.LoaiSanPham, "ThanhPham", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException(
-                    "Chỉ món thành phẩm mới có công thức (combo trừ kho qua công thức của các món thành phần).");
+                    L.T("Chỉ món thành phẩm mới có công thức (combo trừ kho qua công thức của các món thành phần)."));
             if (dong.Count == 0 && sp.BatBuocCongThuc)
-                throw new InvalidOperationException("Món này bắt buộc có công thức, hãy giữ lại ít nhất một nguyên liệu.");
+                throw new InvalidOperationException(L.T("Món này bắt buộc có công thức, hãy giữ lại ít nhất một nguyên liệu."));
 
             var moi = dong.ToDictionary(d => d.MaNguyenLieu, d => d.SoLuong);
             foreach (CongThuc cu in sp.CongThucs.ToList())

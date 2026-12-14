@@ -43,7 +43,7 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             btnLock.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Danger;
             btnLock.BorderColor = Color.FromArgb(254, 202, 202);
             btnLock.BorderWidth = 1;
-            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(usersGrid, "Không có tài khoản phù hợp với bộ lọc.");
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(usersGrid, L.T("Không có tài khoản phù hợp với bộ lọc."));
             usersGrid.CellPainting += UsersGrid_CellPainting;
             usersGrid.CellMouseClick += UsersGrid_CellMouseClick;
         }
@@ -67,10 +67,10 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
             string status = Convert.ToString(usersGrid.Rows[e.RowIndex].Cells[colStatus.Index].Value)
                 ?? string.Empty;
             string statusAction = string.Equals(status, "Đang hoạt động", StringComparison.OrdinalIgnoreCase)
-                ? "Khóa"
-                : "Mở khóa";
+                ? L.T("Khóa")
+                : L.T("Mở khóa");
 
-            DrawTextButton(e.Graphics, editButton, "Sửa");
+            DrawTextButton(e.Graphics, editButton, L.T("Sửa"));
             DrawTextButton(e.Graphics, statusButton, statusAction);
             e.Handled = true;
         }
@@ -132,12 +132,19 @@ namespace QuanLyCuaHangBanhMi.Forms.Administration
         public void SetRecordCount(int count)
         {
             lblRecordCount.Text = count == 0
-                ? "Hiển thị 0-0 trong 0 bản ghi"
-                : $"Hiển thị 1-{count} trong {count} bản ghi";
+                ? L.T("Hiển thị 0-0 trong 0 bản ghi")
+                : L.F("Hiển thị 1-{0} trong {1} bản ghi", count, count);
         }
 
         private void ConfigureSearchPlaceholder()
         {
+            // Đa ngôn ngữ: chữ gợi ý (lưu trong Tag) được dịch; AccountManagementControl so sánh với Tag nên vẫn khớp.
+            if (txtSearch.Tag is string goiY && L.Has(goiY))
+            {
+                bool dangHienGoiY = txtSearch.Text == goiY;
+                txtSearch.Tag = L.T(goiY);
+                if (dangHienGoiY) txtSearch.Text = (string)txtSearch.Tag;
+            }
             string placeholder = txtSearch.Tag as string ?? string.Empty;
             txtSearch.GotFocus += (_, _) =>
             {

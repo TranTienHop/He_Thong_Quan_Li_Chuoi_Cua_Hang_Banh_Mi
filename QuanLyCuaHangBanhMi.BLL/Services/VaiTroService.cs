@@ -18,7 +18,7 @@ namespace QuanLyCuaHangBanhMi.Services
             EnsureCanManageRoles();
             string normalizedKeyword = (keyword ?? string.Empty).Trim();
             if (normalizedKeyword.Length > 100)
-                throw new ArgumentException("Từ khóa tìm kiếm không được vượt quá 100 ký tự.", nameof(keyword));
+                throw new ArgumentException(L.T("Từ khóa tìm kiếm không được vượt quá 100 ký tự."), nameof(keyword));
 
             return Repo.TimKiemAsync(normalizedKeyword);
         }
@@ -34,7 +34,7 @@ namespace QuanLyCuaHangBanhMi.Services
             EnsureCanManageRoles();
             ValidateRoleId(roleId);
             return await Repo.QuyenCuaVaiTroAsync(roleId)
-                ?? throw new InvalidOperationException("Vai trò không tồn tại.");
+                ?? throw new InvalidOperationException(L.T("Vai trò không tồn tại."));
         }
 
         public static async Task<int> TaoAsync(RoleCreateModel model)
@@ -48,7 +48,7 @@ namespace QuanLyCuaHangBanhMi.Services
             int[] permissionIds = NormalizePermissionIds(model.PermissionIds);
 
             if (await Repo.TrungMaAsync(code))
-                throw new InvalidOperationException("Mã vai trò đã tồn tại.");
+                throw new InvalidOperationException(L.T("Mã vai trò đã tồn tại."));
 
             return await Repo.ThemAsync(code, name, description, permissionIds);
         }
@@ -68,23 +68,23 @@ namespace QuanLyCuaHangBanhMi.Services
         private static void EnsureCanManageRoles()
         {
             if (!UserSession.HasPermission("SYS_ROLE"))
-                throw new UnauthorizedAccessException("Bạn không có quyền quản lý vai trò.");
+                throw new UnauthorizedAccessException(L.T("Bạn không có quyền quản lý vai trò."));
         }
 
         private static void ValidateRoleId(int roleId)
         {
             if (roleId <= 0)
-                throw new ArgumentException("Vai trò không hợp lệ.", nameof(roleId));
+                throw new ArgumentException(L.T("Vai trò không hợp lệ."), nameof(roleId));
         }
 
         private static string NormalizeCode(string code)
         {
             string normalized = (code ?? string.Empty).Trim().ToUpperInvariant();
             if (normalized.Length < 2 || normalized.Length > 30)
-                throw new ArgumentException("Mã vai trò phải có từ 2 đến 30 ký tự.", nameof(code));
+                throw new ArgumentException(L.T("Mã vai trò phải có từ 2 đến 30 ký tự."), nameof(code));
             if (!RoleCodePattern().IsMatch(normalized))
                 throw new ArgumentException(
-                    "Mã vai trò chỉ được chứa chữ cái không dấu, chữ số và dấu gạch dưới.", nameof(code));
+                    L.T("Mã vai trò chỉ được chứa chữ cái không dấu, chữ số và dấu gạch dưới."), nameof(code));
             return normalized;
         }
 
@@ -92,7 +92,7 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             string normalized = (name ?? string.Empty).Trim();
             if (normalized.Length == 0 || normalized.Length > 100)
-                throw new ArgumentException("Tên vai trò phải có từ 1 đến 100 ký tự.", nameof(name));
+                throw new ArgumentException(L.T("Tên vai trò phải có từ 1 đến 100 ký tự."), nameof(name));
             return normalized;
         }
 
@@ -102,7 +102,7 @@ namespace QuanLyCuaHangBanhMi.Services
             if (string.IsNullOrEmpty(normalized))
                 return null;
             if (normalized.Length > 255)
-                throw new ArgumentException("Mô tả không được vượt quá 255 ký tự.", nameof(description));
+                throw new ArgumentException(L.T("Mô tả không được vượt quá 255 ký tự."), nameof(description));
             return normalized;
         }
 
@@ -111,7 +111,7 @@ namespace QuanLyCuaHangBanhMi.Services
             if (permissionIds is null)
                 return Array.Empty<int>();
             if (permissionIds.Any(id => id <= 0))
-                throw new ArgumentException("Danh sách quyền không hợp lệ.", nameof(permissionIds));
+                throw new ArgumentException(L.T("Danh sách quyền không hợp lệ."), nameof(permissionIds));
             return permissionIds.Distinct().ToArray();
         }
 

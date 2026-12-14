@@ -14,9 +14,9 @@ public sealed record DonViDong(int MaDonVi, string TenDonVi, string LoaiDonVi, i
 {
     public string LoaiDonViHienThi => LoaiDonVi switch
     {
-        "KhoiLuong" => "Khối lượng",
-        "TheTich" => "Thể tích",
-        "Dem" => "Đếm",
+        "KhoiLuong" => L.T("Khối lượng"),
+        "TheTich" => L.T("Thể tích"),
+        "Dem" => L.T("Đếm"),
         _ => LoaiDonVi
     };
 
@@ -30,20 +30,20 @@ public sealed record SanPhamDong(
 {
     public string LoaiHienThi => LoaiSanPham switch
     {
-        "ThanhPham" => "Thành phẩm",
-        "KhongTruKho" => "Không trừ kho",
+        "ThanhPham" => L.T("Thành phẩm"),
+        "KhongTruKho" => L.T("Không trừ kho"),
         "Combo" => "Combo",
         _ => LoaiSanPham
     };
 
-    public string TrangThai => DangHoatDong ? "Đang kinh doanh" : "Ngừng kinh doanh";
+    public string TrangThai => DangHoatDong ? L.T("Đang kinh doanh") : L.T("Ngừng kinh doanh");
 }
 
 public sealed record GiaChiNhanhDong(
     int MaChiNhanh, int MaSanPham, string MaCodeChiNhanh, string TenChiNhanh, string MaSKU,
     string TenSanPham, string TenDonVi, decimal GiaBan, bool ConBan)
 {
-    public string TrangThai => ConBan ? "Đang bán" : "Ngừng bán";
+    public string TrangThai => ConBan ? L.T("Đang bán") : L.T("Ngừng bán");
 }
 
 /// <summary>Dữ liệu nhập khi thêm / sửa sản phẩm.</summary>

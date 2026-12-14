@@ -21,12 +21,13 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _maChiNhanh = maChiNhanh;
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnReload, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvOrders);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvDetails);
-            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvOrders, "Không có đơn hàng nào trong ngày đã chọn.");
-            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvDetails, "Chọn một đơn ở bảng trên để xem chi tiết món.");
-            Text = "Đơn hàng trong ngày — " + tenChiNhanh;
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvOrders, L.T("Không có đơn hàng nào trong ngày đã chọn."));
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvDetails, L.T("Chọn một đơn ở bảng trên để xem chi tiết món."));
+            Text = L.T("Đơn hàng trong ngày — ") + tenChiNhanh;
 
             // AutoScaleMode.Dpi không co giãn chiều cao tiêu đề / dòng của DataGridView và thanh chia
             foreach (var dgv in new[] { dgvOrders, dgvDetails })
@@ -47,7 +48,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (!UserSession.HasPermission(PermissionCodes.PosSearch))
             {
-                MessageBox.Show("Tài khoản không có quyền tra cứu hóa đơn.", "Không đủ quyền",
+                MessageBox.Show(L.T("Tài khoản không có quyền tra cứu hóa đơn."), L.T("Không đủ quyền"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Close();
                 return;
@@ -83,12 +84,12 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 var done = dt.AsEnumerable().Where(r => r.Field<string>("TrangThaiDon") == "HoanThanh").ToList();
                 decimal doanhThu = done.Sum(r => r.Field<decimal>("TongThanhToan") - r.Field<decimal>("PhiShip"));
-                lblSummary.Text = $"{done.Count:N0} đơn hoàn thành  •  Doanh thu {doanhThu.ToString("N0", _vnCulture)} đ (không tính ship)";
+                lblSummary.Text = L.F("{0:N0} đơn hoàn thành  •  Doanh thu {1} đ (không tính ship)", done.Count, doanhThu.ToString("N0", _vnCulture));
                 LoadDetails();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải danh sách đơn: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -114,7 +115,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải chi tiết đơn: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Lỗi tải chi tiết đơn: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -122,7 +123,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (!UserSession.HasPermission(PermissionCodes.PosPrint))
             {
-                MessageBox.Show("Tài khoản không có quyền in hóa đơn.", "Không đủ quyền",
+                MessageBox.Show(L.T("Tài khoản không có quyền in hóa đơn."), L.T("Không đủ quyền"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -149,7 +150,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                     break;
                 case "colTrangThaiDon":
                     bool done = code == "HoanThanh";
-                    e.Value = done ? "Hoàn thành" : code == "DaHuy" ? "Đã hủy" : code;
+                    e.Value = done ? L.T("Hoàn thành") : code == "DaHuy" ? L.T("Đã hủy") : code;
                     e.CellStyle.ForeColor = done ? Color.FromArgb(39, 174, 96) : Color.FromArgb(192, 57, 43);
                     e.FormattingApplied = true;
                     break;

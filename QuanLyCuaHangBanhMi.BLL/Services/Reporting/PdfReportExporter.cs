@@ -28,15 +28,15 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
         {
             await Task.Run(() =>
             {
-                statusProgress?.Report("Khởi tạo cấu trúc tài liệu PDF...");
+                statusProgress?.Report(L.T("Khởi tạo cấu trúc tài liệu PDF..."));
                 progress?.Report(15);
 
                 WindowsFontResolver.EnsureRegistered();
 
                 using var document = new PdfDocument();
                 document.Info.Title = title;
-                document.Info.Author = string.IsNullOrEmpty(UserSession.FullName) ? "Hệ Thống Quản Lý Bánh Mì" : UserSession.FullName;
-                document.Info.Subject = $"Báo cáo {title} - {period}";
+                document.Info.Author = string.IsNullOrEmpty(UserSession.FullName) ? L.T("Hệ Thống Quản Lý Bánh Mì") : UserSession.FullName;
+                document.Info.Subject = L.F("Báo cáo {0} - {1}", title, period);
 
                 // Chọn hướng trang: Nếu nhiều hơn 5 cột thì Landscape, ngược lại Portrait
                 bool isLandscape = dataTable.Columns.Count > 5;
@@ -117,8 +117,8 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                         currentY += 24;
 
                         // Thông tin phụ
-                        string info1 = $"Thời gian: {period}   |   Chi nhánh: {branchName}";
-                        string info2 = $"Ngày xuất: {DateTime.Now:dd/MM/yyyy HH:mm:ss}   |   Người lập: {(string.IsNullOrEmpty(UserSession.FullName) ? "Quản trị viên" : UserSession.FullName)}";
+                        string info1 = L.F("Thời gian: {0}   |   Chi nhánh: {1}", period, branchName);
+                        string info2 = L.F("Ngày xuất: {0:dd/MM/yyyy HH:mm:ss}   |   Người lập: {1}", DateTime.Now, (string.IsNullOrEmpty(UserSession.FullName) ? L.T("Quản trị viên") : UserSession.FullName));
                         gfx.DrawString(info1, fontSub, brushText, new XPoint(marginLeft, currentY));
                         currentY += 14;
                         gfx.DrawString(info2, fontSub, brushText, new XPoint(marginLeft, currentY));
@@ -127,14 +127,14 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                         // Khối KPI nếu có
                         if (summaryKpis != null && summaryKpis.Count > 0)
                         {
-                            statusProgress?.Report("Đang vẽ bảng chỉ số tổng quan...");
+                            statusProgress?.Report(L.T("Đang vẽ bảng chỉ số tổng quan..."));
                             progress?.Report(30);
 
                             double kpiBoxY = currentY;
                             double kpiBoxHeight = 16 + (Math.Ceiling(summaryKpis.Count / 2.0) * 16);
                             gfx.DrawRectangle(penGrid, brushKpiBg, marginLeft, kpiBoxY, printableWidth, kpiBoxHeight);
 
-                            gfx.DrawString("CHỈ SỐ BÁO CÁO:", fontHeader, brushTitle, new XPoint(marginLeft + 10, kpiBoxY + 12));
+                            gfx.DrawString(L.T("CHỈ SỐ BÁO CÁO:"), fontHeader, brushTitle, new XPoint(marginLeft + 10, kpiBoxY + 12));
 
                             int kIdx = 0;
                             double kpiColW = printableWidth / 2.0;
@@ -145,7 +145,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                                 double kX = marginLeft + 10 + (col * kpiColW);
                                 double kY = kpiBoxY + 26 + (row * 15);
 
-                                string kpiText = $"• {kvp.Key}: {kvp.Value}";
+                                string kpiText = $"• {L.T(kvp.Key)}: {kvp.Value}";
                                 gfx.DrawString(kpiText, fontCellBold, brushText, new XPoint(kX, kY));
                                 kIdx++;
                             }
@@ -178,7 +178,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                             Alignment = XStringAlignment.Center,
                             LineAlignment = XLineAlignment.Center
                         };
-                        gfx.DrawString(dataTable.Columns[c].ColumnName, fontHeader, brushHeaderWhite, rect, format);
+                        gfx.DrawString(L.T(dataTable.Columns[c].ColumnName), fontHeader, brushHeaderWhite, rect, format);
                         curX += colWidths[c];
                         if (c < colCount - 1)
                         {
@@ -192,7 +192,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 DrawReportHeader(true);
                 DrawTableHeader();
 
-                statusProgress?.Report("Đang vẽ dữ liệu các dòng...");
+                statusProgress?.Report(L.T("Đang vẽ dữ liệu các dòng..."));
                 progress?.Report(40);
 
                 // Vẽ các dòng dữ liệu
@@ -276,7 +276,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                         };
 
                         // Cắt ngắn nếu tràn ô
-                        gfx.DrawString(text, fontCell, brushText, cellRect, format);
+                        gfx.DrawString(L.T(text), fontCell, brushText, cellRect, format);
 
                         curX += colWidths[c];
                         if (c < colCount - 1)
@@ -297,7 +297,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 gfx.Dispose();
 
                 // Đánh số trang footer cho toàn bộ tài liệu
-                statusProgress?.Report("Đang hoàn thiện đánh số trang...");
+                statusProgress?.Report(L.T("Đang hoàn thiện đánh số trang..."));
                 progress?.Report(90);
 
                 int totalPages = document.Pages.Count;
@@ -308,7 +308,7 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                     double pH = document.Pages[i].Height.Point;
 
                     fGfx.DrawLine(penGrid, marginLeft, pH - 28, pW - marginRight, pH - 28);
-                    fGfx.DrawString("Tiệm Bánh Mì — Hệ Thống Quản Lý Bán Hàng", fontFooter, new XSolidBrush(XColor.FromArgb(127, 140, 141)), new XPoint(marginLeft, pH - 15));
+                    fGfx.DrawString(L.T("Tiệm Bánh Mì — Hệ Thống Quản Lý Bán Hàng"), fontFooter, new XSolidBrush(XColor.FromArgb(127, 140, 141)), new XPoint(marginLeft, pH - 15));
 
                     string pageStr = $"Trang {i + 1} / {totalPages}";
                     var pRect = new XRect(pW - marginRight - 120, pH - 22, 120, 15);
@@ -317,12 +317,12 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
                 }
 
                 // Lưu tài liệu
-                statusProgress?.Report("Đang lưu tệp PDF vào đĩa...");
+                statusProgress?.Report(L.T("Đang lưu tệp PDF vào đĩa..."));
                 progress?.Report(95);
 
                 document.Save(filePath);
 
-                statusProgress?.Report("Xuất file PDF thành công!");
+                statusProgress?.Report(L.T("Xuất file PDF thành công!"));
                 progress?.Report(100);
             });
         }

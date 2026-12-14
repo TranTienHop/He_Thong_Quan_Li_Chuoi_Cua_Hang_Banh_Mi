@@ -17,11 +17,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             InitializeComponent();
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvSchedule);
             QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvSchedule,
-                "Chưa có lịch phân ca trong khoảng ngày này. Chọn nhân viên, ca và ngày làm rồi bấm \"Phân ca\".");
+                L.T("Chưa có lịch phân ca trong khoảng ngày này. Chọn nhân viên, ca và ngày làm rồi bấm \"Phân ca\"."));
             dgvSchedule.CellFormatting += (_, e) =>
             {
                 if (e.RowIndex < 0 || dgvSchedule.Columns[e.ColumnIndex].Name != nameof(LichPhanCaDong.TrangThai) || e.Value is not string ma) return;
-                e.Value = ma switch { "DaXep" => "Đã xếp", "Huy" => "Đã hủy", _ => ma };
+                e.Value = ma switch { "DaXep" => L.T("Đã xếp"), "Huy" => L.T("Đã hủy"), _ => ma };
                 e.FormattingApplied = true;
             };
             cboBranch.SelectedIndexChanged += async (_, _) =>
@@ -54,7 +54,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _loading = false;
 
                 if (cboBranch.Items.Count == 0)
-                    throw new InvalidOperationException("Không có chi nhánh hoạt động để xếp lịch.");
+                    throw new InvalidOperationException(L.T("Không có chi nhánh hoạt động để xếp lịch."));
 
                 await LoadShiftTypesAsync();
                 await LoadEmployeesAsync();
@@ -63,7 +63,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             catch (Exception ex)
             {
                 _loading = false;
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tải lịch phân ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể tải lịch phân ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -94,7 +94,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tải nhân viên",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể tải nhân viên"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -112,12 +112,12 @@ namespace QuanLyCuaHangBanhMi.Forms
                 HideColumn("MaLich");
                 DatTieuDeCot();
                 lblCount.Text = cboShift.Items.Count == 0
-                    ? "Chưa có danh mục ca làm; hãy tạo ca trước khi phân công."
-                    : $"{schedule.Count:N0} lịch phân ca";
+                    ? L.T("Chưa có danh mục ca làm; hãy tạo ca trước khi phân công.")
+                    : L.F("{0:N0} lịch phân ca", schedule.Count);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tải lịch phân ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể tải lịch phân ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -127,15 +127,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (cboBranch.SelectedValue is null || cboEmployee.SelectedValue is null ||
                 cboShift.SelectedValue is null)
             {
-                MessageBox.Show("Vui lòng chọn chi nhánh, nhân viên và ca làm.",
-                    "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Vui lòng chọn chi nhánh, nhân viên và ca làm."),
+                    L.T("Thiếu thông tin"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             try
             {
                 if (cboShift.SelectedItem is not DanhMucCaDong shift || !shift.DangHoatDong)
-                    throw new InvalidOperationException("Chỉ có thể phân công ca đang hoạt động.");
+                    throw new InvalidOperationException(L.T("Chỉ có thể phân công ca đang hoạt động."));
 
                 await LichPhanCaService.XepCaAsync(
                     Convert.ToInt32(cboEmployee.SelectedValue),
@@ -153,12 +153,12 @@ namespace QuanLyCuaHangBanhMi.Forms
                     _loading = false;
                 }
                 await LoadScheduleAsync();
-                MessageBox.Show("Đã phân công ca làm.", "Thành công",
+                MessageBox.Show(L.T("Đã phân công ca làm."), L.T("Thành công"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể phân công ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể phân công ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -178,7 +178,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tạo ca làm",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể tạo ca làm"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -187,7 +187,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (cboShift.SelectedItem is not DanhMucCaDong selected)
             {
-                MessageBox.Show("Vui lòng chọn ca làm cần sửa.", "Thông báo",
+                MessageBox.Show(L.T("Vui lòng chọn ca làm cần sửa."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -205,7 +205,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể cập nhật ca làm",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể cập nhật ca làm"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -214,13 +214,13 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (cboShift.SelectedItem is not DanhMucCaDong selected)
             {
-                MessageBox.Show("Vui lòng chọn ca làm cần đổi trạng thái.", "Thông báo",
+                MessageBox.Show(L.T("Vui lòng chọn ca làm cần đổi trạng thái."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             bool active = selected.DangHoatDong;
-            string action = active ? "ngừng sử dụng" : "kích hoạt";
+            string action = active ? L.T("ngừng sử dụng") : L.T("kích hoạt");
             if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), $"{char.ToUpper(action[0]) + action[1..]} ca '{selected.TenCa}'?",
                     char.ToUpper(action[0]) + action[1..], destructive: active))
                 return;
@@ -232,7 +232,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể đổi trạng thái ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể đổi trạng thái ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -242,7 +242,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             var dialog = new Form
             {
-                Text = selected is null ? "Thêm ca làm" : "Sửa ca làm",
+                Text = selected is null ? L.T("Thêm ca làm") : L.T("Sửa ca làm"),
                 ClientSize = new System.Drawing.Size(460, 280),
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 MaximizeBox = false,
@@ -274,18 +274,18 @@ namespace QuanLyCuaHangBanhMi.Forms
                 end.Value = DateTime.Today.Add(selected.GioKetThuc);
             }
 
-            AddRow(layout, 0, "Mã ca *", code);
-            AddRow(layout, 1, "Tên ca *", name);
-            AddRow(layout, 2, "Giờ bắt đầu *", start);
-            AddRow(layout, 3, "Giờ kết thúc *", end);
+            AddRow(layout, 0, L.T("Mã ca *"), code);
+            AddRow(layout, 1, L.T("Tên ca *"), name);
+            AddRow(layout, 2, L.T("Giờ bắt đầu *"), start);
+            AddRow(layout, 3, L.T("Giờ kết thúc *"), end);
 
             var buttons = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 FlowDirection = FlowDirection.RightToLeft
             };
-            var save = new Button { Text = "Lưu", DialogResult = DialogResult.OK, AutoSize = true };
-            var cancel = new Button { Text = "Hủy", DialogResult = DialogResult.Cancel, AutoSize = true };
+            var save = new Button { Text = L.T("Lưu"), DialogResult = DialogResult.OK, AutoSize = true };
+            var cancel = new Button { Text = L.T("Hủy"), DialogResult = DialogResult.Cancel, AutoSize = true };
             buttons.Controls.Add(save);
             buttons.Controls.Add(cancel);
             layout.Controls.Add(buttons, 1, 4);
@@ -298,9 +298,9 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static void KiemTraCaLam(Form dialog, TextBox code, TextBox name, DateTimePicker start, DateTimePicker end)
         {
             new UI.BoKiemTraNhap()
-                .Them(code, () => KiemTraDuLieu.Ma(code.Text, "mã ca", 1, 30))
-                .Them(name, () => KiemTraDuLieu.BatBuoc(name.Text, "tên ca", 100))
-                .Them(end, () => end.Value.TimeOfDay == start.Value.TimeOfDay ? "Giờ kết thúc không được trùng giờ bắt đầu." : null)
+                .Them(code, () => KiemTraDuLieu.Ma(code.Text, L.T("mã ca"), 1, 30))
+                .Them(name, () => KiemTraDuLieu.BatBuoc(name.Text, L.T("tên ca"), 100))
+                .Them(end, () => end.Value.TimeOfDay == start.Value.TimeOfDay ? L.T("Giờ kết thúc không được trùng giờ bắt đầu.") : null)
                 .ChanDongKhiSai(dialog);
         }
 
@@ -328,20 +328,20 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (dgvSchedule.CurrentRow?.DataBoundItem is not LichPhanCaDong row)
             {
-                MessageBox.Show("Vui lòng chọn lịch cần hủy.", "Thông báo",
+                MessageBox.Show(L.T("Vui lòng chọn lịch cần hủy."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             if (!string.Equals(row.TrangThai, "DaXep", StringComparison.Ordinal))
             {
-                MessageBox.Show("Chỉ lịch đang ở trạng thái Đã xếp mới được hủy.",
-                    "Không thể hủy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Chỉ lịch đang ở trạng thái Đã xếp mới được hủy."),
+                    L.T("Không thể hủy"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Hủy lịch phân ca đã chọn?", "Hủy lịch",
-                    destructive: true, cancelText: "Giữ lại"))
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), L.T("Hủy lịch phân ca đã chọn?"), L.T("Hủy lịch"),
+                    destructive: true, cancelText: L.T("Giữ lại")))
                 return;
 
             try
@@ -351,7 +351,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể hủy lịch",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể hủy lịch"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -361,15 +361,15 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             (string Cot, string TieuDe, string? DinhDang)[] cot =
             {
-                (nameof(LichPhanCaDong.NgayLam), "Ngày làm", "ddd dd/MM/yyyy"),
-                (nameof(LichPhanCaDong.TenChiNhanh), "Chi nhánh", null),
-                (nameof(LichPhanCaDong.MaNhanVien), "Mã NV", null),
-                (nameof(LichPhanCaDong.HoTen), "Nhân viên", null),
-                (nameof(LichPhanCaDong.MaCa), "Mã ca", null),
-                (nameof(LichPhanCaDong.TenCa), "Ca", null),
-                (nameof(LichPhanCaDong.GioBatDau), "Bắt đầu", @"hh\:mm"),
-                (nameof(LichPhanCaDong.GioKetThuc), "Kết thúc", @"hh\:mm"),
-                (nameof(LichPhanCaDong.TrangThai), "Trạng thái", null),
+                (nameof(LichPhanCaDong.NgayLam), L.T("Ngày làm"), "ddd dd/MM/yyyy"),
+                (nameof(LichPhanCaDong.TenChiNhanh), L.T("Chi nhánh"), null),
+                (nameof(LichPhanCaDong.MaNhanVien), L.T("Mã NV"), null),
+                (nameof(LichPhanCaDong.HoTen), L.T("Nhân viên"), null),
+                (nameof(LichPhanCaDong.MaCa), L.T("Mã ca"), null),
+                (nameof(LichPhanCaDong.TenCa), L.T("Ca"), null),
+                (nameof(LichPhanCaDong.GioBatDau), L.T("Bắt đầu"), @"hh\:mm"),
+                (nameof(LichPhanCaDong.GioKetThuc), L.T("Kết thúc"), @"hh\:mm"),
+                (nameof(LichPhanCaDong.TrangThai), L.T("Trạng thái"), null),
                 (nameof(LichPhanCaDong.GhiChu), "Ghi chú", null),
             };
             foreach (var (ten, tieuDe, dinhDang) in cot)

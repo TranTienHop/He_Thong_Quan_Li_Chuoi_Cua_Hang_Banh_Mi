@@ -24,7 +24,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         int MaChiNhanh, string MaCode, string TenChiNhanh, byte LoaiChiNhanh,
         string DiaChi, string SoDienThoai, bool DangHoatDong, int SoNhanVien, int SoCaDangMo)
     {
-        public string TenLoai => LoaiChiNhanh == 2 ? "Lò/Kho tổng" : "Cửa hàng";
+        public string TenLoai => LoaiChiNhanh == 2 ? L.T("Lò/Kho tổng") : "Cửa hàng";
     }
 
     internal interface IChiNhanhRepository
@@ -76,7 +76,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             try { await db.SaveChangesAsync(); }
             catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
             {
-                throw new InvalidOperationException("Mã chi nhánh đã tồn tại.", ex);
+                throw new InvalidOperationException(L.T("Mã chi nhánh đã tồn tại."), ex);
             }
             return cn.MaChiNhanh;
         }

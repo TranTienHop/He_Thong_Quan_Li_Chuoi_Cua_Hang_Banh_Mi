@@ -16,21 +16,21 @@ namespace QuanLyCuaHangBanhMi.Services
         public static int TaoPhieu(int maCN, int maNCC, DateTime ngayDat, int nguoiLap, string? ghiChu, DataTable ct)
         {
             if (ct.Rows.Count == 0)
-                throw new InvalidOperationException("Phiếu nhập chưa có dòng nào.");
+                throw new InvalidOperationException(L.T("Phiếu nhập chưa có dòng nào."));
             if (ngayDat.Date > DateTime.Today)
-                throw new InvalidOperationException("Ngày đặt không được ở tương lai.");
+                throw new InvalidOperationException(L.T("Ngày đặt không được ở tương lai."));
 
             var ids = new HashSet<int>();
             foreach (DataRow r in ct.Rows)
             {
                 if (r["MaNguyenLieu"] == DBNull.Value)
-                    throw new InvalidOperationException("Có dòng chưa chọn nguyên liệu.");
+                    throw new InvalidOperationException(L.T("Có dòng chưa chọn nguyên liệu."));
                 if (!ids.Add(Convert.ToInt32(r["MaNguyenLieu"])))
-                    throw new InvalidOperationException("Một nguyên liệu chỉ được xuất hiện một lần trong phiếu.");
+                    throw new InvalidOperationException(L.T("Một nguyên liệu chỉ được xuất hiện một lần trong phiếu."));
                 if (Convert.ToDecimal(r["SoLuong"]) <= 0)
-                    throw new InvalidOperationException("Số lượng phải lớn hơn 0.");
+                    throw new InvalidOperationException(L.T("Số lượng phải lớn hơn 0."));
                 if (Convert.ToDecimal(r["DonGiaNhap"]) < 0)
-                    throw new InvalidOperationException("Đơn giá không được âm.");
+                    throw new InvalidOperationException(L.T("Đơn giá không được âm."));
             }
 
             using var conn = Db_QLKho.Open();
@@ -41,13 +41,13 @@ namespace QuanLyCuaHangBanhMi.Services
                     "SELECT COUNT(*) FROM dbo.NhaCungCap WHERE MaNCC = @n AND DangHoatDong = 1",
                     Db_QLKho.P("@n", maNCC)));
                 if (ncc == 0)
-                    throw new InvalidOperationException("Nhà cung cấp không tồn tại hoặc đã ngừng hợp tác.");
+                    throw new InvalidOperationException(L.T("Nhà cung cấp không tồn tại hoặc đã ngừng hợp tác."));
 
                 // ids là danh sách số nguyên do chương trình tạo nên ghép chuỗi ở đây là an toàn
                 int dung = Convert.ToInt32(Db_QLKho.Scalar(conn, tran,
                     $"SELECT COUNT(*) FROM dbo.NguyenLieu WHERE DangHoatDong = 1 AND MaNguyenLieu IN ({string.Join(",", ids)})"));
                 if (dung != ids.Count)
-                    throw new InvalidOperationException("Có nguyên liệu đã ngừng sử dụng hoặc không còn tồn tại.");
+                    throw new InvalidOperationException(L.T("Có nguyên liệu đã ngừng sử dụng hoặc không còn tồn tại."));
 
                 decimal tong = ct.AsEnumerable().Sum(r =>
                     Math.Round(Convert.ToDecimal(r["SoLuong"]) * Convert.ToDecimal(r["DonGiaNhap"]), 2));
@@ -112,16 +112,16 @@ namespace QuanLyCuaHangBanhMi.Services
                     @"SELECT MaChiNhanh, TrangThai FROM dbo.Phieu_NhapHang WITH (UPDLOCK, ROWLOCK)
                       WHERE MaPhieuNhap = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu nhập.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu nhập."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "ChoNhap")
-                    throw new InvalidOperationException("Phiếu này đã được xử lý nên không thể nhận hàng lại.");
+                    throw new InvalidOperationException(L.T("Phiếu này đã được xử lý nên không thể nhận hàng lại."));
                 int maCN = Convert.ToInt32(h.Rows[0]["MaChiNhanh"]);
 
                 var ct = Db_QLKho.Query(conn, tran,
                     @"SELECT MaNguyenLieu, SoLuong FROM dbo.ChiTiet_NhapHang
                       WHERE MaPhieuNhap = @p ORDER BY MaChiTiet", Db_QLKho.P("@p", maPhieu));
                 if (ct.Rows.Count == 0)
-                    throw new InvalidOperationException("Phiếu không có dòng chi tiết.");
+                    throw new InvalidOperationException(L.T("Phiếu không có dòng chi tiết."));
 
                 foreach (DataRow r in ct.Rows)
                     SoKhoService.BienDong(conn, tran, maCN, Convert.ToInt32(r["MaNguyenLieu"]),
@@ -156,11 +156,11 @@ namespace QuanLyCuaHangBanhMi.Services
                     @"SELECT TrangThai, DaThanhToan FROM dbo.Phieu_NhapHang WITH (UPDLOCK, ROWLOCK)
                       WHERE MaPhieuNhap = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu nhập.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu nhập."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "ChoNhap")
-                    throw new InvalidOperationException("Chỉ hủy được phiếu đang chờ nhập hàng.");
+                    throw new InvalidOperationException(L.T("Chỉ hủy được phiếu đang chờ nhập hàng."));
                 if (Convert.ToDecimal(h.Rows[0]["DaThanhToan"]) > 0)
-                    throw new InvalidOperationException("Phiếu đã có thanh toán nên không thể hủy.");
+                    throw new InvalidOperationException(L.T("Phiếu đã có thanh toán nên không thể hủy."));
 
                 Db_QLKho.Exec(conn, tran,
                     "UPDATE dbo.Phieu_NhapHang SET TrangThai = N'DaHuy' WHERE MaPhieuNhap = @p",
@@ -178,7 +178,7 @@ namespace QuanLyCuaHangBanhMi.Services
         public static void ThanhToan(int maPhieu, decimal soTien)
         {
             if (soTien <= 0)
-                throw new InvalidOperationException("Số tiền thanh toán phải lớn hơn 0.");
+                throw new InvalidOperationException(L.T("Số tiền thanh toán phải lớn hơn 0."));
 
             using var conn = Db_QLKho.Open();
             using var tran = conn.BeginTransaction();
@@ -188,15 +188,15 @@ namespace QuanLyCuaHangBanhMi.Services
                     @"SELECT TongTien, DaThanhToan, TrangThai FROM dbo.Phieu_NhapHang WITH (UPDLOCK, ROWLOCK)
                       WHERE MaPhieuNhap = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu nhập.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu nhập."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "DaNhap")
-                    throw new InvalidOperationException("Chỉ thanh toán công nợ cho phiếu đã nhập hàng.");
+                    throw new InvalidOperationException(L.T("Chỉ thanh toán công nợ cho phiếu đã nhập hàng."));
 
                 decimal tong = Convert.ToDecimal(h.Rows[0]["TongTien"]);
                 decimal da = Convert.ToDecimal(h.Rows[0]["DaThanhToan"]);
                 decimal moi = da + soTien;
                 if (moi > tong)
-                    throw new InvalidOperationException($"Số tiền vượt quá công nợ còn lại ({tong - da:N0} đ).");
+                    throw new InvalidOperationException(L.F("Số tiền vượt quá công nợ còn lại ({0:N0} đ).", tong - da));
 
                 Db_QLKho.Exec(conn, tran,
                     @"UPDATE dbo.Phieu_NhapHang

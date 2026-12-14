@@ -18,23 +18,23 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             lyDo = (lyDo ?? "").Trim();
             if (lyDo.Length == 0)
-                throw new InvalidOperationException("Hãy nhập lý do hủy.");
+                throw new InvalidOperationException(L.T("Hãy nhập lý do hủy."));
             if (lyDo.Length > 255)
-                throw new InvalidOperationException("Lý do tối đa 255 ký tự.");
+                throw new InvalidOperationException(L.T("Lý do tối đa 255 ký tự."));
             if (ct.Rows.Count == 0)
-                throw new InvalidOperationException("Phiếu hủy chưa có dòng nào.");
+                throw new InvalidOperationException(L.T("Phiếu hủy chưa có dòng nào."));
 
             var ids = new HashSet<int>();
             foreach (DataRow r in ct.Rows)
             {
                 if (r["MaNguyenLieu"] == DBNull.Value)
-                    throw new InvalidOperationException("Có dòng chưa chọn nguyên liệu.");
+                    throw new InvalidOperationException(L.T("Có dòng chưa chọn nguyên liệu."));
                 if (!ids.Add(Convert.ToInt32(r["MaNguyenLieu"])))
-                    throw new InvalidOperationException("Một nguyên liệu chỉ được xuất hiện một lần trong phiếu.");
+                    throw new InvalidOperationException(L.T("Một nguyên liệu chỉ được xuất hiện một lần trong phiếu."));
                 if (Convert.ToDecimal(r["SoLuong"]) <= 0)
-                    throw new InvalidOperationException("Số lượng hủy phải lớn hơn 0.");
+                    throw new InvalidOperationException(L.T("Số lượng hủy phải lớn hơn 0."));
                 if (Convert.ToString(r["GhiChu"])?.Length > 255)
-                    throw new InvalidOperationException("Ghi chú của mỗi dòng tối đa 255 ký tự.");
+                    throw new InvalidOperationException(L.T("Ghi chú của mỗi dòng tối đa 255 ký tự."));
             }
 
             using var conn = Db_QLKho.Open();
@@ -82,9 +82,9 @@ namespace QuanLyCuaHangBanhMi.Services
                     @"SELECT MaChiNhanh, TrangThai FROM dbo.Phieu_HuyHaoHut WITH (UPDLOCK, ROWLOCK)
                       WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu hủy.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu hủy."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "Draft")
-                    throw new InvalidOperationException("Phiếu này đã được xử lý nên không thể duyệt lại.");
+                    throw new InvalidOperationException(L.T("Phiếu này đã được xử lý nên không thể duyệt lại."));
                 int maCN = Convert.ToInt32(h.Rows[0]["MaChiNhanh"]);
 
                 var ct = Db_QLKho.Query(conn, tran, @"
@@ -99,7 +99,7 @@ namespace QuanLyCuaHangBanhMi.Services
                     ORDER BY ct.MaChiTiet",
                     Db_QLKho.P("@p", maPhieu), Db_QLKho.P("@cn", maCN));
                 if (ct.Rows.Count == 0)
-                    throw new InvalidOperationException("Phiếu không có dòng chi tiết.");
+                    throw new InvalidOperationException(L.T("Phiếu không có dòng chi tiết."));
 
                 // Báo TẤT CẢ dòng thiếu một lần thay vì dừng ở dòng đầu tiên
                 var thieu = new StringBuilder();
@@ -107,11 +107,11 @@ namespace QuanLyCuaHangBanhMi.Services
                 {
                     decimal can = Convert.ToDecimal(r["SoLuong"]), ton = Convert.ToDecimal(r["Ton"]);
                     if (can > ton)
-                        thieu.AppendLine($"• {r["TenNguyenLieu"]}: cần {can:#,##0.###}, chỉ còn {ton:#,##0.###} {r["TenDonVi"]}");
+                        thieu.AppendLine(L.F("• {0}: cần {1:#,##0.###}, chỉ còn {2:#,##0.###} {3}", r["TenNguyenLieu"], can, ton, r["TenDonVi"]));
                 }
                 if (thieu.Length > 0)
                     throw new InvalidOperationException(
-                        "Không đủ tồn kho để duyệt phiếu, phiếu vẫn giữ trạng thái Nháp:\n\n" + thieu);
+                        L.T("Không đủ tồn kho để duyệt phiếu, phiếu vẫn giữ trạng thái Nháp:\n\n") + thieu);
 
                 foreach (DataRow r in ct.Rows)
                 {
@@ -143,9 +143,9 @@ namespace QuanLyCuaHangBanhMi.Services
                     @"SELECT TrangThai FROM dbo.Phieu_HuyHaoHut WITH (UPDLOCK, ROWLOCK)
                       WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu hủy.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu hủy."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "Draft")
-                    throw new InvalidOperationException("Chỉ từ chối được phiếu đang ở trạng thái Nháp.");
+                    throw new InvalidOperationException(L.T("Chỉ từ chối được phiếu đang ở trạng thái Nháp."));
 
                 Db_QLKho.Exec(conn, tran,
                     "UPDATE dbo.Phieu_HuyHaoHut SET TrangThai = N'TuChoi' WHERE MaPhieu = @p",

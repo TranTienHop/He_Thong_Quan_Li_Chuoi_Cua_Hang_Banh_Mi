@@ -81,7 +81,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             try { await db.SaveChangesAsync(); } // một lệnh SaveChanges = một transaction cho cả VaiTro lẫn VaiTro_Menu
             catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
             {
-                throw new InvalidOperationException("Mã vai trò đã tồn tại.", ex);
+                throw new InvalidOperationException(L.T("Mã vai trò đã tồn tại."), ex);
             }
             return vaiTro.MaVaiTro;
         }
@@ -90,7 +90,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         {
             await using var db = AppDb.Create();
             VaiTro vaiTro = await db.VaiTros.Include(v => v.MaMenus).SingleOrDefaultAsync(v => v.MaVaiTro == maVaiTro)
-                ?? throw new InvalidOperationException("Vai trò không tồn tại.");
+                ?? throw new InvalidOperationException(L.T("Vai trò không tồn tại."));
             List<MenuChucNang> moi = await LayMenuAsync(db, maMenus);
 
             vaiTro.TenVaiTro = ten;
@@ -108,7 +108,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             if (maMenus.Count == 0) return new List<MenuChucNang>();
             List<MenuChucNang> menus = await db.MenuChucNangs.Where(m => maMenus.Contains(m.MaMenu)).ToListAsync();
             if (menus.Count != maMenus.Count)
-                throw new InvalidOperationException("Danh sách quyền chứa menu không tồn tại.");
+                throw new InvalidOperationException(L.T("Danh sách quyền chứa menu không tồn tại."));
             return menus;
         }
     }

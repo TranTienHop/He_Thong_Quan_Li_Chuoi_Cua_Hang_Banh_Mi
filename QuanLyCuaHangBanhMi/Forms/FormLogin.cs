@@ -16,19 +16,20 @@ namespace QuanLyCuaHangBanhMi.Forms
         private readonly IAuthService _authService;
         private static string _rememberedUsername = string.Empty;
         private TableLayoutPanel quickLogin = null!;
+        private LinkLabel lnkNgonNgu = null!;
 
         private const string MatKhauMau = "123456";
 
         /// <summary>Cột 1: admin. Cột 2: quản lý 3 chi nhánh. Cột 3: một nhân viên mỗi chi nhánh.</summary>
-        private static readonly (string User, string Label, int Col, int Row, int RowSpan)[] TaiKhoanNhanh =
+        private static (string User, string Label, int Col, int Row, int RowSpan)[] TaiKhoanNhanh => new (string User, string Label, int Col, int Row, int RowSpan)[]
         {
             ("admin", "Admin", 0, 0, 3),
-            ("ql_q1", "QL Quận 1", 1, 0, 1),
-            ("ql_thuduc", "QL Thủ Đức", 1, 1, 1),
-            ("ql_govap", "QL Gò Vấp", 1, 2, 1),
-            ("nv1_q1", "NV Quận 1", 2, 0, 1),
-            ("nv1_td", "NV Thủ Đức", 2, 1, 1),
-            ("nv1_gv", "NV Gò Vấp", 2, 2, 1),
+            ("ql_q1", L.T("QL Quận 1"), 1, 0, 1),
+            ("ql_thuduc", L.T("QL Thủ Đức"), 1, 1, 1),
+            ("ql_govap", L.T("QL Gò Vấp"), 1, 2, 1),
+            ("nv1_q1", L.T("NV Quận 1"), 2, 0, 1),
+            ("nv1_td", L.T("NV Thủ Đức"), 2, 1, 1),
+            ("nv1_gv", L.T("NV Gò Vấp"), 2, 2, 1),
         };
 
         // Giữ constructor không tham số để Visual Studio Designer vẫn mở được form.
@@ -40,6 +41,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _authService = authService ?? throw new ArgumentNullException(nameof(authService));
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             AcceptButton = btnLogin;
             DoubleBuffered = true;
 
@@ -51,6 +53,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             SetupEventHandlers();
             txtUsername.InputText = _rememberedUsername;
+            if (!DesignTimeHelper.IsDesignTime(this))
+            {
+                // Nút đăng nhập nhanh và nút ngôn ngữ được tạo sau lần dàn trang đầu tiên:
+                // dàn lại ngay và khi form hiện ra, để form mở lại (đổi ngôn ngữ) không bị lệch.
+                ApplyResponsiveLoginLayout();
+                Shown += (_, _) => ApplyResponsiveLoginLayout();
+            }
         }
 
         private void LoadAssets()
@@ -62,7 +71,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 using (photo)
                     picPoster.Image = UI.LotusArt.ComposePoster(photo, UI.AppTheme.BrandName,
-                        "Hệ thống quản lý bán hàng\nvà điều hành cửa hàng bánh mì", showBrand: false);
+                        L.T("Hệ thống quản lý bán hàng\nvà điều hành cửa hàng bánh mì"), showBrand: false);
             });
             TrySetImage(Path.Combine(iconDir, "icon_user_clean.png"), image => txtUsername.LeftIcon = image);
             TrySetImage(Path.Combine(iconDir, "icon_lock_clean.png"), image => txtPassword.LeftIcon = image);
@@ -99,6 +108,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             picInfoIcon.Visible = false;
             btnLogin.Click += btnLogin_Click;
             TaoNutDangNhapNhanh();
+            TaoNutNgonNgu();
         }
 
         private void TaoNutDangNhapNhanh()
@@ -147,8 +157,44 @@ namespace QuanLyCuaHangBanhMi.Forms
             loginContentPanel.Controls.Add(quickLogin);
         }
 
+        /// <summary>Liên kết đổi ngôn ngữ ở góc phải trên của khung đăng nhập.</summary>
+        private void TaoNutNgonNgu()
+        {
+            lnkNgonNgu = new LinkLabel
+            {
+                Name = "lnkNgonNgu",
+                Text = L.IsVietnamese ? "🌐 English" : "🌐 Tiếng Việt",
+                AutoSize = true,
+                BackColor = Color.Transparent,
+                Font = new Font("Segoe UI", 10F),
+                LinkBehavior = LinkBehavior.HoverUnderline,
+                LinkColor = UI.AppTheme.Primary,
+                ActiveLinkColor = UI.AppTheme.PrimaryDark,
+                Cursor = Cursors.Hand,
+                TabStop = false
+            };
+            lnkNgonNgu.LinkClicked += (_, _) =>
+            {
+                L.SetLanguage(L.IsVietnamese ? L.English : L.Vietnamese);
+                _rememberedUsername = txtUsername.InputText;
+                DialogResult = DialogResult.Retry;   // Program mở lại màn hình đăng nhập bằng ngôn ngữ mới
+                Close();
+            };
+            loginContentPanel.Controls.Add(lnkNgonNgu);
+            lnkNgonNgu.BringToFront();
+            DatViTriNutNgonNgu();
+        }
+
+        private void DatViTriNutNgonNgu()
+        {
+            if (lnkNgonNgu == null) return;
+            lnkNgonNgu.Left = Math.Max(8, loginContentPanel.ClientSize.Width - lnkNgonNgu.PreferredWidth - 16);
+            lnkNgonNgu.Top = 12;
+        }
+
         private void ApplyResponsiveLoginLayout()
         {
+            DatViTriNutNgonNgu();
             int panelWidth = loginContentPanel.ClientSize.Width;
             if (panelWidth <= 0)
                 return;
@@ -182,7 +228,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (quickLogin != null)
                 quickLogin.SetBounds(fieldLeft, y, fieldWidth, quickHeight);
             y += quickHeight + 12;
-            lblInfo.SetBounds(fieldLeft, y, fieldWidth, 36);
+            // Đo chiều cao thật của dòng thông tin (chữ dài hơn hoặc màn hình phóng to thì xuống 2 dòng).
+            int infoHeight = Math.Max(36, TextRenderer.MeasureText(lblInfo.Text, lblInfo.Font,
+                new Size(fieldWidth, int.MaxValue), TextFormatFlags.WordBreak).Height + 6);
+            lblInfo.SetBounds(fieldLeft, y, fieldWidth, infoHeight);
             lblInfo.TextAlign = ContentAlignment.MiddleCenter;
         }
 
@@ -200,14 +249,14 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             if (string.IsNullOrWhiteSpace(username))
             {
-                ShowWarning("Vui lòng nhập tên đăng nhập.");
+                ShowWarning(L.T("Vui lòng nhập tên đăng nhập."));
                 txtUsername.Focus();
                 return;
             }
 
             if (string.IsNullOrEmpty(password))
             {
-                ShowWarning("Vui lòng nhập mật khẩu.");
+                ShowWarning(L.T("Vui lòng nhập mật khẩu."));
                 txtPassword.Focus();
                 return;
             }
@@ -220,16 +269,16 @@ namespace QuanLyCuaHangBanhMi.Forms
                 {
                     case LoginStatus.Locked:
                         MessageBox.Show(
-                            "Tài khoản hoặc nhân viên đã ngừng hoạt động. Vui lòng liên hệ quản trị viên.",
-                            "Tài khoản bị khóa",
+                            L.T("Tài khoản hoặc nhân viên đã ngừng hoạt động. Vui lòng liên hệ quản trị viên."),
+                            L.T("Tài khoản bị khóa"),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                         return;
 
                     case LoginStatus.TemporarilyLocked:
                         MessageBox.Show(
-                            "Tài khoản đang bị tạm khóa do đăng nhập sai nhiều lần. Vui lòng thử lại sau.",
-                            "Tài khoản tạm khóa",
+                            L.T("Tài khoản đang bị tạm khóa do đăng nhập sai nhiều lần. Vui lòng thử lại sau."),
+                            L.T("Tài khoản tạm khóa"),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Warning);
                         txtPassword.InputText = string.Empty;
@@ -237,8 +286,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                     case LoginStatus.InvalidCredentials:
                         MessageBox.Show(
-                            "Tên đăng nhập hoặc mật khẩu không chính xác.",
-                            "Đăng nhập thất bại",
+                            L.T("Tên đăng nhập hoặc mật khẩu không chính xác."),
+                            L.T("Đăng nhập thất bại"),
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                         txtPassword.InputText = string.Empty;
@@ -254,7 +303,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                UI.ErrorMessages.Show(this, "Không đăng nhập được", ex);
+                UI.ErrorMessages.Show(this, L.T("Không đăng nhập được"), ex);
             }
             finally
             {
@@ -269,7 +318,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtPassword.Enabled = !busy;
             chkRemember.Enabled = !busy;
             btnLogin.Enabled = !busy;
-            btnLogin.Text = busy ? "Đang xác thực..." : "Đăng nhập";
+            btnLogin.Text = busy ? L.T("Đang xác thực...") : L.T("Đăng nhập");
             if (quickLogin != null)
                 quickLogin.Enabled = !busy;
             UseWaitCursor = busy;
@@ -277,7 +326,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private static void ShowWarning(string message)
         {
-            MessageBox.Show(message, "Thông tin chưa đầy đủ",
+            MessageBox.Show(message, L.T("Thông tin chưa đầy đủ"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 

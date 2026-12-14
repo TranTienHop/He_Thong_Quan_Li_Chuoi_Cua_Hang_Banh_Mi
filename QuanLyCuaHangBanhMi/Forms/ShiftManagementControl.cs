@@ -31,7 +31,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnApprove.Click += (_, _) => ApproveSelectedShift();
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvShifts);
             QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvShifts,
-                "Không có ca làm nào trong khoảng ngày và chi nhánh đã chọn. Thử chọn \"Từ ngày\" sớm hơn.");
+                L.T("Không có ca làm nào trong khoảng ngày và chi nhánh đã chọn. Thử chọn \"Từ ngày\" sớm hơn."));
             // Hiện trạng thái bằng lời thay cho mã lưu trong CSDL.
             dgvShifts.CellFormatting += (_, e) =>
             {
@@ -65,33 +65,33 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgvShifts.DataSource = shifts;
                 HideColumn("MaChiNhanh");
                 HideColumn("MaNhanVien");
-                SetHeader("MaCa", "Mã ca");
-                SetHeader("TenChiNhanh", "Chi nhánh");
-                SetHeader("MaCodeNhanVien", "Mã NV");
-                SetHeader("HoTen", "Nhân viên");
-                SetHeader("GioMo", "Giờ mở");
-                SetHeader("GioDong", "Giờ đóng");
-                SetHeader("TienDauCa", "Đầu ca");
-                SetHeader("TienHeThong", "Hệ thống");
-                SetHeader("TienThucDem", "Thực đếm");
-                SetHeader("ChenhLech", "Chênh lệch");
-                SetHeader("TrangThai", "Trạng thái");
+                SetHeader("MaCa", L.T("Mã ca"));
+                SetHeader("TenChiNhanh", L.T("Chi nhánh"));
+                SetHeader("MaCodeNhanVien", L.T("Mã NV"));
+                SetHeader("HoTen", L.T("Nhân viên"));
+                SetHeader("GioMo", L.T("Giờ mở"));
+                SetHeader("GioDong", L.T("Giờ đóng"));
+                SetHeader("TienDauCa", L.T("Đầu ca"));
+                SetHeader("TienHeThong", L.T("Hệ thống"));
+                SetHeader("TienThucDem", L.T("Thực đếm"));
+                SetHeader("ChenhLech", L.T("Chênh lệch"));
+                SetHeader("TrangThai", L.T("Trạng thái"));
                 SetHeader("GhiChu", "Ghi chú");
                 HideColumn("TienCuoiCa");
                 FormatGrid();
-                lblRecordCount.Text = $"{shifts.Count:N0} ca làm";
+                lblRecordCount.Text = L.F("{0:N0} ca làm", shifts.Count);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được danh sách ca làm: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Không tải được danh sách ca làm: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private async Task BindBranchesAsync()
         {
             List<LuaChon> choices = await CaLamService.ChiNhanhAsync();
-            choices.Insert(0, new LuaChon(0, "Tất cả chi nhánh"));
+            choices.Insert(0, new LuaChon(0, L.T("Tất cả chi nhánh")));
             cboBranch.DisplayMember = nameof(LuaChon.TenHienThi);
             cboBranch.ValueMember = nameof(LuaChon.Ma);
             cboBranch.DataSource = choices;
@@ -114,7 +114,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 branch.SelectedIndexChanged += async (_, _) =>
                 {
                     try { await LoadEmployeesAsync(); }
-                    catch (Exception ex) { MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                    catch (Exception ex) { MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Warning); }
                 };
                 await LoadEmployeesAsync();
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
@@ -130,7 +130,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể mở ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể mở ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -140,7 +140,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!TryGetSelectedShift(out int shiftId, out string status)) return;
             if (!string.Equals(status, "DangMo", StringComparison.OrdinalIgnoreCase))
             {
-                MessageBox.Show("Chỉ ca đang mở mới có thể đóng.", "Thông báo",
+                MessageBox.Show(L.T("Chỉ ca đang mở mới có thể đóng."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -159,7 +159,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể đóng ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể đóng ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -169,11 +169,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!TryGetSelectedShift(out int shiftId, out string status)) return;
             if (!string.Equals(status, "DaDong", StringComparison.OrdinalIgnoreCase))
             {
-                MessageBox.Show("Chỉ ca đã đóng mới có thể duyệt.", "Thông báo",
+                MessageBox.Show(L.T("Chỉ ca đã đóng mới có thể duyệt."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), "Duyệt ca đã chọn? Sau khi duyệt, số liệu ca sẽ được chốt.", "Duyệt ca"))
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), L.T("Duyệt ca đã chọn? Sau khi duyệt, số liệu ca sẽ được chốt."), L.T("Duyệt ca")))
                 return;
 
             try
@@ -183,7 +183,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể duyệt ca",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể duyệt ca"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -194,7 +194,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             status = string.Empty;
             if (dgvShifts.CurrentRow?.DataBoundItem is not CaLamDong row)
             {
-                MessageBox.Show("Vui lòng chọn một ca làm.", "Thông báo",
+                MessageBox.Show(L.T("Vui lòng chọn một ca làm."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
@@ -206,16 +206,16 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static Form CreateOpenDialog(List<LuaChon> branches, out ComboBox branch,
             out ComboBox employee, out NumericUpDown openingCash, out TextBox note)
         {
-            Form dialog = CreateDialog("Mở ca làm", 540, 360);
+            Form dialog = CreateDialog(L.T("Mở ca làm"), 540, 360);
             TableLayoutPanel layout = CreateDialogLayout();
             dialog.Controls.Add(layout);
             branch = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, DisplayMember = nameof(LuaChon.TenHienThi), ValueMember = nameof(LuaChon.Ma), DataSource = branches };
             employee = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
             openingCash = CreateMoneyInput();
             note = new TextBox { Dock = DockStyle.Fill, MaxLength = 255, Multiline = true };
-            AddDialogRow(layout, 0, "Chi nhánh *", branch, 45);
-            AddDialogRow(layout, 1, "Nhân viên *", employee, 45);
-            AddDialogRow(layout, 2, "Tiền đầu ca *", openingCash, 45);
+            AddDialogRow(layout, 0, L.T("Chi nhánh *"), branch, 45);
+            AddDialogRow(layout, 1, L.T("Nhân viên *"), employee, 45);
+            AddDialogRow(layout, 2, L.T("Tiền đầu ca *"), openingCash, 45);
             AddDialogRow(layout, 3, "Ghi chú", note, 80);
             AddDialogButtons(dialog, layout, 4);
             return dialog;
@@ -223,12 +223,12 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private static Form CreateCloseDialog(out NumericUpDown countedCash, out TextBox note)
         {
-            Form dialog = CreateDialog("Đóng ca làm", 520, 265);
+            Form dialog = CreateDialog(L.T("Đóng ca làm"), 520, 265);
             TableLayoutPanel layout = CreateDialogLayout();
             dialog.Controls.Add(layout);
             countedCash = CreateMoneyInput();
             note = new TextBox { Dock = DockStyle.Fill, MaxLength = 255, Multiline = true };
-            AddDialogRow(layout, 0, "Tiền thực đếm *", countedCash, 45);
+            AddDialogRow(layout, 0, L.T("Tiền thực đếm *"), countedCash, 45);
             AddDialogRow(layout, 1, "Ghi chú", note, 80);
             AddDialogButtons(dialog, layout, 2);
             return dialog;
@@ -270,8 +270,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static void AddDialogButtons(Form dialog, TableLayoutPanel layout, int row)
         {
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
-            var save = new Button { Text = "Lưu", DialogResult = DialogResult.OK, Width = 95, Height = 34 };
-            var cancel = new Button { Text = "Hủy", DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
+            var save = new Button { Text = L.T("Lưu"), DialogResult = DialogResult.OK, Width = 95, Height = 34 };
+            var cancel = new Button { Text = L.T("Hủy"), DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
             buttons.Controls.Add(save);
             buttons.Controls.Add(cancel);
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));

@@ -8,7 +8,7 @@ namespace QuanLyCuaHangBanhMi.Controls
 {
     public class RoleCardButton : Control
     {
-        private string _roleName = "Vai trò";
+        private string _roleName = L.T("Vai trò");
         private Image? _roleIcon = null;
         private bool _isSelected = false;
         private bool _isHovered = false;

@@ -24,7 +24,7 @@ namespace QuanLyCuaHangBanhMi.Services
     /// <summary>In hóa đơn giấy khổ 80mm (xem trước rồi in).</summary>
     public sealed class InHoaDonGiay : IXuatHoaDon
     {
-        public string Ten => "Hóa đơn giấy";
+        public string Ten => L.T("Hóa đơn giấy");
 
         public void Xuat(IWin32Window owner, int maHoaDon, ThanhToan thanhToan)
         {
@@ -44,7 +44,7 @@ namespace QuanLyCuaHangBanhMi.Services
     {
         private static readonly CultureInfo Vn = new("vi-VN");
 
-        public string Ten => "Hóa đơn điện tử";
+        public string Ten => L.T("Hóa đơn điện tử");
 
         public static string ThuMucLuu => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "BanhMiNgon", "HoaDonDienTu");
@@ -64,7 +64,7 @@ namespace QuanLyCuaHangBanhMi.Services
             }
             catch (Exception ex)
             {
-                QuanLyCuaHangBanhMi.UI.ErrorMessages.Show(owner, "Không tạo được hóa đơn điện tử", ex);
+                QuanLyCuaHangBanhMi.UI.ErrorMessages.Show(owner, L.T("Không tạo được hóa đơn điện tử"), ex);
             }
         }
 
@@ -74,7 +74,7 @@ namespace QuanLyCuaHangBanhMi.Services
         private static string TaoHtml(DataRow h, DataTable lines, DataTable payments, ThanhToan thanhToan)
         {
             var sb = new StringBuilder();
-            sb.Append("<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><title>Hóa đơn ")
+            sb.Append(L.T("<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><title>Hóa đơn "))
               .Append(E(h["MaDonLocal"])).Append("</title><style>")
               .Append("body{font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:32px auto;color:#1e293b}")
               .Append("h1{color:#C2187C;font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin:16px 0}")
@@ -84,14 +84,14 @@ namespace QuanLyCuaHangBanhMi.Services
 
             sb.Append("<h1>").Append(E(h["TenChiNhanh"])).Append("</h1>");
             if (!h.IsNull("DiaChi")) sb.Append("<div class=\"muted\">").Append(E(h["DiaChi"])).Append("</div>");
-            sb.Append("<p><b>HÓA ĐƠN BÁN HÀNG ĐIỆN TỬ</b><br><span class=\"muted\">Số ")
+            sb.Append(L.T("<p><b>HÓA ĐƠN BÁN HÀNG ĐIỆN TỬ</b><br><span class=\"muted\">Số "))
               .Append(E(h["MaDonLocal"])).Append(" · ")
-              .Append(Convert.ToDateTime(h["NgayTao"]).ToString("dd/MM/yyyy HH:mm")).Append(" · Thu ngân ")
+              .Append(Convert.ToDateTime(h["NgayTao"]).ToString("dd/MM/yyyy HH:mm")).Append(L.T(" · Thu ngân "))
               .Append(E(h["ThuNgan"])).Append("</span></p>");
             if (!h.IsNull("TenKhach"))
-                sb.Append("<p>Khách hàng: ").Append(E(h["TenKhach"])).Append(" — ").Append(E(h["SdtKhach"])).Append("</p>");
+                sb.Append(L.T("<p>Khách hàng: ")).Append(E(h["TenKhach"])).Append(" — ").Append(E(h["SdtKhach"])).Append("</p>");
 
-            sb.Append("<table><tr><th>Món</th><th class=\"r\">SL</th><th class=\"r\">Đơn giá</th><th class=\"r\">Thành tiền</th></tr>");
+            sb.Append(L.T("<table><tr><th>Món</th><th class=\"r\">SL</th><th class=\"r\">Đơn giá</th><th class=\"r\">Thành tiền</th></tr>"));
             foreach (DataRow r in lines.Rows)
             {
                 sb.Append("<tr><td>").Append(E(r["TenSanPhamChup"]));
@@ -102,17 +102,17 @@ namespace QuanLyCuaHangBanhMi.Services
             }
             sb.Append("</table>");
 
-            sb.Append("<p>Tiền hàng: ").Append(Tien(h["TongTienHang"])).Append("<br>Giảm giá: ").Append(Tien(h["TienGiam"]))
-              .Append("<br>Phí ship: ").Append(Tien(h["PhiShip"])).Append("</p>");
-            sb.Append("<p class=\"total\">Tổng thanh toán: ").Append(Tien(h["TongThanhToan"])).Append("</p>");
+            sb.Append(L.T("<p>Tiền hàng: ")).Append(Tien(h["TongTienHang"])).Append(L.T("<br>Giảm giá: ")).Append(Tien(h["TienGiam"]))
+              .Append(L.T("<br>Phí ship: ")).Append(Tien(h["PhiShip"])).Append("</p>");
+            sb.Append(L.T("<p class=\"total\">Tổng thanh toán: ")).Append(Tien(h["TongThanhToan"])).Append("</p>");
             foreach (DataRow p in payments.Rows)
                 sb.Append("<div class=\"muted\">").Append(E(ThanhToan.TenHinhThuc(p.Field<string>("HinhThuc") ?? "")))
                   .Append(": ").Append(Tien(p["SoTien"])).Append("</div>");
             if (thanhToan is TienMat tm && tm.TienThoi > 0)
-                sb.Append("<div class=\"muted\">Khách đưa ").Append(Tien(tm.TienKhachDua))
-                  .Append(" · Tiền thối ").Append(Tien(tm.TienThoi)).Append("</div>");
+                sb.Append(L.T("<div class=\"muted\">Khách đưa ")).Append(Tien(tm.TienKhachDua))
+                  .Append(L.T(" · Tiền thối ")).Append(Tien(tm.TienThoi)).Append("</div>");
 
-            sb.Append("<p class=\"muted\">Cảm ơn quý khách!</p></body></html>");
+            sb.Append(L.T("<p class=\"muted\">Cảm ơn quý khách!</p></body></html>"));
             return sb.ToString();
         }
     }

@@ -21,7 +21,7 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             int maTaiKhoan = TaiKhoanDangDangNhap();
             return await _repo.LayAsync(maTaiKhoan)
-                ?? throw new InvalidOperationException("Không tìm thấy tài khoản đang đăng nhập.");
+                ?? throw new InvalidOperationException(L.T("Không tìm thấy tài khoản đang đăng nhập."));
         }
 
         public async Task LuuAsync(string hoTen, string? soDienThoai, string? email)
@@ -36,13 +36,13 @@ namespace QuanLyCuaHangBanhMi.Services
             string? sdt = string.IsNullOrWhiteSpace(soDienThoai) ? null : KiemTraDuLieu.ChuanHoaSoDienThoai(soDienThoai);
             string? mail = string.IsNullOrWhiteSpace(email) ? null : email.Trim();
             if (!await _repo.LuuAsync(maTaiKhoan, ten, sdt, mail))
-                throw new InvalidOperationException("Không tìm thấy tài khoản đang đăng nhập.");
+                throw new InvalidOperationException(L.T("Không tìm thấy tài khoản đang đăng nhập."));
 
             UserSession.FullName = ten; // tiêu đề màn hình chính hiển thị tên mới ngay
         }
 
         private static int TaiKhoanDangDangNhap() => UserSession.UserID > 0
             ? UserSession.UserID
-            : throw new UnauthorizedAccessException("Bạn cần đăng nhập để xem hồ sơ cá nhân.");
+            : throw new UnauthorizedAccessException(L.T("Bạn cần đăng nhập để xem hồ sơ cá nhân."));
     }
 }

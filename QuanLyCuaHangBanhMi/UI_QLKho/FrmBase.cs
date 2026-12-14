@@ -6,6 +6,7 @@
 
         public FrmBase()
         {
+            Load += (_, _) => Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             Font = Theme.Base;
             BackColor = Theme.Background;
             QuanLyCuaHangBanhMi.UI.AppTheme.ApplyAppIcon(this);

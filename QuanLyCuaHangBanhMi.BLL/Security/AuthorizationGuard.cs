@@ -7,7 +7,7 @@ namespace QuanLyCuaHangBanhMi.Security
         public static void Demand(string permissionCode)
         {
             if (!UserSession.HasPermission(permissionCode))
-                throw new UnauthorizedAccessException($"Tài khoản không có quyền {permissionCode}.");
+                throw new UnauthorizedAccessException(L.F("Tài khoản không có quyền {0}.", permissionCode));
         }
     }
 }

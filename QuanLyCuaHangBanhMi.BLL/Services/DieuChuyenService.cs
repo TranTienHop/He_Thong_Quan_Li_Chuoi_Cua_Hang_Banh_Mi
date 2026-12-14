@@ -10,7 +10,7 @@ namespace QuanLyCuaHangBanhMi.Services
         private static void KiemTraQuyen(int? gioiHanCN, int chiNhanhPhaiLa, string viec)
         {
             if (gioiHanCN != null && gioiHanCN != chiNhanhPhaiLa)
-                throw new InvalidOperationException($"Bạn chỉ được {viec} cho chi nhánh của mình.");
+                throw new InvalidOperationException(L.F("Bạn chỉ được {0} cho chi nhánh của mình.", viec));
         }
 
         // =====================================================================
@@ -21,22 +21,22 @@ namespace QuanLyCuaHangBanhMi.Services
         public static int TaoPhieu(int khoGui, int khoNhan, int nguoiLap, string? ghiChu, DataTable ct, int? gioiHanCN)
         {
             if (khoGui == khoNhan)
-                throw new InvalidOperationException("Kho gửi và kho nhận phải khác nhau.");
-            KiemTraQuyen(gioiHanCN, khoGui, "lập phiếu điều chuyển");
+                throw new InvalidOperationException(L.T("Kho gửi và kho nhận phải khác nhau."));
+            KiemTraQuyen(gioiHanCN, khoGui, L.T("lập phiếu điều chuyển"));
             if (ct.Rows.Count == 0)
-                throw new InvalidOperationException("Phiếu điều chuyển chưa có dòng nào.");
+                throw new InvalidOperationException(L.T("Phiếu điều chuyển chưa có dòng nào."));
             if (!string.IsNullOrWhiteSpace(ghiChu) && ghiChu.Trim().Length > 255)
-                throw new InvalidOperationException("Ghi chú tối đa 255 ký tự.");
+                throw new InvalidOperationException(L.T("Ghi chú tối đa 255 ký tự."));
 
             var ids = new HashSet<int>();
             foreach (DataRow r in ct.Rows)
             {
                 if (r["MaNguyenLieu"] == DBNull.Value)
-                    throw new InvalidOperationException("Có dòng chưa chọn nguyên liệu.");
+                    throw new InvalidOperationException(L.T("Có dòng chưa chọn nguyên liệu."));
                 if (!ids.Add(Convert.ToInt32(r["MaNguyenLieu"])))
-                    throw new InvalidOperationException("Một nguyên liệu chỉ được xuất hiện một lần trong phiếu.");
+                    throw new InvalidOperationException(L.T("Một nguyên liệu chỉ được xuất hiện một lần trong phiếu."));
                 if (Convert.ToDecimal(r["SoLuongGui"]) <= 0)
-                    throw new InvalidOperationException("Số lượng gửi phải lớn hơn 0.");
+                    throw new InvalidOperationException(L.T("Số lượng gửi phải lớn hơn 0."));
             }
 
             using var conn = Db_QLKho.Open();
@@ -47,13 +47,13 @@ namespace QuanLyCuaHangBanhMi.Services
                     "SELECT COUNT(*) FROM dbo.ChiNhanh WHERE MaChiNhanh IN (@g, @n) AND DangHoatDong = 1",
                     Db_QLKho.P("@g", khoGui), Db_QLKho.P("@n", khoNhan)));
                 if (cn != 2)
-                    throw new InvalidOperationException("Kho gửi hoặc kho nhận không tồn tại hoặc đã ngừng hoạt động.");
+                    throw new InvalidOperationException(L.T("Kho gửi hoặc kho nhận không tồn tại hoặc đã ngừng hoạt động."));
 
                 // ids là danh sách số nguyên do chương trình tạo nên ghép chuỗi ở đây là an toàn
                 int dung = Convert.ToInt32(Db_QLKho.Scalar(conn, tran,
                     $"SELECT COUNT(*) FROM dbo.NguyenLieu WHERE MaNguyenLieu IN ({string.Join(",", ids)})"));
                 if (dung != ids.Count)
-                    throw new InvalidOperationException("Có nguyên liệu không còn tồn tại.");
+                    throw new InvalidOperationException(L.T("Có nguyên liệu không còn tồn tại."));
 
                 int ma = Convert.ToInt32(Db_QLKho.Scalar(conn, tran, @"
                     INSERT dbo.Phieu_DieuChuyen (MaKhoGui, MaKhoNhan, NgayGui, NguoiGui, GhiChu)
@@ -95,12 +95,12 @@ namespace QuanLyCuaHangBanhMi.Services
                     JOIN dbo.ChiNhanh nhan ON nhan.MaChiNhanh = p.MaKhoNhan
                     WHERE p.MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu điều chuyển.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu điều chuyển."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "ChoGui")
-                    throw new InvalidOperationException("Phiếu này không còn ở trạng thái chờ gửi.");
+                    throw new InvalidOperationException(L.T("Phiếu này không còn ở trạng thái chờ gửi."));
                 int khoGui = Convert.ToInt32(h.Rows[0]["MaKhoGui"]);
-                KiemTraQuyen(gioiHanCN, khoGui, "gửi hàng");
-                string ghiChu = $"Chuyển sang {h.Rows[0]["MaCodeNhan"]} - {h.Rows[0]["TenNhan"]}";
+                KiemTraQuyen(gioiHanCN, khoGui, L.T("gửi hàng"));
+                string ghiChu = L.F("Chuyển sang {0} - {1}", h.Rows[0]["MaCodeNhan"], h.Rows[0]["TenNhan"]);
 
                 var ct = Db_QLKho.Query(conn, tran, @"
                     SELECT ct.MaNguyenLieu, nl.TenNguyenLieu, d.TenDonVi, ct.SoLuongGui,
@@ -114,7 +114,7 @@ namespace QuanLyCuaHangBanhMi.Services
                     ORDER BY ct.MaChiTiet",
                     Db_QLKho.P("@p", maPhieu), Db_QLKho.P("@cn", khoGui));
                 if (ct.Rows.Count == 0)
-                    throw new InvalidOperationException("Phiếu không có dòng chi tiết.");
+                    throw new InvalidOperationException(L.T("Phiếu không có dòng chi tiết."));
 
                 // Báo TẤT CẢ dòng thiếu một lần thay vì dừng ở dòng đầu tiên
                 var thieu = new StringBuilder();
@@ -122,11 +122,11 @@ namespace QuanLyCuaHangBanhMi.Services
                 {
                     decimal can = Convert.ToDecimal(r["SoLuongGui"]), ton = Convert.ToDecimal(r["Ton"]);
                     if (can > ton)
-                        thieu.AppendLine($"• {r["TenNguyenLieu"]}: cần gửi {can:#,##0.###}, kho chỉ còn {ton:#,##0.###} {r["TenDonVi"]}");
+                        thieu.AppendLine(L.F("• {0}: cần gửi {1:#,##0.###}, kho chỉ còn {2:#,##0.###} {3}", r["TenNguyenLieu"], can, ton, r["TenDonVi"]));
                 }
                 if (thieu.Length > 0)
                     throw new InvalidOperationException(
-                        "Kho gửi không đủ tồn để gửi hàng, phiếu vẫn giữ trạng thái Chờ gửi:\n\n" + thieu);
+                        L.T("Kho gửi không đủ tồn để gửi hàng, phiếu vẫn giữ trạng thái Chờ gửi:\n\n") + thieu);
 
                 foreach (DataRow r in ct.Rows)
                     SoKhoService.BienDong(conn, tran, khoGui, Convert.ToInt32(r["MaNguyenLieu"]),
@@ -163,12 +163,12 @@ namespace QuanLyCuaHangBanhMi.Services
                     JOIN dbo.ChiNhanh gui ON gui.MaChiNhanh = p.MaKhoGui
                     WHERE p.MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu điều chuyển.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu điều chuyển."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "DangChuyen")
-                    throw new InvalidOperationException("Phiếu chưa được gửi hoặc đã được nhận rồi.");
+                    throw new InvalidOperationException(L.T("Phiếu chưa được gửi hoặc đã được nhận rồi."));
                 int khoNhan = Convert.ToInt32(h.Rows[0]["MaKhoNhan"]);
-                KiemTraQuyen(gioiHanCN, khoNhan, "nhận hàng");
-                string ghiChuGoc = $"Nhận từ {h.Rows[0]["MaCodeGui"]} - {h.Rows[0]["TenGui"]}";
+                KiemTraQuyen(gioiHanCN, khoNhan, L.T("nhận hàng"));
+                string ghiChuGoc = L.F("Nhận từ {0} - {1}", h.Rows[0]["MaCodeGui"], h.Rows[0]["TenGui"]);
 
                 var ct = Db_QLKho.Query(conn, tran, @"
                     SELECT MaChiTiet, MaNguyenLieu, SoLuongGui
@@ -182,12 +182,12 @@ namespace QuanLyCuaHangBanhMi.Services
                     decimal nhan = thucNhan.TryGetValue(maCT, out var v) ? v : gui;
                     if (nhan < 0 || nhan > gui)
                         throw new InvalidOperationException(
-                            "Số lượng thực nhận phải từ 0 đến số lượng đã gửi.");
+                            L.T("Số lượng thực nhận phải từ 0 đến số lượng đã gửi."));
 
                     if (nhan > 0)
                     {
                         string gc = nhan < gui
-                            ? $"{ghiChuGoc}; hao hụt vận chuyển {gui - nhan:#,##0.###}"
+                            ? L.F("{0}; hao hụt vận chuyển {1:#,##0.###}", ghiChuGoc, gui - nhan)
                             : ghiChuGoc;
                         SoKhoService.BienDong(conn, tran, khoNhan, Convert.ToInt32(r["MaNguyenLieu"]),
                             nhan, "CHUYEN_DEN", "DIEU_CHUYEN", maPhieu, maNhanVien, gc);
@@ -226,10 +226,10 @@ namespace QuanLyCuaHangBanhMi.Services
                     SELECT MaKhoGui, TrangThai FROM dbo.Phieu_DieuChuyen WITH (UPDLOCK, ROWLOCK)
                     WHERE MaPhieu = @p", Db_QLKho.P("@p", maPhieu));
                 if (h.Rows.Count == 0)
-                    throw new InvalidOperationException("Không tìm thấy phiếu điều chuyển.");
+                    throw new InvalidOperationException(L.T("Không tìm thấy phiếu điều chuyển."));
                 if (Convert.ToString(h.Rows[0]["TrangThai"]) != "ChoGui")
-                    throw new InvalidOperationException("Chỉ hủy được phiếu đang chờ gửi (hàng đã gửi thì không hủy được).");
-                KiemTraQuyen(gioiHanCN, Convert.ToInt32(h.Rows[0]["MaKhoGui"]), "hủy phiếu");
+                    throw new InvalidOperationException(L.T("Chỉ hủy được phiếu đang chờ gửi (hàng đã gửi thì không hủy được)."));
+                KiemTraQuyen(gioiHanCN, Convert.ToInt32(h.Rows[0]["MaKhoGui"]), L.T("hủy phiếu"));
 
                 Db_QLKho.Exec(conn, tran,
                     "UPDATE dbo.Phieu_DieuChuyen SET TrangThai = N'DaHuy' WHERE MaPhieu = @p",

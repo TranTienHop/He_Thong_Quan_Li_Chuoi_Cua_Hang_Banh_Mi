@@ -31,13 +31,13 @@ namespace QuanLyCuaHangBanhMi.Services
             string? loi = KiemTraDuLieu.HoTen(hoTen) ?? KiemTraDuLieu.SoDienThoai(model.SoDienThoai, batBuoc: true);
             if (loi != null) throw new InvalidOperationException(loi);
             string soDienThoai = KiemTraDuLieu.ChuanHoaSoDienThoai(model.SoDienThoai);
-            if (model.MaHang <= 0) throw new InvalidOperationException("Chọn hạng thành viên.");
-            if (model.Diem < 0) throw new InvalidOperationException("Điểm không được âm.");
+            if (model.MaHang <= 0) throw new InvalidOperationException(L.T("Chọn hạng thành viên."));
+            if (model.Diem < 0) throw new InvalidOperationException(L.T("Điểm không được âm."));
             string? email = string.IsNullOrWhiteSpace(model.Email) ? null : model.Email.Trim();
             if (KiemTraDuLieu.Email(email) is string loiEmail)
                 throw new InvalidOperationException(loiEmail);
             if (await _repo.TrungSoDienThoaiAsync(soDienThoai, model.CustomerId))
-                throw new InvalidOperationException($"Số điện thoại {soDienThoai} đã thuộc về khách hàng khác.");
+                throw new InvalidOperationException(L.F("Số điện thoại {0} đã thuộc về khách hàng khác.", soDienThoai));
 
             await _repo.LuuAsync(new CustomerSaveModel
             {

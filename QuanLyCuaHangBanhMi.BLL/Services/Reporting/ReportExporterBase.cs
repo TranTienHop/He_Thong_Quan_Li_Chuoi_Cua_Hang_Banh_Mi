@@ -26,15 +26,15 @@ namespace QuanLyCuaHangBanhMi.Services.Reporting
             if (val == null || val == DBNull.Value) return "";
             if (val is decimal dec)
                 return dec.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"));
-            return val.ToString() ?? "";
+            return L.T(val.ToString());
         }
 
         protected static void AppendKpiCsv(StringBuilder sb, Dictionary<string, string>? summaryKpis)
         {
             if (summaryKpis == null || summaryKpis.Count == 0) return;
-            sb.AppendLine("\"--- TÓM TẮT CHỈ SỐ QUAN TRỌNG ---\"");
+            sb.AppendLine(L.T("\"--- TÓM TẮT CHỈ SỐ QUAN TRỌNG ---\""));
             foreach (var kvp in summaryKpis)
-                sb.AppendLine($"\"{EscapeCsv(kvp.Key)}\",\"{EscapeCsv(kvp.Value)}\"");
+                sb.AppendLine($"\"{EscapeCsv(L.T(kvp.Key))}\",\"{EscapeCsv(kvp.Value)}\"");
             sb.AppendLine();
         }
     }

@@ -29,9 +29,9 @@ namespace QuanLyCuaHangBanhMi.Data
         {
             using var sfd = new SaveFileDialog
             {
-                Filter = "Tệp Microsoft Excel (*.xlsx)|*.xlsx",
+                Filter = L.T("Tệp Microsoft Excel (*.xlsx)|*.xlsx"),
                 FileName = $"BaoCao_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx",
-                Title = "Lưu Báo Cáo Excel (.xlsx)"
+                Title = L.T("Lưu Báo Cáo Excel (.xlsx)")
             };
 
             if (sfd.ShowDialog() != DialogResult.OK) return false;
@@ -45,7 +45,7 @@ namespace QuanLyCuaHangBanhMi.Data
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi xuất file Excel (.xlsx):\n{ex.Message}", "Lỗi xuất file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.F("Lỗi xuất file Excel (.xlsx):\n{0}", ex.Message), L.T("Lỗi xuất file"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -62,9 +62,9 @@ namespace QuanLyCuaHangBanhMi.Data
         {
             using var sfd = new SaveFileDialog
             {
-                Filter = "Tệp Adobe PDF (*.pdf)|*.pdf",
+                Filter = L.T("Tệp Adobe PDF (*.pdf)|*.pdf"),
                 FileName = $"BaoCao_{DateTime.Now:yyyyMMdd_HHmmss}.pdf",
-                Title = "Lưu Báo Cáo PDF (.pdf)"
+                Title = L.T("Lưu Báo Cáo PDF (.pdf)")
             };
 
             if (sfd.ShowDialog() != DialogResult.OK) return false;
@@ -78,7 +78,7 @@ namespace QuanLyCuaHangBanhMi.Data
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi xuất file PDF (.pdf):\n{ex.Message}", "Lỗi xuất file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.F("Lỗi xuất file PDF (.pdf):\n{0}", ex.Message), L.T("Lỗi xuất file"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -97,7 +97,7 @@ namespace QuanLyCuaHangBanhMi.Data
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi khi mở Xem trước bản in: {ex.Message}", "Lỗi In Ấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.F("Lỗi khi mở Xem trước bản in: {0}", ex.Message), L.T("Lỗi In Ấn"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -115,7 +115,7 @@ namespace QuanLyCuaHangBanhMi.Data
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi khi gửi lệnh in: {ex.Message}", "Lỗi In Ấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.F("Lỗi khi gửi lệnh in: {0}", ex.Message), L.T("Lỗi In Ấn"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -155,7 +155,7 @@ namespace QuanLyCuaHangBanhMi.Data
             {
                 Filter = exporter.FileFilter,
                 FileName = $"BaoCao_{DateTime.Now:yyyyMMdd_HHmmss}{exporter.DefaultExtension}",
-                Title = $"Lưu báo cáo ({exporter.FormatDisplayName})"
+                Title = L.F("Lưu báo cáo ({0})", exporter.FormatDisplayName)
             };
 
             if (sfd.ShowDialog() != DialogResult.OK) return false;
@@ -171,8 +171,8 @@ namespace QuanLyCuaHangBanhMi.Data
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Lỗi khi xuất file {exporter.FormatDisplayName}:\n{ex.Message}",
-                    "Lỗi xuất file",
+                    L.F("Lỗi khi xuất file {0}:\n{1}", exporter.FormatDisplayName, ex.Message),
+                    L.T("Lỗi xuất file"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return false;
@@ -182,8 +182,8 @@ namespace QuanLyCuaHangBanhMi.Data
         public static void PromptOpenFile(string filePath)
         {
             var res = MessageBox.Show(
-                $"Xuất file thành công!\nĐường dẫn:\n{filePath}\n\nBạn có muốn mở file này ngay bây giờ không?",
-                "Xuất file thành công",
+                L.F("Xuất file thành công!\nĐường dẫn:\n{0}\n\nBạn có muốn mở file này ngay bây giờ không?", filePath),
+                L.T("Xuất file thành công"),
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Information);
 
@@ -199,7 +199,7 @@ namespace QuanLyCuaHangBanhMi.Data
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể tự động mở file: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(L.T("Không thể tự động mở file: ") + ex.Message, L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }

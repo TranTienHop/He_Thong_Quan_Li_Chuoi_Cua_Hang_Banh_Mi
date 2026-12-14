@@ -69,7 +69,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static string SoPhieu(int ma) => "KK" + ma.ToString("D5");
 
         private static string TenTT(string tt) => tt switch
-        { "DangKiem" => "Đang kiểm", "HoanThanh" => "Hoàn thành", _ => tt };
+        { "DangKiem" => L.T("Đang kiểm"), "HoanThanh" => L.T("Hoàn thành"), _ => tt };
 
         // ==================================================================
         //  Danh sách phiếu (bên trái)
@@ -84,12 +84,12 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 dgvPhieu.HideCols("MaPhieu", "GhiChu");
                 dgvPhieu.Heads(
-                    ("SoPhieu", "Số phiếu"),
-                    ("NgayKiem", "Ngày kiểm"),
-                    ("NguoiKiem", "Người kiểm"),
-                    ("TrangThai", "Trạng thái"),
-                    ("SoDong", "Số dòng"),
-                    ("SoLech", "Dòng lệch"));
+                    ("SoPhieu", L.T("Số phiếu")),
+                    ("NgayKiem", L.T("Ngày kiểm")),
+                    ("NguoiKiem", L.T("Người kiểm")),
+                    ("TrangThai", L.T("Trạng thái")),
+                    ("SoDong", L.T("Số dòng")),
+                    ("SoLech", L.T("Dòng lệch")));
                 dgvPhieu.Columns["SoPhieu"]!.FillWeight = 75;
                 dgvPhieu.Columns["NgayKiem"]!.FillWeight = 120;
                 dgvPhieu.Columns["NguoiKiem"]!.FillWeight = 110;
@@ -102,7 +102,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 int dang = dt.AsEnumerable().Count(r => Convert.ToString(r["TrangThai"]) == "DangKiem");
                 lblPhieuTong.ForeColor = dang > 0 ? Theme.Warning : Theme.Muted;
-                lblPhieuTong.Text = $"{dt.Rows.Count} phiếu   •   {dang} đang kiểm";
+                lblPhieuTong.Text = L.F("{0} phiếu   •   {1} đang kiểm", dt.Rows.Count, dang);
 
                 if (chonMa != null)
                 {
@@ -171,12 +171,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             bool sua = _tt == "DangKiem";
             dgvCT.HideCols("MaChiTiet", "MaNguyenLieu");
             dgvCT.Heads(
-                ("TenNguyenLieu", "Nguyên liệu"),
+                ("TenNguyenLieu", L.T("Nguyên liệu")),
                 ("TenDonVi", "ĐVT"),
-                ("SoLuongHeThong", "SL hệ thống"),
-                ("SoLuongThucTe", "SL thực tế"),
-                ("ChenhLech", "Chênh lệch"),
-                ("TonHienTai", "Tồn hiện tại"));
+                ("SoLuongHeThong", L.T("SL hệ thống")),
+                ("SoLuongThucTe", L.T("SL thực tế")),
+                ("ChenhLech", L.T("Chênh lệch")),
+                ("TonHienTai", L.T("Tồn hiện tại")));
             dgvCT.Columns["TenNguyenLieu"]!.FillWeight = 230;
             dgvCT.Columns["TenDonVi"]!.FillWeight = 60;
             dgvCT.Columns["SoLuongHeThong"]!.FillWeight = 105;
@@ -217,8 +217,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             int lech = _ct.AsEnumerable().Count(r => Convert.ToDecimal(r["ChenhLech"]) != 0);
             lblTomTat.ForeColor = lech > 0 && _tt == "DangKiem" ? Theme.Warning : Theme.Muted;
-            lblTomTat.Text = $"{_ct.Rows.Count} nguyên liệu   •   {lech} dòng lệch" +
-                             (_tt == "DangKiem" ? "   •   Nhấp đúp ô \"SL thực tế\" để nhập; số được lưu ngay" : "");
+            lblTomTat.Text = L.F("{0} nguyên liệu   •   {1} dòng lệch", _ct.Rows.Count, lech) +
+                             (_tt == "DangKiem" ? L.T("   •   Nhấp đúp ô \"SL thực tế\" để nhập; số được lưu ngay") : "");
         }
 
         private void LocDong()
@@ -263,7 +263,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 e.Cancel = true;
                 dgvCT.Rows[e.RowIndex].ErrorText =
-                    "Số thực tế phải là số không âm (dùng dấu phẩy cho phần thập phân, ví dụ 2,5). Nhấn Esc để hoàn lại.";
+                    L.T("Số thực tế phải là số không âm (dùng dấu phẩy cho phần thập phân, ví dụ 2,5). Nhấn Esc để hoàn lại.");
             }
         }
 
@@ -325,8 +325,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 int ma = KiemKhoService.TaoPhieu(MaCN, Session.MaNhanVien, dlg.GhiChu, dlg.DaChon, GioiHanCN);
                 NapDanhSach(ma);
-                Msg.Bao($"Đã tạo phiếu {SoPhieu(ma)} ({dlg.DaChon.Count} nguyên liệu).\n\n" +
-                        "Hãy đếm hàng và nhập số thực tế vào cột \"SL thực tế\" (nhấp đúp ô). Số đã nhập được lưu ngay.");
+                Msg.Bao(L.F("Đã tạo phiếu {0} ({1} nguyên liệu).\n\n", SoPhieu(ma), dlg.DaChon.Count) +
+                        L.T("Hãy đếm hàng và nhập số thực tế vào cột \"SL thực tế\" (nhấp đúp ô). Số đã nhập được lưu ngay."));
             }
             catch (Exception ex)
             {
@@ -346,12 +346,12 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             var sb = new StringBuilder();
             sb.AppendLine(lech == 0
-                ? "Không có dòng nào chênh lệch, tồn kho sẽ không thay đổi."
-                : $"Có {lech} dòng chênh lệch. Tồn kho sẽ được điều chỉnh theo mức chênh lệch.");
+                ? L.T("Không có dòng nào chênh lệch, tồn kho sẽ không thay đổi.")
+                : L.F("Có {0} dòng chênh lệch. Tồn kho sẽ được điều chỉnh theo mức chênh lệch.", lech));
             if (doiTon > 0)
-                sb.AppendLine($"\nLưu ý: {doiTon} nguyên liệu đã có nhập, xuất hoặc hủy kể từ lúc bắt đầu kiểm " +
-                              "(cột \"Tồn hiện tại\" màu cam). Điều chỉnh vẫn tính theo chênh lệch, không ghi đè bằng số thực tế.");
-            sb.AppendLine($"\nHoàn thành phiếu {SoPhieu(ma)}? Việc này không thể hoàn tác và phiếu sẽ bị khóa.");
+                sb.AppendLine(L.F("\nLưu ý: {0} nguyên liệu đã có nhập, xuất hoặc hủy kể từ lúc bắt đầu kiểm ", doiTon) +
+                              L.T("(cột \"Tồn hiện tại\" màu cam). Điều chỉnh vẫn tính theo chênh lệch, không ghi đè bằng số thực tế."));
+            sb.AppendLine(L.F("\nHoàn thành phiếu {0}? Việc này không thể hoàn tác và phiếu sẽ bị khóa.", SoPhieu(ma)));
 
             if (!Msg.Hoi(sb.ToString())) return;
 
@@ -360,8 +360,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 int n = KiemKhoService.HoanThanh(ma, Session.MaNhanVien, GioiHanCN);
                 NapDanhSach(ma);
                 Msg.Bao(n == 0
-                    ? $"Đã hoàn thành phiếu {SoPhieu(ma)}. Không có chênh lệch nên kho không đổi."
-                    : $"Đã hoàn thành phiếu {SoPhieu(ma)}. Đã điều chỉnh tồn kho cho {n} nguyên liệu.");
+                    ? L.F("Đã hoàn thành phiếu {0}. Không có chênh lệch nên kho không đổi.", SoPhieu(ma))
+                    : L.F("Đã hoàn thành phiếu {0}. Đã điều chỉnh tồn kho cho {1} nguyên liệu.", SoPhieu(ma), n));
             }
             catch (Exception ex)
             {
@@ -374,7 +374,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (_maPhieu == null) return;
             int ma = _maPhieu.Value;
-            if (!Msg.Hoi($"Xóa phiếu kiểm kho {SoPhieu(ma)}?\n\nSố đã nhập sẽ mất. Kho không bị ảnh hưởng.")) return;
+            if (!Msg.Hoi(L.F("Xóa phiếu kiểm kho {0}?\n\nSố đã nhập sẽ mất. Kho không bị ảnh hưởng.", SoPhieu(ma)))) return;
 
             try
             {

@@ -20,7 +20,7 @@ namespace QuanLyCuaHangBanhMi.Services
         public async Task<List<LuaChon>> ChiNhanhLuaChonAsync()
         {
             var chiNhanh = await _repo.ChiNhanhBanHangAsync();
-            chiNhanh.Insert(0, new LuaChon(0, "Tất cả chi nhánh"));
+            chiNhanh.Insert(0, new LuaChon(0, L.T("Tất cả chi nhánh")));
             return chiNhanh;
         }
 
@@ -32,15 +32,15 @@ namespace QuanLyCuaHangBanhMi.Services
 
             string ma = (model.Code ?? "").Trim().ToUpperInvariant();
             string ten = (model.Name ?? "").Trim();
-            if (ma.Length == 0 || ten.Length == 0) throw new InvalidOperationException("Nhập mã và tên chương trình.");
-            if (ma.Length > 30) throw new InvalidOperationException("Mã khuyến mãi tối đa 30 ký tự.");
-            if (model.LoaiGiam is not ("PhanTram" or "SoTien")) throw new InvalidOperationException("Loại giảm không hợp lệ.");
-            if (model.GiaTri <= 0) throw new InvalidOperationException("Giá trị giảm phải lớn hơn 0.");
-            if (model.LoaiGiam == "PhanTram" && model.GiaTri > 100) throw new InvalidOperationException("Giảm theo phần trăm tối đa 100%.");
-            if (model.DonToiThieu < 0) throw new InvalidOperationException("Đơn tối thiểu không được âm.");
-            if (model.NgayKetThuc <= model.NgayBatDau) throw new InvalidOperationException("Ngày kết thúc phải sau ngày bắt đầu.");
+            if (ma.Length == 0 || ten.Length == 0) throw new InvalidOperationException(L.T("Nhập mã và tên chương trình."));
+            if (ma.Length > 30) throw new InvalidOperationException(L.T("Mã khuyến mãi tối đa 30 ký tự."));
+            if (model.LoaiGiam is not ("PhanTram" or "SoTien")) throw new InvalidOperationException(L.T("Loại giảm không hợp lệ."));
+            if (model.GiaTri <= 0) throw new InvalidOperationException(L.T("Giá trị giảm phải lớn hơn 0."));
+            if (model.LoaiGiam == "PhanTram" && model.GiaTri > 100) throw new InvalidOperationException(L.T("Giảm theo phần trăm tối đa 100%."));
+            if (model.DonToiThieu < 0) throw new InvalidOperationException(L.T("Đơn tối thiểu không được âm."));
+            if (model.NgayKetThuc <= model.NgayBatDau) throw new InvalidOperationException(L.T("Ngày kết thúc phải sau ngày bắt đầu."));
             if (await _repo.TrungMaAsync(ma, model.PromoId))
-                throw new InvalidOperationException($"Mã khuyến mãi \"{ma}\" đã tồn tại.");
+                throw new InvalidOperationException(L.F("Mã khuyến mãi \"{0}\" đã tồn tại.", ma));
 
             await _repo.LuuAsync(new PromoSaveModel
             {

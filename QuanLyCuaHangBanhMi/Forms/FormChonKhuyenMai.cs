@@ -29,18 +29,19 @@ namespace QuanLyCuaHangBanhMi.Forms
             SelectedPromoId = currentPromoId;
 
             InitializeComponent();
+            Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
 
             // Thứ bậc nút theo AppTheme: "Áp dụng" là hành động chính; "Bỏ khuyến mãi" là hành động
             // phá hủy phụ nên dùng viền chữ đỏ thay cho nút đỏ đặc. Không dùng ký hiệu ✔ / ✖ trên nút.
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnApply, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Primary);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnRemove, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Danger);
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleButton(btnClose, QuanLyCuaHangBanhMi.UI.AppTheme.ButtonKind.Secondary);
-            btnApply.Text = "Áp dụng";
-            btnRemove.Text = "Bỏ khuyến mãi";
+            btnApply.Text = L.T("Áp dụng");
+            btnRemove.Text = L.T("Bỏ khuyến mãi");
             // Lưới dùng chung kiểu AppTheme (tiêu đề nền nhạt, dòng chọn magenta nhạt) như mọi màn hình khác.
             QuanLyCuaHangBanhMi.UI.AppTheme.StyleGrid(dgvPromos);
             dgvPromos.DefaultCellStyle.Padding = Padding.Empty; // hộp thoại hẹp: bỏ đệm để không cắt chữ "Đủ điều kiện"
-            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvPromos, "Không có chương trình khuyến mãi nào đang chạy tại chi nhánh.");
+            QuanLyCuaHangBanhMi.UI.AppTheme.EmptyMessage(dgvPromos, L.T("Không có chương trình khuyến mãi nào đang chạy tại chi nhánh."));
 
             // AutoScaleMode.Dpi không co giãn chiều cao tiêu đề / dòng của DataGridView
             dgvPromos.ColumnHeadersHeight = S(dgvPromos.ColumnHeadersHeight);
@@ -50,8 +51,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             colTienGiam.DefaultCellStyle.FormatProvider = _vnCulture;
 
             lblStatus.Text = _isAllowed
-                ? $"Tiền hàng tính khuyến mãi (không tính combo): {_baseAmount.ToString("N0", _vnCulture)} đ"
-                : "⚠ Khuyến mãi chỉ áp dụng cho đơn bán tại quầy (không áp cho GrabFood / ShopeeFood).";
+                ? L.F("Tiền hàng tính khuyến mãi (không tính combo): {0} đ", _baseAmount.ToString("N0", _vnCulture))
+                : L.T("⚠ Khuyến mãi chỉ áp dụng cho đơn bán tại quầy (không áp cho GrabFood / ShopeeFood).");
             if (!_isAllowed) lblStatus.ForeColor = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
 
             _viewTable.Columns.Add("MaKhuyenMai", typeof(int));
@@ -108,19 +109,19 @@ namespace QuanLyCuaHangBanhMi.Forms
                 decimal giaTri = p.Field<decimal>("GiaTriGiam");
                 decimal donToiThieu = p.Field<decimal>("DonToiThieu");
                 string mucGiam = p.Field<string>("LoaiGiam") == "PhanTram"
-                    ? $"{giaTri:0.##}%" + (p.IsNull("GiamToiDa") ? "" : $" (tối đa {p.Field<decimal>("GiamToiDa").ToString("N0", _vnCulture)})")
+                    ? $"{giaTri:0.##}%" + (p.IsNull("GiamToiDa") ? "" : L.F(" (tối đa {0})", p.Field<decimal>("GiamToiDa").ToString("N0", _vnCulture)))
                     : giaTri.ToString("N0", _vnCulture) + " đ";
 
                 decimal tienGiam = _isAllowed ? FormOrder.CalculatePromoDiscount(p, _baseAmount) : 0;
-                string dieuKien = !_isAllowed ? "Không áp dụng"
-                    : _baseAmount >= donToiThieu ? "✔ Đủ điều kiện"
-                    : $"Thiếu {(donToiThieu - _baseAmount).ToString("N0", _vnCulture)} đ";
+                string dieuKien = !_isAllowed ? L.T("Không áp dụng")
+                    : _baseAmount >= donToiThieu ? L.T("✔ Đủ điều kiện")
+                    : L.F("Thiếu {0} đ", (donToiThieu - _baseAmount).ToString("N0", _vnCulture));
 
                 _viewTable.Rows.Add(p["MaKhuyenMai"], ma, ten, mucGiam, donToiThieu, p["NgayKetThuc"], tienGiam, dieuKien);
             }
 
             if (_promoTable.Rows.Count == 0)
-                lblStatus.Text = "Hiện chi nhánh không có chương trình khuyến mãi nào đang chạy.";
+                lblStatus.Text = L.T("Hiện chi nhánh không có chương trình khuyến mãi nào đang chạy.");
 
             // Giữ dòng đang áp dụng được chọn sẵn
             dgvPromos.ClearSelection();
@@ -150,7 +151,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (row == null) return;
             if (!_isAllowed || row.Field<decimal>("TienGiam") <= 0)
             {
-                MessageBox.Show("Đơn hàng chưa đủ điều kiện áp dụng chương trình này.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(L.T("Đơn hàng chưa đủ điều kiện áp dụng chương trình này."), L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             SelectedPromoId = row.Field<int>("MaKhuyenMai");

@@ -24,6 +24,6 @@ namespace QuanLyCuaHangBanhMi.UI_QLKho
         public static bool LaAdmin => UserSession.IsAdmin;             // đổi chi nhánh
 
         private static InvalidOperationException ChuaDangNhap() =>
-            new("Phiên đăng nhập chưa có nhân viên / chi nhánh hợp lệ. Hãy đăng nhập lại trước khi thao tác kho.");
+            new(L.T("Phiên đăng nhập chưa có nhân viên / chi nhánh hợp lệ. Hãy đăng nhập lại trước khi thao tác kho."));
     }
 }

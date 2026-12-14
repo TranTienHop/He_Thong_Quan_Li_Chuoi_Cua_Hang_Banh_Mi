@@ -59,8 +59,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không tải được danh sách tài khoản: " + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
-                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(L.T("Không tải được danh sách tài khoản: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex),
+                    L.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -71,8 +71,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 List<LuaChon> employees = await _accounts.NhanVienChuaCoTaiKhoanAsync();
                 if (employees.Count == 0)
                 {
-                    MessageBox.Show("Không còn nhân viên hoạt động nào chưa có tài khoản.",
-                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(L.T("Không còn nhân viên hoạt động nào chưa có tài khoản."),
+                        L.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 
@@ -82,18 +82,18 @@ namespace QuanLyCuaHangBanhMi.Forms
                     out TextBox txtUsername, out TextBox txtPassword,
                     out TextBox txtConfirm, out CheckBox chkActive);
                 new UI.BoKiemTraNhap()
-                    .Them(cboEmployee, () => cboEmployee.SelectedValue is int ? null : "Chọn nhân viên.")
-                    .Them(cboRole, () => cboRole.SelectedValue is int ? null : "Chọn vai trò.")
+                    .Them(cboEmployee, () => cboEmployee.SelectedValue is int ? null : L.T("Chọn nhân viên."))
+                    .Them(cboRole, () => cboRole.SelectedValue is int ? null : L.T("Chọn vai trò."))
                     .Them(txtUsername, () => KiemTraDuLieu.TenDangNhap(txtUsername.Text))
                     .Them(txtPassword, () => KiemTraDuLieu.MatKhau(txtPassword.Text))
-                    .Them(txtConfirm, () => txtConfirm.Text == txtPassword.Text ? null : "Mật khẩu xác nhận không khớp.")
+                    .Them(txtConfirm, () => txtConfirm.Text == txtPassword.Text ? null : L.T("Mật khẩu xác nhận không khớp."))
                     .ChanDongKhiSai(dialog);
 
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
                 if (cboEmployee.SelectedValue == null || cboRole.SelectedValue == null)
-                    throw new InvalidOperationException("Vui lòng chọn nhân viên và vai trò.");
+                    throw new InvalidOperationException(L.T("Vui lòng chọn nhân viên và vai trò."));
                 if (txtPassword.Text != txtConfirm.Text)
-                    throw new InvalidOperationException("Mật khẩu xác nhận không khớp.");
+                    throw new InvalidOperationException(L.T("Mật khẩu xác nhận không khớp."));
 
                 await _accounts.TaoAsync(new AccountCreateModel
                 {
@@ -104,13 +104,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                     IsActive = chkActive.Checked
                 });
 
-                MessageBox.Show("Đã tạo tài khoản thành công.", "Thành công",
+                MessageBox.Show(L.T("Đã tạo tài khoản thành công."), L.T("Thành công"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadData();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể tạo tài khoản",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể tạo tài khoản"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -121,12 +121,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             using Form dialog = CreatePasswordDialog(username, out TextBox txtPassword, out TextBox txtConfirm);
             new UI.BoKiemTraNhap()
                 .Them(txtPassword, () => KiemTraDuLieu.MatKhau(txtPassword.Text))
-                .Them(txtConfirm, () => txtConfirm.Text == txtPassword.Text ? null : "Mật khẩu xác nhận không khớp.")
+                .Them(txtConfirm, () => txtConfirm.Text == txtPassword.Text ? null : L.T("Mật khẩu xác nhận không khớp."))
                 .ChanDongKhiSai(dialog);
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             if (txtPassword.Text != txtConfirm.Text)
             {
-                MessageBox.Show("Mật khẩu xác nhận không khớp.", "Thông báo",
+                MessageBox.Show(L.T("Mật khẩu xác nhận không khớp."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -134,12 +134,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 await _accounts.DatLaiMatKhauAsync(accountId, txtPassword.Text);
-                MessageBox.Show($"Đã đặt lại mật khẩu cho tài khoản '{username}'.", "Thành công",
+                MessageBox.Show(L.F("Đã đặt lại mật khẩu cho tài khoản '{0}'.", username), L.T("Thành công"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể đặt lại mật khẩu",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể đặt lại mật khẩu"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -147,8 +147,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         private async void ToggleSelectedStatus()
         {
             if (!TryGetSelectedAccount(out int accountId, out string username, out bool isActive)) return;
-            string action = isActive ? "khóa" : "mở khóa";
-            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), $"{char.ToUpper(action[0]) + action[1..]} tài khoản '{username}'?",
+            string action = isActive ? L.T("khóa") : L.T("mở khóa");
+            if (!QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(), L.F("{0} tài khoản '{1}'?", char.ToUpper(action[0]) + action[1..], username),
                     char.ToUpper(action[0]) + action[1..], destructive: isActive))
                 return;
 
@@ -159,7 +159,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), "Không thể thay đổi trạng thái",
+                MessageBox.Show(QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Không thể thay đổi trạng thái"),
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -171,7 +171,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             isActive = false;
             if (_view.UsersGrid.CurrentRow?.DataBoundItem is not DataRowView row)
             {
-                MessageBox.Show("Vui lòng chọn một tài khoản trong danh sách.", "Thông báo",
+                MessageBox.Show(L.T("Vui lòng chọn một tài khoản trong danh sách."), L.T("Thông báo"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
@@ -219,7 +219,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             out ComboBox cboEmployee, out ComboBox cboRole, out TextBox txtUsername,
             out TextBox txtPassword, out TextBox txtConfirm, out CheckBox chkActive)
         {
-            var dialog = CreateDialog("Thêm tài khoản", 510, 390);
+            var dialog = CreateDialog(L.T("Thêm tài khoản"), 510, 390);
             var layout = CreateDialogLayout();
             dialog.Controls.Add(layout);
             cboEmployee = CreateCombo(employees);
@@ -227,27 +227,27 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtUsername = new TextBox { Dock = DockStyle.Fill, MaxLength = 50 };
             txtPassword = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true, MaxLength = 100 };
             txtConfirm = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true, MaxLength = 100 };
-            chkActive = new CheckBox { Text = "Cho phép đăng nhập", Checked = true, AutoSize = true };
-            AddDialogRow(layout, 0, "Nhân viên *", cboEmployee);
-            AddDialogRow(layout, 1, "Vai trò *", cboRole);
-            AddDialogRow(layout, 2, "Tên đăng nhập *", txtUsername);
-            AddDialogRow(layout, 3, "Mật khẩu *", txtPassword);
-            AddDialogRow(layout, 4, "Xác nhận *", txtConfirm);
-            AddDialogRow(layout, 5, "Trạng thái", chkActive);
+            chkActive = new CheckBox { Text = L.T("Cho phép đăng nhập"), Checked = true, AutoSize = true };
+            AddDialogRow(layout, 0, L.T("Nhân viên *"), cboEmployee);
+            AddDialogRow(layout, 1, L.T("Vai trò *"), cboRole);
+            AddDialogRow(layout, 2, L.T("Tên đăng nhập *"), txtUsername);
+            AddDialogRow(layout, 3, L.T("Mật khẩu *"), txtPassword);
+            AddDialogRow(layout, 4, L.T("Xác nhận *"), txtConfirm);
+            AddDialogRow(layout, 5, L.T("Trạng thái"), chkActive);
             AddDialogButtons(dialog, layout, 6);
             return dialog;
         }
 
         private static Form CreatePasswordDialog(string username, out TextBox txtPassword, out TextBox txtConfirm)
         {
-            var dialog = CreateDialog("Đặt lại mật khẩu", 470, 245);
+            var dialog = CreateDialog(L.T("Đặt lại mật khẩu"), 470, 245);
             var layout = CreateDialogLayout();
             dialog.Controls.Add(layout);
             txtPassword = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true, MaxLength = 100 };
             txtConfirm = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true, MaxLength = 100 };
-            AddDialogRow(layout, 0, "Tài khoản", new Label { Text = username, AutoSize = true, Font = new Font("Segoe UI", 10F, FontStyle.Bold) });
-            AddDialogRow(layout, 1, "Mật khẩu mới *", txtPassword);
-            AddDialogRow(layout, 2, "Xác nhận *", txtConfirm);
+            AddDialogRow(layout, 0, L.T("Tài khoản"), new Label { Text = username, AutoSize = true, Font = new Font("Segoe UI", 10F, FontStyle.Bold) });
+            AddDialogRow(layout, 1, L.T("Mật khẩu mới *"), txtPassword);
+            AddDialogRow(layout, 2, L.T("Xác nhận *"), txtConfirm);
             AddDialogButtons(dialog, layout, 3);
             return dialog;
         }
@@ -285,8 +285,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static void AddDialogButtons(Form dialog, TableLayoutPanel layout, int row)
         {
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
-            var save = new Button { Text = "Lưu", DialogResult = DialogResult.OK, Width = 95, Height = 34 };
-            var cancel = new Button { Text = "Hủy", DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
+            var save = new Button { Text = L.T("Lưu"), DialogResult = DialogResult.OK, Width = 95, Height = 34 };
+            var cancel = new Button { Text = L.T("Hủy"), DialogResult = DialogResult.Cancel, Width = 95, Height = 34 };
             buttons.Controls.Add(save);
             buttons.Controls.Add(cancel);
             layout.RowCount = Math.Max(layout.RowCount, row + 1);

@@ -9,14 +9,14 @@ namespace QuanLyCuaHangBanhMi.Services
         {
             "ChoNhap" => "Chờ nhập",
             "DaNhap" => "Đã nhập",
-            "Draft" => "Nháp",
+            "Draft" => L.T("Nháp"),
             "DaDuyet" => "Đã duyệt",
             "TuChoi" => "Từ chối",
             "ChoGui" => "Chờ gửi",
             "DangChuyen" => "Đang chuyển",
             "DaNhan" => "Đã nhận",
-            "DangKiem" => "Đang kiểm",
-            "HoanThanh" => "Hoàn thành",
+            "DangKiem" => L.T("Đang kiểm"),
+            "HoanThanh" => L.T("Hoàn thành"),
             "DaHuy" => "Đã hủy",
             _ => s ?? ""
         };
@@ -40,12 +40,12 @@ namespace QuanLyCuaHangBanhMi.Services
                         WHERE p.MaPhieuNhap = @p", Db_QLKho.P("@p", ma));
                         if (h.Rows.Count == 0) return null;
                         var r = h.Rows[0];
-                        string tieuDe = $"Phiếu nhập PN{ma:D5}  •  {TT(Convert.ToString(r["TrangThai"]))}\n" +
-                                        $"{r["TenNCC"]}  •  đặt {Ngay(r["NgayDat"])}  •  nhận {Ngay(r["NgayNhan"])}\n" +
-                                        $"Tổng tiền: {Convert.ToDecimal(r["TongTien"]):N0} đ";
+                        string tieuDe = L.F("Phiếu nhập PN{0:D5}  •  {1}\n", ma, TT(Convert.ToString(r["TrangThai"]))) +
+                                        L.F("{0}  •  đặt {1}  •  nhận {2}\n", r["TenNCC"], Ngay(r["NgayDat"]), Ngay(r["NgayNhan"])) +
+                                        L.F("Tổng tiền: {0:N0} đ", Convert.ToDecimal(r["TongTien"]));
                         return (tieuDe, NhapKhoService.GetChiTiet(ma).DoiTenCot(
-                            ("TenNguyenLieu", "Nguyên liệu"), ("TenDonVi", "ĐVT"), ("SoLuong", "Số lượng"),
-                            ("DonGiaNhap", "Đơn giá (đ)"), ("ThanhTien", "Thành tiền (đ)")));
+                            ("TenNguyenLieu", L.T("Nguyên liệu")), ("TenDonVi", "ĐVT"), ("SoLuong", L.T("Số lượng")),
+                            ("DonGiaNhap", L.T("Đơn giá (đ)")), ("ThanhTien", L.T("Thành tiền (đ)"))));
                     }
 
                 case "HUY":
@@ -56,9 +56,9 @@ namespace QuanLyCuaHangBanhMi.Services
                         WHERE p.MaPhieu = @p", Db_QLKho.P("@p", ma));
                         if (h.Rows.Count == 0) return null;
                         var r = h.Rows[0];
-                        string tieuDe = $"Phiếu hủy hao hụt HH{ma:D5}  •  {TT(Convert.ToString(r["TrangThai"]))}\n" +
-                                        $"{Ngay(r["NgayLap"], "dd/MM/yyyy HH:mm")}  •  người lập: {r["HoTen"]}\n" +
-                                        $"Lý do: {r["LyDo"]}";
+                        string tieuDe = L.F("Phiếu hủy hao hụt HH{0:D5}  •  {1}\n", ma, TT(Convert.ToString(r["TrangThai"]))) +
+                                        L.F("{0}  •  người lập: {1}\n", Ngay(r["NgayLap"], "dd/MM/yyyy HH:mm"), r["HoTen"]) +
+                                        L.F("Lý do: {0}", r["LyDo"]);
                         var dong = Db_QLKho.Query(@"
                         SELECT nl.TenNguyenLieu AS [Nguyên liệu], d.TenDonVi AS [ĐVT],
                                ct.SoLuong AS [Số lượng hủy], ct.GhiChu AS [Ghi chú]
@@ -80,9 +80,9 @@ namespace QuanLyCuaHangBanhMi.Services
                         WHERE p.MaPhieu = @p", Db_QLKho.P("@p", ma));
                         if (h.Rows.Count == 0) return null;
                         var r = h.Rows[0];
-                        string tieuDe = $"Phiếu điều chuyển DC{ma:D5}  •  {TT(Convert.ToString(r["TrangThai"]))}\n" +
+                        string tieuDe = L.F("Phiếu điều chuyển DC{0:D5}  •  {1}\n", ma, TT(Convert.ToString(r["TrangThai"]))) +
                                         $"{r["KhoGui"]}  →  {r["KhoNhan"]}\n" +
-                                        $"Gửi {Ngay(r["NgayGui"], "dd/MM/yyyy HH:mm")}  •  nhận {Ngay(r["NgayNhan"], "dd/MM/yyyy HH:mm")}";
+                                        L.F("Gửi {0}  •  nhận {1}", Ngay(r["NgayGui"], "dd/MM/yyyy HH:mm"), Ngay(r["NgayNhan"], "dd/MM/yyyy HH:mm"));
                         var dong = Db_QLKho.Query(@"
                         SELECT nl.TenNguyenLieu AS [Nguyên liệu], d.TenDonVi AS [ĐVT],
                                ct.SoLuongGui AS [Số lượng gửi], ct.SoLuongNhanThucTe AS [Số lượng nhận thực tế]
@@ -102,9 +102,9 @@ namespace QuanLyCuaHangBanhMi.Services
                         if (h.Rows.Count == 0) return null;
                         var r = h.Rows[0];
                         string gc = Convert.ToString(r["GhiChu"]) ?? "";
-                        string tieuDe = $"Phiếu kiểm kho KK{ma:D5}  •  {TT(Convert.ToString(r["TrangThai"]))}\n" +
-                                        $"{Ngay(r["NgayKiem"], "dd/MM/yyyy HH:mm")}  •  người kiểm: {r["HoTen"]}" +
-                                        (gc.Length > 0 ? $"\nGhi chú: {gc}" : "");
+                        string tieuDe = L.F("Phiếu kiểm kho KK{0:D5}  •  {1}\n", ma, TT(Convert.ToString(r["TrangThai"]))) +
+                                        L.F("{0}  •  người kiểm: {1}", Ngay(r["NgayKiem"], "dd/MM/yyyy HH:mm"), r["HoTen"]) +
+                                        (gc.Length > 0 ? L.F("\nGhi chú: {0}", gc) : "");
                         var dong = Db_QLKho.Query(@"
                         SELECT nl.TenNguyenLieu AS [Nguyên liệu], d.TenDonVi AS [ĐVT],
                                ct.SoLuongHeThong AS [SL hệ thống], ct.SoLuongThucTe AS [SL thực tế],
@@ -126,9 +126,9 @@ namespace QuanLyCuaHangBanhMi.Services
                         if (h.Rows.Count == 0) return null;
                         var r = h.Rows[0];
                         string ten = Convert.ToString(r["MaDonLocal"]) is { Length: > 0 } m ? m : $"#{ma}";
-                        string tieuDe = $"Hóa đơn {ten}  •  {r["TrangThaiDon"]}\n" +
+                        string tieuDe = L.F("Hóa đơn {0}  •  {1}\n", ten, r["TrangThaiDon"]) +
                                         $"{Ngay(r["NgayTao"], "dd/MM/yyyy HH:mm")}\n" +
-                                        $"Tổng thanh toán: {Convert.ToDecimal(r["TongThanhToan"]):N0} đ";
+                                        L.F("Tổng thanh toán: {0:N0} đ", Convert.ToDecimal(r["TongThanhToan"]));
                         var dong = Db_QLKho.Query(@"
                         SELECT TenSanPhamChup AS [Món], SoLuong AS [Số lượng],
                                DonGia AS [Đơn giá (đ)], ThanhTien AS [Thành tiền (đ)]

@@ -51,8 +51,8 @@ namespace QuanLyCuaHangBanhMi.Domain
         {
             get
             {
-                string giam = PhanTramGiam > 0 ? $" (giảm {PhanTramGiam:0.##}%)" : "";
-                return $"⭐ {HoTen}  •  Hạng {TenHang}{giam}  •  {DiemHienTai:N0} điểm";
+                string giam = PhanTramGiam > 0 ? L.F(" (giảm {0:0.##}%)", PhanTramGiam) : "";
+                return L.F("⭐ {0}  •  Hạng {1}{2}  •  {3:N0} điểm", HoTen, TenHang, giam, DiemHienTai);
             }
         }
     }
@@ -66,9 +66,9 @@ namespace QuanLyCuaHangBanhMi.Domain
 
         public string TenHienThi => MaCode.ToUpperInvariant() switch
         {
-            RoleCodes.Admin => "Quản trị viên",
-            RoleCodes.Manager => "Quản lý",
-            RoleCodes.Staff => "Nhân viên",
+            RoleCodes.Admin => L.T("Quản trị viên"),
+            RoleCodes.Manager => L.T("Quản lý"),
+            RoleCodes.Staff => L.T("Nhân viên"),
             _ => MaCode
         };
     }
@@ -102,9 +102,9 @@ namespace QuanLyCuaHangBanhMi.Domain
         public string? KiemTraLapDon(DonHang donHang)
         {
             if (!UserSession.HasPermission(PermissionCodes.PosPayment))
-                return "Tài khoản không có quyền thanh toán đơn hàng.";
+                return L.T("Tài khoản không có quyền thanh toán đơn hàng.");
             if (donHang.Trong)
-                return "Đơn hàng đang trống. Hãy chọn món.";
+                return L.T("Đơn hàng đang trống. Hãy chọn món.");
             return null;
         }
     }
