@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Domain;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Security;
 
@@ -117,8 +118,13 @@ public sealed class MenuService
 
     // ------------------------------------------------------------------ công thức món (nguyên liệu trừ kho khi bán)
 
+    /// <summary>Các món thành phẩm đang bán (loại có công thức), kèm số nguyên liệu đã khai báo.</summary>
+    public Task<List<MonCongThucDong>> MonCoCongThucAsync(string tuKhoa) => NguyenLieuService.MonThanhPhamAsync(tuKhoa);
+
     public Task<List<CongThucDong>> CongThucAsync(int maSanPham) => NguyenLieuService.CongThucAsync(maSanPham);
     public Task<List<NguyenLieuLuaChon>> NguyenLieuLuaChonAsync() => NguyenLieuService.NguyenLieuDangDungAsync();
+
+    public Task<LoaiMonCongThuc> LoaiMonAsync(int maSanPham) => NguyenLieuService.LoaiMonAsync(maSanPham);
 
     /// <summary>Tồn hiện tại theo mã nguyên liệu; tài khoản thường chỉ xem được chi nhánh của mình.</summary>
     public Task<Dictionary<int, decimal>> TonNguyenLieuAsync(int maChiNhanh) =>

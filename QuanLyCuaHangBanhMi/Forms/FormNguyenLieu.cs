@@ -1,4 +1,5 @@
 ﻿using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Domain;
 using QuanLyCuaHangBanhMi.Services;
 using QuanLyCuaHangBanhMi.UI_QLKho;
 using QuanLyCuaHangBanhMi.Models;
@@ -548,6 +549,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
 
             var nl = (NguyenLieuLuaChon)cboNLCT.SelectedItem!;
+            string danhMuc = Convert.ToString(dgvMon.CurrentRow?.Cells["TenDanhMuc"].Value) ?? "";
+            string? loi = RangBuocCongThuc.KiemTra(RangBuocCongThuc.LoaiMonCua(_tenMon, danhMuc), new[] { nl.TenNguyenLieu });
+            if (loi != null)
+            {
+                Err.SetError(cboNLCT, loi);
+                Msg.Bao(loi);
+                return;
+            }
             _ct.Add(new CongThucDong
             {
                 MaNguyenLieu = maNL,

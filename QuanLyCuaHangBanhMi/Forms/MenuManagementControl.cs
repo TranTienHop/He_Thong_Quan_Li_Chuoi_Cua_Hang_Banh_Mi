@@ -25,8 +25,6 @@ namespace QuanLyCuaHangBanhMi.Forms
         private bool _selectedMenuCategoryActive;
 
         private int _selectedMenuProductId;
-        private string _selectedMenuProductName = "";
-        private string _selectedMenuProductType = "";   // loại đang lưu trong CSDL, không phải loại đang chọn dở ở ô nhập
 
         private int _selectedMenuUnitId;
 
@@ -62,6 +60,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             InitializeMenuProductsPage();
             InitializeMenuUnitsPage();
             InitializeMenuPricesPage();
+            InitializeMenuRecipesPage();
             ConfigureResponsiveSplit(splitMenuCategories);
             ConfigureResponsiveSplit(splitMenuProducts);
             ConfigureResponsiveSplit(splitMenuUnits);
@@ -106,7 +105,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             };
         }
 
-        /// <summary>Mở mục Danh mục / Sản phẩm / Đơn vị tính / Giá theo chi nhánh (0…3) từ sidebar con.</summary>
+        /// <summary>Mở mục Danh mục / Sản phẩm / Đơn vị tính / Giá theo chi nhánh / Công thức (0…4) từ sidebar con.</summary>
         public void ShowSection(int index) => SelectMenuSection(index);
 
         /// <summary>Ẩn hàng nút 01–04 khi sidebar con đã đảm nhận việc chọn mục.</summary>
@@ -124,12 +123,14 @@ namespace QuanLyCuaHangBanhMi.Forms
                 1 => PermissionCodes.MenuProduct,
                 2 => PermissionCodes.MenuUnit,
                 3 => PermissionCodes.MenuPrice,
+                4 => PermissionCodes.MenuProduct,
                 _ => string.Empty
             };
             if (!UserSession.HasPermission(permission))
                 return;
 
             tabMenuSections.SelectedIndex = index;
+            if (index == 4) _trangCongThuc.MoTrang();
             UpdateMenuNavigationStyle();
         }
 
@@ -286,7 +287,6 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnMenuProductUpdate.Click += (s, e) => SaveMenuProduct(false);
             btnMenuProductDeactivate.Click += (s, e) => DeactivateMenuProduct();
             btnMenuProductReset.Click += (s, e) => ResetMenuProductForm();
-            btnMenuProductRecipe.Click += (s, e) => OpenMenuRecipe();
         }
         private void InitializeMenuUnitsPage()
         {
@@ -344,6 +344,21 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnMenuPriceToggle.Click += (s, e) => ToggleMenuPriceAvailability();
             btnMenuPriceReset.Click += (s, e) => ResetMenuPriceForm();
         }
+
+        // ---------- Trang Công thức: chỉ mở từ sidebar con, không có nút 01–04 tương ứng ----------
+        private TrangCongThucControl _trangCongThuc = null!;
+
+        private void InitializeMenuRecipesPage()
+        {
+            _trangCongThuc = new TrangCongThucControl(_menu) { Dock = DockStyle.Fill };
+            var page = new TabPage("Công thức")
+            {
+                Name = "tabMenuRecipes", BackColor = tabMenuProducts.BackColor, Padding = tabMenuProducts.Padding
+            };
+            page.Controls.Add(_trangCongThuc);
+            tabMenuSections.TabPages.Add(page);
+        }
+
         public void LoadMenuData()
         {
             ApplyMenuPermissions();
@@ -610,8 +625,6 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (dgvMenuProducts.CurrentRow == null || dgvMenuProducts.CurrentRow.Index < 0) return;
             var row = dgvMenuProducts.CurrentRow;
             _selectedMenuProductId = Convert.ToInt32(row.Cells["MaSanPham"].Value);
-            _selectedMenuProductName = Convert.ToString(row.Cells["TenSanPham"].Value) ?? string.Empty;
-            _selectedMenuProductType = Convert.ToString(row.Cells["LoaiSanPham"].Value) ?? string.Empty;
             txtMenuProductSku.Text = Convert.ToString(row.Cells["MaSKU"].Value) ?? string.Empty;
             txtMenuProductName.Text = Convert.ToString(row.Cells["TenSanPham"].Value) ?? string.Empty;
             cboMenuProductCategory.SelectedValue = Convert.ToInt32(row.Cells["MaDanhMuc"].Value);
@@ -630,39 +643,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             chkMenuProductRecipe.Enabled = !isCombo;
         }
 
-        /// <summary>Mở công thức của món đang chọn: nguyên liệu cho một phần, dùng để trừ tồn kho khi bán.</summary>
-        private void OpenMenuRecipe()
-        {
-            if (!DemandMenuPermission(PermissionCodes.MenuProduct)) return;
-            if (_selectedMenuProductId == 0)
-            {
-                MessageBox.Show("Hãy chọn món cần khai báo công thức trong danh sách. Món mới thì bấm \"Thêm món\" trước.", "Chưa chọn món", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (_selectedMenuProductType != "ThanhPham")
-            {
-                MessageBox.Show(_selectedMenuProductType == "Combo"
-                        ? "Combo không có công thức riêng: khi bán, kho được trừ theo công thức của từng món trong combo."
-                        : "Món này thuộc loại \"Không trừ kho\". Hãy đổi loại sang \"Thành phẩm\" và lưu cập nhật trước khi khai báo công thức.",
-                    "Món không có công thức", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            ShowMenuRecipeDialog(_selectedMenuProductId, _selectedMenuProductName);
-        }
-
-        private void ShowMenuRecipeDialog(int maSanPham, string tenMon)
-        {
-            using var dlg = new FormCongThucMon(_menu, maSanPham, tenMon);
-            dlg.ShowDialog(FindForm());
-            if (!dlg.DaLuu) return;
-            LoadMenuProductPage();   // cột "Công thức" đổi theo
-            ResetMenuProductForm(false);
-        }
-
         private void ResetMenuProductForm(bool focus = true)
         {
             _selectedMenuProductId = 0;
-            _selectedMenuProductName = _selectedMenuProductType = string.Empty;
             txtMenuProductSku.Clear();
             txtMenuProductName.Clear();
             if (cboMenuProductCategory.Items.Count > 0) cboMenuProductCategory.SelectedIndex = 0;
@@ -695,15 +678,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                 chkMenuProductActive.Checked);
             try
             {
-                int maSanPham = await _menu.LuuSanPhamAsync(sanPham);
-                MessageBox.Show(isNew ? "Đã thêm sản phẩm vào thực đơn." : "Đã cập nhật sản phẩm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await _menu.LuuSanPhamAsync(sanPham);
+                string daThem = "Đã thêm sản phẩm vào thực đơn."
+                    + (sanPham.LoaiSanPham == "ThanhPham" ? "\nVào Thực đơn → Công thức để khai báo nguyên liệu, có công thức thì bán món này mới trừ kho." : "");
+                MessageBox.Show(isNew ? daThem : "Đã cập nhật sản phẩm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuProductPage();
                 LoadMenuPriceProductLookup();
                 ResetMenuProductForm();
-                if (isNew && sanPham.LoaiSanPham == "ThanhPham" && QuanLyCuaHangBanhMi.UI.ConfirmDialog.Ask(FindForm(),
-                        $"Khai báo công thức cho \"{sanPham.TenSanPham.Trim()}\" ngay bây giờ? Chưa có công thức thì bán món này sẽ không trừ được tồn kho.",
-                        "Khai báo công thức", cancelText: "Để sau"))
-                    ShowMenuRecipeDialog(maSanPham, sanPham.TenSanPham.Trim());
             }
             catch (Exception ex)
             {
