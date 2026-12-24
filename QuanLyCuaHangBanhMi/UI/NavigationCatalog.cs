@@ -9,7 +9,7 @@ namespace QuanLyCuaHangBanhMi.UI
     public sealed class NavItem
     {
         public NavItem(string key, string text, string glyph = "", int? tab = null,
-            IReadOnlyList<NavItem>? children = null, string? shortcut = null, bool isPrimary = false)
+            IReadOnlyList<NavItem>? children = null, string? shortcut = null, bool isPrimary = false, bool isNested = false)
         {
             Key = key;
             Text = text;
@@ -18,6 +18,7 @@ namespace QuanLyCuaHangBanhMi.UI
             Children = children ?? Array.Empty<NavItem>();
             Shortcut = shortcut;
             IsPrimary = isPrimary;
+            IsNested = isNested;
         }
 
         public string Key { get; }
@@ -30,6 +31,8 @@ namespace QuanLyCuaHangBanhMi.UI
         public string? Shortcut { get; }
         /// <summary>Hành động chính của module (vẽ thành nút magenta ở đầu sidebar con).</summary>
         public bool IsPrimary { get; }
+        /// <summary>Mục con của chức năng đứng ngay trên nó: chỉ hiện ra (thụt vào) khi đang mở chức năng đó.</summary>
+        public bool IsNested { get; }
         public NavItem? Parent { get; internal set; }
     }
 
@@ -96,6 +99,7 @@ namespace QuanLyCuaHangBanhMi.UI
             var menu = new List<NavItem>();
             if (UserSession.HasPermission(PermissionCodes.MenuCategory)) menu.Add(new NavItem("menu.0", L.T("Danh mục"), tab: 1));
             if (UserSession.HasPermission(PermissionCodes.MenuProduct)) menu.Add(new NavItem("menu.1", L.T("Sản phẩm"), tab: 1));
+            if (UserSession.HasPermission(PermissionCodes.MenuProduct)) menu.Add(new NavItem("menu.4", L.T("Công thức"), tab: 1, isNested: true));
             if (UserSession.HasPermission(PermissionCodes.MenuUnit)) menu.Add(new NavItem("menu.2", L.T("Đơn vị tính"), tab: 1));
             if (UserSession.HasPermission(PermissionCodes.MenuPrice)) menu.Add(new NavItem("menu.3", L.T("Giá theo chi nhánh"), tab: 1));
             if (menu.Count > 0) modules.Add(new NavItem(Menu, L.T("Thực đơn"), "\uED56", children: menu));

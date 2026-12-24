@@ -60,6 +60,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             InitializeMenuProductsPage();
             InitializeMenuUnitsPage();
             InitializeMenuPricesPage();
+            InitializeMenuRecipesPage();
             ConfigureResponsiveSplit(splitMenuCategories);
             ConfigureResponsiveSplit(splitMenuProducts);
             ConfigureResponsiveSplit(splitMenuUnits);
@@ -104,7 +105,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             };
         }
 
-        /// <summary>Mở mục Danh mục / Sản phẩm / Đơn vị tính / Giá theo chi nhánh (0…3) từ sidebar con.</summary>
+        /// <summary>Mở mục Danh mục / Sản phẩm / Đơn vị tính / Giá theo chi nhánh / Công thức (0…4) từ sidebar con.</summary>
         public void ShowSection(int index) => SelectMenuSection(index);
 
         /// <summary>Ẩn hàng nút 01–04 khi sidebar con đã đảm nhận việc chọn mục.</summary>
@@ -122,12 +123,14 @@ namespace QuanLyCuaHangBanhMi.Forms
                 1 => PermissionCodes.MenuProduct,
                 2 => PermissionCodes.MenuUnit,
                 3 => PermissionCodes.MenuPrice,
+                4 => PermissionCodes.MenuProduct,
                 _ => string.Empty
             };
             if (!UserSession.HasPermission(permission))
                 return;
 
             tabMenuSections.SelectedIndex = index;
+            if (index == 4) _trangCongThuc.MoTrang();
             UpdateMenuNavigationStyle();
         }
 
@@ -272,8 +275,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             AddMenuTextColumn(dgvMenuProducts, "TenSanPham", L.T("Tên món"), 78);
             AddMenuTextColumn(dgvMenuProducts, "TenDanhMuc", L.T("Danh mục"), 55);
             AddMenuTextColumn(dgvMenuProducts, "TenDonVi", "ĐVT", 22);
+<<<<<<< HEAD
             AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", L.T("Loại"), 40);
             AddMenuStatusColumn(dgvMenuProducts, 31);
+=======
+            AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", "Loại", 38);
+            AddMenuTextColumn(dgvMenuProducts, "CongThucHienThi", "Công thức", 42);
+            AddMenuStatusColumn(dgvMenuProducts, 48);
+>>>>>>> UpdateMenuCongThuc
 
             txtMenuProductSearch.MaxLength = 200;
             txtMenuProductSearch.TextChanged += (s, e) => ScheduleMenuSearch(LoadMenuProductPage, () => ResetMenuProductForm(false));
@@ -340,6 +349,21 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnMenuPriceToggle.Click += (s, e) => ToggleMenuPriceAvailability();
             btnMenuPriceReset.Click += (s, e) => ResetMenuPriceForm();
         }
+
+        // ---------- Trang Công thức: chỉ mở từ sidebar con, không có nút 01–04 tương ứng ----------
+        private TrangCongThucControl _trangCongThuc = null!;
+
+        private void InitializeMenuRecipesPage()
+        {
+            _trangCongThuc = new TrangCongThucControl(_menu) { Dock = DockStyle.Fill };
+            var page = new TabPage("Công thức")
+            {
+                Name = "tabMenuRecipes", BackColor = tabMenuProducts.BackColor, Padding = tabMenuProducts.Padding
+            };
+            page.Controls.Add(_trangCongThuc);
+            tabMenuSections.TabPages.Add(page);
+        }
+
         public void LoadMenuData()
         {
             ApplyMenuPermissions();
@@ -660,7 +684,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 await _menu.LuuSanPhamAsync(sanPham);
+<<<<<<< HEAD
                 MessageBox.Show(isNew ? L.T("Đã thêm sản phẩm vào thực đơn.") : L.T("Đã cập nhật sản phẩm."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+=======
+                string daThem = "Đã thêm sản phẩm vào thực đơn."
+                    + (sanPham.LoaiSanPham == "ThanhPham" ? "\nVào Thực đơn → Công thức để khai báo nguyên liệu, có công thức thì bán món này mới trừ kho." : "");
+                MessageBox.Show(isNew ? daThem : "Đã cập nhật sản phẩm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+>>>>>>> UpdateMenuCongThuc
                 LoadMenuProductPage();
                 LoadMenuPriceProductLookup();
                 ResetMenuProductForm();

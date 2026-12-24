@@ -289,6 +289,31 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 .ToListAsync();
         }
 
+        /// <summary>Tên món và tên danh mục, để xác định món thuộc nhóm bánh hay đồ uống.</summary>
+        public async Task<(string TenSanPham, string TenDanhMuc)> TenMonAsync(int maSanPham)
+        {
+            await using var db = AppDb.Create();
+            var mon = await db.SanPhams.AsNoTracking().Where(s => s.MaSanPham == maSanPham)
+                .Select(s => new { s.TenSanPham, s.MaDanhMucNavigation.TenDanhMuc }).SingleOrDefaultAsync()
+                ?? throw new InvalidOperationException("Không tìm thấy món.");
+            return (mon.TenSanPham, mon.TenDanhMuc);
+        }
+
+        public async Task<List<string>> TenNguyenLieuAsync(IReadOnlyCollection<int> ma)
+        {
+            await using var db = AppDb.Create();
+            return await db.NguyenLieus.AsNoTracking().Where(n => ma.Contains(n.MaNguyenLieu))
+                .OrderBy(n => n.TenNguyenLieu).Select(n => n.TenNguyenLieu).ToListAsync();
+        }
+
+        /// <summary>Tồn hiện tại của mọi nguyên liệu tại một chi nhánh (nguyên liệu chưa có dòng tồn thì không có trong kết quả).</summary>
+        public async Task<Dictionary<int, decimal>> TonTheoChiNhanhAsync(int maChiNhanh)
+        {
+            await using var db = AppDb.Create();
+            return await db.TonKhoChiNhanhs.AsNoTracking().Where(t => t.MaChiNhanh == maChiNhanh)
+                .ToDictionaryAsync(t => t.MaNguyenLieu, t => t.SoLuongTon);
+        }
+
         /// <summary>
         /// Ghi lại toàn bộ công thức của một món: nạp món kèm Include(CongThucs), so khớp từng dòng
         /// (thêm / sửa định lượng / bỏ) rồi một lần SaveChanges — EF gói tất cả trong một transaction.

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.Linq;
 using System.Windows.Forms;
 using QuanLyCuaHangBanhMi.UI;
 
@@ -48,7 +49,7 @@ namespace QuanLyCuaHangBanhMi.Controls
         public string? ActiveKey
         {
             get => _activeKey;
-            set { _activeKey = value; Invalidate(); }
+            set { _activeKey = value; Layout(); }   // mục con xổ ra hoặc thu lại theo chức năng đang mở
         }
 
         private int S(int v) => (int)Math.Round(v * DeviceDpi / 96f);
@@ -59,8 +60,12 @@ namespace QuanLyCuaHangBanhMi.Controls
             if (_module == null) { Invalidate(); return; }
 
             int y = S(60);
+            NavItem? parent = null;
             foreach (NavItem item in _module.Children)
             {
+                if (!item.IsNested) parent = item;
+                else if (parent == null || !IsExpanded(parent)) continue;
+
                 if (item.IsPrimary)
                 {
                     _rows.Add((item, new Rectangle(S(12), y, ClientSize.Width - S(24), S(40))));
@@ -72,8 +77,18 @@ namespace QuanLyCuaHangBanhMi.Controls
                     y += S(38);
                 }
             }
+            // Các dòng vừa dời chỗ: tính lại dòng đang nằm dưới con trỏ chuột.
+            _hoverIndex = IsHandleCreated ? _rows.FindIndex(r => r.Bounds.Contains(PointToClient(MousePosition))) : -1;
             Invalidate();
         }
+
+        /// <summary>Các mục con đứng ngay sau một chức năng trong danh sách của module.</summary>
+        private IEnumerable<NavItem> NestedItems(NavItem parent) =>
+            _module!.Children.SkipWhile(c => c != parent).Skip(1).TakeWhile(c => c.IsNested);
+
+        /// <summary>Đang mở chính chức năng này hoặc một mục con của nó.</summary>
+        private bool IsExpanded(NavItem parent) =>
+            parent.Key == _activeKey || NestedItems(parent).Any(c => c.Key == _activeKey);
 
         protected override void OnResize(EventArgs e)
         {
@@ -138,11 +153,25 @@ namespace QuanLyCuaHangBanhMi.Controls
                     g.FillRectangle(back, b);
                 }
 
+                int indent = item.IsNested ? S(16) : 0;
+                if (!item.IsNested && NestedItems(item).Any())
+                    DrawChevron(g, b, IsExpanded(item));
                 TextRenderer.DrawText(g, item.Text, active ? _itemBoldFont : _itemFont,
-                    new Rectangle(S(20), b.Y, b.Width - S(28), b.Height),
+                    new Rectangle(S(20) + indent, b.Y, b.Width - S(28) - indent, b.Height),
                     active ? AppTheme.PrimaryDarker : AppTheme.Text,
                     TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
             }
+        }
+
+        /// <summary>Mũi tên nhỏ bên phải, báo chức năng này có mục con (› đang thu, ⌄ đang xổ).</summary>
+        private void DrawChevron(Graphics g, Rectangle row, bool expanded)
+        {
+            int x = row.Right - S(22), y = row.Y + row.Height / 2, r = S(4);
+            Point[] points = expanded
+                ? new[] { new Point(x - r, y - r / 2), new Point(x, y + r / 2), new Point(x + r, y - r / 2) }
+                : new[] { new Point(x - r / 2, y - r), new Point(x + r / 2, y), new Point(x - r / 2, y + r) };
+            using var pen = new Pen(AppTheme.TextMuted, S(3) / 2f);
+            g.DrawLines(pen, points);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)

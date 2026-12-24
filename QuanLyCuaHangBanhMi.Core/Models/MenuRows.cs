@@ -26,8 +26,16 @@ public sealed record DonViDong(int MaDonVi, string TenDonVi, string LoaiDonVi, i
 
 public sealed record SanPhamDong(
     int MaSanPham, int MaDanhMuc, int MaDonViBan, string TenSanPham, string MaSKU, string LoaiSanPham,
-    bool BatBuocCongThuc, bool DangHoatDong, string TenDanhMuc, string TenDonVi)
+    bool BatBuocCongThuc, bool DangHoatDong, string TenDanhMuc, string TenDonVi, int SoNguyenLieu)
 {
+    /// <summary>Tình trạng công thức hiện trên lưới, để thấy ngay món nào chưa khai báo.</summary>
+    public string CongThucHienThi => LoaiSanPham switch
+    {
+        "Combo" => "Theo món con",
+        "KhongTruKho" => "Không trừ kho",
+        _ => SoNguyenLieu > 0 ? $"{SoNguyenLieu} nguyên liệu" : "Chưa có"
+    };
+
     public string LoaiHienThi => LoaiSanPham switch
     {
         "ThanhPham" => L.T("Thành phẩm"),

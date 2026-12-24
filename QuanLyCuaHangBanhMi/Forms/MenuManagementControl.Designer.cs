@@ -1437,6 +1437,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             button.Margin = new System.Windows.Forms.Padding(0, 0, 8, 8);
             button.Size = new System.Drawing.Size(148, 39);
             button.Text = text;
+            button.MinimumSize = button.Size;   // chữ dài hơn thì nút nở ra, không bị cắt chữ
+            button.AutoSize = true;
             button.UseVisualStyleBackColor = false;
         }
 

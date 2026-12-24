@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using QuanLyCuaHangBanhMi.Data.Repositories;
+using QuanLyCuaHangBanhMi.Domain;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Security;
 
@@ -90,7 +91,8 @@ public sealed class MenuService
     public Task<List<SanPhamDong>> SanPhamAsync(string tuKhoa) => _repo.SanPhamAsync((tuKhoa ?? "").Trim(), PhamViChiNhanh);
     public Task<List<LuaChon>> SanPhamLuaChonAsync() => _repo.SanPhamLuaChonAsync(PhamViChiNhanh);
 
-    public async Task LuuSanPhamAsync(SanPhamLuu sanPham)
+    /// <returns>Mã sản phẩm vừa lưu (mã mới nếu thêm).</returns>
+    public async Task<int> LuuSanPhamAsync(SanPhamLuu sanPham)
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuProduct);
         string ten = BatBuoc(sanPham.TenSanPham, L.T("Nhập tên sản phẩm."), 200);
@@ -105,13 +107,34 @@ public sealed class MenuService
 
         // Combo lấy nguyên liệu từ các món con, không có công thức riêng.
         bool batBuocCongThuc = sanPham.LoaiSanPham != "Combo" && sanPham.BatBuocCongThuc;
-        await _repo.LuuSanPhamAsync(sanPham with { TenSanPham = ten, MaSKU = sku, BatBuocCongThuc = batBuocCongThuc });
+        return await _repo.LuuSanPhamAsync(sanPham with { TenSanPham = ten, MaSKU = sku, BatBuocCongThuc = batBuocCongThuc });
     }
 
     public Task NgungKinhDoanhAsync(int maSanPham)
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuProduct);
         return _repo.NgungKinhDoanhAsync(maSanPham);
+    }
+
+    // ------------------------------------------------------------------ công thức món (nguyên liệu trừ kho khi bán)
+
+    /// <summary>Các món thành phẩm đang bán (loại có công thức), kèm số nguyên liệu đã khai báo.</summary>
+    public Task<List<MonCongThucDong>> MonCoCongThucAsync(string tuKhoa) => NguyenLieuService.MonThanhPhamAsync(tuKhoa);
+
+    public Task<List<CongThucDong>> CongThucAsync(int maSanPham) => NguyenLieuService.CongThucAsync(maSanPham);
+    public Task<List<NguyenLieuLuaChon>> NguyenLieuLuaChonAsync() => NguyenLieuService.NguyenLieuDangDungAsync();
+
+    public Task<LoaiMonCongThuc> LoaiMonAsync(int maSanPham) => NguyenLieuService.LoaiMonAsync(maSanPham);
+
+    /// <summary>Tồn hiện tại theo mã nguyên liệu; tài khoản thường chỉ xem được chi nhánh của mình.</summary>
+    public Task<Dictionary<int, decimal>> TonNguyenLieuAsync(int maChiNhanh) =>
+        NguyenLieuService.TonTheoChiNhanhAsync(UserSession.IsAdmin ? maChiNhanh : UserSession.MaChiNhanh);
+
+    /// <summary>Lưu công thức của một món. Lần bán kế tiếp sẽ trừ kho theo công thức mới.</summary>
+    public Task LuuCongThucAsync(int maSanPham, IEnumerable<(int MaNguyenLieu, decimal SoLuong)> dong)
+    {
+        AuthorizationGuard.Demand(PermissionCodes.MenuProduct);
+        return NguyenLieuService.LuuCongThucAsync(maSanPham, dong);
     }
 
     // ------------------------------------------------------------------ giá theo chi nhánh
