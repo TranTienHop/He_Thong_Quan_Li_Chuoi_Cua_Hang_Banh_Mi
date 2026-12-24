@@ -289,6 +289,14 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 .ToListAsync();
         }
 
+        /// <summary>Tồn hiện tại của mọi nguyên liệu tại một chi nhánh (nguyên liệu chưa có dòng tồn thì không có trong kết quả).</summary>
+        public async Task<Dictionary<int, decimal>> TonTheoChiNhanhAsync(int maChiNhanh)
+        {
+            await using var db = AppDb.Create();
+            return await db.TonKhoChiNhanhs.AsNoTracking().Where(t => t.MaChiNhanh == maChiNhanh)
+                .ToDictionaryAsync(t => t.MaNguyenLieu, t => t.SoLuongTon);
+        }
+
         /// <summary>
         /// Ghi lại toàn bộ công thức của một món: nạp món kèm Include(CongThucs), so khớp từng dòng
         /// (thêm / sửa định lượng / bỏ) rồi một lần SaveChanges — EF gói tất cả trong một transaction.

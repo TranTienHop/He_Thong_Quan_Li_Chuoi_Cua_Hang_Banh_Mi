@@ -91,6 +91,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private System.Windows.Forms.Button btnMenuProductUpdate = null!;
         private System.Windows.Forms.Button btnMenuProductDeactivate = null!;
         private System.Windows.Forms.Button btnMenuProductReset = null!;
+        private System.Windows.Forms.Button btnMenuProductRecipe = null!;
         private System.Windows.Forms.Button btnMenuUnitAdd = null!;
         private System.Windows.Forms.Button btnMenuUnitUpdate = null!;
         private System.Windows.Forms.Button btnMenuUnitDelete = null!;
@@ -197,6 +198,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnMenuProductUpdate = new Button();
             btnMenuProductDeactivate = new Button();
             btnMenuProductReset = new Button();
+            btnMenuProductRecipe = new Button();
             btnMenuUnitAdd = new Button();
             btnMenuUnitUpdate = new Button();
             btnMenuUnitDelete = new Button();
@@ -983,6 +985,13 @@ namespace QuanLyCuaHangBanhMi.Forms
             btnMenuProductReset.Size = new Size(75, 23);
             btnMenuProductReset.TabIndex = 0;
             // 
+            // btnMenuProductRecipe
+            // 
+            btnMenuProductRecipe.Location = new Point(0, 0);
+            btnMenuProductRecipe.Name = "btnMenuProductRecipe";
+            btnMenuProductRecipe.Size = new Size(75, 23);
+            btnMenuProductRecipe.TabIndex = 0;
+            // 
             // btnMenuUnitAdd
             // 
             btnMenuUnitAdd.Location = new Point(0, 0);
@@ -1110,6 +1119,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 (btnMenuCategoryToggle, "btnMenuCategoryToggle"), (btnMenuCategoryReset, "btnMenuCategoryReset"),
                 (btnMenuProductAdd, "btnMenuProductAdd"), (btnMenuProductUpdate, "btnMenuProductUpdate"),
                 (btnMenuProductDeactivate, "btnMenuProductDeactivate"), (btnMenuProductReset, "btnMenuProductReset"),
+                (btnMenuProductRecipe, "btnMenuProductRecipe"),
                 (btnMenuUnitAdd, "btnMenuUnitAdd"), (btnMenuUnitUpdate, "btnMenuUnitUpdate"),
                 (btnMenuUnitDelete, "btnMenuUnitDelete"), (btnMenuUnitReset, "btnMenuUnitReset"),
                 (btnMenuPriceAdd, "btnMenuPriceAdd"), (btnMenuPriceUpdate, "btnMenuPriceUpdate"),
@@ -1226,6 +1236,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureMenuButton(btnMenuProductDeactivate, "Ngừng kinh doanh", System.Drawing.Color.FromArgb(190, 72, 65));
             btnMenuProductDeactivate.Width = 176; // đủ chỗ cho chữ, không bị cắt "Ngừng kinh…"
             ConfigureMenuButton(btnMenuProductReset, "Làm mới form", System.Drawing.Color.FromArgb(111, 127, 141));
+            ConfigureMenuButton(btnMenuProductRecipe, "Công thức món (trừ tồn kho)…", QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
             ConfigureMenuButton(btnMenuUnitAdd, "＋  Thêm mới", System.Drawing.Color.FromArgb(42, 145, 103));
             ConfigureMenuButton(btnMenuUnitUpdate, "Lưu cập nhật", System.Drawing.Color.FromArgb(54, 119, 177));
             ConfigureMenuButton(btnMenuUnitDelete, "Xóa đơn vị", System.Drawing.Color.FromArgb(190, 72, 65));
@@ -1245,7 +1256,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureEditor(pnlMenuProductEditor, tlpMenuProductEditor, lblMenuProductEditorTitle,
                 CreateMenuFieldRow(lblMenuProductName, txtMenuProductName), CreateMenuFieldRow(lblMenuProductSku, txtMenuProductSku),
                 CreateMenuFieldRow(lblMenuProductCategory, cboMenuProductCategory), CreateMenuFieldRow(lblMenuProductUnit, cboMenuProductUnit),
-                CreateMenuFieldRow(lblMenuProductType, cboMenuProductType), chkMenuProductRecipe, chkMenuProductActive, pnlMenuProductActions);
+                CreateMenuFieldRow(lblMenuProductType, cboMenuProductType), chkMenuProductRecipe, btnMenuProductRecipe, chkMenuProductActive, pnlMenuProductActions);
             ConfigureEditor(pnlMenuUnitEditor, tlpMenuUnitEditor, lblMenuUnitEditorTitle,
                 CreateMenuFieldRow(lblMenuUnitName, txtMenuUnitName), CreateMenuFieldRow(lblMenuUnitType, cboMenuUnitType),
                 lblMenuUnitHint, pnlMenuUnitActions);

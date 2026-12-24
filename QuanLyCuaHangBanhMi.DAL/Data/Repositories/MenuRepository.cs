@@ -28,7 +28,8 @@ public interface IMenuRepository
     Task<List<SanPhamDong>> SanPhamAsync(string tuKhoa, int? chiNhanh);
     Task<List<LuaChon>> SanPhamLuaChonAsync(int? chiNhanh);
     Task<bool> TrungSkuAsync(string sku, int boQuaMaSanPham);
-    Task LuuSanPhamAsync(SanPhamLuu sanPham);
+    /// <returns>Mã sản phẩm vừa lưu (mã mới nếu thêm).</returns>
+    Task<int> LuuSanPhamAsync(SanPhamLuu sanPham);
     Task NgungKinhDoanhAsync(int maSanPham);
 
     Task<List<GiaChiNhanhDong>> GiaChiNhanhAsync(int? chiNhanh, string tuKhoa);
@@ -141,6 +142,7 @@ public sealed class EfMenuRepository : IMenuRepository
         var sanPham = await db.SanPhams.AsNoTracking()
             .Include(sp => sp.MaDanhMucNavigation)
             .Include(sp => sp.MaDonViBanNavigation)
+            .Include(sp => sp.CongThucs)
             .Where(sp => chiNhanh == null || sp.SanPhamChiNhanhs.Any(g => g.MaChiNhanh == chiNhanh))
             .Where(sp => tuKhoa == "" || sp.TenSanPham.Contains(tuKhoa) || (sp.MaSku != null && sp.MaSku.Contains(tuKhoa)))
             .ToListAsync();
@@ -152,7 +154,7 @@ public sealed class EfMenuRepository : IMenuRepository
             .ThenBy(sp => sp.TenSanPham)
             .Select(sp => new SanPhamDong(sp.MaSanPham, sp.MaDanhMuc, sp.MaDonViBan, sp.TenSanPham, sp.MaSku ?? "",
                 sp.LoaiSanPham, sp.BatBuocCongThuc, sp.DangHoatDong,
-                sp.MaDanhMucNavigation.TenDanhMuc, sp.MaDonViBanNavigation.TenDonVi))
+                sp.MaDanhMucNavigation.TenDanhMuc, sp.MaDonViBanNavigation.TenDonVi, sp.CongThucs.Count))
             .ToList();
     }
 
@@ -174,7 +176,7 @@ public sealed class EfMenuRepository : IMenuRepository
         return await db.SanPhams.AnyAsync(sp => sp.MaSku == sku && sp.MaSanPham != boQuaMaSanPham);
     }
 
-    public async Task LuuSanPhamAsync(SanPhamLuu luu)
+    public async Task<int> LuuSanPhamAsync(SanPhamLuu luu)
     {
         await using var db = Db();
         SanPham sp = luu.MaSanPham == 0
@@ -188,6 +190,7 @@ public sealed class EfMenuRepository : IMenuRepository
         sp.BatBuocCongThuc = luu.BatBuocCongThuc;
         sp.DangHoatDong = luu.DangHoatDong;
         await db.SaveChangesAsync();
+        return sp.MaSanPham;
     }
 
     public async Task NgungKinhDoanhAsync(int maSanPham)

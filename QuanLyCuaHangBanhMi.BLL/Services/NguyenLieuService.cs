@@ -56,6 +56,10 @@ namespace QuanLyCuaHangBanhMi.Services
 
         public static Task<List<CongThucDong>> CongThucAsync(int maSanPham) => Repo.CongThucAsync(maSanPham);
 
+        /// <summary>Tồn hiện tại theo mã nguyên liệu tại một chi nhánh.</summary>
+        public static Task<Dictionary<int, decimal>> TonTheoChiNhanhAsync(int maChiNhanh) =>
+            Repo.TonTheoChiNhanhAsync(maChiNhanh);
+
         /// <summary>Ghi lại toàn bộ công thức của một món trong một lần SaveChanges.</summary>
         public static Task LuuCongThucAsync(int maSanPham, IEnumerable<(int MaNguyenLieu, decimal SoLuong)> dong)
         {
