@@ -21,7 +21,7 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 typeof(NhanVien),
                 baseEntityType,
                 propertyCount: 8,
-                navigationCount: 11,
+                navigationCount: 12,
                 foreignKeyCount: 1,
                 unnamedIndexCount: 1,
                 namedIndexCount: 1,

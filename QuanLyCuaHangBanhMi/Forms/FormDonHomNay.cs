@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows.Forms;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Services;
+using QuanLyCuaHangBanhMi.Services.Abstractions;
 
 namespace QuanLyCuaHangBanhMi.Forms
 {
@@ -16,9 +17,11 @@ namespace QuanLyCuaHangBanhMi.Forms
     {
         private readonly CultureInfo _vnCulture = new CultureInfo("vi-VN");
         private readonly int _maChiNhanh;
+        private readonly IOrderService _orderService;
 
-        public FormDonHomNay(int maChiNhanh, string tenChiNhanh)
+        public FormDonHomNay(IOrderService orderService, int maChiNhanh, string tenChiNhanh)
         {
+            _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
             _maChiNhanh = maChiNhanh;
             InitializeComponent();
             Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
@@ -78,7 +81,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             try
             {
-                var dt = OrderService.GetOrdersByDate(_maChiNhanh, dtpDate.Value.Date);
+                var dt = _orderService.GetOrdersByDate(_maChiNhanh, dtpDate.Value.Date);
 
                 dgvOrders.DataSource = dt;
 
@@ -111,7 +114,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                dgvDetails.DataSource = OrderService.GetOrderDetails(maHoaDon.Value);
+                dgvDetails.DataSource = _orderService.GetOrderDetails(maHoaDon.Value);
             }
             catch (Exception ex)
             {

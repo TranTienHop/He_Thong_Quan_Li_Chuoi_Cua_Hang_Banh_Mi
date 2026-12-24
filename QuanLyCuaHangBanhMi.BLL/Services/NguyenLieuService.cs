@@ -32,7 +32,8 @@ namespace QuanLyCuaHangBanhMi.Services
         public static Task<List<MonDungDong>> MonDungAsync(int ma) => Repo.MonDungAsync(ma);
 
         /// <summary>Thêm mới (ma = null) hoặc cập nhật. Trả về mã nguyên liệu.</summary>
-        public static async Task<int> LuuAsync(int? ma, string ten, int maDonVi, decimal tonToiThieu, bool hoatDong)
+        public static async Task<int> LuuAsync(int? ma, string ten, int maDonVi, decimal tonToiThieu, bool hoatDong,
+            LoaiThanhPhan? loaiThanhPhan, decimal? giaThem)
         {
             ten = (ten ?? "").Trim();
             if (ten.Length == 0)
@@ -41,10 +42,12 @@ namespace QuanLyCuaHangBanhMi.Services
                 throw new InvalidOperationException(L.T("Tên nguyên liệu tối đa 200 ký tự."));
             if (tonToiThieu < 0)
                 throw new InvalidOperationException(L.T("Tồn tối thiểu phải lớn hơn hoặc bằng 0."));
+            if (giaThem is <= 0)
+                throw new InvalidOperationException(L.T("Giá thêm phải lớn hơn 0 (để trống nếu không bán thêm)."));
             if (await Repo.TrungTenAsync(ten, ma ?? 0))
                 throw new InvalidOperationException(L.F("Đã có nguyên liệu tên \"{0}\".", ten));
 
-            return await Repo.LuuAsync(ma, ten, maDonVi, tonToiThieu, hoatDong);
+            return await Repo.LuuAsync(ma, ten, maDonVi, tonToiThieu, hoatDong, loaiThanhPhan, giaThem);
         }
 
         // =====================================================================
@@ -57,12 +60,8 @@ namespace QuanLyCuaHangBanhMi.Services
 
         public static Task<List<CongThucDong>> CongThucAsync(int maSanPham) => Repo.CongThucAsync(maSanPham);
 
-        /// <summary>Nhóm của món (bánh mì / bánh ngọt / đồ uống), quyết định nguyên liệu nào được dùng.</summary>
-        public static async Task<LoaiMonCongThuc> LoaiMonAsync(int maSanPham)
-        {
-            var (ten, danhMuc) = await Repo.TenMonAsync(maSanPham);
-            return RangBuocCongThuc.LoaiMonCua(ten, danhMuc);
-        }
+        /// <summary>Món dưới dạng Domain: chính lớp con của món quyết định nguyên liệu nào được dùng (đa hình).</summary>
+        public static Task<SanPhamBanHang> MonAsync(int maSanPham) => Repo.MonAsync(maSanPham);
 
         /// <summary>Tồn hiện tại theo mã nguyên liệu tại một chi nhánh.</summary>
         public static Task<Dictionary<int, decimal>> TonTheoChiNhanhAsync(int maChiNhanh) =>
@@ -75,19 +74,14 @@ namespace QuanLyCuaHangBanhMi.Services
             if (list.GroupBy(x => x.MaNguyenLieu).Any(g => g.Count() > 1))
                 throw new InvalidOperationException(L.T("Một nguyên liệu chỉ được xuất hiện một lần trong công thức."));
             if (list.Any(x => x.SoLuong <= 0))
-<<<<<<< HEAD
                 throw new InvalidOperationException(L.T("Định lượng phải lớn hơn 0."));
-            return Repo.LuuCongThucAsync(maSanPham, list);
-=======
-                throw new InvalidOperationException("Định lượng phải lớn hơn 0.");
 
             // Kiểm tra ở service để cả màn hình Thực đơn lẫn màn hình Kho đều bị ràng buộc như nhau.
-            List<string> ten = await Repo.TenNguyenLieuAsync(list.Select(x => x.MaNguyenLieu).ToList());
-            string? loi = RangBuocCongThuc.KiemTra(await LoaiMonAsync(maSanPham), ten);
-            if (loi != null) throw new InvalidOperationException(loi + " Hãy bỏ các nguyên liệu này rồi lưu lại.");
+            var nguyenLieu = await Repo.TenNguyenLieuAsync(list.Select(x => x.MaNguyenLieu).ToList());
+            string? loi = (await MonAsync(maSanPham)).KiemTraCongThuc(nguyenLieu);
+            if (loi != null) throw new InvalidOperationException(loi + L.T(" Hãy bỏ các nguyên liệu này rồi lưu lại."));
 
             await Repo.LuuCongThucAsync(maSanPham, list);
->>>>>>> UpdateMenuCongThuc
         }
     }
 }

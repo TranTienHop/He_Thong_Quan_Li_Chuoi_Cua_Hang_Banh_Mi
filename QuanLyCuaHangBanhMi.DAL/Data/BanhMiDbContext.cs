@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using QuanLyCuaHangBanhMi.Models;
@@ -265,6 +265,7 @@ public partial class BanhMiDbContext : DbContext
 
             entity.Property(e => e.DangHoatDong).HasDefaultValue(true, "DF_DanhMuc_Active");
             entity.Property(e => e.TenDanhMuc).HasMaxLength(100);
+            entity.Property(e => e.NhomMon).HasMaxLength(20).HasDefaultValue("BanhMiMan", "DF_DanhMuc_NhomMon");
         });
 
         modelBuilder.Entity<DonVi>(entity =>
@@ -431,6 +432,8 @@ public partial class BanhMiDbContext : DbContext
             entity.Property(e => e.DangHoatDong).HasDefaultValue(true, "DF_NL_Active");
             entity.Property(e => e.TenNguyenLieu).HasMaxLength(200);
             entity.Property(e => e.TonToiThieuCanhBao).HasColumnType("decimal(18, 3)");
+            entity.Property(e => e.LoaiThanhPhan).HasMaxLength(20);
+            entity.Property(e => e.GiaThem).HasColumnType("decimal(18, 2)");
 
             entity.HasOne(d => d.MaDonViGocNavigation).WithMany(p => p.NguyenLieus)
                 .HasForeignKey(d => d.MaDonViGoc)

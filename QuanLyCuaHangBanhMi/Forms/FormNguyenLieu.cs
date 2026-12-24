@@ -22,10 +22,16 @@ namespace QuanLyCuaHangBanhMi.Forms
         // ----- tab Công thức -----
         private int? _maSP;                        // món đang mở công thức
         private string _tenMon = "";
+        private SanPhamBanHang? _mon;              // lớp con của món quyết định nguyên liệu nào hợp lệ
         private BindingList<CongThucDong> _ct = new();   // lưới công thức đang sửa
         private int _lanNL, _lanMon, _lanCT;             // chỉ hiển thị kết quả của lần nạp mới nhất
         private bool _daSua;                       // có thay đổi chưa lưu
         private string _timCu = "";                // nội dung ô tìm món trước đó (để hoàn lại khi người dùng từ chối)
+
+        private sealed record LoaiTPLuaChon(LoaiThanhPhan? Loai)
+        {
+            public string Ten => ThanhPhanMon.TenLoai(Loai);
+        }
 
         public FormNguyenLieu()
         {
@@ -59,6 +65,11 @@ namespace QuanLyCuaHangBanhMi.Forms
             cboLoc.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLoc.Items.AddRange(new object[] { "Đang dùng", "Ngừng dùng", "Tất cả" });
             cboLoc.SelectedIndex = 0;
+            // Loại thành phần quyết định món nào được dùng nguyên liệu này và khách được bỏ / thêm gì.
+            cboLoaiTP.DisplayMember = nameof(LoaiTPLuaChon.Ten);
+            cboLoaiTP.DataSource = new[] { new LoaiTPLuaChon(null) }
+                .Concat(Enum.GetValues<LoaiThanhPhan>().Select(l => new LoaiTPLuaChon(l))).ToList();
+            new ToolTip().SetToolTip(numGiaThem, L.T("Giá khi khách gọi thêm (chỉ áp dụng cho thịt / nhân). 0 = không bán thêm."));
 
             // ----- phân quyền (menu đã chặn STAFF, đây là lớp bảo vệ thứ hai) -----
             bool choSua = Session.LaQuanLy;
@@ -141,12 +152,13 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _dangNap = true;
                 dgvNL.DataSource = dt;
 
-                dgvNL.HideCols("MaNguyenLieu", "MaDonViGoc", "TongTon", "DangHoatDong", "CoPhatSinh");
+                dgvNL.HideCols("MaNguyenLieu", "MaDonViGoc", "TongTon", "DangHoatDong", "CoPhatSinh", "LoaiThanhPhan", "GiaThem");
                 dgvNL.Columns["MaHienThi"]!.DisplayIndex = 0;
                 dgvNL.Heads(
                     ("MaHienThi", "Mã"),
                     ("TenNguyenLieu", L.T("Nguyên liệu")),
                     ("TenDonVi", L.T("Đơn vị")),
+                    ("TenLoai", L.T("Loại")),
                     ("TonToiThieuCanhBao", L.T("Tồn tối thiểu")),
                     ("TonTaiCN", L.T("Tồn (CN của bạn)")),
                     ("SoMon", L.T("Số món dùng")),
@@ -154,6 +166,8 @@ namespace QuanLyCuaHangBanhMi.Forms
                 dgvNL.Columns["MaHienThi"]!.FillWeight = 60;
                 dgvNL.Columns["TenNguyenLieu"]!.FillWeight = 220;
                 dgvNL.Columns["TenDonVi"]!.FillWeight = 70;
+                dgvNL.Columns["TenLoai"]!.FillWeight = 100;
+                dgvNL.Columns["TenLoai"]!.DisplayIndex = dgvNL.Columns["TenDonVi"]!.DisplayIndex + 1;
                 dgvNL.Columns["TonToiThieuCanhBao"]!.FillWeight = 100;
                 dgvNL.Columns["TonTaiCN"]!.FillWeight = 110;
                 dgvNL.Columns["SoMon"]!.FillWeight = 80;
@@ -206,6 +220,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             cboDonVi.SelectedValue = Convert.ToInt32(c["MaDonViGoc"].Value);
             numTonMin.Value = Math.Min(numTonMin.Maximum, Convert.ToDecimal(c["TonToiThieuCanhBao"].Value));
             chkHoatDong.Checked = _daLuuHoatDong;
+            var nlDong = (NguyenLieuDong)dgvNL.CurrentRow.DataBoundItem!;
+            ChonLoaiTP(nlDong.LoaiThanhPhan);
+            numGiaThem.Value = Math.Min(numGiaThem.Maximum, nlDong.GiaThem ?? 0);
 
             string dv = Convert.ToString(c["TenDonVi"].Value) ?? "";
             decimal tonCN = Convert.ToDecimal(c["TonTaiCN"].Value);
@@ -223,6 +240,9 @@ namespace QuanLyCuaHangBanhMi.Forms
                 (khoa ? L.T("\nĐơn vị gốc đã khóa (đã có dữ liệu phát sinh).") : "");
         }
 
+        private void ChonLoaiTP(LoaiThanhPhan? loai)
+            => cboLoaiTP.SelectedItem = ((List<LoaiTPLuaChon>)cboLoaiTP.DataSource!).First(x => x.Loai == loai);
+
         private void XoaTrangNL()
         {
             _ma = null;
@@ -233,6 +253,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             cboDonVi.Enabled = true;
             cboDonVi.SelectedIndex = -1;              // bắt buộc người dùng chọn đơn vị
             numTonMin.Value = 0;
+            ChonLoaiTP(null);
+            numGiaThem.Value = 0;
             chkHoatDong.Checked = true;
             lblThongKe.Text = "—";
             btnDungTrong.Enabled = false;
@@ -272,7 +294,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                int ma = await NguyenLieuService.LuuAsync(_ma, ten, maDonVi, numTonMin.Value, chkHoatDong.Checked);
+                int ma = await NguyenLieuService.LuuAsync(_ma, ten, maDonVi, numTonMin.Value, chkHoatDong.Checked,
+                    ((LoaiTPLuaChon)cboLoaiTP.SelectedItem!).Loai, numGiaThem.Value > 0 ? numGiaThem.Value : null);
                 await NapDanhMuc(ma);
                 lblTongKet.ForeColor = Theme.Success;
                 lblTongKet.Text = L.F("Đã lưu \"{0}\" lúc {1:HH:mm:ss}.", ten, DateTime.Now);
@@ -458,13 +481,15 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 var ct = await NguyenLieuService.CongThucAsync(maSP);
+                var mon = await NguyenLieuService.MonAsync(maSP);
                 if (lan != _lanCT) return;            // đã chuyển sang món khác trong lúc chờ
                 _tenMon = tenMon;
+                _mon = mon;
                 _ct = new BindingList<CongThucDong>(ct);
                 _daSua = false;
 
                 dgvCT.DataSource = _ct;
-                dgvCT.HideCols("MaNguyenLieu");
+                dgvCT.HideCols("MaNguyenLieu", "Loai");
                 dgvCT.Heads(
                     ("TenNguyenLieu", L.T("Nguyên liệu")),
                     ("TenDonVi", L.T("Đơn vị")),
@@ -491,6 +516,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             _maSP = null;
             _tenMon = "";
+            _mon = null;
             ++_lanCT;                                 // bỏ kết quả công thức đang nạp dở (nếu có)
             _ct = new BindingList<CongThucDong>();
             _daSua = false;
@@ -549,8 +575,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
 
             var nl = (NguyenLieuLuaChon)cboNLCT.SelectedItem!;
-            string danhMuc = Convert.ToString(dgvMon.CurrentRow?.Cells["TenDanhMuc"].Value) ?? "";
-            string? loi = RangBuocCongThuc.KiemTra(RangBuocCongThuc.LoaiMonCua(_tenMon, danhMuc), new[] { nl.TenNguyenLieu });
+            string? loi = _mon?.KiemTraCongThuc(new[] { (nl.TenNguyenLieu, nl.Loai) });
             if (loi != null)
             {
                 Err.SetError(cboNLCT, loi);
@@ -562,6 +587,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 MaNguyenLieu = maNL,
                 TenNguyenLieu = nl.TenNguyenLieu,
                 TenDonVi = nl.TenDonVi,
+                Loai = nl.Loai,
                 SoLuongTrenMotPhan = numDL.Value
             });
 

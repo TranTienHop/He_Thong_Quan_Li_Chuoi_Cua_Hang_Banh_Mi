@@ -8,6 +8,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 using QuanLyCuaHangBanhMi.Data;
+using QuanLyCuaHangBanhMi.Domain;
 using QuanLyCuaHangBanhMi.Models;
 
 namespace QuanLyCuaHangBanhMi.Forms
@@ -252,6 +253,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             dgvMenuCategories.Columns.Add(new DataGridViewTextBoxColumn { Name = "MaDanhMuc", DataPropertyName = "MaDanhMuc", Visible = false });
             dgvMenuCategories.Columns.Add(new DataGridViewTextBoxColumn { Name = "DangHoatDong", DataPropertyName = "DangHoatDong", Visible = false });
             AddMenuTextColumn(dgvMenuCategories, "TenDanhMuc", L.T("Tên danh mục"), 72);
+            AddMenuTextColumn(dgvMenuCategories, "TenNhomMon", L.T("Nhóm món"), 36);
+            // Nhóm món quyết định món trong danh mục là bánh mì mặn / ngọt hay đồ uống trên màn hình bán hàng.
+            cboMenuCategoryGroup.DisplayMember = "Ten";
+            cboMenuCategoryGroup.ValueMember = "Nhom";
+            cboMenuCategoryGroup.DataSource = Enum.GetValues<NhomMon>()
+                .Select(n => new { Nhom = n, Ten = SanPhamBanHangFactory.TenNhomMon(n) }).ToList();
             AddMenuStatusColumn(dgvMenuCategories, 28);
 
             txtMenuCategorySearch.MaxLength = 100;
@@ -275,14 +282,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             AddMenuTextColumn(dgvMenuProducts, "TenSanPham", L.T("Tên món"), 78);
             AddMenuTextColumn(dgvMenuProducts, "TenDanhMuc", L.T("Danh mục"), 55);
             AddMenuTextColumn(dgvMenuProducts, "TenDonVi", "ĐVT", 22);
-<<<<<<< HEAD
-            AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", L.T("Loại"), 40);
-            AddMenuStatusColumn(dgvMenuProducts, 31);
-=======
-            AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", "Loại", 38);
-            AddMenuTextColumn(dgvMenuProducts, "CongThucHienThi", "Công thức", 42);
+            AddMenuTextColumn(dgvMenuProducts, "LoaiHienThi", L.T("Loại"), 38);
+            AddMenuTextColumn(dgvMenuProducts, "CongThucHienThi", L.T("Công thức"), 42);
             AddMenuStatusColumn(dgvMenuProducts, 48);
->>>>>>> UpdateMenuCongThuc
 
             txtMenuProductSearch.MaxLength = 200;
             txtMenuProductSearch.TextChanged += (s, e) => ScheduleMenuSearch(LoadMenuProductPage, () => ResetMenuProductForm(false));
@@ -567,6 +569,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _selectedMenuCategoryId = Convert.ToInt32(row.Cells["MaDanhMuc"].Value);
             _selectedMenuCategoryActive = Convert.ToBoolean(row.Cells["DangHoatDong"].Value);
             txtMenuCategoryName.Text = Convert.ToString(row.Cells["TenDanhMuc"].Value) ?? string.Empty;
+            if (row.DataBoundItem is DanhMucDong dm) cboMenuCategoryGroup.SelectedValue = dm.NhomMon;
             chkMenuCategoryActive.Checked = Convert.ToBoolean(row.Cells["DangHoatDong"].Value);
         }
 
@@ -575,6 +578,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _selectedMenuCategoryId = 0;
             _selectedMenuCategoryActive = false;
             txtMenuCategoryName.Clear();
+            cboMenuCategoryGroup.SelectedValue = NhomMon.BanhMiMan;
             chkMenuCategoryActive.Checked = true;
             if (focus) txtMenuCategoryName.Focus();
         }
@@ -591,7 +595,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!_ktDanhMuc.HopLe()) return;
             try
             {
-                await _menu.LuuDanhMucAsync(isNew ? 0 : _selectedMenuCategoryId, txtMenuCategoryName.Text, chkMenuCategoryActive.Checked);
+                await _menu.LuuDanhMucAsync(isNew ? 0 : _selectedMenuCategoryId, txtMenuCategoryName.Text,
+                    (NhomMon)cboMenuCategoryGroup.SelectedValue!, chkMenuCategoryActive.Checked);
                 MessageBox.Show(isNew ? L.T("Đã thêm danh mục món.") : L.T("Đã cập nhật danh mục món."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuCategoryPage();
                 LoadMenuProductLookups();
@@ -684,13 +689,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             try
             {
                 await _menu.LuuSanPhamAsync(sanPham);
-<<<<<<< HEAD
-                MessageBox.Show(isNew ? L.T("Đã thêm sản phẩm vào thực đơn.") : L.T("Đã cập nhật sản phẩm."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-=======
-                string daThem = "Đã thêm sản phẩm vào thực đơn."
-                    + (sanPham.LoaiSanPham == "ThanhPham" ? "\nVào Thực đơn → Công thức để khai báo nguyên liệu, có công thức thì bán món này mới trừ kho." : "");
-                MessageBox.Show(isNew ? daThem : "Đã cập nhật sản phẩm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
->>>>>>> UpdateMenuCongThuc
+                string daThem = L.T("Đã thêm sản phẩm vào thực đơn.")
+                    + (sanPham.LoaiSanPham == "ThanhPham" ? "\n" + L.T("Vào Thực đơn → Công thức để khai báo nguyên liệu, có công thức thì bán món này mới trừ kho.") : "");
+                MessageBox.Show(isNew ? daThem : L.T("Đã cập nhật sản phẩm."), L.T("Thành công"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadMenuProductPage();
                 LoadMenuPriceProductLookup();
                 ResetMenuProductForm();

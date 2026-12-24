@@ -65,7 +65,6 @@ namespace QuanLyCuaHangBanhMi.Forms
         public FormTuyChinhMon(
             SanPhamBanHang mon,
             decimal? coTheBan,
-            IReadOnlyList<(string TenNguyenLieu, decimal SoLuong)> congThuc,
             decimal cartNenBefore,
             DataTable promoTable,
             bool isPosSource,
@@ -90,7 +89,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _quantity = 1;
 
             lblTitle.Text = L.F("{0}  {1}đ", mon.TenSanPham.ToUpperInvariant(), mon.GiaBan.ToString("N0", _vn));
-            foreach (NhomTuyChon nhom in mon.TaoNhomTuyChon(congThuc))
+            foreach (NhomTuyChon nhom in mon.TaoNhomTuyChon())
                 _sections.Add(new OptionSection(nhom));
             RenderSections();
             UpdateQtyUi();
@@ -298,6 +297,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 item.Selected = !item.Selected;
             }
+            // "Không chà bông" và "Thêm chà bông" không thể cùng chọn: chọn cái này thì bỏ cái kia.
+            if (item.Selected && item.Item.ThanhPhan is string tp)
+                foreach (var o in _sections.SelectMany(s => s.Items))
+                    if (o != item && o.Item.ThanhPhan == tp) o.Selected = false;
             RenderSections();
             UpdateQtyUi();
             RefreshPromoHint();
@@ -399,7 +402,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
 
             public TuyChonMon Item { get; }
-            public string Label => Item.TenSanPham;
+            public string Label => Item.Ten;
             public decimal ExtraPrice => Item.GiaThem;
             public bool Selected { get; set; }
         }

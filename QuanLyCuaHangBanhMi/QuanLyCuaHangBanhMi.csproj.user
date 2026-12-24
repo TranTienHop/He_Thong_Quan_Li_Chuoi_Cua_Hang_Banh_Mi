@@ -34,10 +34,16 @@
     <Compile Update="Forms\CategoryTile.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="Forms\CongThucMonEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Update="Forms\FormCanhBaoTon.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FormChonKhuyenMai.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormCongThucMon.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FormDieuChuyen.cs">
@@ -86,6 +92,9 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Update="Forms\ReportChartView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Forms\TrangCongThucControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Forms\ucHuyHaoHut.cs">

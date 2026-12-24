@@ -19,7 +19,7 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 "QuanLyCuaHangBanhMi.Models.DanhMuc",
                 typeof(DanhMuc),
                 baseEntityType,
-                propertyCount: 3,
+                propertyCount: 4,
                 navigationCount: 1,
                 keyCount: 1);
 
@@ -43,6 +43,17 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
             dangHoatDong.AddAnnotation("Relational:DefaultConstraintName", "DF_DanhMuc_Active");
             dangHoatDong.AddAnnotation("Relational:DefaultValue", true);
             dangHoatDong.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
+
+            var nhomMon = runtimeEntityType.AddProperty(
+                "NhomMon",
+                typeof(string),
+                propertyInfo: typeof(DanhMuc).GetProperty("NhomMon", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(DanhMuc).GetField("<NhomMon>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                valueGenerated: ValueGenerated.OnAdd,
+                maxLength: 20);
+            nhomMon.AddAnnotation("Relational:DefaultConstraintName", "DF_DanhMuc_NhomMon");
+            nhomMon.AddAnnotation("Relational:DefaultValue", "BanhMiMan");
+            nhomMon.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
 
             var tenDanhMuc = runtimeEntityType.AddProperty(
                 "TenDanhMuc",

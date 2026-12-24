@@ -13,7 +13,8 @@ namespace QuanLyCuaHangBanhMi.Services.Abstractions
         /// <summary>Quy định tích/đổi điểm và phí ship hiện hành (bảng CauHinh_BanHang).</summary>
         QuanLyCuaHangBanhMi.Domain.QuyDinhBanHang LayQuyDinhBanHang();
         DataTable GetPosMenu(int maChiNhanh);
-        List<(string TenNguyenLieu, decimal SoLuong)> GetRecipe(int maSanPham);
+        /// <summary>Công thức món dưới dạng các ThanhPhanMon (đúng lớp con theo loại nguyên liệu).</summary>
+        IReadOnlyList<QuanLyCuaHangBanhMi.Domain.ThanhPhanMon> GetRecipe(int maSanPham);
         DataTable FindCustomerByPhone(string phone);
         CheckoutResult Checkout(CheckoutRequest request, IFormatProvider? numberFormat = null);
         DataTable GetOrdersByDate(int maChiNhanh, DateTime ngay);

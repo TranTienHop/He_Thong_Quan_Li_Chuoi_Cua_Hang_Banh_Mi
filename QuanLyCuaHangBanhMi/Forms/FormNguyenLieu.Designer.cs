@@ -51,6 +51,10 @@ namespace QuanLyCuaHangBanhMi.Forms
             txtTen = new TextBox();
             cboDonVi = new ComboBox();
             numTonMin = new NumericUpDown();
+            lblLoaiTP = new Label();
+            cboLoaiTP = new ComboBox();
+            lblGiaThem = new Label();
+            numGiaThem = new NumericUpDown();
             chkHoatDong = new CheckBox();
             lblThongKe = new Label();
             btnDungTrong = new Button();
@@ -85,6 +89,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             grpNL.SuspendLayout();
             tlpForm.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numTonMin).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numGiaThem).BeginInit();
             flowNut.SuspendLayout();
             tpCongThuc.SuspendLayout();
             tlpCT.SuspendLayout();
@@ -205,10 +210,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             // tlpForm
             // 
             tlpForm.ColumnCount = 2;
-            tlpForm.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+            tlpForm.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140F));
             tlpForm.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tlpForm.Controls.Add(lblTK, 0, 5);
-            tlpForm.Controls.Add(lblTT, 0, 4);
+            tlpForm.Controls.Add(lblTK, 0, 7);
+            tlpForm.Controls.Add(lblTT, 0, 6);
+            tlpForm.Controls.Add(lblGiaThem, 0, 5);
+            tlpForm.Controls.Add(lblLoaiTP, 0, 4);
             tlpForm.Controls.Add(lblTonMin, 0, 3);
             tlpForm.Controls.Add(lblDonVi, 0, 2);
             tlpForm.Controls.Add(lblTen, 0, 1);
@@ -217,15 +224,19 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpForm.Controls.Add(txtTen, 1, 1);
             tlpForm.Controls.Add(cboDonVi, 1, 2);
             tlpForm.Controls.Add(numTonMin, 1, 3);
-            tlpForm.Controls.Add(chkHoatDong, 1, 4);
-            tlpForm.Controls.Add(lblThongKe, 1, 5);
-            tlpForm.Controls.Add(btnDungTrong, 1, 6);
-            tlpForm.Controls.Add(flowNut, 0, 8);
+            tlpForm.Controls.Add(cboLoaiTP, 1, 4);
+            tlpForm.Controls.Add(numGiaThem, 1, 5);
+            tlpForm.Controls.Add(chkHoatDong, 1, 6);
+            tlpForm.Controls.Add(lblThongKe, 1, 7);
+            tlpForm.Controls.Add(btnDungTrong, 1, 8);
+            tlpForm.Controls.Add(flowNut, 0, 10);
             tlpForm.Dock = DockStyle.Fill;
             tlpForm.Location = new Point(3, 26);
             tlpForm.Name = "tlpForm";
             tlpForm.Padding = new Padding(6);
-            tlpForm.RowCount = 9;
+            tlpForm.RowCount = 11;
+            tlpForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            tlpForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             tlpForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             tlpForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             tlpForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
@@ -336,6 +347,38 @@ namespace QuanLyCuaHangBanhMi.Forms
             numTonMin.Size = new Size(160, 30);
             numTonMin.TabIndex = 5;
             numTonMin.ThousandsSeparator = true;
+            // 
+            // lblLoaiTP
+            // 
+            lblLoaiTP.Dock = DockStyle.Fill;
+            lblLoaiTP.Name = "lblLoaiTP";
+            lblLoaiTP.Size = new Size(104, 40);
+            lblLoaiTP.Text = "Phân loại";
+            lblLoaiTP.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // cboLoaiTP
+            // 
+            cboLoaiTP.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            cboLoaiTP.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboLoaiTP.Name = "cboLoaiTP";
+            cboLoaiTP.Size = new Size(254, 31);
+            // 
+            // lblGiaThem
+            // 
+            lblGiaThem.Dock = DockStyle.Fill;
+            lblGiaThem.Name = "lblGiaThem";
+            lblGiaThem.Size = new Size(104, 40);
+            lblGiaThem.Text = "Giá thêm";
+            lblGiaThem.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // numGiaThem
+            // 
+            numGiaThem.Anchor = AnchorStyles.Left;
+            numGiaThem.Increment = new decimal(new int[] { 1000, 0, 0, 0 });
+            numGiaThem.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            numGiaThem.Name = "numGiaThem";
+            numGiaThem.Size = new Size(160, 30);
+            numGiaThem.ThousandsSeparator = true;
             // 
             // chkHoatDong
             // 
@@ -640,6 +683,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             tlpForm.ResumeLayout(false);
             tlpForm.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numTonMin).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numGiaThem).EndInit();
             flowNut.ResumeLayout(false);
             tpCongThuc.ResumeLayout(false);
             tlpCT.ResumeLayout(false);
@@ -679,6 +723,10 @@ namespace QuanLyCuaHangBanhMi.Forms
         private TextBox txtTen;
         private ComboBox cboDonVi;
         private NumericUpDown numTonMin;
+        private Label lblLoaiTP;
+        private ComboBox cboLoaiTP;
+        private Label lblGiaThem;
+        private NumericUpDown numGiaThem;
         private CheckBox chkHoatDong;
         private Label lblThongKe;
         private Button btnDungTrong;

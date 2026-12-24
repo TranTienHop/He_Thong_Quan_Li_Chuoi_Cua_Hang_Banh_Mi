@@ -10,6 +10,7 @@ using QuanLyCuaHangBanhMi.Data;
 using QuanLyCuaHangBanhMi.Diagnostics;
 using QuanLyCuaHangBanhMi.Models;
 using QuanLyCuaHangBanhMi.Services;
+using QuanLyCuaHangBanhMi.Services.Abstractions;
 
 namespace QuanLyCuaHangBanhMi.Forms
 {
@@ -27,8 +28,11 @@ namespace QuanLyCuaHangBanhMi.Forms
         private Button _btnNgonNgu = null!;
 
         /// <param name="startTab">0=Tổng quan, 1=Thực đơn, 2=Khách, 3=KM, 4=Kho, 5=Báo cáo, 6=Nhân viên</param>
-        public FormMain(int startTab = 0)
+        private readonly IOrderService _orderService;
+
+        public FormMain(IOrderService orderService, int startTab = 0)
         {
+            _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
             _startTab = Math.Clamp(startTab, 0, 6);
             InitializeComponent();
             Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
@@ -204,14 +208,14 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             try
             {
-                var branch = new OrderServiceImpl().GetBranchByEmployee(UserSession.EmployeeID);
+                var branch = _orderService.GetBranchByEmployee(UserSession.EmployeeID);
                 if (branch == null)
                 {
                     MessageBox.Show(this, L.T("Không xác định được chi nhánh của tài khoản đang đăng nhập."),
                         L.T("Tra cứu đơn hàng"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return null;
                 }
-                var form = new FormDonHomNay(branch.MaChiNhanh, branch.TenChiNhanh);
+                var form = new FormDonHomNay(_orderService, branch.MaChiNhanh, branch.TenChiNhanh);
                 // Đang nằm trong màn hình chính nên không cần nút Đóng.
                 foreach (Control c in form.Controls.Find("btnClose", true)) c.Visible = false;
                 return form;
@@ -571,7 +575,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (!UserSession.HasPermission(PermissionCodes.PosOrder)) return;
             string returnKey = _activeKey;
-            using var orderForm = new FormOrder();
+            using var orderForm = new FormOrder(_orderService);
             Hide();
             orderForm.ShowDialog(this);
 

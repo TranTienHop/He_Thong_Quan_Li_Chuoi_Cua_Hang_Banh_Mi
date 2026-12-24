@@ -47,11 +47,11 @@ public sealed class MenuService
     public Task<List<DanhMucDong>> DanhMucAsync(string tuKhoa) => _repo.DanhMucAsync((tuKhoa ?? "").Trim());
     public Task<List<LuaChon>> DanhMucLuaChonAsync() => _repo.DanhMucLuaChonAsync();
 
-    public Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, bool dangHoatDong)
+    public Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, NhomMon nhomMon, bool dangHoatDong)
     {
         AuthorizationGuard.Demand(PermissionCodes.MenuCategory);
         string ten = BatBuoc(tenDanhMuc, L.T("Nhập tên danh mục."), 100);
-        return _repo.LuuDanhMucAsync(maDanhMuc, ten, dangHoatDong);
+        return _repo.LuuDanhMucAsync(maDanhMuc, ten, nhomMon, dangHoatDong);
     }
 
     public Task DoiTrangThaiDanhMucAsync(int maDanhMuc, bool dangHoatDongHienTai)
@@ -124,7 +124,7 @@ public sealed class MenuService
     public Task<List<CongThucDong>> CongThucAsync(int maSanPham) => NguyenLieuService.CongThucAsync(maSanPham);
     public Task<List<NguyenLieuLuaChon>> NguyenLieuLuaChonAsync() => NguyenLieuService.NguyenLieuDangDungAsync();
 
-    public Task<LoaiMonCongThuc> LoaiMonAsync(int maSanPham) => NguyenLieuService.LoaiMonAsync(maSanPham);
+    public Task<SanPhamBanHang> MonAsync(int maSanPham) => NguyenLieuService.MonAsync(maSanPham);
 
     /// <summary>Tồn hiện tại theo mã nguyên liệu; tài khoản thường chỉ xem được chi nhánh của mình.</summary>
     public Task<Dictionary<int, decimal>> TonNguyenLieuAsync(int maChiNhanh) =>

@@ -39,7 +39,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private static readonly Color NavActive = QuanLyCuaHangBanhMi.UI.AppTheme.Primary;
 
         /// <summary>OOP: phụ thuộc interface nghiệp vụ (POS), không gọi thẳng Repository.</summary>
-        private readonly IOrderService _orderService = new OrderServiceImpl();
+        private readonly IOrderService _orderService;
 
         /// <summary>Sidebar hamburger — Dock Left, đẩy UI bán hàng sang phải.</summary>
         private Panel? _navFlyout;
@@ -129,8 +129,9 @@ namespace QuanLyCuaHangBanhMi.Forms
             public decimal Total { get; init; }
         }
 
-        public FormOrder()
+        public FormOrder(IOrderService orderService)
         {
+            _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
             InitializeComponent();
             Localization.UiTranslator.Apply(this); // dịch giao diện theo ngôn ngữ đang chọn
             QuanLyCuaHangBanhMi.UI.AppTheme.ApplyAppIcon(this);
@@ -1151,8 +1152,8 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private ProductTile CreateProductTile(DataRow r, Size size)
         {
-            // OOP: factory → abstract SanPhamBanHang (ThanhPham / Combo / KhongTruKho)
-            ISanPhamBanHang mon = SanPhamBanHangFactory.FromPosMenuRow(r);
+            // OOP: factory chọn lớp con theo dữ liệu (bánh mì mặn / ngọt, đồ uống, combo)
+            SanPhamBanHang mon = SanPhamBanHangFactory.FromPosMenuRow(r);
 
             var tile = new ProductTile
             {
@@ -1217,9 +1218,9 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return false;
             }
 
-            // Bánh mì ngọt = hàng đóng gói sẵn → thêm thẳng vào giỏ, không mở form tùy chỉnh
-            SanPhamBanHang mon = SanPhamBanHangFactory.FromPosMenuRow(product);
-            if (mon.LaBanhNgot)
+            // Món không cho tùy chỉnh (bánh ngọt đóng gói) → thêm thẳng vào giỏ
+            SanPhamBanHang mon = SanPhamBanHangFactory.FromPosMenuRow(product, _orderService.GetRecipe(maSanPham));
+            if (!mon.ChoPhepTuyChinh)
             {
                 if (IsPosSource)
                     _maKhuyenMai = BestPromoId(CartNenForPromo() + product.Field<decimal>("GiaBan"));
@@ -1227,12 +1228,10 @@ namespace QuanLyCuaHangBanhMi.Forms
                 return true;
             }
 
-            var congThuc = LoadCongThuc(maSanPham);
             decimal nenBefore = CartNenForPromo();
             using var dlg = new FormTuyChinhMon(
                 mon,
                 canMake.HasValue ? remain : null,
-                congThuc,
                 nenBefore,
                 _promoTable,
                 IsPosSource,
@@ -1264,9 +1263,6 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             return bestId;
         }
-
-        private List<(string TenNguyenLieu, decimal SoLuong)> LoadCongThuc(int maSanPham)
-            => _orderService.GetRecipe(maSanPham);
 
         /// <summary>Nền tính khuyến mãi: mỗi loại món tự quyết định có được tính không (đa hình).</summary>
         private decimal CartNenForPromo() => _donHang.NenKhuyenMai;
@@ -2222,7 +2218,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void OpenTodayOrders()
         {
             if (!DemandPermission(PermissionCodes.PosSearch)) return;
-            using var dlg = new FormDonHomNay(_maChiNhanh, _tenChiNhanh);
+            using var dlg = new FormDonHomNay(_orderService, _maChiNhanh, _tenChiNhanh);
             dlg.ShowDialog(this);
         }
 

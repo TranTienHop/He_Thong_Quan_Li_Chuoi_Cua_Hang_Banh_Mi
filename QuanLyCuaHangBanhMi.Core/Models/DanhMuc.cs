@@ -11,5 +11,8 @@ public partial class DanhMuc
 
     public bool DangHoatDong { get; set; }
 
+    /// <summary>BanhMiMan / BanhMiNgot / DoUong: quyết định món trong danh mục là lớp nào (xem SanPhamBanHangFactory).</summary>
+    public string NhomMon { get; set; } = null!;
+
     public virtual ICollection<SanPham> SanPhams { get; set; } = new List<SanPham>();
 }

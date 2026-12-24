@@ -7,7 +7,8 @@ using QuanLyCuaHangBanhMi.Domain;
 namespace QuanLyCuaHangBanhMi.Data.Repositories
 {
     /// <summary>Giá bán hiện hành của một món tại chi nhánh, đọc lại từ CSDL lúc thanh toán.</summary>
-    public sealed record GiaMonHienHanh(int MaSanPham, string TenSanPham, string LoaiSanPham, string TenDanhMuc, decimal GiaBan);
+    public sealed record GiaMonHienHanh(int MaSanPham, string TenSanPham, string LoaiSanPham, string TenDanhMuc, string NhomMon,
+        decimal GiaBan);
 
     /// <summary>
     /// Đọc dữ liệu tham chiếu (EF Core) để OrderServiceImpl tính lại đơn trước khi lưu: quy định bán hàng,
@@ -32,7 +33,8 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 .Where(g => g.MaChiNhanh == maChiNhanh && g.ConBan && ma.Contains(g.MaSanPham)
                          && g.MaSanPhamNavigation.DangHoatDong)
                 .Select(g => new GiaMonHienHanh(g.MaSanPham, g.MaSanPhamNavigation.TenSanPham,
-                    g.MaSanPhamNavigation.LoaiSanPham, g.MaSanPhamNavigation.MaDanhMucNavigation.TenDanhMuc, g.GiaBan))
+                    g.MaSanPhamNavigation.LoaiSanPham, g.MaSanPhamNavigation.MaDanhMucNavigation.TenDanhMuc,
+                    g.MaSanPhamNavigation.MaDanhMucNavigation.NhomMon, g.GiaBan))
                 .ToList()
                 .ToDictionary(g => g.MaSanPham);
         }

@@ -15,6 +15,12 @@ public partial class NguyenLieu
 
     public bool DangHoatDong { get; set; }
 
+    /// <summary>Thit / RauCu / NuocSot / Cay / VoBanh / BaoBi / BanhNgot / PhaChe; null = dùng chung (đường, khăn giấy…).</summary>
+    public string? LoaiThanhPhan { get; set; }
+
+    /// <summary>Giá khi khách gọi thêm phần này (topping); null = không bán thêm.</summary>
+    public decimal? GiaThem { get; set; }
+
     public virtual ICollection<ChiTietDieuChuyen> ChiTietDieuChuyens { get; set; } = new List<ChiTietDieuChuyen>();
 
     public virtual ICollection<ChiTietHuyHaoHut> ChiTietHuyHaoHuts { get; set; } = new List<ChiTietHuyHaoHut>();

@@ -28,7 +28,7 @@ namespace QuanLyCuaHangBanhMi.Services
             ORDER BY nl.TenNguyenLieu",
             Db_QLKho.P("@cn", maCN));
 
-        /// <summary>Bắt đầu một đợt kiểm: chụp tồn hiện tại của các nguyên liệu đã chọn. Trả về mã phiếu.</summary>
+        /// <summary>Bắt đầu một đợt kiểm: chụp tồn hiện tại của các nguyên liệu đã chọn, để trống số thực tế cho nhân viên tự đếm. Trả về mã phiếu.</summary>
         public static int TaoPhieu(int maCN, int maNhanVien, string? ghiChu, IEnumerable<int> maNguyenLieu, int? gioiHanCN)
         {
             KiemTraQuyen(gioiHanCN, maCN, L.T("lập phiếu kiểm kho"));
@@ -59,7 +59,7 @@ namespace QuanLyCuaHangBanhMi.Services
                 // ids là danh sách số nguyên do chương trình tạo nên ghép chuỗi ở đây là an toàn
                 int n = Db_QLKho.Exec(conn, tran, $@"
                     INSERT dbo.ChiTiet_KiemKho (MaPhieu, MaNguyenLieu, SoLuongHeThong, SoLuongThucTe)
-                    SELECT @p, nl.MaNguyenLieu, ISNULL(tk.SoLuongTon, 0), ISNULL(tk.SoLuongTon, 0)
+                    SELECT @p, nl.MaNguyenLieu, ISNULL(tk.SoLuongTon, 0), NULL
                     FROM dbo.NguyenLieu nl
                     LEFT JOIN dbo.TonKho_ChiNhanh tk
                            ON tk.MaNguyenLieu = nl.MaNguyenLieu AND tk.MaChiNhanh = @cn
@@ -82,7 +82,8 @@ namespace QuanLyCuaHangBanhMi.Services
         //  NHẬP SỐ THỰC TẾ (lưu ngay từng ô)
         // =====================================================================
 
-        public static void CapNhatThucTe(int maChiTiet, decimal thucTe)
+        /// <summary>thucTe = null là xóa số đã nhập (dòng quay về "chưa đếm").</summary>
+        public static void CapNhatThucTe(int maChiTiet, decimal? thucTe)
         {
             if (thucTe < 0)
                 throw new InvalidOperationException(L.T("Số thực tế không được âm."));
@@ -92,7 +93,7 @@ namespace QuanLyCuaHangBanhMi.Services
                 FROM dbo.ChiTiet_KiemKho ct
                 JOIN dbo.Phieu_KiemKho p ON p.MaPhieu = ct.MaPhieu
                 WHERE ct.MaChiTiet = @c AND p.TrangThai = N'DangKiem'",
-                Db_QLKho.P("@t", thucTe), Db_QLKho.P("@c", maChiTiet));
+                Db_QLKho.P("@t", (object?)thucTe ?? DBNull.Value), Db_QLKho.P("@c", maChiTiet));
             if (n == 0)
                 throw new InvalidOperationException(L.T("Phiếu đã hoàn thành (hoặc đã bị xóa) nên không sửa được."));
         }
@@ -117,6 +118,18 @@ namespace QuanLyCuaHangBanhMi.Services
                     throw new InvalidOperationException(L.T("Phiếu này đã hoàn thành rồi."));
                 int maCN = Convert.ToInt32(h.Rows[0]["MaChiNhanh"]);
                 KiemTraQuyen(gioiHanCN, maCN, L.T("hoàn thành phiếu kiểm kho"));
+
+                var chuaNhap = Db_QLKho.Query(conn, tran, @"
+                    SELECT nl.TenNguyenLieu FROM dbo.ChiTiet_KiemKho ct
+                    JOIN dbo.NguyenLieu nl ON nl.MaNguyenLieu = ct.MaNguyenLieu
+                    WHERE ct.MaPhieu = @p AND ct.SoLuongThucTe IS NULL
+                    ORDER BY nl.TenNguyenLieu", Db_QLKho.P("@p", maPhieu));
+                if (chuaNhap.Rows.Count > 0)
+                    throw new InvalidOperationException(
+                        L.F("Còn {0} nguyên liệu chưa nhập số thực tế:\n\n", chuaNhap.Rows.Count) +
+                        string.Join("\n", chuaNhap.AsEnumerable().Take(15).Select(r => "• " + r["TenNguyenLieu"])) +
+                        (chuaNhap.Rows.Count > 15 ? "\n…" : "") +
+                        L.T("\n\nHãy đếm và nhập đủ trước khi hoàn thành phiếu."));
 
                 var ct = Db_QLKho.Query(conn, tran, @"
                     SELECT ct.MaNguyenLieu, nl.TenNguyenLieu, d.TenDonVi,
@@ -204,7 +217,9 @@ namespace QuanLyCuaHangBanhMi.Services
                    p.TrangThai,
                    (SELECT COUNT(*) FROM dbo.ChiTiet_KiemKho c WHERE c.MaPhieu = p.MaPhieu) AS SoDong,
                    (SELECT COUNT(*) FROM dbo.ChiTiet_KiemKho c
-                    WHERE c.MaPhieu = p.MaPhieu AND c.SoLuongThucTe <> c.SoLuongHeThong) AS SoLech
+                    WHERE c.MaPhieu = p.MaPhieu AND c.SoLuongThucTe <> c.SoLuongHeThong) AS SoLech,
+                   (SELECT COUNT(*) FROM dbo.ChiTiet_KiemKho c
+                    WHERE c.MaPhieu = p.MaPhieu AND c.SoLuongThucTe IS NULL) AS SoChuaNhap
             FROM dbo.Phieu_KiemKho p
             JOIN dbo.NhanVien nv ON nv.MaNhanVien = p.NguoiKiem
             WHERE p.MaChiNhanh = @cn

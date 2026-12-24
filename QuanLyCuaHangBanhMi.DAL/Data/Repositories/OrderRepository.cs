@@ -7,10 +7,20 @@ using QuanLyCuaHangBanhMi.Models;
 
 namespace QuanLyCuaHangBanhMi.Data.Repositories
 {
-    /// <summary>Lớp Data — POS: chi nhánh, ca, menu, công thức, lưu hóa đơn (transaction).</summary>
-    public static class OrderRepository
+    /// <summary>Dữ liệu POS mà OrderServiceImpl cần; service nhận interface này qua constructor (DI).</summary>
+    public interface IOrderRepository
     {
-        public static DataTable GetBranchByEmployee(int maNhanVien)
+        DataTable GetBranchByEmployee(int maNhanVien);
+        DataTable GetOpenShift(int maChiNhanh);
+        DataTable GetPosMenu(int maChiNhanh);
+        DataTable GetRecipe(int maSanPham);
+        CheckoutResult SaveCheckout(CheckoutRequest req, IFormatProvider numberFormat);
+    }
+
+    /// <summary>Lớp Data — POS (ADO.NET): chi nhánh, ca, menu, công thức, lưu hóa đơn (transaction).</summary>
+    public sealed class OrderRepository : IOrderRepository
+    {
+        public DataTable GetBranchByEmployee(int maNhanVien)
         {
             return DatabaseHelper.ExecuteQuery(@"
                 SELECT cn.MaChiNhanh, cn.MaCode, cn.TenChiNhanh
@@ -20,7 +30,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 new[] { DatabaseHelper.Param("@MaNhanVien", SqlDbType.Int, maNhanVien) });
         }
 
-        public static DataTable GetOpenShift(int maChiNhanh)
+        public DataTable GetOpenShift(int maChiNhanh)
         {
             return DatabaseHelper.ExecuteQuery(@"
                 SELECT TOP (1) ca.MaCa, ca.GioMo, nv.HoTen
@@ -31,7 +41,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 new[] { DatabaseHelper.Param("@MaChiNhanh", SqlDbType.Int, maChiNhanh) });
         }
 
-        public static DataTable GetPosMenu(int maChiNhanh)
+        public DataTable GetPosMenu(int maChiNhanh)
         {
             return DatabaseHelper.ExecuteQuery(@"
                 WITH TP AS (
@@ -40,7 +50,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                     LEFT JOIN dbo.TonKho_ChiNhanh tk ON tk.MaNguyenLieu = ct.MaNguyenLieu AND tk.MaChiNhanh = @MaChiNhanh
                     GROUP BY ct.MaSanPham
                 )
-                SELECT sp.MaSanPham, sp.MaSKU, sp.TenSanPham, sp.LoaiSanPham, sp.MaDanhMuc, dm.TenDanhMuc, spcn.GiaBan,
+                SELECT sp.MaSanPham, sp.MaSKU, sp.TenSanPham, sp.LoaiSanPham, sp.MaDanhMuc, dm.TenDanhMuc, dm.NhomMon, spcn.GiaBan,
                        CASE
                            WHEN sp.LoaiSanPham = N'KhongTruKho' THEN NULL
                            WHEN sp.LoaiSanPham = N'Combo' THEN
@@ -61,10 +71,10 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 new[] { DatabaseHelper.Param("@MaChiNhanh", SqlDbType.Int, maChiNhanh) });
         }
 
-        public static DataTable GetRecipe(int maSanPham)
+        public DataTable GetRecipe(int maSanPham)
         {
             return DatabaseHelper.ExecuteQuery(@"
-                SELECT nl.TenNguyenLieu, ct.SoLuongTrenMotPhan
+                SELECT nl.TenNguyenLieu, ct.SoLuongTrenMotPhan, nl.LoaiThanhPhan, nl.GiaThem
                 FROM dbo.CongThuc ct
                 JOIN dbo.NguyenLieu nl ON nl.MaNguyenLieu = ct.MaNguyenLieu
                 WHERE ct.MaSanPham = @MaSanPham
@@ -72,7 +82,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                 new[] { DatabaseHelper.Param("@MaSanPham", SqlDbType.Int, maSanPham) });
         }
 
-        public static CheckoutResult SaveCheckout(CheckoutRequest req, IFormatProvider numberFormat)
+        public CheckoutResult SaveCheckout(CheckoutRequest req, IFormatProvider numberFormat)
         {
             using var conn = DatabaseHelper.GetConnection();
             conn.Open();
