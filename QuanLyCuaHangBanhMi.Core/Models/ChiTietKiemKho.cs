@@ -13,7 +13,8 @@ public partial class ChiTietKiemKho
 
     public decimal SoLuongHeThong { get; set; }
 
-    public decimal SoLuongThucTe { get; set; }
+    /// <summary>Null = nhân viên chưa nhập số đếm.</summary>
+    public decimal? SoLuongThucTe { get; set; }
 
     public decimal? ChenhLech { get; set; }
 

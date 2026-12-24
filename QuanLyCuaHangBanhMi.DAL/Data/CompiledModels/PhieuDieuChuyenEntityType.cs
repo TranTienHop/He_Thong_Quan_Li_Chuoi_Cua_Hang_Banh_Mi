@@ -20,7 +20,7 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 "QuanLyCuaHangBanhMi.Models.PhieuDieuChuyen",
                 typeof(PhieuDieuChuyen),
                 baseEntityType,
-                propertyCount: 8,
+                propertyCount: 9,
                 navigationCount: 5,
                 foreignKeyCount: 4,
                 unnamedIndexCount: 4,
@@ -35,6 +35,15 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 afterSaveBehavior: PropertySaveBehavior.Throw,
                 sentinel: 0);
             maPhieu.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+            var ghiChu = runtimeEntityType.AddProperty(
+                "GhiChu",
+                typeof(string),
+                propertyInfo: typeof(PhieuDieuChuyen).GetProperty("GhiChu", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(PhieuDieuChuyen).GetField("<GhiChu>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                nullable: true,
+                maxLength: 255);
+            ghiChu.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
 
             var maKhoGui = runtimeEntityType.AddProperty(
                 "MaKhoGui",

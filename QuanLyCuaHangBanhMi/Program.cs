@@ -59,7 +59,7 @@ namespace QuanLyCuaHangBanhMi
                 bool dangXuat;
                 while (true)
                 {
-                    using var mainForm = new FormMain();
+                    using var mainForm = new FormMain(services.OrderService);
                     Application.Run(mainForm);
                     if (mainForm.IsLanguageChanged) continue; // mở lại FormMain, giữ phiên đăng nhập
                     dangXuat = mainForm.IsLoggedOut;

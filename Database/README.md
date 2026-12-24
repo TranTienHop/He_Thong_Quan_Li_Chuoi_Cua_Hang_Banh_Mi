@@ -23,6 +23,8 @@ dotnet ef database update --project QuanLyCuaHangBanhMi.DAL --startup-project Qu
 | `TichHopPhanCaVaKhoaDangNhap` | Cột khóa đăng nhập + bảng `DanhMuc_CaLam`, `LichPhanCa` (thay cho `03_Migration_TichHop_Login.sql`) |
 | `ThemCauHinhBanHang` | Bảng `CauHinh_BanHang`: 10.000đ tích 1 điểm, 1 điểm đổi 1.000đ, ship nội bộ 15.000đ |
 | `TatAutoClose` | Tắt `AUTO_CLOSE` (LocalDB bật sẵn, khiến database bị đóng/mở lại liên tục) |
+| `ThemPhanLoaiThanhPhan` | Cột `DanhMuc.NhomMon` (BanhMiMan / BanhMiNgot / DoUong), `NguyenLieu.LoaiThanhPhan` + `GiaThem`; phân loại sẵn dữ liệu mẫu. Lớp Domain chọn theo các cột này thay cho so tên |
+| `KiemKhoDeTrongThucTe` | `ChiTiet_KiemKho.SoLuongThucTe` cho phép NULL: phiếu kiểm mới để trống số thực tế, nhân viên phải tự đếm và nhập đủ mới hoàn thành được |
 
 ## File
 

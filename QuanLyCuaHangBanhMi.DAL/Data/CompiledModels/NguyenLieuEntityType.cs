@@ -20,7 +20,7 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 "QuanLyCuaHangBanhMi.Models.NguyenLieu",
                 typeof(NguyenLieu),
                 baseEntityType,
-                propertyCount: 5,
+                propertyCount: 7,
                 navigationCount: 8,
                 foreignKeyCount: 1,
                 unnamedIndexCount: 1,
@@ -46,6 +46,24 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
             dangHoatDong.AddAnnotation("Relational:DefaultConstraintName", "DF_NL_Active");
             dangHoatDong.AddAnnotation("Relational:DefaultValue", true);
             dangHoatDong.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
+
+            var giaThem = runtimeEntityType.AddProperty(
+                "GiaThem",
+                typeof(decimal?),
+                propertyInfo: typeof(NguyenLieu).GetProperty("GiaThem", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(NguyenLieu).GetField("<GiaThem>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                nullable: true);
+            giaThem.AddAnnotation("Relational:ColumnType", "decimal(18, 2)");
+            giaThem.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
+
+            var loaiThanhPhan = runtimeEntityType.AddProperty(
+                "LoaiThanhPhan",
+                typeof(string),
+                propertyInfo: typeof(NguyenLieu).GetProperty("LoaiThanhPhan", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(NguyenLieu).GetField("<LoaiThanhPhan>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                nullable: true,
+                maxLength: 20);
+            loaiThanhPhan.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
 
             var maDonViGoc = runtimeEntityType.AddProperty(
                 "MaDonViGoc",

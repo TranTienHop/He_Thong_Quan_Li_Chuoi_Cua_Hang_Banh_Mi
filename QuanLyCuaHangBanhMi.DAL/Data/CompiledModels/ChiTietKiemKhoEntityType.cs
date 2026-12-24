@@ -77,10 +77,10 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
 
             var soLuongThucTe = runtimeEntityType.AddProperty(
                 "SoLuongThucTe",
-                typeof(decimal),
+                typeof(decimal?),
                 propertyInfo: typeof(ChiTietKiemKho).GetProperty("SoLuongThucTe", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
                 fieldInfo: typeof(ChiTietKiemKho).GetField("<SoLuongThucTe>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
-                sentinel: 0m);
+                nullable: true);
             soLuongThucTe.AddAnnotation("Relational:ColumnType", "decimal(18, 3)");
             soLuongThucTe.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
 

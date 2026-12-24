@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using QuanLyCuaHangBanhMi.Domain;
 using QuanLyCuaHangBanhMi.Models;
 
 namespace QuanLyCuaHangBanhMi.Data.Repositories
@@ -24,13 +25,15 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         decimal? GiaTri, string TinhTrang, string? GhiChu);
 
     public sealed record NguyenLieuDong(int MaNguyenLieu, string TenNguyenLieu, string TenDonVi, int MaDonViGoc,
-        decimal TonToiThieuCanhBao, decimal TonTaiCN, decimal TongTon, int SoMon, bool DangHoatDong, bool CoPhatSinh)
+        decimal TonToiThieuCanhBao, decimal TonTaiCN, decimal TongTon, int SoMon, bool DangHoatDong, bool CoPhatSinh,
+        LoaiThanhPhan? LoaiThanhPhan, decimal? GiaThem)
     {
         public string MaHienThi => MaNguyenLieu < 1000 ? $"NL{MaNguyenLieu:D3}" : $"NL{MaNguyenLieu}";
         public string TrangThai => DangHoatDong ? "Đang dùng" : "Ngừng dùng";
+        public string TenLoai => ThanhPhanMon.TenLoai(LoaiThanhPhan);
     }
 
-    public sealed record NguyenLieuLuaChon(int MaNguyenLieu, string TenNguyenLieu, string TenDonVi);
+    public sealed record NguyenLieuLuaChon(int MaNguyenLieu, string TenNguyenLieu, string TenDonVi, LoaiThanhPhan? Loai);
 
     public sealed record MonDungDong(string MaSKU, string TenSanPham, decimal SoLuongTrenMotPhan);
 
@@ -43,6 +46,7 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         public string TenNguyenLieu { get; set; } = "";
         public string TenDonVi { get; set; } = "";
         public decimal SoLuongTrenMotPhan { get; set; }
+        public LoaiThanhPhan? Loai { get; set; }
     }
 
     // =====================================================================
@@ -190,7 +194,8 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                     n.CongThucs.Count(),
                     n.DangHoatDong,
                     // Đã có dữ liệu gắn với nguyên liệu thì không cho đổi đơn vị gốc.
-                    n.CongThucs.Any() || n.TonKhoChiNhanhs.Any() || n.NhatKyKhos.Any() || n.ChiTietNhapHangs.Any()))
+                    n.CongThucs.Any() || n.TonKhoChiNhanhs.Any() || n.NhatKyKhos.Any() || n.ChiTietNhapHangs.Any(),
+                    ThanhPhanMon.DocLoai(n.LoaiThanhPhan), n.GiaThem))
                 .ToListAsync();
         }
 
@@ -205,7 +210,8 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
         {
             await using var db = AppDb.Create();
             return await db.NguyenLieus.AsNoTracking().Where(n => n.DangHoatDong).OrderBy(n => n.TenNguyenLieu)
-                .Select(n => new NguyenLieuLuaChon(n.MaNguyenLieu, n.TenNguyenLieu, n.MaDonViGocNavigation.TenDonVi))
+                .Select(n => new NguyenLieuLuaChon(n.MaNguyenLieu, n.TenNguyenLieu, n.MaDonViGocNavigation.TenDonVi,
+                    ThanhPhanMon.DocLoai(n.LoaiThanhPhan)))
                 .ToListAsync();
         }
 
@@ -237,7 +243,8 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             return await db.NguyenLieus.AnyAsync(n => n.TenNguyenLieu == ten && n.MaNguyenLieu != boQuaMa);
         }
 
-        public async Task<int> LuuAsync(int? ma, string ten, int maDonVi, decimal tonToiThieu, bool dangHoatDong)
+        public async Task<int> LuuAsync(int? ma, string ten, int maDonVi, decimal tonToiThieu, bool dangHoatDong,
+            LoaiThanhPhan? loaiThanhPhan, decimal? giaThem)
         {
             await using var db = AppDb.Create();
             NguyenLieu nl;
@@ -260,6 +267,8 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
             nl.MaDonViGoc = maDonVi;
             nl.TonToiThieuCanhBao = tonToiThieu;
             nl.DangHoatDong = dangHoatDong;
+            nl.LoaiThanhPhan = loaiThanhPhan?.ToString();
+            nl.GiaThem = giaThem;
             await db.SaveChangesAsync();
             return nl.MaNguyenLieu;
         }
@@ -284,26 +293,30 @@ namespace QuanLyCuaHangBanhMi.Data.Repositories
                     MaNguyenLieu = c.MaNguyenLieu,
                     TenNguyenLieu = c.MaNguyenLieuNavigation.TenNguyenLieu,
                     TenDonVi = c.MaNguyenLieuNavigation.MaDonViGocNavigation.TenDonVi,
-                    SoLuongTrenMotPhan = c.SoLuongTrenMotPhan
+                    SoLuongTrenMotPhan = c.SoLuongTrenMotPhan,
+                    Loai = ThanhPhanMon.DocLoai(c.MaNguyenLieuNavigation.LoaiThanhPhan)
                 })
                 .ToListAsync();
         }
 
-        /// <summary>Tên món và tên danh mục, để xác định món thuộc nhóm bánh hay đồ uống.</summary>
-        public async Task<(string TenSanPham, string TenDanhMuc)> TenMonAsync(int maSanPham)
+        /// <summary>Món dưới dạng đối tượng Domain (đúng lớp con theo loại + nhóm món), để xét công thức hợp lệ.</summary>
+        public async Task<SanPhamBanHang> MonAsync(int maSanPham)
         {
             await using var db = AppDb.Create();
             var mon = await db.SanPhams.AsNoTracking().Where(s => s.MaSanPham == maSanPham)
-                .Select(s => new { s.TenSanPham, s.MaDanhMucNavigation.TenDanhMuc }).SingleOrDefaultAsync()
-                ?? throw new InvalidOperationException("Không tìm thấy món.");
-            return (mon.TenSanPham, mon.TenDanhMuc);
+                .Select(s => new { s.TenSanPham, s.LoaiSanPham, s.MaDanhMucNavigation.TenDanhMuc, s.MaDanhMucNavigation.NhomMon })
+                .SingleOrDefaultAsync()
+                ?? throw new InvalidOperationException(L.T("Không tìm thấy món."));
+            return SanPhamBanHangFactory.Create(maSanPham, mon.TenSanPham, mon.LoaiSanPham,
+                SanPhamBanHangFactory.DocNhomMon(mon.NhomMon), mon.TenDanhMuc, 0m, null);
         }
 
-        public async Task<List<string>> TenNguyenLieuAsync(IReadOnlyCollection<int> ma)
+        public async Task<List<(string Ten, LoaiThanhPhan? Loai)>> TenNguyenLieuAsync(IReadOnlyCollection<int> ma)
         {
             await using var db = AppDb.Create();
-            return await db.NguyenLieus.AsNoTracking().Where(n => ma.Contains(n.MaNguyenLieu))
-                .OrderBy(n => n.TenNguyenLieu).Select(n => n.TenNguyenLieu).ToListAsync();
+            var ds = await db.NguyenLieus.AsNoTracking().Where(n => ma.Contains(n.MaNguyenLieu))
+                .OrderBy(n => n.TenNguyenLieu).Select(n => new { n.TenNguyenLieu, n.LoaiThanhPhan }).ToListAsync();
+            return ds.Select(n => (n.TenNguyenLieu, ThanhPhanMon.DocLoai(n.LoaiThanhPhan))).ToList();
         }
 
         /// <summary>Tồn hiện tại của mọi nguyên liệu tại một chi nhánh (nguyên liệu chưa có dòng tồn thì không có trong kết quả).</summary>

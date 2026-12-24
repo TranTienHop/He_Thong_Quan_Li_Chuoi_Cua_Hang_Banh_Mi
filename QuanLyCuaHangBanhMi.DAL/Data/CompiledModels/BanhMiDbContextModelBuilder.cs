@@ -11,7 +11,7 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
     public partial class BanhMiDbContextModel
     {
         private BanhMiDbContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("8664a99a-b138-4aea-9754-18acb302823b"), entityTypeCount: 38)
+            : base(skipDetectChanges: false, modelId: new Guid("4b68460f-672a-4246-b4e4-0ff59769f520"), entityTypeCount: 38)
         {
         }
 
@@ -101,6 +101,7 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
             PhieuKiemKhoEntityType.CreateForeignKey2(phieuKiemKho, nhanVien);
             PhieuNhapHangEntityType.CreateForeignKey1(phieuNhapHang, chiNhanh);
             PhieuNhapHangEntityType.CreateForeignKey2(phieuNhapHang, nhaCungCap);
+            PhieuNhapHangEntityType.CreateForeignKey3(phieuNhapHang, nhanVien);
             QuyDoiDonViEntityType.CreateForeignKey1(quyDoiDonVi, donVi);
             QuyDoiDonViEntityType.CreateForeignKey2(quyDoiDonVi, donVi);
             SanPhamEntityType.CreateForeignKey1(sanPham, danhMuc);

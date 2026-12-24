@@ -1,43 +1,45 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 
 namespace QuanLyCuaHangBanhMi.Domain
 {
-    /// <summary>Factory tạo đúng subclass theo LoaiSanPham từ menu POS (DataRow).</summary>
+    /// <summary>Factory: chọn lớp con theo dữ liệu (SanPham.LoaiSanPham + DanhMuc.NhomMon), không đoán theo tên.</summary>
     public static class SanPhamBanHangFactory
     {
-        public static SanPhamBanHang FromPosMenuRow(DataRow row)
+        /// <summary>Từ một dòng menu POS (OrderRepository.GetPosMenu).</summary>
+        public static SanPhamBanHang FromPosMenuRow(DataRow row, IReadOnlyList<ThanhPhanMon>? thanhPhan = null)
         {
             ArgumentNullException.ThrowIfNull(row);
-
-            int ma = row.Field<int>("MaSanPham");
-            string ten = row.Field<string>("TenSanPham") ?? "";
-            string loai = row.Field<string>("LoaiSanPham") ?? "ThanhPham";
-            string danhMuc = row.Table.Columns.Contains("TenDanhMuc")
-                ? row.Field<string>("TenDanhMuc") ?? ""
-                : "";
-            decimal gia = row.Field<decimal>("GiaBan");
-            decimal? coTheBan = row.Table.Columns.Contains("CoTheBan") && !row.IsNull("CoTheBan")
-                ? Convert.ToDecimal(row["CoTheBan"])
-                : null;
-
-            return Create(ma, ten, loai, danhMuc, gia, coTheBan);
+            decimal? coTheBan = row.IsNull("CoTheBan") ? null : Convert.ToDecimal(row["CoTheBan"]);
+            return Create(row.Field<int>("MaSanPham"), row.Field<string>("TenSanPham") ?? "",
+                row.Field<string>("LoaiSanPham") ?? "ThanhPham", DocNhomMon(row.Field<string>("NhomMon")),
+                row.Field<string>("TenDanhMuc") ?? "", row.Field<decimal>("GiaBan"), coTheBan, thanhPhan);
         }
 
-        public static SanPhamBanHang Create(
-            int maSanPham,
-            string tenSanPham,
-            string loaiSanPham,
-            string tenDanhMuc,
-            decimal giaBan,
-            decimal? coTheBan)
+        public static SanPhamBanHang Create(int maSanPham, string tenSanPham, string loaiSanPham, NhomMon nhomMon,
+            string tenDanhMuc, decimal giaBan, decimal? coTheBan, IReadOnlyList<ThanhPhanMon>? thanhPhan = null)
         {
-            return loaiSanPham switch
+            if (loaiSanPham == "Combo") return new ComboItem(maSanPham, tenSanPham, tenDanhMuc, giaBan, coTheBan);
+            return nhomMon switch
             {
-                "Combo" => new ComboItem(maSanPham, tenSanPham, tenDanhMuc, giaBan, coTheBan),
-                "KhongTruKho" => new KhongTruKhoItem(maSanPham, tenSanPham, tenDanhMuc, giaBan, coTheBan),
-                _ => new ThanhPhamItem(maSanPham, tenSanPham, tenDanhMuc, giaBan, coTheBan)
+                NhomMon.BanhMiNgot => new BanhMiNgot(maSanPham, tenSanPham, loaiSanPham, tenDanhMuc, giaBan, coTheBan),
+                NhomMon.DoUong => new DoUong(maSanPham, tenSanPham, loaiSanPham, tenDanhMuc, giaBan, coTheBan),
+                _ => new BanhMiMan(maSanPham, tenSanPham, loaiSanPham, tenDanhMuc, giaBan, coTheBan, thanhPhan)
             };
         }
+
+        public static string TenNhomMon(NhomMon nhom) => nhom switch
+        {
+            NhomMon.BanhMiNgot => L.T("Bánh mì ngọt"),
+            NhomMon.DoUong => L.T("Đồ uống"),
+            _ => L.T("Bánh mì mặn")
+        };
+
+        /// <summary>Đọc cột DanhMuc.NhomMon; CHECK trong CSDL bảo đảm chỉ có ba giá trị.</summary>
+        public static NhomMon DocNhomMon(string? giaTri)
+            => Enum.TryParse(giaTri, ignoreCase: false, out NhomMon nhom) && Enum.IsDefined(nhom)
+                ? nhom
+                : throw new InvalidOperationException($"Nhóm món không hợp lệ: \"{giaTri}\".");
     }
 }

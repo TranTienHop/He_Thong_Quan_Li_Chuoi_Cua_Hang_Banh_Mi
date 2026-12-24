@@ -28,6 +28,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             public int MaNguyenLieu { get; init; }
             public string TenNguyenLieu { get; init; } = "";
             public string TenDonVi { get; init; } = "";
+            public LoaiThanhPhan? Loai { get; init; }
             public decimal DinhLuong { get; set; }
             public decimal TonHienTai { get; set; }
             public decimal TruKho { get; set; }
@@ -41,7 +42,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private readonly BindingList<Dong> _dong = new();
         private Dictionary<int, decimal> _ton = new();
         private List<NguyenLieuLuaChon> _tatCaNguyenLieu = new();
-        private LoaiMonCongThuc _loaiMon;
+        private SanPhamBanHang? _mon;
         private bool _dangNap, _daSua;
         private int _lanTon, _lanMo;
         private decimal _dinhLuongTruocKhiSua;
@@ -223,7 +224,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             {
                 List<LuaChon>? chiNhanh = _hienTonKho && _cboChiNhanh.DataSource == null
                     ? (await _menu.ChiNhanhLuaChonAsync()).Where(c => c.Ma > 0).ToList() : null;
-                LoaiMonCongThuc loai = await _menu.LoaiMonAsync(maSanPham);
+                SanPhamBanHang mon = await _menu.MonAsync(maSanPham);
                 List<NguyenLieuLuaChon> nguyenLieu = await _menu.NguyenLieuLuaChonAsync();
                 List<CongThucDong> congThuc = await _menu.CongThucAsync(maSanPham);
                 if (lan != _lanMo || IsDisposed) return false;   // đã chuyển sang món khác trong lúc chờ
@@ -237,9 +238,9 @@ namespace QuanLyCuaHangBanhMi.Forms
                 }
 
                 // Chỉ đưa vào danh sách những nguyên liệu hợp với loại món (bánh mì thì không có đá, đào ngâm…).
-                _loaiMon = loai;
+                _mon = mon;
                 _tatCaNguyenLieu = nguyenLieu;
-                _cboNguyenLieu.BindList(nguyenLieu.Where(n => RangBuocCongThuc.HopLe(loai, n.TenNguyenLieu)).ToList(),
+                _cboNguyenLieu.BindList(nguyenLieu.Where(n => mon.NhanNguyenLieu(n.Loai)).ToList(),
                     nameof(NguyenLieuLuaChon.TenNguyenLieu), nameof(NguyenLieuLuaChon.MaNguyenLieu));
                 BoChonNguyenLieu();
                 _numDinhLuong.Value = 0;
@@ -248,7 +249,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                     _dong.Add(new Dong
                     {
                         MaNguyenLieu = c.MaNguyenLieu, TenNguyenLieu = c.TenNguyenLieu,
-                        TenDonVi = c.TenDonVi, DinhLuong = c.SoLuongTrenMotPhan
+                        TenDonVi = c.TenDonVi, Loai = c.Loai, DinhLuong = c.SoLuongTrenMotPhan
                     });
                 _maSanPham = maSanPham;
                 _tenMon = tenMon;
@@ -298,7 +299,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 _lblTomTat.Text = "Món chưa có công thức. Thêm nguyên liệu cho 1 phần, ví dụ thịt 50 g, pate 30 g.";
                 return;
             }
-            string? saiLoai = RangBuocCongThuc.KiemTra(_loaiMon, _dong.Select(d => d.TenNguyenLieu));
+            string? saiLoai = _mon?.KiemTraCongThuc(_dong.Select(d => (d.TenNguyenLieu, d.Loai)));
             if (saiLoai != null)
             {
                 _lblTomTat.ForeColor = Theme.Danger;
@@ -322,7 +323,7 @@ namespace QuanLyCuaHangBanhMi.Forms
         private void ToMauTonMoi(object? sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            if (_dgv.Rows[e.RowIndex].DataBoundItem is Dong d && !RangBuocCongThuc.HopLe(_loaiMon, d.TenNguyenLieu))
+            if (_dgv.Rows[e.RowIndex].DataBoundItem is Dong d && _mon?.NhanNguyenLieu(d.Loai) == false)
             {
                 e.CellStyle!.ForeColor = e.CellStyle.SelectionForeColor = Theme.Danger;   // nguyên liệu không hợp loại món
                 return;
@@ -345,8 +346,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (_cboNguyenLieu.SelectedItem is not NguyenLieuLuaChon nl)
             {
                 string go = _cboNguyenLieu.Text.Trim();
-                bool coNhungKhongHop = _tatCaNguyenLieu.Any(n => string.Equals(n.TenNguyenLieu, go, StringComparison.CurrentCultureIgnoreCase));
-                Msg.Bao((coNhungKhongHop ? RangBuocCongThuc.KiemTra(_loaiMon, new[] { go }) : null)
+                NguyenLieuLuaChon? khongHop = _tatCaNguyenLieu.FirstOrDefault(n => string.Equals(n.TenNguyenLieu, go, StringComparison.CurrentCultureIgnoreCase));
+                Msg.Bao((khongHop != null ? _mon?.KiemTraCongThuc(new[] { (khongHop.TenNguyenLieu, khongHop.Loai) }) : null)
                     ?? "Hãy chọn nguyên liệu trong danh sách.");
                 _cboNguyenLieu.Focus();
                 return;
@@ -365,7 +366,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             _dong.Add(new Dong
             {
                 MaNguyenLieu = nl.MaNguyenLieu, TenNguyenLieu = nl.TenNguyenLieu,
-                TenDonVi = nl.TenDonVi, DinhLuong = _numDinhLuong.Value
+                TenDonVi = nl.TenDonVi, Loai = nl.Loai, DinhLuong = _numDinhLuong.Value
             });
             _numDinhLuong.Value = 0;
             _cboNguyenLieu.Focus();

@@ -11,16 +11,20 @@ using QuanLyCuaHangBanhMi.Security;
 
 namespace QuanLyCuaHangBanhMi.Services
 {
-    /// <summary>Triển khai IOrderService — nghiệp vụ POS.</summary>
+    /// <summary>Triển khai IOrderService — nghiệp vụ POS. Kho dữ liệu đơn được tiêm qua constructor (DI).</summary>
     public sealed class OrderServiceImpl : IOrderService
     {
+        private readonly IOrderRepository _orders;
         private readonly EfBanHangRepository _banHang = new();
+
+        public OrderServiceImpl(IOrderRepository orders)
+            => _orders = orders ?? throw new ArgumentNullException(nameof(orders));
 
         public QuyDinhBanHang LayQuyDinhBanHang() => _banHang.QuyDinh();
 
         public BranchInfo? GetBranchByEmployee(int maNhanVien)
         {
-            var dt = OrderRepository.GetBranchByEmployee(maNhanVien);
+            var dt = _orders.GetBranchByEmployee(maNhanVien);
             if (dt.Rows.Count == 0) return null;
             var row = dt.Rows[0];
             return new BranchInfo
@@ -33,7 +37,7 @@ namespace QuanLyCuaHangBanhMi.Services
 
         public string GetOpenShiftText(int maChiNhanh)
         {
-            var dt = OrderRepository.GetOpenShift(maChiNhanh);
+            var dt = _orders.GetOpenShift(maChiNhanh);
             return dt.Rows.Count > 0
                 ? L.F("Ca #{0} mở lúc {1:HH:mm}", dt.Rows[0]["MaCa"], dt.Rows[0].Field<DateTime>("GioMo"))
                 : L.T("Chưa mở ca");
@@ -45,16 +49,14 @@ namespace QuanLyCuaHangBanhMi.Services
         public DataTable GetPosMenu(int maChiNhanh)
         {
             AuthorizationGuard.Demand(PermissionCodes.PosOrder);
-            return OrderRepository.GetPosMenu(maChiNhanh);
+            return _orders.GetPosMenu(maChiNhanh);
         }
 
-        public List<(string TenNguyenLieu, decimal SoLuong)> GetRecipe(int maSanPham)
-        {
-            var dt = OrderRepository.GetRecipe(maSanPham);
-            return dt.AsEnumerable()
-                .Select(r => (r.Field<string>("TenNguyenLieu") ?? "", r.Field<decimal>("SoLuongTrenMotPhan")))
+        public IReadOnlyList<ThanhPhanMon> GetRecipe(int maSanPham)
+            => _orders.GetRecipe(maSanPham).AsEnumerable()
+                .Select(r => ThanhPhanMon.Tao(r.Field<string>("TenNguyenLieu") ?? "", r.Field<decimal>("SoLuongTrenMotPhan"),
+                    ThanhPhanMon.DocLoai(r.Field<string?>("LoaiThanhPhan")), r.Field<decimal?>("GiaThem")))
                 .ToList();
-        }
 
         public DataTable FindCustomerByPhone(string phone)
         {
@@ -112,7 +114,7 @@ namespace QuanLyCuaHangBanhMi.Services
                 DiemTru = kq.DiemTru,
                 ChiTiet = don.ChiTiet.ToList()
             };
-            return OrderRepository.SaveCheckout(daKiemTra, numberFormat ?? CultureInfo.GetCultureInfo("vi-VN"));
+            return _orders.SaveCheckout(daKiemTra, numberFormat ?? CultureInfo.GetCultureInfo("vi-VN"));
         }
 
         /// <summary>Dựng lại đơn và tính tiền chỉ từ dữ liệu trong CSDL (giá, khách, khuyến mãi, quy định).</summary>
@@ -132,7 +134,8 @@ namespace QuanLyCuaHangBanhMi.Services
                     throw new InvalidOperationException(
                         L.F("Giá món \"{0}\" đã thay đổi ({1:N0} đ). Hãy tải lại thực đơn rồi thanh toán.", g.TenSanPham, donGiaDung));
 
-                SanPhamBanHang mon = SanPhamBanHangFactory.Create(g.MaSanPham, g.TenSanPham, g.LoaiSanPham, g.TenDanhMuc, g.GiaBan, null);
+                SanPhamBanHang mon = SanPhamBanHangFactory.Create(g.MaSanPham, g.TenSanPham, g.LoaiSanPham,
+                    SanPhamBanHangFactory.DocNhomMon(g.NhomMon), g.TenDanhMuc, g.GiaBan, null);
                 don.ThemMon(mon, dong.SoLuong, donGiaDung, donGiaDung, dong.GhiChu, dong.TuyChon);
             }
 

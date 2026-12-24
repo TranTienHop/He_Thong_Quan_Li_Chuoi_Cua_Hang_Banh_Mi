@@ -1,3 +1,5 @@
+using QuanLyCuaHangBanhMi.Domain;
+
 namespace QuanLyCuaHangBanhMi.Models;
 
 // Dữ liệu hiển thị cho màn hình Thực đơn (record bất biến, lưới DataGridView bind theo tên thuộc tính).
@@ -5,9 +7,10 @@ namespace QuanLyCuaHangBanhMi.Models;
 /// <summary>Một lựa chọn trong ComboBox: mã + tên hiển thị.</summary>
 public sealed record LuaChon(int Ma, string TenHienThi);
 
-public sealed record DanhMucDong(int MaDanhMuc, string TenDanhMuc, bool DangHoatDong)
+public sealed record DanhMucDong(int MaDanhMuc, string TenDanhMuc, NhomMon NhomMon, bool DangHoatDong)
 {
     public string TrangThai => DangHoatDong ? "Đang dùng" : "Ngừng dùng";
+    public string TenNhomMon => SanPhamBanHangFactory.TenNhomMon(NhomMon);
 }
 
 public sealed record DonViDong(int MaDonVi, string TenDonVi, string LoaiDonVi, int SoSanPham, int SoNguyenLieu)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using QuanLyCuaHangBanhMi.Domain;
 using QuanLyCuaHangBanhMi.Models;
 
 namespace QuanLyCuaHangBanhMi.Data.Repositories;
@@ -15,7 +16,7 @@ public interface IMenuRepository
 
     Task<List<DanhMucDong>> DanhMucAsync(string tuKhoa);
     Task<List<LuaChon>> DanhMucLuaChonAsync();
-    Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, bool dangHoatDong);
+    Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, NhomMon nhomMon, bool dangHoatDong);
     Task DoiTrangThaiDanhMucAsync(int maDanhMuc, bool dangHoatDong);
 
     Task<List<DonViDong>> DonViAsync(string tuKhoa);
@@ -57,11 +58,13 @@ public sealed class EfMenuRepository : IMenuRepository
     public async Task<List<DanhMucDong>> DanhMucAsync(string tuKhoa)
     {
         await using var db = Db();
-        return await db.DanhMucs.AsNoTracking()
+        var ds = await db.DanhMucs.AsNoTracking()
             .Where(dm => tuKhoa == "" || dm.TenDanhMuc.Contains(tuKhoa))
             .OrderByDescending(dm => dm.DangHoatDong).ThenBy(dm => dm.TenDanhMuc)
-            .Select(dm => new DanhMucDong(dm.MaDanhMuc, dm.TenDanhMuc, dm.DangHoatDong))
+            .Select(dm => new { dm.MaDanhMuc, dm.TenDanhMuc, dm.NhomMon, dm.DangHoatDong })
             .ToListAsync();
+        return ds.Select(dm => new DanhMucDong(dm.MaDanhMuc, dm.TenDanhMuc,
+            SanPhamBanHangFactory.DocNhomMon(dm.NhomMon), dm.DangHoatDong)).ToList();
     }
 
     public async Task<List<LuaChon>> DanhMucLuaChonAsync()
@@ -71,13 +74,14 @@ public sealed class EfMenuRepository : IMenuRepository
             .Select(dm => new LuaChon(dm.MaDanhMuc, dm.TenDanhMuc)).ToListAsync();
     }
 
-    public async Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, bool dangHoatDong)
+    public async Task LuuDanhMucAsync(int maDanhMuc, string tenDanhMuc, NhomMon nhomMon, bool dangHoatDong)
     {
         await using var db = Db();
         DanhMuc danhMuc = maDanhMuc == 0
             ? db.DanhMucs.Add(new DanhMuc()).Entity
             : await db.DanhMucs.FindAsync(maDanhMuc) ?? throw new InvalidOperationException(L.T("Danh mục không còn tồn tại."));
         danhMuc.TenDanhMuc = tenDanhMuc;
+        danhMuc.NhomMon = nhomMon.ToString();
         danhMuc.DangHoatDong = dangHoatDong;
         await db.SaveChangesAsync();
     }

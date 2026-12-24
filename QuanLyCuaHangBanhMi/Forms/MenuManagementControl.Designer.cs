@@ -69,6 +69,8 @@ namespace QuanLyCuaHangBanhMi.Forms
         private System.Windows.Forms.Label lblMenuPriceHint = null!;
         private System.Windows.Forms.TextBox txtMenuCategoryName = null!;
         private System.Windows.Forms.CheckBox chkMenuCategoryActive = null!;
+        private System.Windows.Forms.Label lblMenuCategoryGroup = null!;
+        private System.Windows.Forms.ComboBox cboMenuCategoryGroup = null!;
         private System.Windows.Forms.TextBox txtMenuProductSku = null!;
         private System.Windows.Forms.TextBox txtMenuProductName = null!;
         private System.Windows.Forms.ComboBox cboMenuProductCategory = null!;
@@ -175,6 +177,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblMenuPriceHint = new Label();
             txtMenuCategoryName = new TextBox();
             chkMenuCategoryActive = new CheckBox();
+            lblMenuCategoryGroup = new Label();
+            cboMenuCategoryGroup = new ComboBox();
             txtMenuProductSku = new TextBox();
             txtMenuProductName = new TextBox();
             cboMenuProductCategory = new ComboBox();
@@ -1097,6 +1101,7 @@ namespace QuanLyCuaHangBanhMi.Forms
                 (cboMenuPriceBranch, "cboMenuPriceBranch"), (cboMenuPriceProduct, "cboMenuPriceProduct"),
                 (numMenuPrice, "numMenuPrice"), (chkMenuPriceAvailable, "chkMenuPriceAvailable"),
                 (chkMenuCategoryActive, "chkMenuCategoryActive"),
+                (lblMenuCategoryGroup, "lblMenuCategoryGroup"), (cboMenuCategoryGroup, "cboMenuCategoryGroup"),
                 (lblMenuCategoryEditorTitle, "lblMenuCategoryEditorTitle"), (lblMenuProductEditorTitle, "lblMenuProductEditorTitle"),
                 (lblMenuUnitEditorTitle, "lblMenuUnitEditorTitle"), (lblMenuPriceEditorTitle, "lblMenuPriceEditorTitle"),
                 (lblMenuCategoryName, "lblMenuCategoryName"), (lblMenuProductName, "lblMenuProductName"),
@@ -1166,6 +1171,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureLabel(lblMenuUnitEditorTitle, "Thông tin đơn vị", true);
             ConfigureLabel(lblMenuPriceEditorTitle, "Giá bán tại chi nhánh", true);
             ConfigureLabel(lblMenuCategoryName, "Tên danh mục", false);
+            ConfigureLabel(lblMenuCategoryGroup, "Nhóm món", false);
             ConfigureLabel(lblMenuProductName, "Tên món", false);
             ConfigureLabel(lblMenuProductSku, "Mã SKU (không bắt buộc)", false);
             ConfigureLabel(lblMenuProductCategory, "Danh mục", false);
@@ -1187,6 +1193,7 @@ namespace QuanLyCuaHangBanhMi.Forms
             lblMenuPriceHint.Dock = System.Windows.Forms.DockStyle.Fill;
 
             txtMenuCategoryName.MaxLength = 100;
+            cboMenuCategoryGroup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             chkMenuCategoryActive.AutoSize = true;
             chkMenuCategoryActive.Checked = true;
             chkMenuCategoryActive.ForeColor = System.Drawing.Color.FromArgb(34, 48, 62);
@@ -1241,7 +1248,8 @@ namespace QuanLyCuaHangBanhMi.Forms
             ConfigureActionPanel(pnlMenuPriceActions, btnMenuPriceAdd, btnMenuPriceUpdate, btnMenuPriceToggle, btnMenuPriceReset);
 
             ConfigureEditor(pnlMenuCategoryEditor, tlpMenuCategoryEditor, lblMenuCategoryEditorTitle,
-                CreateMenuFieldRow(lblMenuCategoryName, txtMenuCategoryName), chkMenuCategoryActive, pnlMenuCategoryActions);
+                CreateMenuFieldRow(lblMenuCategoryName, txtMenuCategoryName), CreateMenuFieldRow(lblMenuCategoryGroup, cboMenuCategoryGroup),
+                chkMenuCategoryActive, pnlMenuCategoryActions);
             ConfigureEditor(pnlMenuProductEditor, tlpMenuProductEditor, lblMenuProductEditorTitle,
                 CreateMenuFieldRow(lblMenuProductName, txtMenuProductName), CreateMenuFieldRow(lblMenuProductSku, txtMenuProductSku),
                 CreateMenuFieldRow(lblMenuProductCategory, cboMenuProductCategory), CreateMenuFieldRow(lblMenuProductUnit, cboMenuProductUnit),

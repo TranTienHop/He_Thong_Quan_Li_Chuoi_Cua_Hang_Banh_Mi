@@ -20,10 +20,10 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 "QuanLyCuaHangBanhMi.Models.PhieuNhapHang",
                 typeof(PhieuNhapHang),
                 baseEntityType,
-                propertyCount: 9,
-                navigationCount: 3,
-                foreignKeyCount: 2,
-                unnamedIndexCount: 2,
+                propertyCount: 11,
+                navigationCount: 4,
+                foreignKeyCount: 3,
+                unnamedIndexCount: 3,
                 keyCount: 1);
 
             var maPhieuNhap = runtimeEntityType.AddProperty(
@@ -47,6 +47,15 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
             daThanhToan.AddAnnotation("Relational:DefaultConstraintName", "DF_PN_DaTT");
             daThanhToan.AddAnnotation("Relational:DefaultValueSql", "((0))");
             daThanhToan.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
+
+            var ghiChu = runtimeEntityType.AddProperty(
+                "GhiChu",
+                typeof(string),
+                propertyInfo: typeof(PhieuNhapHang).GetProperty("GhiChu", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(PhieuNhapHang).GetField("<GhiChu>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                nullable: true,
+                maxLength: 255);
+            ghiChu.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
 
             var maChiNhanh = runtimeEntityType.AddProperty(
                 "MaChiNhanh",
@@ -80,6 +89,14 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 fieldInfo: typeof(PhieuNhapHang).GetField("<NgayNhan>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
                 nullable: true);
             ngayNhan.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
+
+            var nguoiLap = runtimeEntityType.AddProperty(
+                "NguoiLap",
+                typeof(int?),
+                propertyInfo: typeof(PhieuNhapHang).GetProperty("NguoiLap", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(PhieuNhapHang).GetField("<NguoiLap>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                nullable: true);
+            nguoiLap.AddAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.None);
 
             var tongTien = runtimeEntityType.AddProperty(
                 "TongTien",
@@ -124,6 +141,9 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
 
             var index0 = runtimeEntityType.AddIndex(
                 new[] { maNcc });
+
+            var index1 = runtimeEntityType.AddIndex(
+                new[] { nguoiLap });
 
             return runtimeEntityType;
         }
@@ -175,6 +195,30 @@ namespace QuanLyCuaHangBanhMi.Data.CompiledModels
                 fieldInfo: typeof(NhaCungCap).GetField("<PhieuNhapHangs>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly));
 
             runtimeForeignKey.AddAnnotation("Relational:Name", "FK_PN_NCC");
+            return runtimeForeignKey;
+        }
+
+        public static RuntimeForeignKey CreateForeignKey3(RuntimeEntityType declaringEntityType, RuntimeEntityType principalEntityType)
+        {
+            var runtimeForeignKey = declaringEntityType.AddForeignKey(new[] { declaringEntityType.FindProperty("NguoiLap") },
+                principalEntityType.FindKey(new[] { principalEntityType.FindProperty("MaNhanVien") }),
+                principalEntityType);
+
+            var nguoiLapNavigation = declaringEntityType.AddNavigation("NguoiLapNavigation",
+                runtimeForeignKey,
+                onDependent: true,
+                typeof(NhanVien),
+                propertyInfo: typeof(PhieuNhapHang).GetProperty("NguoiLapNavigation", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(PhieuNhapHang).GetField("<NguoiLapNavigation>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly));
+
+            var phieuNhapHangs = principalEntityType.AddNavigation("PhieuNhapHangs",
+                runtimeForeignKey,
+                onDependent: false,
+                typeof(ICollection<PhieuNhapHang>),
+                propertyInfo: typeof(NhanVien).GetProperty("PhieuNhapHangs", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(NhanVien).GetField("<PhieuNhapHangs>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly));
+
+            runtimeForeignKey.AddAnnotation("Relational:Name", "FK_PN_NguoiLap");
             return runtimeForeignKey;
         }
 

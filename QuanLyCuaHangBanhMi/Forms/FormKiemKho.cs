@@ -89,16 +89,19 @@ namespace QuanLyCuaHangBanhMi.Forms
                     ("NguoiKiem", L.T("Người kiểm")),
                     ("TrangThai", L.T("Trạng thái")),
                     ("SoDong", L.T("Số dòng")),
-                    ("SoLech", L.T("Dòng lệch")));
+                    ("SoLech", L.T("Dòng lệch")),
+                    ("SoChuaNhap", L.T("Chưa nhập")));
                 dgvPhieu.Columns["SoPhieu"]!.FillWeight = 75;
                 dgvPhieu.Columns["NgayKiem"]!.FillWeight = 120;
                 dgvPhieu.Columns["NguoiKiem"]!.FillWeight = 110;
                 dgvPhieu.Columns["TrangThai"]!.FillWeight = 100;
                 dgvPhieu.Columns["SoDong"]!.FillWeight = 55;
                 dgvPhieu.Columns["SoLech"]!.FillWeight = 60;
+                dgvPhieu.Columns["SoChuaNhap"]!.FillWeight = 60;
                 dgvPhieu.Columns["NgayKiem"]!.AsDate("dd/MM/yyyy HH:mm");
                 dgvPhieu.Columns["SoDong"]!.AsNumber("N0");
                 dgvPhieu.Columns["SoLech"]!.AsNumber("N0");
+                dgvPhieu.Columns["SoChuaNhap"]!.AsNumber("N0");
 
                 int dang = dt.AsEnumerable().Count(r => Convert.ToString(r["TrangThai"]) == "DangKiem");
                 lblPhieuTong.ForeColor = dang > 0 ? Theme.Warning : Theme.Muted;
@@ -215,10 +218,20 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (_ct == null) { lblTomTat.Text = ""; return; }
 
-            int lech = _ct.AsEnumerable().Count(r => Convert.ToDecimal(r["ChenhLech"]) != 0);
-            lblTomTat.ForeColor = lech > 0 && _tt == "DangKiem" ? Theme.Warning : Theme.Muted;
+            var (lech, chuaNhap) = DemDong();
+            lblTomTat.ForeColor = (lech > 0 || chuaNhap > 0) && _tt == "DangKiem" ? Theme.Warning : Theme.Muted;
             lblTomTat.Text = L.F("{0} nguyên liệu   •   {1} dòng lệch", _ct.Rows.Count, lech) +
+                             (chuaNhap > 0 ? L.F("   •   {0} chưa nhập", chuaNhap) : "") +
                              (_tt == "DangKiem" ? L.T("   •   Nhấp đúp ô \"SL thực tế\" để nhập; số được lưu ngay") : "");
+        }
+
+        /// <summary>Số dòng lệch và số dòng chưa nhập số thực tế (ChenhLech null).</summary>
+        private (int Lech, int ChuaNhap) DemDong()
+        {
+            if (_ct == null) return (0, 0);
+            int lech = _ct.AsEnumerable().Count(r => r["ChenhLech"] is decimal d && d != 0);
+            int chuaNhap = _ct.AsEnumerable().Count(r => r["SoLuongThucTe"] is DBNull);
+            return (lech, chuaNhap);
         }
 
         private void LocDong()
@@ -256,8 +269,9 @@ namespace QuanLyCuaHangBanhMi.Forms
         {
             if (dgvCT.Columns[e.ColumnIndex].Name != "SoLuongThucTe") return;
 
-            // Chỉ nhận dấu thập phân theo máy (vi-VN là dấu phẩy) để "0.5" không bị hiểu thành 5
-            bool ok = decimal.TryParse(Convert.ToString(e.FormattedValue), NumberStyles.AllowDecimalPoint,
+            // Để trống = chưa đếm. Chỉ nhận dấu thập phân theo máy (vi-VN là dấu phẩy) để "0.5" không bị hiểu thành 5
+            string text = Convert.ToString(e.FormattedValue)?.Trim() ?? "";
+            bool ok = text.Length == 0 || decimal.TryParse(text, NumberStyles.AllowDecimalPoint,
                                        CultureInfo.CurrentCulture, out decimal v) && v >= 0;
             if (!ok)
             {
@@ -275,9 +289,10 @@ namespace QuanLyCuaHangBanhMi.Forms
 
             try
             {
-                decimal thucTe = Convert.ToDecimal(drv["SoLuongThucTe"]);
+                decimal? thucTe = drv["SoLuongThucTe"] is decimal t ? t : null;
                 KiemKhoService.CapNhatThucTe(Convert.ToInt32(drv["MaChiTiet"]), thucTe);     // lưu ngay vào DB
-                drv["ChenhLech"] = thucTe - Convert.ToDecimal(drv["SoLuongHeThong"]);         // cập nhật cột lệch trên màn hình
+                drv["ChenhLech"] = thucTe is decimal v                                         // cập nhật cột lệch trên màn hình
+                    ? v - Convert.ToDecimal(drv["SoLuongHeThong"]) : DBNull.Value;
                 CapNhatTomTat();
             }
             catch (Exception ex)
@@ -340,7 +355,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (!dgvCT.EndEdit()) return;                    // ô đang sửa chưa hợp lệ thì dừng
             int ma = _maPhieu.Value;
 
-            int lech = _ct.AsEnumerable().Count(r => Convert.ToDecimal(r["ChenhLech"]) != 0);
+            var (lech, chuaNhap) = DemDong();
+            if (chuaNhap > 0)
+            {
+                Msg.Bao(L.F("Còn {0} nguyên liệu chưa nhập số thực tế. Hãy đếm và nhập đủ trước khi hoàn thành phiếu.", chuaNhap));
+                return;
+            }
             int doiTon = _ct.AsEnumerable().Count(r =>
                 Convert.ToDecimal(r["TonHienTai"]) != Convert.ToDecimal(r["SoLuongHeThong"]));
 
