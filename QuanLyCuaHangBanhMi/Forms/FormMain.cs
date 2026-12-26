@@ -641,430 +641,23 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         #region ======================== 0. DASHBOARD TỔNG QUAN ========================
 
-        private Label lblDashWelcome = null!;
-        private Label lblDashClock = null!;
-        private Label lblDashRevenue = null!;
-        private Label lblDashOrders = null!;
-        private Label lblDashDiscount = null!;
-        private Label lblDashAov = null!;
-        private Label lblDashLowStock = null!;
-        private DataGridView dgvDashTopProducts = null!;
-        private ReportChartView chartDashDoanhThu = null!;
-        private ReportChartView chartDashDanhMuc = null!;
-        private readonly System.Windows.Forms.Timer _dashClockTimer = new() { Interval = 1000 };
+        private MainDashboardControl _mainDashboard = null!;
 
         private void InitializeDashboardTab()
         {
-            // Nền xám nhạt, góc vuông, không đổ bóng
-            Color pageBg = Color.FromArgb(244, 246, 248);
-            Color cardBorder = Color.FromArgb(220, 225, 230);
-            tabDashboard.BackColor = pageBg;
+            tabDashboard.BackColor = UI.AppTheme.Background;
             tabDashboard.Padding = new Padding(0);
             tabDashboard.Controls.Clear();
 
-            var root = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 4,
-                BackColor = pageBg,
-                Padding = new Padding(20, 16, 20, 16)
-            };
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 108));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 168));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-            tabDashboard.Controls.Add(root);
-
-            // ----- Header: chào + đồng hồ + Làm mới -----
-            var pnlHeader = new Panel { Dock = DockStyle.Fill, BackColor = pageBg };
-            root.Controls.Add(pnlHeader, 0, 0);
-
-            lblDashWelcome = new Label
-            {
-                AutoSize = true,
-                ForeColor = Color.FromArgb(33, 37, 41),
-                Font = new Font("Segoe UI Semibold", 20F, FontStyle.Bold),
-                Location = new Point(0, 4),
-                Text = L.T("Xin chào!")
-            };
-            lblDashClock = new Label
-            {
-                AutoSize = true,
-                ForeColor = Color.FromArgb(108, 117, 125),
-                Font = new Font("Segoe UI", 10F),
-                Location = new Point(2, 44),
-                Text = ""
-            };
-            var btnRefreshDash = new Button
-            {
-                Text = L.T("⟳  Làm mới"),
-                Size = new Size(118, 36),
-                Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(pnlHeader.Width - 118, 18),
-                BackColor = Color.White,
-                ForeColor = Color.FromArgb(55, 65, 75),
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5F),
-                Cursor = Cursors.Hand
-            };
-            btnRefreshDash.FlatAppearance.BorderColor = cardBorder;
-            btnRefreshDash.FlatAppearance.BorderSize = 1;
-            btnRefreshDash.Click += (s, e) => LoadDashboardTab();
-            pnlHeader.Resize += (s, e) => btnRefreshDash.Left = Math.Max(280, pnlHeader.Width - btnRefreshDash.Width);
-            // Dòng ngày giờ luôn nằm ngay dưới lời chào (không chồng chữ khi màn hình phóng to).
-            lblDashWelcome.SizeChanged += (s, e) => lblDashClock.Top = lblDashWelcome.Bottom;
-            lblDashClock.Top = lblDashWelcome.Bottom;
-            pnlHeader.Controls.AddRange(new Control[] { lblDashWelcome, lblDashClock, btnRefreshDash });
-
-            // ----- 5 KPI cards (trắng + icon màu, góc vuông) -----
-            var tblKpis = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 5,
-                RowCount = 1,
-                BackColor = pageBg,
-                Margin = new Padding(0),
-                Padding = new Padding(0)
-            };
-            for (int i = 0; i < 5; i++)
-                tblKpis.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20f));
-            root.Controls.Add(tblKpis, 0, 1);
-
-            lblDashRevenue = CreateDashKpiCard(tblKpis, 0, "💰", L.T("DOANH THU HÔM NAY"), L.T("0 đ"),
-                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
-            lblDashOrders = CreateDashKpiCard(tblKpis, 1, "🧾", L.T("ĐƠN HOÀN THÀNH"), "0",
-                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
-            lblDashDiscount = CreateDashKpiCard(tblKpis, 2, "🏷", L.T("GIẢM GIÁ"), L.T("0 đ"),
-                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
-            lblDashAov = CreateDashKpiCard(tblKpis, 3, "📈", L.T("TRUNG BÌNH / ĐƠN"), L.T("0 đ"),
-                QuanLyCuaHangBanhMi.UI.AppTheme.Primary);
-            lblDashLowStock = CreateDashKpiCard(tblKpis, 4, "⚠", L.T("NGUYÊN LIỆU SẮP HẾT"), "0",
-                QuanLyCuaHangBanhMi.UI.AppTheme.Danger);
-
-            // ----- Truy cập nhanh -----
-            var pnlQuick = new Panel { Dock = DockStyle.Fill, BackColor = pageBg, Padding = new Padding(0, 8, 0, 0) };
-            root.Controls.Add(pnlQuick, 0, 2);
-
-            var lblQuick = new Label
-            {
-                Text = L.T("TRUY CẬP NHANH"),
-                Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(33, 37, 41),
-                AutoSize = true,
-                Location = new Point(0, 0)
-            };
-            pnlQuick.Controls.Add(lblQuick);
-
-            var tblQuick = new TableLayoutPanel
-            {
-                Location = new Point(0, 28),
-                Height = 120,
-                ColumnCount = 5,
-                RowCount = 1,
-                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
-                BackColor = pageBg
-            };
-            for (int i = 0; i < 5; i++)
-                tblQuick.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20f));
-            pnlQuick.Controls.Add(tblQuick);
-            pnlQuick.Resize += (s, e) => tblQuick.Width = Math.Max(400, pnlQuick.ClientSize.Width);
-
-            void AddQuick(int col, string icon, string caption, Color bg, Action action)
-            {
-                var b = CreateDashShortcut(icon, caption, bg, action);
-                b.Margin = new Padding(col == 0 ? 0 : 4, 0, col == 4 ? 0 : 4, 0);
-                tblQuick.Controls.Add(b, col, 0);
-            }
-
-            int quickColumn = 0;
-            if (UserSession.HasPermission(PermissionCodes.PosOrder))
-                AddQuick(quickColumn++, "🛒", L.T("Bán hàng"), QuanLyCuaHangBanhMi.UI.AppTheme.Primary, () =>
-                {
-                    OpenOrderScreen();
-                });
-            if (CanAccessTab(1))
-                AddQuick(quickColumn++, "🥪", L.T("Thực đơn"), QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(1));
-            if (CanAccessTab(2))
-                AddQuick(quickColumn++, "👤", L.T("Khách hàng"), QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(2));
-            if (CanAccessTab(4))
-                AddQuick(quickColumn++, "🥬", L.T("Kho"), QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(4));
-            if (quickColumn < 5 && CanAccessTab(5))
-                AddQuick(quickColumn, "📊", L.T("Báo cáo"), QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(5));
-            else if (quickColumn < 5 && CanAccessTab(3))
-                AddQuick(quickColumn, "🎁", L.T("Khuyến mãi"), QuanLyCuaHangBanhMi.UI.AppTheme.Sidebar, () => NavigateToTab(3));
-
-            // ----- Hàng dưới: 2 biểu đồ GDI+ (dữ liệu thật từ CSDL) + bảng top món -----
-            var tblBottom = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = pageBg, Margin = new Padding(0) };
-            tblBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40f));
-            tblBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 27f));
-            tblBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33f));
-            tblBottom.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-            root.Controls.Add(tblBottom, 0, 3);
-
-            chartDashDoanhThu = new ReportChartView
-            {
-                Dock = DockStyle.Fill, Margin = new Padding(0, 4, 6, 0),
-                Title = L.T("DOANH THU THEO NGÀY"), ChartType = ReportChartType.Line
-            };
-            chartDashDanhMuc = new ReportChartView
-            {
-                Dock = DockStyle.Fill, Margin = new Padding(6, 4, 6, 0),
-                Title = L.T("DOANH THU THEO DANH MỤC"), ChartType = ReportChartType.Pie
-            };
-            tblBottom.Controls.Add(chartDashDoanhThu, 0, 0);
-            tblBottom.Controls.Add(chartDashDanhMuc, 1, 0);
-
-            // ----- Bảng top món -----
-            var pnlTop = new Panel { Dock = DockStyle.Fill, BackColor = pageBg, Padding = new Padding(0, 4, 0, 0), Margin = new Padding(6, 0, 0, 0) };
-            tblBottom.Controls.Add(pnlTop, 2, 0);
-
-            var lblTop = new Label
-            {
-                Text = L.T("TOP MÓN BÁN CHẠY HÔM NAY"),
-                Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(33, 37, 41),
-                AutoSize = true,
-                Location = new Point(0, 0)
-            };
-            pnlTop.Controls.Add(lblTop);
-
-            var pnlGridHost = new Panel
-            {
-                Location = new Point(0, 28),
-                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
-                BackColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle
-            };
-            pnlTop.Controls.Add(pnlGridHost);
-            pnlTop.Resize += (s, e) =>
-            {
-                pnlGridHost.Width = Math.Max(200, pnlTop.ClientSize.Width);
-                pnlGridHost.Height = Math.Max(80, pnlTop.ClientSize.Height - 28);
-            };
-
-            dgvDashTopProducts = new DataGridView
-            {
-                Dock = DockStyle.Fill,
-                ReadOnly = true,
-                AllowUserToAddRows = false,
-                AllowUserToDeleteRows = false,
-                AllowUserToResizeRows = false,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                BackgroundColor = Color.White,
-                BorderStyle = BorderStyle.None,
-                CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
-                GridColor = Color.FromArgb(230, 233, 237),
-                Font = new Font("Segoe UI", 9.5F),
-                RowHeadersVisible = false,
-                ColumnHeadersHeight = 36,
-                RowTemplate = { Height = 32 }
-            };
-            UI.AppTheme.StyleGrid(dgvDashTopProducts);
-            UI.AppTheme.EmptyMessage(dgvDashTopProducts, () => UserSession.HasPermission(PermissionCodes.ReportTopProduct)
-                ? L.T("Hôm nay chưa có đơn hàng nào. Món bán chạy sẽ hiện ở đây sau đơn đầu tiên.")
-                : L.T("Cần quyền xem báo cáo món bán chạy."));
-            pnlGridHost.Controls.Add(dgvDashTopProducts);
-
-            _dashClockTimer.Tick -= DashClockTick;
-            _dashClockTimer.Tick += DashClockTick;
-            _dashClockTimer.Start();
-        }
-
-        private void DashClockTick(object? sender, EventArgs e)
-        {
-            if (lblDashClock == null) return;
-            string role = string.IsNullOrWhiteSpace(UserSession.RoleName) ? "" : " · " + UserSession.RoleName;
-            lblDashClock.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy · HH:mm:ss", L.IsVietnamese ? _vnCulture : System.Globalization.CultureInfo.GetCultureInfo("en-US")) + role;
-        }
-
-        /// <summary>Thẻ KPI trắng, icon màu bên trái — góc vuông, viền mỏng, không bóng.</summary>
-        private static Label CreateDashKpiCard(
-            TableLayoutPanel parent, int col, string icon, string title, string value, Color accent)
-        {
-            var card = new Panel
-            {
-                Dock = DockStyle.Fill,
-                Margin = new Padding(col == 0 ? 0 : 6, 0, col == 4 ? 0 : 6, 0),
-                BackColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Padding = new Padding(0)
-            };
-
-            var pnlIcon = new Panel
-            {
-                Size = new Size(44, 44),
-                Location = new Point(12, 24),
-                BackColor = accent
-            };
-            var lblIcon = new Label
-            {
-                Text = icon,
-                Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Segoe UI Emoji", 14F),
-                ForeColor = Color.White
-            };
-            pnlIcon.Controls.Add(lblIcon);
-
-            var lblT = new Label
-            {
-                Text = title,
-                AutoSize = true,
-                ForeColor = Color.FromArgb(108, 117, 125),
-                Font = new Font("Segoe UI", 8F, FontStyle.Bold),
-                Location = new Point(66, 18)
-            };
-            var lblV = new Label
-            {
-                Text = value,
-                AutoSize = true,
-                ForeColor = accent,
-                Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold),
-                Location = new Point(66, 42)
-            };
-
-            card.Controls.AddRange(new Control[] { pnlIcon, lblT, lblV });
-            // FixedSingle vẽ viền 1px; để khớp màu border nhẹ hơn thì paint lại cạnh nếu cần — dùng mặc định.
-            parent.Controls.Add(card, col, 0);
-            return lblV;
-        }
-
-        private static Button CreateDashShortcut(string icon, string caption, Color bg, Action onClick)
-        {
-            var btn = new Button
-            {
-                Text = icon + Environment.NewLine + caption,
-                Dock = DockStyle.Fill,
-                BackColor = bg,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold),
-                Cursor = Cursors.Hand,
-                TextAlign = ContentAlignment.MiddleCenter
-            };
-            // Chỉ "Bán hàng" là ô chính (nền magenta); các ô còn lại là nút phụ để không tranh sự chú ý.
-            bool primary = bg.ToArgb() == UI.AppTheme.Primary.ToArgb();
-            UI.AppTheme.StyleButton(btn, primary ? UI.AppTheme.ButtonKind.Primary : UI.AppTheme.ButtonKind.Secondary);
-            btn.Font = UI.AppTheme.Subtitle;
-            btn.Click += (s, e) => onClick();
-            return btn;
+            _mainDashboard = new MainDashboardControl { Dock = DockStyle.Fill };
+            _mainDashboard.OpenOrderRequested += (_, _) => OpenOrderScreen();
+            _mainDashboard.NavigateRequested += (_, key) => NavigateTo(key);
+            tabDashboard.Controls.Add(_mainDashboard);
         }
 
         private void LoadDashboardTab()
         {
-            if (lblDashWelcome == null) return;
-
-            try
-            {
-                lblDashWelcome.Text = L.F("Xin chào, {0}!", UserSession.FullName);
-                DashClockTick(null, EventArgs.Empty);
-
-                DateTime today = DateTime.Today;
-                int branchId = UserSession.IsAdmin ? 0 : UserSession.MaChiNhanh;
-                if (UserSession.HasPermission(PermissionCodes.ReportRevenue))
-                {
-                    var summary = ReportService.GetRevenueSummary(today, today, branchId);
-                    lblDashRevenue.Text = summary.TotalRevenue.ToString("N0", _vnCulture) + " đ";
-                    lblDashOrders.Text = summary.TotalOrders.ToString("N0", _vnCulture);
-                    lblDashDiscount.Text = summary.TotalDiscount.ToString("N0", _vnCulture) + " đ";
-                    lblDashAov.Text = summary.AverageOrderValue.ToString("N0", _vnCulture) + " đ";
-                }
-                else
-                {
-                    lblDashRevenue.Text = "—";
-                    lblDashOrders.Text = "—";
-                    lblDashDiscount.Text = "—";
-                    lblDashAov.Text = "—";
-                }
-
-                int lowStock = 0;
-                try
-                {
-                    if (UserSession.HasPermission(PermissionCodes.InventoryWarning)
-                        || UserSession.HasPermission(PermissionCodes.ReportStock))
-                    {
-                        var inv = ReportService.GetInventoryConsumptionReport(branchId, true, "", today.AddDays(-7), today);
-                        lowStock = inv.Rows.Count;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ApplicationLogger.Error("Loading dashboard low-stock count failed.", ex);
-                    throw;
-                }
-                lblDashLowStock.Text = lowStock.ToString("N0", _vnCulture);
-
-                DataTable top = UserSession.HasPermission(PermissionCodes.ReportTopProduct)
-                    ? ReportService.GetBestSellerReport(today, today, branchId, 0, 8, true)
-                    : new DataTable();
-                dgvDashTopProducts.DataSource = top;
-                foreach (DataGridViewColumn col in dgvDashTopProducts.Columns)
-                {
-                    string ht = col.HeaderText;
-                    if (ht.Contains("SKU") || ht == "ĐVT" || ht.StartsWith("Danh", StringComparison.OrdinalIgnoreCase))
-                        col.Visible = false;
-                    else if (ht.StartsWith("Hạng")) { col.HeaderText = "#"; col.FillWeight = 30; }
-                    else if (ht.StartsWith("Tên")) { col.HeaderText = L.T("Món"); col.FillWeight = 220; }
-                    else if (ht.StartsWith("Số Lượng", StringComparison.OrdinalIgnoreCase)) { col.HeaderText = L.T("SL"); col.FillWeight = 45; }
-                    else if (ht.StartsWith("Doanh", StringComparison.OrdinalIgnoreCase)) { col.HeaderText = L.T("Doanh thu"); col.FillWeight = 90; }
-                    else if (ht.StartsWith("Tỷ", StringComparison.OrdinalIgnoreCase)) { col.HeaderText = "%"; col.FillWeight = 45; }
-                }
-                NapBieuDoTongQuan(branchId);
-                foreach (DataGridViewColumn col in dgvDashTopProducts.Columns)
-                {
-                    if (col.ValueType == typeof(decimal) || col.HeaderText.Contains("VNĐ") || col.HeaderText.Contains("Thu")
-                        || col.HeaderText.Contains("%") || col.HeaderText.Contains("Trọng"))
-                        col.DefaultCellStyle.Format = "N0";
-                    if (col.HeaderText.Contains("%") || col.HeaderText.Contains("Trọng"))
-                        col.DefaultCellStyle.Format = "N1";
-                }
-            }
-            catch (Exception ex)
-            {
-                lblDashRevenue.Text = "—";
-                lblDashOrders.Text = "—";
-                lblDashDiscount.Text = "—";
-                lblDashAov.Text = "—";
-                lblDashLowStock.Text = "—";
-                MessageBox.Show(L.T("Không tải được dữ liệu tổng quan: ") + QuanLyCuaHangBanhMi.UI.ErrorMessages.Friendly(ex), L.T("Thông báo"),
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-        /// <summary>
-        /// Biểu đồ Tổng quan: doanh thu theo ngày và theo danh mục trong 30 ngày gần nhất.
-        /// Nếu 30 ngày qua chưa có hóa đơn (vd dữ liệu mẫu tháng 9) thì lấy 30 ngày tính đến hóa đơn gần nhất.
-        /// </summary>
-        private void NapBieuDoTongQuan(int branchId)
-        {
-            if (!UserSession.HasPermission(PermissionCodes.ReportRevenue))
-            {
-                chartDashDoanhThu.Subtitle = chartDashDanhMuc.Subtitle = L.T("Cần quyền xem báo cáo doanh thu");
-                chartDashDoanhThu.DataPoints = new();
-                chartDashDanhMuc.DataPoints = new();
-                chartDashDoanhThu.Invalidate();
-                chartDashDanhMuc.Invalidate();
-                return;
-            }
-
-            DateTime den = DateTime.Today;
-            var theoNgay = ReportService.GetDailyRevenueChartData(den.AddDays(-29), den, branchId);
-            if (theoNgay.Count == 0 && ReportService.GetLatestPaidOrderDate(branchId) is DateTime ganNhat)
-            {
-                den = ganNhat;
-                theoNgay = ReportService.GetDailyRevenueChartData(den.AddDays(-29), den, branchId);
-            }
-            DateTime tu = den.AddDays(-29);
-            string kyBaoCao = $"{tu:dd/MM} – {den:dd/MM/yyyy}" + (den < DateTime.Today ? L.T(" (đến ngày có hóa đơn gần nhất)") : "");
-
-            chartDashDoanhThu.Subtitle = kyBaoCao;
-            chartDashDoanhThu.DataPoints = theoNgay;
-            chartDashDanhMuc.Subtitle = kyBaoCao;
-            chartDashDanhMuc.DataPoints = ReportService.GetCategoryRevenueChartData(tu, den, branchId);
-            chartDashDoanhThu.Invalidate();
-            chartDashDanhMuc.Invalidate();
+            _mainDashboard?.LoadData();
         }
 
         #endregion
@@ -1900,11 +1493,11 @@ namespace QuanLyCuaHangBanhMi.Forms
         private DateTimePicker dtpRptDashFrom = null!;
         private DateTimePicker dtpRptDashTo = null!;
         private ComboBox cboRptDashBranch = null!;
-        private Label lblRptDashTotalRevenue = null!;
-        private Label lblRptDashTotalOrders = null!;
-        private Label lblRptDashTotalItems = null!;
-        private Label lblRptDashAov = null!;
-        private Label lblRptDashTotalDiscount = null!;
+        private Controls.DashboardKpiCard cardRptDashTotalRevenue = null!;
+        private Controls.DashboardKpiCard cardRptDashTotalOrders = null!;
+        private Controls.DashboardKpiCard cardRptDashTotalItems = null!;
+        private Controls.DashboardKpiCard cardRptDashAov = null!;
+        private Controls.DashboardKpiCard cardRptDashTotalDiscount = null!;
         private ReportChartView chartRptDashRevenueTrend = null!;
         private ReportChartView chartRptDashBranch = null!;
         private ReportChartView chartRptDashTopDishes = null!;
@@ -2080,15 +1673,68 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         private void InitializeDashboardSubView()
         {
-            pnlSubDashboard = new Panel { Dock = DockStyle.Fill, BackColor = UI.AppTheme.Background };
+            pnlSubDashboard = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = UI.AppTheme.Background,
+                Padding = new Padding(16, 12, 16, 14)
+            };
             pnlReportSubContainer.Controls.Add(pnlSubDashboard);
 
-            // 1. Filter Bar
-            var pnlFilter = new Panel { Dock = DockStyle.Top, Height = 56, BackColor = Color.White, Padding = new Padding(12, 10, 12, 10) };
-            pnlSubDashboard.Controls.Add(pnlFilter);
+            var root = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 3,
+                BackColor = UI.AppTheme.Background
+            };
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 114));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlSubDashboard.Controls.Add(root);
 
-            var lblPreset = new Label { Text = L.T("Kỳ báo cáo:"), Location = new Point(12, 16), AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold) };
-            cboRptDashPeriodPreset = new ComboBox { Location = new Point(95, 13), Size = new Size(185, 26), DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 9.5F) };
+            // 1. Filter Bar (bo góc, tự xuống dòng khi cửa sổ hẹp để không bị cắt nút)
+            var filterCard = new Controls.RoundedCardPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(14, 10, 14, 10),
+                Margin = new Padding(0, 0, 0, 10)
+            };
+            root.Controls.Add(filterCard, 0, 0);
+
+            var flpFilter = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = true,
+                BackColor = Color.White,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            filterCard.Controls.Add(flpFilter);
+            filterCard.SizeChanged += (_, _) =>
+                flpFilter.MaximumSize = new Size(Math.Max(220, filterCard.ClientSize.Width - filterCard.Padding.Horizontal), 0);
+
+            Label MakeFilterLabel(string text) => new()
+            {
+                Text = text,
+                AutoSize = true,
+                Font = UI.AppTheme.BodyBold,
+                ForeColor = UI.AppTheme.Text,
+                Margin = new Padding(0, 7, 6, 4)
+            };
+
+            var lblPreset = MakeFilterLabel(L.T("Kỳ báo cáo:"));
+            cboRptDashPeriodPreset = new ComboBox
+            {
+                Width = 195,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Font = UI.AppTheme.Body,
+                Margin = new Padding(0, 3, 12, 3)
+            };
             cboRptDashPeriodPreset.Items.AddRange(new object[]
             {
                 "⚡ Dữ liệu mẫu (Tháng 9/2026)",
@@ -2100,37 +1746,57 @@ namespace QuanLyCuaHangBanhMi.Forms
             });
             cboRptDashPeriodPreset.SelectedIndex = 0;
 
-            var lblFrom = new Label { Text = L.T("Từ:"), Location = new Point(290, 16), AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold) };
-            dtpRptDashFrom = new DateTimePicker { Location = new Point(320, 13), Size = new Size(110, 26), Format = DateTimePickerFormat.Short, Value = new DateTime(2026, 9, 1), Font = new Font("Segoe UI", 9.5F) };
+            var lblFrom = MakeFilterLabel(L.T("Từ:"));
+            dtpRptDashFrom = new DateTimePicker
+            {
+                Width = 115,
+                Format = DateTimePickerFormat.Short,
+                Value = new DateTime(2026, 9, 1),
+                Font = UI.AppTheme.Body,
+                Margin = new Padding(0, 3, 10, 3)
+            };
 
-            var lblTo = new Label { Text = L.T("Đến:"), Location = new Point(438, 16), AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold) };
-            dtpRptDashTo = new DateTimePicker { Location = new Point(475, 13), Size = new Size(110, 26), Format = DateTimePickerFormat.Short, Value = new DateTime(2026, 9, 30), Font = new Font("Segoe UI", 9.5F) };
+            var lblTo = MakeFilterLabel(L.T("Đến:"));
+            dtpRptDashTo = new DateTimePicker
+            {
+                Width = 115,
+                Format = DateTimePickerFormat.Short,
+                Value = new DateTime(2026, 9, 30),
+                Font = UI.AppTheme.Body,
+                Margin = new Padding(0, 3, 12, 3)
+            };
 
-            var lblBranch = new Label { Text = L.T("Chi nhánh:"), Location = new Point(595, 16), AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold) };
-            cboRptDashBranch = new ComboBox { Location = new Point(670, 13), Size = new Size(165, 26), DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 9.5F) };
+            var lblBranch = MakeFilterLabel(L.T("Chi nhánh:"));
+            cboRptDashBranch = new ComboBox
+            {
+                Width = 175,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Font = UI.AppTheme.Body,
+                Margin = new Padding(0, 3, 14, 3)
+            };
 
             cboRptDashPeriodPreset.SelectedIndexChanged += (s, e) =>
             {
                 DateTime today = DateTime.Today;
                 switch (cboRptDashPeriodPreset.SelectedIndex)
                 {
-                    case 0: // Tháng 9/2026
+                    case 0:
                         dtpRptDashFrom.Value = new DateTime(2026, 9, 1);
                         dtpRptDashTo.Value = new DateTime(2026, 9, 30);
                         break;
-                    case 1: // Hôm nay
+                    case 1:
                         dtpRptDashFrom.Value = today;
                         dtpRptDashTo.Value = today;
                         break;
-                    case 2: // 7 ngày qua
+                    case 2:
                         dtpRptDashFrom.Value = today.AddDays(-6);
                         dtpRptDashTo.Value = today;
                         break;
-                    case 3: // Tháng này
+                    case 3:
                         dtpRptDashFrom.Value = new DateTime(today.Year, today.Month, 1);
                         dtpRptDashTo.Value = new DateTime(today.Year, today.Month, DateTime.DaysInMonth(today.Year, today.Month));
                         break;
-                    case 4: // Tháng trước
+                    case 4:
                         DateTime prev = today.AddMonths(-1);
                         dtpRptDashFrom.Value = new DateTime(prev.Year, prev.Month, 1);
                         dtpRptDashTo.Value = new DateTime(prev.Year, prev.Month, DateTime.DaysInMonth(prev.Year, prev.Month));
@@ -2139,57 +1805,123 @@ namespace QuanLyCuaHangBanhMi.Forms
                 LoadDashboardReport();
             };
 
-            var btnFilter = CreateActionButton(L.T("🔍 Tra Cứu"), Color.FromArgb(41, 128, 185), new Point(845, 11), 95);
+            var btnFilter = new Controls.ModernButton
+            {
+                Text = L.T("🔍 Tra Cứu"),
+                Size = new Size(102, 32),
+                BorderRadius = 8,
+                Font = UI.AppTheme.BodyBold,
+                Margin = new Padding(0, 2, 8, 2)
+            };
             btnFilter.Click += (s, e) => LoadDashboardReport();
 
-            var btnExportExcel = CreateActionButton(L.T("📊 Xuất Excel"), Color.FromArgb(39, 174, 96), new Point(948, 11), 105);
+            var btnExportExcel = new Controls.ModernButton
+            {
+                Text = L.T("📊 Xuất Excel"),
+                Size = new Size(110, 32),
+                BorderRadius = 8,
+                BorderWidth = 1,
+                NormalColor = Color.White,
+                HoverColor = Color.FromArgb(240, 253, 244),
+                PressedColor = Color.FromArgb(220, 252, 231),
+                BorderColor = Color.FromArgb(134, 239, 172),
+                ForeColor = Color.FromArgb(21, 128, 61),
+                Font = UI.AppTheme.BodyBold,
+                Margin = new Padding(0, 2, 8, 2)
+            };
             btnExportExcel.Click += (s, e) => ExportDashboardExcel();
 
-            var btnExportPdf = CreateActionButton(L.T("📕 Xuất PDF"), QuanLyCuaHangBanhMi.UI.AppTheme.Primary, new Point(1060, 11), 95);
+            var btnExportPdf = new Controls.ModernButton
+            {
+                Text = L.T("📕 Xuất PDF"),
+                Size = new Size(102, 32),
+                BorderRadius = 8,
+                BorderWidth = 1,
+                NormalColor = Color.White,
+                HoverColor = UI.AppTheme.PrimaryLight,
+                PressedColor = UI.AppTheme.PrimarySelect,
+                BorderColor = UI.AppTheme.PrimarySoft,
+                ForeColor = UI.AppTheme.PrimaryDarker,
+                Font = UI.AppTheme.BodyBold,
+                Margin = new Padding(0, 2, 0, 2)
+            };
             btnExportPdf.Click += (s, e) => ExportDashboardPdf();
 
-            pnlFilter.Controls.AddRange(new Control[]
+            flpFilter.Controls.AddRange(new Control[]
             {
                 lblPreset, cboRptDashPeriodPreset, lblFrom, dtpRptDashFrom, lblTo, dtpRptDashTo,
                 lblBranch, cboRptDashBranch, btnFilter, btnExportExcel, btnExportPdf
             });
 
-            // 2. KPI Cards Panel
-            var pnlCards = new Panel { Dock = DockStyle.Top, Height = 95, BackColor = UI.AppTheme.Background, Padding = new Padding(12, 10, 12, 10) };
-            pnlSubDashboard.Controls.Add(pnlCards);
+            // 2. 5 Responsive KPI Cards
+            var tblCards = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 5,
+                RowCount = 1,
+                BackColor = UI.AppTheme.Background,
+                Margin = new Padding(0, 0, 0, 8)
+            };
+            for (int i = 0; i < 5; i++)
+                tblCards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tblCards.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            root.Controls.Add(tblCards, 0, 1);
 
-            CreateKpiCard(pnlCards, L.T("TỔNG THỰC THU"), out lblRptDashTotalRevenue, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 12, 10, 240, 75);
-            CreateKpiCard(pnlCards, L.T("TỔNG ĐƠN HÀNG"), out lblRptDashTotalOrders, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 258, 10, 210, 75);
-            CreateKpiCard(pnlCards, L.T("SỐ LƯỢNG MÓN BÁN"), out lblRptDashTotalItems, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 474, 10, 210, 75);
-            CreateKpiCard(pnlCards, L.T("GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)"), out lblRptDashAov, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 690, 10, 240, 75);
-            CreateKpiCard(pnlCards, L.T("TỔNG TIỀN GIẢM GIÁ"), out lblRptDashTotalDiscount, QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 936, 10, 220, 75);
+            cardRptDashTotalRevenue = AddRptDashKpi(tblCards, 0, L.T("TỔNG THỰC THU"), UI.AppTheme.Primary, QuanLyCuaHangBanhMi.Controls.DashboardIconKind.Revenue);
+            cardRptDashTotalOrders = AddRptDashKpi(tblCards, 1, L.T("TỔNG ĐƠN HÀNG"), UI.AppTheme.Info, QuanLyCuaHangBanhMi.Controls.DashboardIconKind.Orders);
+            cardRptDashTotalItems = AddRptDashKpi(tblCards, 2, L.T("SỐ LƯỢNG MÓN BÁN"), Color.FromArgb(124, 58, 237), QuanLyCuaHangBanhMi.Controls.DashboardIconKind.Menu);
+            cardRptDashAov = AddRptDashKpi(tblCards, 3, L.T("GIÁ TRỊ ĐƠN TRUNG BÌNH (AOV)"), Color.FromArgb(13, 148, 136), QuanLyCuaHangBanhMi.Controls.DashboardIconKind.Average);
+            cardRptDashTotalDiscount = AddRptDashKpi(tblCards, 4, L.T("TỔNG TIỀN GIẢM GIÁ"), UI.AppTheme.Warning, QuanLyCuaHangBanhMi.Controls.DashboardIconKind.Discount);
 
-            // 3. Vùng chứa 4 Biểu Đồ Thống Kê (2x2 Grid)
+            // 3. Vùng chứa 4 Biểu Đồ Thống Kê (2x2 Grid trong RoundedCardPanel)
             var tableCharts = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 RowCount = 2,
                 ColumnCount = 2,
-                Padding = new Padding(12, 4, 12, 12),
-                BackColor = UI.AppTheme.Background
+                BackColor = UI.AppTheme.Background,
+                Margin = Padding.Empty
             };
             tableCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableCharts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableCharts.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            root.Controls.Add(tableCharts, 0, 2);
 
-            chartRptDashRevenueTrend = new ReportChartView { Dock = DockStyle.Fill, Margin = new Padding(4) };
-            chartRptDashBranch = new ReportChartView { Dock = DockStyle.Fill, Margin = new Padding(4) };
-            chartRptDashTopDishes = new ReportChartView { Dock = DockStyle.Fill, Margin = new Padding(4) };
-            chartRptDashCategory = new ReportChartView { Dock = DockStyle.Fill, Margin = new Padding(4) };
+            chartRptDashRevenueTrend = WrapChartInCard(tableCharts, 0, 0, new Padding(0, 0, 6, 6));
+            chartRptDashBranch = WrapChartInCard(tableCharts, 1, 0, new Padding(6, 0, 0, 6));
+            chartRptDashTopDishes = WrapChartInCard(tableCharts, 0, 1, new Padding(0, 6, 6, 0));
+            chartRptDashCategory = WrapChartInCard(tableCharts, 1, 1, new Padding(6, 6, 0, 0));
+        }
 
-            tableCharts.Controls.Add(chartRptDashRevenueTrend, 0, 0);
-            tableCharts.Controls.Add(chartRptDashBranch, 1, 0);
-            tableCharts.Controls.Add(chartRptDashTopDishes, 0, 1);
-            tableCharts.Controls.Add(chartRptDashCategory, 1, 1);
+        private static Controls.DashboardKpiCard AddRptDashKpi(
+            TableLayoutPanel parent, int col, string title, Color accent, Controls.DashboardIconKind icon)
+        {
+            var card = new Controls.DashboardKpiCard
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(col == 0 ? 0 : 5, 0, col == 4 ? 0 : 5, 0),
+                Title = title,
+                Value = "0",
+                AccentColor = accent,
+                IconKind = icon
+            };
+            parent.Controls.Add(card, col, 0);
+            return card;
+        }
 
-            pnlSubDashboard.Controls.Add(tableCharts);
-            tableCharts.BringToFront();
+        private static ReportChartView WrapChartInCard(TableLayoutPanel parent, int col, int row, Padding margin)
+        {
+            var card = new Controls.RoundedCardPanel
+            {
+                Dock = DockStyle.Fill,
+                Margin = margin,
+                Padding = new Padding(10, 8, 10, 10)
+            };
+            var chart = new ReportChartView { Dock = DockStyle.Fill, BackColor = Color.White };
+            card.Controls.Add(chart);
+            parent.Controls.Add(card, col, row);
+            return chart;
         }
 
         private void LoadDashboardReport()
@@ -2201,14 +1933,20 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 DateTime from = dtpRptDashFrom.Value;
                 DateTime to = dtpRptDashTo.Value;
+                string periodRange = $"{from:dd/MM/yyyy} – {to:dd/MM/yyyy}";
 
                 // 1. Chỉ số KPI
                 var summary = ReportService.GetDashboardSummary(from, to, branchId);
-                lblRptDashTotalRevenue.Text = summary.TotalRevenue.ToString("N0", _vnCulture) + " đ";
-                lblRptDashTotalOrders.Text = summary.TotalOrders.ToString("N0", _vnCulture) + L.T(" đơn");
-                lblRptDashTotalItems.Text = summary.TotalItemsSold.ToString("N0", _vnCulture) + L.T(" món");
-                lblRptDashAov.Text = summary.AverageOrderValue.ToString("N0", _vnCulture) + L.T(" đ/đơn");
-                lblRptDashTotalDiscount.Text = summary.TotalDiscount.ToString("N0", _vnCulture) + " đ";
+                cardRptDashTotalRevenue.Value = summary.TotalRevenue.ToString("N0", _vnCulture) + " đ";
+                cardRptDashTotalRevenue.Subtitle = periodRange;
+                cardRptDashTotalOrders.Value = summary.TotalOrders.ToString("N0", _vnCulture) + L.T(" đơn");
+                cardRptDashTotalOrders.Subtitle = cboRptDashBranch.Text;
+                cardRptDashTotalItems.Value = summary.TotalItemsSold.ToString("N0", _vnCulture) + L.T(" món");
+                cardRptDashTotalItems.Subtitle = L.T("Tổng số lượng đã bán");
+                cardRptDashAov.Value = summary.AverageOrderValue.ToString("N0", _vnCulture) + L.T(" đ/đơn");
+                cardRptDashAov.Subtitle = L.T("Trung bình mỗi hóa đơn");
+                cardRptDashTotalDiscount.Value = summary.TotalDiscount.ToString("N0", _vnCulture) + " đ";
+                cardRptDashTotalDiscount.Subtitle = L.T("Khuyến mãi & hạng thành viên");
 
                 string periodStr = L.F("Thời gian: {0:dd/MM/yyyy} - {1:dd/MM/yyyy}", from, to);
                 string branchText = cboRptDashBranch.Text;
@@ -2268,11 +2006,11 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 var kpis = new Dictionary<string, string>
                 {
-                    { "Tổng Thực Thu", lblRptDashTotalRevenue.Text },
-                    { "Tổng Đơn Hàng", lblRptDashTotalOrders.Text },
-                    { "Tổng Món Đã Bán", lblRptDashTotalItems.Text },
-                    { "Giá Trị Đơn Trung Bình", lblRptDashAov.Text },
-                    { "Tổng Tiền Giảm Giá", lblRptDashTotalDiscount.Text }
+                    { "Tổng Thực Thu", cardRptDashTotalRevenue.Value },
+                    { "Tổng Đơn Hàng", cardRptDashTotalOrders.Value },
+                    { "Tổng Món Đã Bán", cardRptDashTotalItems.Value },
+                    { "Giá Trị Đơn Trung Bình", cardRptDashAov.Value },
+                    { "Tổng Tiền Giảm Giá", cardRptDashTotalDiscount.Value }
                 };
 
                 await ReportExportHelper.ExportToExcelAsync(
@@ -2306,11 +2044,11 @@ namespace QuanLyCuaHangBanhMi.Forms
 
                 var kpis = new Dictionary<string, string>
                 {
-                    { "Tổng Thực Thu", lblRptDashTotalRevenue.Text },
-                    { "Tổng Đơn Hàng", lblRptDashTotalOrders.Text },
-                    { "Tổng Món Đã Bán", lblRptDashTotalItems.Text },
-                    { "Giá Trị Đơn Trung Bình", lblRptDashAov.Text },
-                    { "Tổng Tiền Giảm Giá", lblRptDashTotalDiscount.Text }
+                    { "Tổng Thực Thu", cardRptDashTotalRevenue.Value },
+                    { "Tổng Đơn Hàng", cardRptDashTotalOrders.Value },
+                    { "Tổng Món Đã Bán", cardRptDashTotalItems.Value },
+                    { "Giá Trị Đơn Trung Bình", cardRptDashAov.Value },
+                    { "Tổng Tiền Giảm Giá", cardRptDashTotalDiscount.Value }
                 };
 
                 await ReportExportHelper.ExportToPdfAsync(

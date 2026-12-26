@@ -5,7 +5,9 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
+using QuanLyCuaHangBanhMi.Controls;
 using QuanLyCuaHangBanhMi.Data;
+using QuanLyCuaHangBanhMi.UI;
 
 namespace QuanLyCuaHangBanhMi.Forms
 {
@@ -18,11 +20,27 @@ namespace QuanLyCuaHangBanhMi.Forms
     }
 
     /// <summary>
-    /// Custom UserControl vẽ biểu đồ chuyên nghiệp bằng GDI+ (Anti-alias, High DPI, No dependencies)
-    /// Hỗ trợ xuất ảnh PNG/JPEG chất lượng cao
+    /// Custom UserControl vẽ biểu đồ hiện đại bằng GDI+ (Anti-alias, High DPI, không phụ thuộc thư viện ngoài).
+    /// Hỗ trợ hover tooltip tương tác và xuất ảnh PNG/JPEG chất lượng cao.
     /// </summary>
     public partial class ReportChartView : UserControl
     {
+        private sealed record HitTarget(
+            int Index,
+            RectangleF Bounds,
+            PointF TooltipAnchor,
+            ReportService.ChartPoint Point,
+            double Percent = 0,
+            bool IsPie = false,
+            PointF PieCenter = default,
+            float InnerRadius = 0,
+            float OuterRadius = 0,
+            float StartAngle = 0,
+            float SweepAngle = 0);
+
+        private readonly List<HitTarget> _hitTargets = new();
+        private int _hoverIndex = -1;
+
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Title { get; set; } = L.T("Biểu Đồ Thống Kê");
@@ -52,87 +70,159 @@ namespace QuanLyCuaHangBanhMi.Forms
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            Graphics g = e.Graphics;
-            DrawChart(g, this.ClientRectangle);
+            DrawChart(e.Graphics, ClientRectangle, interactive: true);
         }
 
-        public void DrawChart(Graphics g, Rectangle bounds)
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            int hit = HitTest(e.Location);
+            if (hit != _hoverIndex)
+            {
+                _hoverIndex = hit;
+                Cursor = hit >= 0 ? Cursors.Hand : Cursors.Default;
+                Invalidate();
+            }
+            else if (hit >= 0)
+            {
+                Invalidate();
+            }
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            if (_hoverIndex != -1)
+            {
+                _hoverIndex = -1;
+                Cursor = Cursors.Default;
+                Invalidate();
+            }
+        }
+
+        private int HitTest(Point pt)
+        {
+            foreach (HitTarget target in _hitTargets)
+            {
+                if (target.IsPie)
+                {
+                    float dx = pt.X - target.PieCenter.X;
+                    float dy = pt.Y - target.PieCenter.Y;
+                    float dist = (float)Math.Sqrt(dx * dx + dy * dy);
+                    if (dist < target.InnerRadius || dist > target.OuterRadius) continue;
+
+                    double angle = Math.Atan2(dy, dx) * 180.0 / Math.PI; // -180..180, 0 at 3 o'clock
+                    if (angle < -90) angle += 360.0; // align with startAngle = -90..270
+                    if (angle >= target.StartAngle && angle <= target.StartAngle + target.SweepAngle)
+                        return target.Index;
+                }
+                else if (target.Bounds.Contains(pt))
+                {
+                    return target.Index;
+                }
+            }
+            return -1;
+        }
+
+        public void DrawChart(Graphics g, Rectangle bounds) => DrawChart(g, bounds, interactive: false);
+
+        private void DrawChart(Graphics g, Rectangle bounds, bool interactive)
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
-            // Nền trắng mềm mại
-            using var bgBrush = new SolidBrush(this.BackColor);
-            g.FillRectangle(bgBrush, bounds);
+            if (interactive)
+                _hitTargets.Clear();
 
-            // Vẽ tiêu đề
-            int topOffset = 20;
-            using (var titleFont = new Font("Segoe UI", 13.5F, FontStyle.Bold))
-            using (var titleBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text))
-            {
-                var titleSize = g.MeasureString(Title, titleFont);
-                g.DrawString(Title, titleFont, titleBrush, bounds.X + 25, topOffset);
-                topOffset += (int)titleSize.Height + 5;
-            }
+            using (var bgBrush = new SolidBrush(BackColor))
+                g.FillRectangle(bgBrush, bounds);
 
-            if (!string.IsNullOrEmpty(Subtitle))
+            int topOffset = bounds.Y;
+            bool hasTitle = !string.IsNullOrWhiteSpace(Title);
+            bool hasSub = !string.IsNullOrWhiteSpace(Subtitle);
+
+            if (hasTitle || hasSub)
             {
-                using (var subFont = new Font("Segoe UI", 9.5F, FontStyle.Regular))
-                using (var subBrush = new SolidBrush(Color.FromArgb(127, 140, 141)))
+                topOffset += 14;
+                if (hasTitle)
                 {
-                    g.DrawString(Subtitle, subFont, subBrush, bounds.X + 25, topOffset);
-                    topOffset += 22;
+                    using var titleFont = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+                    using var titleBrush = new SolidBrush(AppTheme.Text);
+                    SizeF titleSize = g.MeasureString(Title, titleFont);
+                    g.DrawString(Title, titleFont, titleBrush, bounds.X + 18, topOffset);
+                    topOffset += (int)Math.Ceiling(titleSize.Height) + 2;
+                }
+                if (hasSub)
+                {
+                    using var subFont = new Font("Segoe UI", 8.75F, FontStyle.Regular);
+                    using var subBrush = new SolidBrush(AppTheme.TextMuted);
+                    g.DrawString(Subtitle, subFont, subBrush, bounds.X + 18, topOffset);
+                    topOffset += 20;
+                }
+                else
+                {
+                    topOffset += 6;
                 }
             }
             else
             {
-                topOffset += 10;
+                topOffset += 8;
             }
 
-            // Nếu không có dữ liệu
             if (DataPoints == null || DataPoints.Count == 0)
             {
-                using var noDataFont = new Font("Segoe UI", 12F, FontStyle.Italic);
-                using var noDataBrush = new SolidBrush(Color.Gray);
+                using var noDataFont = new Font("Segoe UI", 10.5F, FontStyle.Italic);
+                using var noDataBrush = new SolidBrush(AppTheme.TextMuted);
                 string noDataText = L.T("Không có dữ liệu trong khoảng thời gian đã chọn");
-                var sz = g.MeasureString(noDataText, noDataFont);
-                g.DrawString(noDataText, noDataFont, noDataBrush,
-                    bounds.X + (bounds.Width - sz.Width) / 2,
-                    bounds.Y + (bounds.Height - sz.Height) / 2);
+                var textBounds = new Rectangle(bounds.X + 24, topOffset, Math.Max(40, bounds.Width - 48), Math.Max(40, bounds.Bottom - topOffset - 16));
+                TextRenderer.DrawText(g, noDataText, noDataFont, textBounds, AppTheme.TextMuted,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
                 return;
             }
 
-            // Chừa 14px dưới phụ đề: nhãn trục tung trên cùng được vẽ lệch nửa chiều cao chữ lên trên,
-            // không chừa thì nó đè lên phụ đề.
+            int leftMargin = ChartType is ReportChartType.Bar or ReportChartType.Line ? 54 : 18;
+            int rightMargin = ChartType is ReportChartType.Bar or ReportChartType.Line ? 20 : 18;
+            int bottomMargin = ChartType is ReportChartType.Bar or ReportChartType.Line ? 34 : 14;
+            int topPad = ChartType is ReportChartType.Bar or ReportChartType.Line ? 16 : 8;
+
             Rectangle plotArea = new Rectangle(
-                bounds.X + 60,
-                topOffset + 14,
-                bounds.Width - 120,
-                bounds.Height - topOffset - 74
+                bounds.X + leftMargin,
+                topOffset + topPad,
+                bounds.Width - leftMargin - rightMargin,
+                bounds.Height - (topOffset - bounds.Y) - topPad - bottomMargin
             );
 
             if (plotArea.Width <= 50 || plotArea.Height <= 50) return;
 
+            int activeHover = interactive ? _hoverIndex : -1;
+
             switch (ChartType)
             {
                 case ReportChartType.Bar:
-                    DrawBarChart(g, plotArea);
+                    DrawBarChart(g, plotArea, activeHover, interactive);
                     break;
                 case ReportChartType.Line:
-                    DrawLineChart(g, plotArea);
+                    DrawLineChart(g, plotArea, activeHover, interactive);
                     break;
                 case ReportChartType.HorizontalBar:
-                    DrawHorizontalBarChart(g, plotArea);
+                    DrawHorizontalBarChart(g, plotArea, activeHover, interactive);
                     break;
                 case ReportChartType.Pie:
-                    DrawPieChart(g, plotArea);
+                    DrawPieChart(g, plotArea, activeHover, interactive);
                     break;
+            }
+
+            if (interactive && activeHover >= 0 && activeHover < _hitTargets.Count)
+            {
+                HitTarget? hovered = _hitTargets.Find(h => h.Index == activeHover);
+                if (hovered != null)
+                    DrawHoverTooltip(g, bounds, hovered);
             }
         }
 
         #region ====================== 1. BIỂU ĐỒ CỘT (BAR CHART) ======================
 
-        private void DrawBarChart(Graphics g, Rectangle plotArea)
+        private void DrawBarChart(Graphics g, Rectangle plotArea, int activeHover, bool recordHits)
         {
             decimal maxValue = 0;
             foreach (var pt in DataPoints)
@@ -141,16 +231,14 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             if (maxValue <= 0) maxValue = 1;
 
-            // Làm tròn cận trên trục Y
             decimal yMax = GetNiceMax(maxValue);
 
-            // Vẽ lưới Y ngang
-            int gridSteps = 5;
-            using var gridPen = new Pen(Color.FromArgb(235, 237, 239), 1f) { DashStyle = DashStyle.Dash };
-            using var axisPen = new Pen(Color.FromArgb(189, 195, 199), 1.5f);
-            using var labelFont = new Font("Segoe UI", 8.5F);
-            using var labelBrush = new SolidBrush(Color.FromArgb(127, 140, 141));
-            using var valFont = new Font("Segoe UI", 8F, FontStyle.Bold);
+            int gridSteps = 4;
+            using var gridPen = new Pen(Color.FromArgb(236, 239, 244), 1f) { DashStyle = DashStyle.Dash };
+            using var axisPen = new Pen(AppTheme.Border, 1.2f);
+            using var labelFont = new Font("Segoe UI", 8.25F);
+            using var labelBrush = new SolidBrush(AppTheme.TextMuted);
+            using var valFont = new Font("Segoe UI Semibold", 8F);
 
             for (int i = 0; i <= gridSteps; i++)
             {
@@ -159,62 +247,72 @@ namespace QuanLyCuaHangBanhMi.Forms
                 g.DrawLine(gridPen, plotArea.Left, y, plotArea.Right, y);
 
                 string yText = FormatCompact(v);
-                var sz = g.MeasureString(yText, labelFont);
-                g.DrawString(yText, labelFont, labelBrush, plotArea.Left - sz.Width - 8, y - sz.Height / 2);
+                SizeF sz = g.MeasureString(yText, labelFont);
+                g.DrawString(yText, labelFont, labelBrush, plotArea.Left - sz.Width - 6, y - sz.Height / 2);
             }
 
-            // Trục tọa độ X và Y
             g.DrawLine(axisPen, plotArea.Left, plotArea.Bottom, plotArea.Right, plotArea.Bottom);
-            g.DrawLine(axisPen, plotArea.Left, plotArea.Top, plotArea.Left, plotArea.Bottom);
 
-            // Vẽ từng cột
             int count = DataPoints.Count;
             float totalGap = plotArea.Width / (float)count;
-            float barWidth = Math.Max(12f, Math.Min(totalGap * 0.65f, 45f));
+            float barWidth = Math.Max(8f, Math.Min(totalGap * 0.62f, 44f));
+
+            // Tính bước nhảy nhãn X dựa trên bề rộng chữ thực tế
+            float sampleLabelW = 42f;
+            foreach (var pt in DataPoints)
+                sampleLabelW = Math.Max(sampleLabelW, g.MeasureString(pt.Label, labelFont).Width + 10f);
+            int labelStep = Math.Max(1, (int)Math.Ceiling((count * sampleLabelW) / Math.Max(1, plotArea.Width)));
 
             for (int i = 0; i < count; i++)
             {
                 var pt = DataPoints[i];
                 float barH = (float)((double)pt.Value / (double)yMax * plotArea.Height);
                 float cx = plotArea.Left + (i + 0.5f) * totalGap;
-                float x = cx - barWidth / 2;
+                float x = cx - barWidth / 2f;
                 float y = plotArea.Bottom - barH;
+                bool isHovered = i == activeHover;
 
-                RectangleF barRect = new RectangleF(x, y, barWidth, barH);
+                Color baseColor = pt.Color.IsEmpty ? AppTheme.Primary : pt.Color;
+                Color topColor = isHovered ? ControlPaint.Dark(baseColor, 0.08f) : baseColor;
+                Color bottomColor = isHovered ? baseColor : Blend(baseColor, Color.White, 0.24f);
 
-                // Màu gradient cho cột
-                Color barColor = pt.Color.IsEmpty ? QuanLyCuaHangBanhMi.UI.AppTheme.Primary : pt.Color;
-                Color barColorLight = ControlPaint.Light(barColor, 0.3f);
-
-                if (barH > 2)
+                if (barH > 1.5f)
                 {
-                    using (var barBrush = new LinearGradientBrush(new PointF(x, y), new PointF(x + barWidth, y + barH), barColor, barColorLight))
-                    {
-                        g.FillRectangle(barBrush, barRect);
-                    }
-                    using (var borderPen = new Pen(ControlPaint.Dark(barColor, 0.1f), 1f))
-                    {
-                        g.DrawRectangle(borderPen, x, y, barWidth, barH);
-                    }
+                    RectangleF barRect = new RectangleF(x, y, barWidth, barH);
+                    float radius = Math.Min(5.5f, Math.Min(barWidth / 2f, barH));
+                    using var barPath = CreateTopRoundedRect(barRect, radius);
+                    using var barBrush = new LinearGradientBrush(
+                        new PointF(x, y),
+                        new PointF(x, plotArea.Bottom + 1),
+                        topColor,
+                        bottomColor);
+                    g.FillPath(barBrush, barPath);
                 }
 
-                // Nhãn giá trị phía trên cột (nếu vừa đủ chỗ)
-                if (count <= 20)
+                if (recordHits)
+                {
+                    RectangleF hitRect = new RectangleF(plotArea.Left + i * totalGap, plotArea.Top, totalGap, plotArea.Height);
+                    _hitTargets.Add(new HitTarget(i, hitRect, new PointF(cx, Math.Max(plotArea.Top + 10, y)), pt));
+                }
+
+                if ((count <= 12 && barWidth >= 18f) || isHovered)
                 {
                     string vText = FormatCompact(pt.Value);
-                    var vSz = g.MeasureString(vText, valFont);
-                    using var valBrush = new SolidBrush(Color.FromArgb(44, 62, 80));
-                    g.DrawString(vText, valFont, valBrush, cx - vSz.Width / 2, y - vSz.Height - 3);
+                    SizeF vSz = g.MeasureString(vText, valFont);
+                    using var valBrush = new SolidBrush(isHovered ? AppTheme.PrimaryDarker : AppTheme.Text);
+                    g.DrawString(vText, valFont, valBrush, cx - vSz.Width / 2f, Math.Max(plotArea.Top - 14, y - vSz.Height - 2));
                 }
 
-                // Nhãn X dưới đáy
-                var xSz = g.MeasureString(pt.Label, labelFont);
-                float labelY = plotArea.Bottom + 6;
+                if (i % labelStep == 0 || i == count - 1)
+                {
+                    // Tránh nhãn cuối đụng nhãn ngay trước nó
+                    if (i == count - 1 && count > 1 && (count - 1) % labelStep != 0 && ((count - 1) % labelStep) < labelStep * 0.6f)
+                        continue;
 
-                // Nếu nhãn quá dài hoặc nhiều ngày, vẽ nghiêng hoặc cách quãng
-                if (count > 15 && i % 2 != 0) continue; // Bỏ qua bớt nhãn nếu quá dày
-
-                g.DrawString(pt.Label, labelFont, labelBrush, cx - xSz.Width / 2, labelY);
+                    SizeF xSz = g.MeasureString(pt.Label, labelFont);
+                    float lx = Math.Clamp(cx - xSz.Width / 2f, plotArea.Left - 8, plotArea.Right - xSz.Width + 8);
+                    g.DrawString(pt.Label, labelFont, labelBrush, lx, plotArea.Bottom + 6);
+                }
             }
         }
 
@@ -222,7 +320,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         #region ====================== 2. BIỂU ĐỒ ĐƯỜNG (LINE CHART) ======================
 
-        private void DrawLineChart(Graphics g, Rectangle plotArea)
+        private void DrawLineChart(Graphics g, Rectangle plotArea, int activeHover, bool recordHits)
         {
             decimal maxValue = 0;
             foreach (var pt in DataPoints)
@@ -232,12 +330,12 @@ namespace QuanLyCuaHangBanhMi.Forms
             if (maxValue <= 0) maxValue = 1;
 
             decimal yMax = GetNiceMax(maxValue);
-            int gridSteps = 5;
-            using var gridPen = new Pen(Color.FromArgb(235, 237, 239), 1f) { DashStyle = DashStyle.Dash };
-            using var axisPen = new Pen(Color.FromArgb(189, 195, 199), 1.5f);
-            using var labelFont = new Font("Segoe UI", 8.5F);
-            using var labelBrush = new SolidBrush(Color.FromArgb(127, 140, 141));
-            using var valFont = new Font("Segoe UI", 8F, FontStyle.Bold);
+            int gridSteps = 4;
+            using var gridPen = new Pen(Color.FromArgb(236, 239, 244), 1f) { DashStyle = DashStyle.Dash };
+            using var axisPen = new Pen(AppTheme.Border, 1.2f);
+            using var labelFont = new Font("Segoe UI", 8.25F);
+            using var labelBrush = new SolidBrush(AppTheme.TextMuted);
+            using var valFont = new Font("Segoe UI Semibold", 8F);
 
             for (int i = 0; i <= gridSteps; i++)
             {
@@ -246,18 +344,49 @@ namespace QuanLyCuaHangBanhMi.Forms
                 g.DrawLine(gridPen, plotArea.Left, y, plotArea.Right, y);
 
                 string yText = FormatCompact(v);
-                var sz = g.MeasureString(yText, labelFont);
-                g.DrawString(yText, labelFont, labelBrush, plotArea.Left - sz.Width - 8, y - sz.Height / 2);
+                SizeF sz = g.MeasureString(yText, labelFont);
+                g.DrawString(yText, labelFont, labelBrush, plotArea.Left - sz.Width - 6, y - sz.Height / 2);
             }
 
             g.DrawLine(axisPen, plotArea.Left, plotArea.Bottom, plotArea.Right, plotArea.Bottom);
-            g.DrawLine(axisPen, plotArea.Left, plotArea.Top, plotArea.Left, plotArea.Bottom);
 
             int count = DataPoints.Count;
-            if (count < 2) return;
-
             PointF[] points = new PointF[count];
+
+            if (count == 1)
+            {
+                float x = plotArea.Left + plotArea.Width / 2f;
+                float y = plotArea.Bottom - (float)((double)DataPoints[0].Value / (double)yMax * plotArea.Height);
+                points[0] = new PointF(x, y);
+
+                using (var guidePen = new Pen(Color.FromArgb(70, AppTheme.Primary), 1.5f) { DashStyle = DashStyle.Dot })
+                    g.DrawLine(guidePen, x, y, x, plotArea.Bottom);
+
+                using (var halo = new SolidBrush(Color.FromArgb(40, AppTheme.Primary)))
+                    g.FillEllipse(halo, x - 11f, y - 11f, 22f, 22f);
+                using (var fill = new SolidBrush(Color.White))
+                    g.FillEllipse(fill, x - 5f, y - 5f, 10f, 10f);
+                using (var ring = new Pen(AppTheme.Primary, 2.5f))
+                    g.DrawEllipse(ring, x - 5f, y - 5f, 10f, 10f);
+
+                string vText = FormatCompact(DataPoints[0].Value);
+                SizeF vSz = g.MeasureString(vText, valFont);
+                using var valBrush = new SolidBrush(AppTheme.Text);
+                g.DrawString(vText, valFont, valBrush, x - vSz.Width / 2f, y - vSz.Height - 8);
+
+                SizeF xSz = g.MeasureString(DataPoints[0].Label, labelFont);
+                g.DrawString(DataPoints[0].Label, labelFont, labelBrush, x - xSz.Width / 2f, plotArea.Bottom + 6);
+
+                if (recordHits)
+                    _hitTargets.Add(new HitTarget(0, new RectangleF(plotArea.Left, plotArea.Top, plotArea.Width, plotArea.Height), points[0], DataPoints[0]));
+                return;
+            }
+
             float totalGap = plotArea.Width / (float)(count - 1);
+            float sampleLabelW = 42f;
+            foreach (var pt in DataPoints)
+                sampleLabelW = Math.Max(sampleLabelW, g.MeasureString(pt.Label, labelFont).Width + 10f);
+            int labelStep = Math.Max(1, (int)Math.Ceiling((count * sampleLabelW) / Math.Max(1, plotArea.Width)));
 
             for (int i = 0; i < count; i++)
             {
@@ -265,50 +394,77 @@ namespace QuanLyCuaHangBanhMi.Forms
                 float y = plotArea.Bottom - (float)((double)DataPoints[i].Value / (double)yMax * plotArea.Height);
                 points[i] = new PointF(x, y);
 
-                // Nhãn X
-                if (count <= 15 || i % 2 == 0)
+                if (recordHits)
                 {
-                    var xSz = g.MeasureString(DataPoints[i].Label, labelFont);
-                    g.DrawString(DataPoints[i].Label, labelFont, labelBrush, x - xSz.Width / 2, plotArea.Bottom + 6);
+                    float sliceW = totalGap;
+                    float sliceX = Math.Max(plotArea.Left, x - sliceW / 2f);
+                    float sliceRight = Math.Min(plotArea.Right, x + sliceW / 2f);
+                    _hitTargets.Add(new HitTarget(i, new RectangleF(sliceX, plotArea.Top, Math.Max(6f, sliceRight - sliceX), plotArea.Height), points[i], DataPoints[i]));
+                }
+
+                if (i % labelStep == 0 || i == count - 1)
+                {
+                    if (i == count - 1 && (count - 1) % labelStep != 0 && ((count - 1) % labelStep) < labelStep * 0.6f)
+                        continue;
+
+                    SizeF xSz = g.MeasureString(DataPoints[i].Label, labelFont);
+                    float lx = Math.Clamp(x - xSz.Width / 2f, plotArea.Left - 8, plotArea.Right - xSz.Width + 8);
+                    g.DrawString(DataPoints[i].Label, labelFont, labelBrush, lx, plotArea.Bottom + 6);
                 }
             }
 
-            // Vẽ vùng gradient mờ phía dưới đường biểu đồ
-            using (var path = new GraphicsPath())
+            // Vùng gradient dưới đường biểu đồ
+            using (var areaPath = new GraphicsPath())
             {
-                path.AddLines(points);
-                path.AddLine(points[^1].X, points[^1].Y, points[^1].X, plotArea.Bottom);
-                path.AddLine(points[^1].X, plotArea.Bottom, points[0].X, plotArea.Bottom);
-                path.CloseFigure();
+                areaPath.AddLines(points);
+                areaPath.AddLine(points[^1].X, points[^1].Y, points[^1].X, plotArea.Bottom);
+                areaPath.AddLine(points[^1].X, plotArea.Bottom, points[0].X, plotArea.Bottom);
+                areaPath.CloseFigure();
 
                 using var areaBrush = new LinearGradientBrush(
                     new PointF(0, plotArea.Top),
-                    new PointF(0, plotArea.Bottom),
-                    Color.FromArgb(70, QuanLyCuaHangBanhMi.UI.AppTheme.Primary),
-                    Color.FromArgb(5, QuanLyCuaHangBanhMi.UI.AppTheme.Primary));
-                g.FillPath(areaBrush, path);
+                    new PointF(0, plotArea.Bottom + 1),
+                    Color.FromArgb(56, AppTheme.Primary),
+                    Color.FromArgb(4, AppTheme.Primary));
+                g.FillPath(areaBrush, areaPath);
             }
 
-            // Vẽ đường nối nét mượt
-            using (var linePen = new Pen(QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 2.5f) { LineJoin = LineJoin.Round })
+            // Crosshair dọc khi hover
+            if (activeHover >= 0 && activeHover < count)
             {
-                g.DrawLines(linePen, points);
+                PointF hp = points[activeHover];
+                using var crossPen = new Pen(Color.FromArgb(110, AppTheme.PrimarySoft), 1.2f) { DashStyle = DashStyle.Dash };
+                g.DrawLine(crossPen, hp.X, plotArea.Top, hp.X, plotArea.Bottom);
             }
 
-            // Vẽ điểm mốc (Markers)
+            using (var linePen = new Pen(AppTheme.Primary, 2.5f) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round })
+                g.DrawLines(linePen, points);
+
+            // Điểm mốc
+            bool showAllDots = count <= 18;
             using var pointBrush = new SolidBrush(Color.White);
-            using var pointPen = new Pen(QuanLyCuaHangBanhMi.UI.AppTheme.Primary, 2.5f);
+            using var pointPen = new Pen(AppTheme.Primary, 2.2f);
             for (int i = 0; i < count; i++)
             {
-                g.FillEllipse(pointBrush, points[i].X - 4f, points[i].Y - 4f, 8f, 8f);
-                g.DrawEllipse(pointPen, points[i].X - 4f, points[i].Y - 4f, 8f, 8f);
+                bool isHovered = i == activeHover;
+                if (!showAllDots && !isHovered && i != 0 && i != count - 1) continue;
 
-                if (count <= 15)
+                float r = isHovered ? 5f : (showAllDots ? 3.5f : 3f);
+                if (isHovered)
+                {
+                    using var halo = new SolidBrush(Color.FromArgb(45, AppTheme.Primary));
+                    g.FillEllipse(halo, points[i].X - 9f, points[i].Y - 9f, 18f, 18f);
+                }
+
+                g.FillEllipse(pointBrush, points[i].X - r, points[i].Y - r, r * 2f, r * 2f);
+                g.DrawEllipse(pointPen, points[i].X - r, points[i].Y - r, r * 2f, r * 2f);
+
+                if (count <= 12)
                 {
                     string vText = FormatCompact(DataPoints[i].Value);
-                    var vSz = g.MeasureString(vText, valFont);
-                    using var valBrush = new SolidBrush(Color.FromArgb(44, 62, 80));
-                    g.DrawString(vText, valFont, valBrush, points[i].X - vSz.Width / 2, points[i].Y - vSz.Height - 5);
+                    SizeF vSz = g.MeasureString(vText, valFont);
+                    using var valBrush = new SolidBrush(AppTheme.Text);
+                    g.DrawString(vText, valFont, valBrush, points[i].X - vSz.Width / 2f, Math.Max(plotArea.Top - 14, points[i].Y - vSz.Height - 5));
                 }
             }
         }
@@ -317,7 +473,7 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         #region ====================== 3. BIỂU ĐỒ CỘT NGANG (HORIZONTAL BAR) ======================
 
-        private void DrawHorizontalBarChart(Graphics g, Rectangle plotArea)
+        private void DrawHorizontalBarChart(Graphics g, Rectangle plotArea, int activeHover, bool recordHits)
         {
             decimal maxValue = 0;
             foreach (var pt in DataPoints)
@@ -326,67 +482,81 @@ namespace QuanLyCuaHangBanhMi.Forms
             }
             if (maxValue <= 0) maxValue = 1;
 
-            int count = Math.Min(DataPoints.Count, 12); // Tối đa 12 món trên biểu đồ
+            int count = Math.Min(DataPoints.Count, 10);
             float rowHeight = plotArea.Height / (float)count;
-            float barHeight = Math.Max(14f, Math.Min(rowHeight * 0.65f, 32f));
+            float barHeight = Math.Max(12f, Math.Min(rowHeight * 0.56f, 24f));
 
-            float nameWidth = Math.Min(plotArea.Width * 0.35f, 220f);
-            float barAreaX = plotArea.Left + nameWidth + 10;
-            float barAreaWidth = plotArea.Right - barAreaX - 90;
+            float nameWidth = Math.Clamp(plotArea.Width * 0.36f, 100f, 210f);
+            float valWidth = 82f;
+            float barAreaX = plotArea.Left + nameWidth + 10f;
+            float barAreaWidth = Math.Max(40f, plotArea.Right - barAreaX - valWidth);
 
-            using var nameFont = new Font("Segoe UI", 9F, FontStyle.Regular);
-            using var nameBrush = new SolidBrush(Color.FromArgb(44, 62, 80));
-            using var valFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            using var valBrush = new SolidBrush(Color.FromArgb(52, 73, 94));
-            using var rankFont = new Font("Segoe UI", 8F, FontStyle.Bold);
+            using var nameFont = new Font("Segoe UI", 8.75F, FontStyle.Regular);
+            using var nameBoldFont = new Font("Segoe UI Semibold", 8.75F);
+            using var nameBrush = new SolidBrush(AppTheme.Text);
+            using var valFont = new Font("Segoe UI Semibold", 8.5F);
+            using var valBrush = new SolidBrush(AppTheme.Text);
+            using var rankFont = new Font("Segoe UI", 7.75F, FontStyle.Bold);
+            using var trackBrush = new SolidBrush(Color.FromArgb(243, 244, 246));
 
             for (int i = 0; i < count; i++)
             {
                 var pt = DataPoints[i];
                 float yCenter = plotArea.Top + (i + 0.5f) * rowHeight;
-                float yBar = yCenter - barHeight / 2;
+                float yBar = yCenter - barHeight / 2f;
+                bool isHovered = i == activeHover;
 
-                // Huy hiệu thứ hạng (#1, #2, #3...)
-                Color badgeColor = i == 0 ? Color.FromArgb(241, 196, 15) :
-                                   i == 1 ? Color.FromArgb(189, 195, 199) :
-                                   i == 2 ? Color.FromArgb(211, 84, 0) : Color.FromArgb(236, 240, 241);
-                Color badgeTextColor = i < 3 ? Color.White : Color.FromArgb(127, 140, 141);
+                if (isHovered)
+                {
+                    RectangleF rowBg = new RectangleF(plotArea.Left - 4, plotArea.Top + i * rowHeight + 1, plotArea.Width + 8, rowHeight - 2);
+                    using var rowPath = DashboardVectorIcons.CreateRoundedRect(rowBg, 6f);
+                    using var rowFill = new SolidBrush(AppTheme.PrimaryLight);
+                    g.FillPath(rowFill, rowPath);
+                }
 
+                // Huy hiệu thứ hạng bo góc
+                Color badgeColor = i == 0 ? Color.FromArgb(245, 158, 11) :
+                                   i == 1 ? Color.FromArgb(148, 163, 184) :
+                                   i == 2 ? Color.FromArgb(217, 119, 6) : Color.FromArgb(238, 242, 246);
+                Color badgeTextColor = i < 3 ? Color.White : AppTheme.TextMuted;
+
+                RectangleF badgeRect = new RectangleF(plotArea.Left, yCenter - 10f, 24f, 20f);
+                using (var badgePath = DashboardVectorIcons.CreateRoundedRect(badgeRect, 6f))
                 using (var badgeBrush = new SolidBrush(badgeColor))
-                {
-                    g.FillRectangle(badgeBrush, plotArea.Left, yCenter - 10, 24, 20);
-                }
-                using (var badgeTextBrush = new SolidBrush(badgeTextColor))
-                {
-                    string rankStr = $"#{i + 1}";
-                    var rSz = g.MeasureString(rankStr, rankFont);
-                    g.DrawString(rankStr, rankFont, badgeTextBrush, plotArea.Left + (24 - rSz.Width) / 2, yCenter - rSz.Height / 2);
-                }
+                    g.FillPath(badgeBrush, badgePath);
 
-                // Tên món (cắt ngắn nếu dài)
-                string displayName = pt.Label;
-                var nSz = g.MeasureString(displayName, nameFont);
-                while (nSz.Width > nameWidth - 35 && displayName.Length > 3)
-                {
-                    displayName = displayName.Substring(0, displayName.Length - 4) + "...";
-                    nSz = g.MeasureString(displayName, nameFont);
-                }
-                g.DrawString(displayName, nameFont, nameBrush, plotArea.Left + 28, yCenter - nSz.Height / 2);
+                TextRenderer.DrawText(g, $"#{i + 1}", rankFont, Rectangle.Round(badgeRect), badgeTextColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
 
-                // Thanh Bar
-                float barW = (float)((double)pt.Value / (double)maxValue * barAreaWidth);
-                barW = Math.Max(barW, 6f);
+                // Tên món
+                Rectangle nameRect = new Rectangle((int)(plotArea.Left + 30), (int)(yCenter - 10), (int)(nameWidth - 34), 20);
+                TextRenderer.DrawText(g, pt.Label, isHovered ? nameBoldFont : nameFont, nameRect, AppTheme.Text,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
 
-                Color barCol = pt.Color.IsEmpty ? QuanLyCuaHangBanhMi.UI.AppTheme.Primary : pt.Color;
+                // Đường nền (track)
+                RectangleF trackRect = new RectangleF(barAreaX, yBar, barAreaWidth, barHeight);
+                using (var trackPath = DashboardVectorIcons.CreateRoundedRect(trackRect, barHeight / 2f))
+                    g.FillPath(trackBrush, trackPath);
+
+                // Thanh giá trị
+                float barW = Math.Max((float)((double)pt.Value / (double)maxValue * barAreaWidth), Math.Min(barHeight, 10f));
+                Color barCol = pt.Color.IsEmpty ? AppTheme.Primary : pt.Color;
+                if (isHovered) barCol = ControlPaint.Dark(barCol, 0.08f);
+                RectangleF barRect = new RectangleF(barAreaX, yBar, barW, barHeight);
+                using (var barPath = DashboardVectorIcons.CreateRoundedRect(barRect, barHeight / 2f))
                 using (var barBrush = new SolidBrush(barCol))
-                {
-                    g.FillRectangle(barBrush, barAreaX, yBar, barW, barHeight);
-                }
+                    g.FillPath(barBrush, barPath);
 
-                // Nhãn giá trị bên phải thanh bar
-                string valStr = pt.FormattedValue;
-                var vSz = g.MeasureString(valStr, valFont);
-                g.DrawString(valStr, valFont, valBrush, barAreaX + barW + 8, yCenter - vSz.Height / 2);
+                // Giá trị bên phải
+                Rectangle valRect = new Rectangle((int)(barAreaX + barAreaWidth + 8), (int)(yCenter - 10), (int)(valWidth - 8), 20);
+                TextRenderer.DrawText(g, pt.FormattedValue, valFont, valRect, isHovered ? AppTheme.PrimaryDarker : AppTheme.Text,
+                    TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+
+                if (recordHits)
+                {
+                    RectangleF hitRect = new RectangleF(plotArea.Left, plotArea.Top + i * rowHeight, plotArea.Width, rowHeight);
+                    _hitTargets.Add(new HitTarget(i, hitRect, new PointF(barAreaX + barW, yCenter), pt));
+                }
             }
         }
 
@@ -394,140 +564,251 @@ namespace QuanLyCuaHangBanhMi.Forms
 
         #region ====================== 4. BIỂU ĐỒ TRÒN / DONUT (PIE CHART) ======================
 
-        private void DrawPieChart(Graphics g, Rectangle plotArea)
+        private void DrawPieChart(Graphics g, Rectangle plotArea, int activeHover, bool recordHits)
         {
             decimal total = 0;
             foreach (var pt in DataPoints) total += pt.Value;
             if (total <= 0) return;
 
-            // Chia thành 2 cột: Trái vẽ hình tròn, Phải vẽ chú thích (Legend)
-            int legendWidth = Math.Min(260, plotArea.Width / 2);
-            int pieDiameter = Math.Min(plotArea.Height - 20, plotArea.Width - legendWidth - 40);
-            if (pieDiameter < 80) pieDiameter = 80;
+            bool stackVertical = plotArea.Width < 360 && plotArea.Height >= 220;
 
-            Rectangle pieRect = new Rectangle(
-                plotArea.Left + 20,
-                plotArea.Top + (plotArea.Height - pieDiameter) / 2,
-                pieDiameter,
-                pieDiameter
-            );
+            Rectangle pieRect;
+            Rectangle legendRect;
 
-            Rectangle legendRect = new Rectangle(
-                pieRect.Right + 30,
-                plotArea.Top + 10,
-                plotArea.Right - pieRect.Right - 35,
-                plotArea.Height - 20
-            );
+            if (stackVertical)
+            {
+                int pieAreaH = (int)(plotArea.Height * 0.54f);
+                int pieDiameter = Math.Max(90, Math.Min(plotArea.Width - 24, pieAreaH - 8));
+                pieRect = new Rectangle(
+                    plotArea.Left + (plotArea.Width - pieDiameter) / 2,
+                    plotArea.Top + Math.Max(2, (pieAreaH - pieDiameter) / 2),
+                    pieDiameter,
+                    pieDiameter);
+                legendRect = new Rectangle(
+                    plotArea.Left + 4,
+                    pieRect.Bottom + 10,
+                    plotArea.Width - 8,
+                    Math.Max(30, plotArea.Bottom - (pieRect.Bottom + 10)));
+            }
+            else
+            {
+                int legendWidth = Math.Clamp((int)(plotArea.Width * 0.48f), 140, 260);
+                int pieDiameter = Math.Max(90, Math.Min(plotArea.Height - 14, plotArea.Width - legendWidth - 26));
+                pieRect = new Rectangle(
+                    plotArea.Left + 8,
+                    plotArea.Top + (plotArea.Height - pieDiameter) / 2,
+                    pieDiameter,
+                    pieDiameter);
+                legendRect = new Rectangle(
+                    pieRect.Right + 22,
+                    plotArea.Top + 6,
+                    Math.Max(60, plotArea.Right - pieRect.Right - 24),
+                    plotArea.Height - 12);
+            }
+
+            float centerX = pieRect.X + pieRect.Width / 2f;
+            float centerY = pieRect.Y + pieRect.Height / 2f;
+            float outerRadius = pieRect.Width / 2f;
+            int holeDiameter = (int)(pieRect.Width * 0.58f);
+            float innerRadius = holeDiameter / 2f;
 
             float startAngle = -90f;
-            using var borderPen = new Pen(Color.White, 2f);
+            using var borderPen = new Pen(BackColor, 2.2f);
 
-            foreach (var pt in DataPoints)
+            for (int i = 0; i < DataPoints.Count; i++)
             {
+                var pt = DataPoints[i];
                 float sweepAngle = (float)((double)pt.Value / (double)total * 360.0);
                 if (sweepAngle <= 0) continue;
 
-                using (var brush = new SolidBrush(pt.Color))
+                bool isHovered = i == activeHover;
+                RectangleF sliceRect = isHovered ? RectangleF.Inflate(pieRect, 4f, 4f) : pieRect;
+                Color sliceColor = isHovered ? ControlPaint.Light(pt.Color, 0.08f) : pt.Color;
+
+                using (var brush = new SolidBrush(sliceColor))
                 {
-                    g.FillPie(brush, pieRect, startAngle, sweepAngle);
-                    g.DrawPie(borderPen, pieRect, startAngle, sweepAngle);
+                    g.FillPie(brush, sliceRect.X, sliceRect.Y, sliceRect.Width, sliceRect.Height, startAngle, sweepAngle);
+                    g.DrawPie(borderPen, sliceRect.X, sliceRect.Y, sliceRect.Width, sliceRect.Height, startAngle, sweepAngle);
+                }
+
+                if (recordHits)
+                {
+                    double midRad = (startAngle + sweepAngle / 2f) * Math.PI / 180.0;
+                    float midR = (innerRadius + outerRadius) / 2f;
+                    PointF anchor = new PointF(centerX + (float)(Math.Cos(midRad) * midR), centerY + (float)(Math.Sin(midRad) * midR));
+                    double pct = (double)pt.Value / (double)total * 100.0;
+                    _hitTargets.Add(new HitTarget(i, sliceRect, anchor, pt, pct, IsPie: true,
+                        PieCenter: new PointF(centerX, centerY),
+                        InnerRadius: innerRadius,
+                        OuterRadius: outerRadius + 5f,
+                        StartAngle: startAngle,
+                        SweepAngle: sweepAngle));
                 }
 
                 startAngle += sweepAngle;
             }
 
-            // Khoét lỗ ở giữa tạo thành Donut Chart sang trọng
-            int holeDiameter = (int)(pieDiameter * 0.52f);
+            // Lỗ giữa Donut
             Rectangle holeRect = new Rectangle(
-                pieRect.X + (pieDiameter - holeDiameter) / 2,
-                pieRect.Y + (pieDiameter - holeDiameter) / 2,
+                pieRect.X + (pieRect.Width - holeDiameter) / 2,
+                pieRect.Y + (pieRect.Height - holeDiameter) / 2,
                 holeDiameter,
-                holeDiameter
-            );
-            using (var holeBrush = new SolidBrush(this.BackColor))
-            {
+                holeDiameter);
+            using (var holeBrush = new SolidBrush(BackColor))
                 g.FillEllipse(holeBrush, holeRect);
-            }
 
-            // Chữ tổng cộng ở giữa Donut
-            // Chữ giữa vòng tròn tự thu nhỏ khi lỗ quá hẹp (biểu đồ nhỏ trên Tổng quan) để không tràn ra viền.
-            float coChu = holeDiameter < 90 ? 7F : 9F;
-            using (var midFont = new Font("Segoe UI", coChu, FontStyle.Bold))
-            using (var midValFont = new Font("Segoe UI", coChu + 2F, FontStyle.Bold))
-            using (var midBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text))
+            // Chữ tổng cộng căn giữa hoàn hảo trong lỗ Donut
+            float coChu = holeDiameter < 90 ? 7.2F : 8.2F;
+            using (var midFont = new Font("Segoe UI Semibold", coChu))
+            using (var midValFont = new Font("Segoe UI", coChu + 2.5F, FontStyle.Bold))
             {
                 string topL = holeDiameter < 90 ? L.T("TỔNG") : L.T("TỔNG CỘNG");
-                var tSz = g.MeasureString(topL, midFont);
-                g.DrawString(topL, midFont, midBrush, holeRect.X + (holeDiameter - tSz.Width) / 2, holeRect.Y + holeDiameter / 2 - 18);
+                Rectangle topR = new Rectangle(holeRect.X + 4, holeRect.Y + holeDiameter / 2 - 20, holeDiameter - 8, 16);
+                TextRenderer.DrawText(g, topL, midFont, topR, AppTheme.TextMuted,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.Bottom | TextFormatFlags.NoPadding);
 
                 string vL = FormatCompact(total) + " đ";
-                var vSz = g.MeasureString(vL, midValFont);
-                g.DrawString(vL, midValFont, midBrush, holeRect.X + (holeDiameter - vSz.Width) / 2, holeRect.Y + holeDiameter / 2 + 2);
+                Rectangle valR = new Rectangle(holeRect.X + 4, holeRect.Y + holeDiameter / 2 - 2, holeDiameter - 8, 22);
+                TextRenderer.DrawText(g, vL, midValFont, valR, AppTheme.Text,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.Top | TextFormatFlags.NoPadding);
             }
 
-            // Vẽ chú thích: mỗi mục 2 dòng (tên rồi "% · số tiền") và cắt "…" theo đúng bề rộng còn lại,
-            // thay vì đặt % ở vị trí cố định 155px (bị cắt mất khi biểu đồ hẹp).
-            using var legFont = new Font("Segoe UI", 9F, FontStyle.Regular);
-            using var legPctFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            using var legBrush = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.Text);
-            using var legMuted = new SolidBrush(QuanLyCuaHangBanhMi.UI.AppTheme.TextMuted);
-            using var catChu = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter };
+            // Chú thích (Legend)
+            using var legFont = new Font("Segoe UI Semibold", 8.75F);
+            using var legSubFont = new Font("Segoe UI", 8.25F);
 
-            float textWidth = Math.Max(40, legendRect.Width - 22);
-            const float itemH = 38f;
-            int maxItems = Math.Max(1, Math.Min(DataPoints.Count, (int)((legendRect.Height - 4) / itemH)));
-            bool conNua = DataPoints.Count > maxItems;
-            if (conNua) maxItems = Math.Max(1, maxItems - 1); // chừa một dòng "+N mục khác"
+            bool twoCols = stackVertical && legendRect.Width >= 220 && DataPoints.Count > 2;
+            const int itemH = 34;
+            int colCount = twoCols ? 2 : 1;
+            int colW = legendRect.Width / colCount;
+            int rowsPerCol = Math.Max(1, legendRect.Height / itemH);
+            int maxItems = Math.Min(DataPoints.Count, rowsPerCol * colCount);
+            bool hasOverflow = DataPoints.Count > maxItems;
+            if (hasOverflow) maxItems = Math.Max(1, maxItems - 1);
 
             for (int i = 0; i < maxItems; i++)
             {
                 var pt = DataPoints[i];
-                float y = legendRect.Top + i * itemH;
-                float pct = (float)((double)pt.Value / (double)total * 100.0);
+                int col = twoCols ? i % 2 : 0;
+                int row = twoCols ? i / 2 : i;
+                int x = legendRect.Left + col * colW + (col > 0 ? 6 : 0);
+                int y = legendRect.Top + row * itemH;
+                int textW = Math.Max(30, colW - 22);
+                double pct = (double)pt.Value / (double)total * 100.0;
+                bool isHovered = i == activeHover;
 
-                using (var b = new SolidBrush(pt.Color))
-                    g.FillRectangle(b, legendRect.Left, y + 4, 12, 12);
+                using (var dotBrush = new SolidBrush(pt.Color))
+                    g.FillEllipse(dotBrush, x, y + 4, 10, 10);
 
-                g.DrawString(pt.Label, legFont, legBrush, new RectangleF(legendRect.Left + 20, y, textWidth, 18), catChu);
-                g.DrawString(L.F("{0:0.0}% · {1} đ", pct, FormatCompact(pt.Value)), legPctFont, legMuted,
-                    new RectangleF(legendRect.Left + 20, y + 17, textWidth, 17), catChu);
+                TextRenderer.DrawText(g, pt.Label, legFont, new Rectangle(x + 16, y, textW, 16),
+                    isHovered ? AppTheme.PrimaryDarker : AppTheme.Text,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+
+                string subText = L.F("{0:0.0}% · {1} đ", pct, FormatCompact(pt.Value));
+                TextRenderer.DrawText(g, subText, legSubFont, new Rectangle(x + 16, y + 16, textW, 15),
+                    AppTheme.TextMuted,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
             }
-            if (conNua)
+
+            if (hasOverflow)
             {
-                g.DrawString(L.F("+ {0} mục khác", DataPoints.Count - maxItems), legFont, legMuted,
-                    new RectangleF(legendRect.Left + 20, legendRect.Top + maxItems * itemH, textWidth, 18), catChu);
+                int idx = maxItems;
+                int col = twoCols ? idx % 2 : 0;
+                int row = twoCols ? idx / 2 : idx;
+                int x = legendRect.Left + col * colW + (col > 0 ? 6 : 0);
+                int y = legendRect.Top + row * itemH;
+                TextRenderer.DrawText(g, L.F("+ {0} mục khác", DataPoints.Count - maxItems), legSubFont,
+                    new Rectangle(x + 16, y, Math.Max(30, colW - 22), 18), AppTheme.TextMuted,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
             }
         }
 
         #endregion
 
-        #region ====================== 5. TIỆN ÍCH XUẤT ẢNH & ĐỊNH DẠNG ======================
+        #region ====================== 5. TOOLTIP & TIỆN ÍCH XUẤT ẢNH ======================
+
+        private void DrawHoverTooltip(Graphics g, Rectangle bounds, HitTarget target)
+        {
+            string line1 = target.Point.Label;
+            string line2 = target.IsPie
+                ? $"{target.Point.FormattedValue} ({target.Percent:0.0}%)"
+                : target.Point.FormattedValue;
+
+            using var f1 = new Font("Segoe UI Semibold", 8.5F);
+            using var f2 = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            Size s1 = TextRenderer.MeasureText(line1, f1);
+            Size s2 = TextRenderer.MeasureText(line2, f2);
+
+            int padX = 10;
+            int padY = 7;
+            int tipW = Math.Max(s1.Width, s2.Width) + padX * 2;
+            int tipH = s1.Height + s2.Height + padY * 2 + 2;
+
+            int x = (int)target.TooltipAnchor.X - tipW / 2;
+            int y = (int)target.TooltipAnchor.Y - tipH - 10;
+            if (y < bounds.Top + 6)
+                y = (int)target.TooltipAnchor.Y + 14;
+            x = Math.Clamp(x, bounds.Left + 8, Math.Max(bounds.Left + 8, bounds.Right - tipW - 8));
+            y = Math.Clamp(y, bounds.Top + 6, Math.Max(bounds.Top + 6, bounds.Bottom - tipH - 6));
+
+            Rectangle tipRect = new Rectangle(x, y, tipW, tipH);
+            using var path = DashboardVectorIcons.CreateRoundedRect(tipRect, 8f);
+            using (var bg = new SolidBrush(Color.FromArgb(236, 30, 41, 59)))
+                g.FillPath(bg, path);
+
+            TextRenderer.DrawText(g, line1, f1, new Rectangle(x + padX, y + padY, tipW - padX * 2, s1.Height),
+                Color.FromArgb(203, 213, 225), TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, line2, f2, new Rectangle(x + padX, y + padY + s1.Height + 2, tipW - padX * 2, s2.Height),
+                Color.White, TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.NoPadding);
+        }
 
         public void SaveAsImage(string filePath)
         {
-            int w = Math.Max(this.Width, 900);
-            int h = Math.Max(this.Height, 600);
+            int w = Math.Max(Width, 900);
+            int h = Math.Max(Height, 600);
 
             using var bmp = new Bitmap(w, h);
             using (var g = Graphics.FromImage(bmp))
             {
-                DrawChart(g, new Rectangle(0, 0, w, h));
+                DrawChart(g, new Rectangle(0, 0, w, h), interactive: false);
             }
             bmp.Save(filePath, System.Drawing.Imaging.ImageFormat.Png);
         }
 
         public void CopyToClipboard()
         {
-            int w = Math.Max(this.Width, 900);
-            int h = Math.Max(this.Height, 600);
+            int w = Math.Max(Width, 900);
+            int h = Math.Max(Height, 600);
 
             using var bmp = new Bitmap(w, h);
             using (var g = Graphics.FromImage(bmp))
             {
-                DrawChart(g, new Rectangle(0, 0, w, h));
+                DrawChart(g, new Rectangle(0, 0, w, h), interactive: false);
             }
             Clipboard.SetImage(bmp);
         }
+
+        private static GraphicsPath CreateTopRoundedRect(RectangleF r, float radius)
+        {
+            var path = new GraphicsPath();
+            if (radius <= 0.5f)
+            {
+                path.AddRectangle(r);
+                return path;
+            }
+
+            float d = radius * 2f;
+            path.AddArc(r.X, r.Y, d, d, 180, 90);
+            path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            path.AddLine(r.Right, r.Bottom, r.X, r.Bottom);
+            path.CloseFigure();
+            return path;
+        }
+
+        private static Color Blend(Color a, Color b, float t) => Color.FromArgb(
+            (int)(a.R + (b.R - a.R) * t),
+            (int)(a.G + (b.G - a.G) * t),
+            (int)(a.B + (b.B - a.B) * t));
 
         private static string FormatCompact(decimal val)
         {

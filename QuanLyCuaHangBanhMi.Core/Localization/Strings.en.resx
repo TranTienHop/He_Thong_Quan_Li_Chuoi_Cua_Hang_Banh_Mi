@@ -4980,4 +4980,106 @@ Do you want to open this file now?</value>
   <data name="Yeu_Cau" xml:space="preserve">
     <value>Requests</value>
   </data>
+  <data name="Dash_30_Ngay" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="Dash_7_Ngay" xml:space="preserve">
+    <value>7 days</value>
+  </data>
+  <data name="Dash_Can_Bo_Sung_Ngay" xml:space="preserve">
+    <value>Restock needed soon</value>
+  </data>
+  <data name="Dash_Cau_Hinh_Khung_Gio" xml:space="preserve">
+    <value>Configure daily shift time slots</value>
+  </data>
+  <data name="Dash_Chi_Tiet_Mui_Ten" xml:space="preserve">
+    <value>Details →</value>
+  </data>
+  <data name="Dash_Chua_Co_Mon_Ban_Ra" xml:space="preserve">
+    <value>No items sold in the selected period.</value>
+  </data>
+  <data name="Dash_Cot" xml:space="preserve">
+    <value>Bar</value>
+  </data>
+  <data name="Dash_Doanh_Thu_Va_Xu_Huong" xml:space="preserve">
+    <value>Revenue &amp; trends</value>
+  </data>
+  <data name="Dash_Doanh_Thu_Ky_Chon" xml:space="preserve">
+    <value>PERIOD REVENUE</value>
+  </data>
+  <data name="Dash_Duong" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="Dash_Gia_Tri_Don_Binh_Quan" xml:space="preserve">
+    <value>Average order value</value>
+  </data>
+  <data name="Dash_Hoa_Don_Da_Thanh_Toan" xml:space="preserve">
+    <value>Paid invoices</value>
+  </data>
+  <data name="Dash_Hom_Nay" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Dash_Khuyen_Mai_Hang_TV" xml:space="preserve">
+    <value>Promos &amp; member tiers</value>
+  </data>
+  <data name="Dash_Khuyen_Mai_Uu_Dai_Hang" xml:space="preserve">
+    <value>Promos &amp; tier perks</value>
+  </data>
+  <data name="Dash_Kiem_Tra_Canh_Bao_Ton" xml:space="preserve">
+    <value>Check low stock alerts</value>
+  </data>
+  <data name="Dash_Ky_Gan_Nhat" xml:space="preserve">
+    <value>Latest period</value>
+  </data>
+  <data name="Dash_Ky_Gan_Nhat_Co_Don" xml:space="preserve">
+    <value>Latest active period: {0:dd/MM} – {1:dd/MM/yyyy}</value>
+  </data>
+  <data name="Dash_Mon_Gia_Cong_Thuc" xml:space="preserve">
+    <value>Items, prices &amp; recipes</value>
+  </data>
+  <data name="Dash_Nhan_F2_Ban_Hang" xml:space="preserve">
+    <value>Press F2 to quickly open POS</value>
+  </data>
+  <data name="Dash_Nhap_Xuat_Kiem_Kho" xml:space="preserve">
+    <value>Stock in/out &amp; counts</value>
+  </data>
+  <data name="Dash_Phan_Cong_Nhan_Vien" xml:space="preserve">
+    <value>Assign staff by shift and branch</value>
+  </data>
+  <data name="Dash_Quan_Ly_Cua_Hang" xml:space="preserve">
+    <value>Manage stores and central bakeries</value>
+  </data>
+  <data name="Dash_Quan_Ly_He_Thong_Sub" xml:space="preserve">
+    <value>Manage accounts, role permissions, branches, and shift schedules.</value>
+  </data>
+  <data name="Dash_Tao_Don_Thanh_Toan" xml:space="preserve">
+    <value>Create orders &amp; checkout</value>
+  </data>
+  <data name="Dash_Tao_Moi_Khoa_Mat_Khau" xml:space="preserve">
+    <value>Create, lock, and reset passwords</value>
+  </data>
+  <data name="Dash_Tat_Ca_Tren_Dinh_Muc" xml:space="preserve">
+    <value>All above minimum stock</value>
+  </data>
+  <data name="Dash_Thanh_Vien_Tich_Diem" xml:space="preserve">
+    <value>Members &amp; loyalty points</value>
+  </data>
+  <data name="Dash_Thiet_Lap_Quyen_Chuc_Vu" xml:space="preserve">
+    <value>Configure permissions by role</value>
+  </data>
+  <data name="Dash_Thuc_Thu_Sau_Giam_Gia" xml:space="preserve">
+    <value>Net revenue after discounts</value>
+  </data>
+  <data name="Dash_Tong_So_Luong_Da_Ban" xml:space="preserve">
+    <value>Total quantity sold</value>
+  </data>
+  <data name="Dash_Top_Mon_Ban_Chay" xml:space="preserve">
+    <value>TOP SELLING ITEMS</value>
+  </data>
+  <data name="Dash_Trung_Binh_Moi_Hoa_Don" xml:space="preserve">
+    <value>Average per invoice</value>
+  </data>
+  <data name="Dash_Uu_Dai_Ma_Giam_Gia" xml:space="preserve">
+    <value>Offers &amp; promo codes</value>
+  </data>
 </root>
